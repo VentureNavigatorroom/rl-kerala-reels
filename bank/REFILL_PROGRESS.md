@@ -1,7 +1,7 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-11-29 (plan: 333 scripts; first run started 12:18 IST, earlier runs did not happen)
-- [ ] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py
+- [x] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py — done (4 scripts)
 - [ ] inc normal x8 -> bank/inc/batch02.py
 - [ ] inc tip x4 -> bank/inc/batch_tips02.py
 - [ ] clause toon ep1-4 x4 -> bank/clause/batch_toon01.py
