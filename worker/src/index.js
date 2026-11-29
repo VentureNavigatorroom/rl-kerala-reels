@@ -1028,7 +1028,7 @@ async function processNudges(env, force = null) {
       if (L?.phone && (L?.language || L?.kind === "legal")) { ops[id] = null; continue; }   // flow complete (legal help: the number is enough)
       const thread = await kv(env, `t:${id}`, []);
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {                  // guide pasted by hand by the team? then check in on THAT, not "your guide is ready"
-        const byHand = await sentByHand(env, id, KEYWORD_REPLY[meta.pending_kw]);
+        const byHand = await sentByHand(env, id, KEYWORD_REPLY[meta.pending_kw], meta.served_kw || {});
         if (byHand) { thread.push({ role: "assistant", content: byHand }); await kvPut(env, `t:${id}`, thread);
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.served = true; await kvPut(env, `m:${id}`, meta); }
       }
@@ -1079,8 +1079,8 @@ async function backfillLeadAlerts(env, max = 2) {   // one-time catch-up: stored
 }
 
 // did someone on the team already send this guide in the chat (pasted by hand from the Instagram app)?
-async function sentByHand(env, uid, guide) {
-  const probes = [guide, ...Object.values(KEYWORD_REPLY)].map(g => g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase());   // any guide pasted by hand counts (e.g. the team corrected a wrong guide)
+async function sentByHand(env, uid, guide, served = {}) {
+  const probes = [guide, ...Object.entries(KEYWORD_REPLY).filter(([k]) => !served[k]).map(([, g]) => g)]   /* guides the bot already sent are not a hand paste */.map(g => g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase());   // any guide pasted by hand counts (e.g. the team corrected a wrong guide)
   try {
     const j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", user_id: uid, fields: "messages.limit(8){message,from}" }, "GET");
     for (const c of j.data || []) for (const m of c.messages?.data || [])
@@ -1350,7 +1350,7 @@ async function handleWebhook(env, body) {
         await log(env, `told @${meta.username || uid} the guide was already sent`); continue;
       }
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {   // the team may already have pasted this guide by hand: don't send it twice
-        const byHand = await sentByHand(env, uid, KEYWORD_REPLY[meta.pending_kw]);
+        const byHand = await sentByHand(env, uid, KEYWORD_REPLY[meta.pending_kw], meta.served_kw || {});
         if (byHand) {
           thread.splice(thread.length - 1, 0, { role: "assistant", content: byHand });
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
