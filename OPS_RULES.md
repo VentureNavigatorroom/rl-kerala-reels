@@ -183,3 +183,10 @@ Shares: each 0.04; all other topics scaled by 0.8; total 1.0 (27 topics).
 - staff STAFF AGREEMENTS (STAFF / OFFERLETTER, ids sa): appointment letters required under the Labour Codes; role, pay, probation, notice, confidentiality, IP assignment, exit returns, non-solicit during employment; post-employment non-competes generally void; training bonds only reasonable compensation; separate consultant agreements.
 Fact fixes the same day: the startup tax holiday is now Section 140 of the Income-tax Act, 2025 (earlier 80-IAC); KSUM grants are paid in tranches with margin money, and the KSUM seed fund is a soft loan, not a grant.
 Shares: each new topic 0.0375, others scaled by 0.85; total 1.0 (31 topics).
+
+## Topics 32-33 (29 Nov, from two anonymised calls of another firm: STORY_THEMES C30, C31)
+- raise FUNDRAISING ROUNDS (PRESEED / RAISE, ids rz): stages, how much to raise per milestone, one figure everywhere, no promised returns or exits, convertible notes (DPIIT startups, Rs 25 lakh+ single tranche, 10 years), private placement limit of 200 persons a financial year, bottom-up market size, dilution. Never promise funding, an investor, a valuation, a return or an exit.
+- fundfit LOAN OR INVESTOR (FUNDFIT / WORKINGCAP, ids ff): loan vs equity cost, working capital, hidden cost of stock on credit, CGTMSE collateral-free loans (ceiling 10 crore from 1 Apr 2025; the bank decides), partnership firms have no shares, PMEGP mainly for new units, importing needs IEC. Never promise a loan, sanction or rate.
+Extra reels from the same calls: deck (one-line pitch), dpr (one report for bank, scheme and investor), iec (importing stock), nri (returnee growing), idea (community before MVP: members are not proof until they pay).
+Never use anything identifying from the calls (names, towns, products, figures, employers, the other firm's name).
+Shares: each 0.03; others scaled by 0.94; total 1.0 (33 topics).
