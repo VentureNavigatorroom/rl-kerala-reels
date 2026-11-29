@@ -204,3 +204,8 @@ Complete sentences only: comment and DM replies are trimmed to whole sentences (
 - Both are good practice, not law: NEVER quote statistics (failure rates, conversion rates, ad costs, market sizes); never promise sales, customers, leads, success or funding; never state our fee.
 - Shares: each 0.03, all others scaled by 0.94 (35 topics, total 1.0). Seeds: toon ep1-4 + 3 3D reels each (batch_seed01.py). Series heroes: gtm "അഖിലിന്റെ ആദ്യ കസ്റ്റമർമാർ", lean "മീരയുടെ ചെറിയ ടെസ്റ്റുകൾ".
 - DM menu has "Go-to-market / first sales" and "Lean validation / MVP"; TOPIC_WORDS: lean before raise and idea ("MVP", "pivot", "pre-order" go to lean; "validate my idea" stays idea).
+
+## Keyword routing (29 Nov, after the "Co-founder" -> company-registration bug)
+- A general keyword written in full in a comment (exact match or an English phrase like "co-founder", "working capital", "go to market") wins over another post's own keyword (FOUNDER, CAPITAL, MARKET...). An own keyword still wins on its own post, and BRAND2-style own keywords still work.
+- worker/test/keywords.mjs checks every keyword (and hyphen / space splits, phrases, and all 1,500+ own keywords against the live manifest) before every deploy; a failure stops the deploy. When you add a topic or keyword, the test must pass.
+- When the team pastes ANY of our guides by hand, the bot treats the pending guide as done and continues on the pasted guide's topic.

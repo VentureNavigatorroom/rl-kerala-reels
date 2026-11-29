@@ -849,7 +849,12 @@ const KW_TOPIC = { START: "co", NAME: "co", AFTER: "co", CHECKLIST: "co", GST: "
 const KEYWORDS = Object.keys(KW_TOPIC);
 const KW_UPPER_IN_LONG = new Set(["GTM", "FIRSTSALE", "LEAN", "PIVOT", "PRESEED", "RAISE", "FUNDFIT", "WORKINGCAP", "INCUBATION", "SCHEME", "CLAUSE", "REDFLAG", "SWEAT", "DEVSHARE", "STAFF", "OFFERLETTER", "PROJECTREPORT", "DPR", "PITCHDECK", "DECK", "CAPTABLE", "SHARES", "ESOP", "OPTIONS", "CONTRACT", "VENDOR", "VALIDATE", "IDEA", "DATAROOM", "DILIGENCE", "APP", "ITR", "ACCOUNTS", "SHOPS", "KSMART", "PRAVASI", "NORKA", "ESIC", "PAYROLL", "PAYMENT", "GATEWAY", "WEBSITE", "WEBPLAN", "AFTER", "GST", "LIMIT", "PENALTY", "INVEST", "FUNDING", "TERMSHEET", "BENEFITS", "GRANT", "KSUM", "DPIIT", "UDYAM", "MSME", "TRADEMARK", "BRAND", "ROC", "FILING", "FSSAI", "FOOD", "IEC", "EXPORT", "NDA", "SECRET", "COFOUNDER", "VESTING", "PROJECTION", "FORECAST", "VALUATION", "WORTH"]);   // ordinary words: in a long comment they count only when written in capitals
 const KW_NOFUZZ = new Set(["GTM", "LEAN", "PIVOT", "RAISE", "FUNDFIT", "SWEAT", "STAFF", "CLAUSE", "DPR", "DECK", "ESOP", "SHARES", "OPTIONS", "VALIDATE", "IDEA", "APP", "DATAROOM", "DILIGENCE", "GST", "KSUM", "MSME", "ROC", "FSSAI", "FOOD", "IEC", "NDA", "BRAND", "COFOUNDER", "WORTH"]);   // COFOUNDER: "founder" alone must not trigger it   // too short to guess typos safely
-const KW_ML = [[/ഗോ\s*ടു\s*മാർക്കറ്റ്|ആദ്യ\s*സെയിൽ/, "GTM"], [/ലീൻ|എം\s*വി\s*പി/, "LEAN"], [/പ്രീ\s*സീഡ്|ഫണ്ട്\s*റെയ്സ്/, "PRESEED"], [/ലോണോ\s*ഇൻവെസ്റ്ററോ|വർക്കിംഗ്\s*ക്യാപിറ്റൽ/, "FUNDFIT"], [/ഇൻകുബേഷൻ|ഇൻകുബേറ്റർ/, "INCUBATION"], [/ക്ലോസ്|ക്ലോസുകൾ/, "CLAUSE"], [/സ്വെറ്റ്\s*ഇക്വിറ്റി|ഇക്വിറ്റി\s*കൊടുത്ത്/, "SWEAT"], [/അപ്പോയിന്റ്മെന്റ്\s*ലെറ്റർ|ഓഫർ\s*ലെറ്റർ/, "OFFERLETTER"], [/പ്രോജക്ട്\s*റിപ്പോർട്ട്|പ്രൊജക്റ്റ്\s*റിപ്പോർട്ട്/, "PROJECTREPORT"], [/പിച്ച്\s*ഡെക്ക്|പിച്ച്ഡെക്ക്/, "PITCHDECK"], [/ക്യാപ്\s*ടേബിൾ|ഷെയർ\s*ട്രാൻസ്ഫർ/, "CAPTABLE"], [/ഇസോപ്|ഈസോപ്|ഇ\s*സോപ്/, "ESOP"], [/കരാർ|കോൺട്രാക്ട്/, "CONTRACT"], [/ഐഡിയ\s*ടെസ്റ്റ്|വാലിഡേറ്റ്/, "VALIDATE"], [/ഡാറ്റ\s*റൂം|ഡാറ്റാ\s*റൂം/, "DATAROOM"], [/ഡ്യൂ\s*ഡിലിജൻസ്/, "DILIGENCE"], [/സ്റ്റാർ?ട്ട?്?|സ്റ്റാട്ട്/, "START"], [/നെയിം|നേം|നെയിമ്/, "NAME"], [/ആഫ്റ്റർ|ആഫ്ടർ/, "AFTER"], [/ചെക്ക്[\s\u200c\u200d]*ലിസ്റ്റ്|ചെക്ലിസ്റ്റ്/, "CHECKLIST"],
+const KW_ML = [   // English phrases for compound keywords first (29 Nov: "working capital" / "go to market" were caught by other posts' own keywords CAPITAL / MARKET)
+  [/working\s*-?\s*capital/i, "WORKINGCAP"], [/go\s*-?\s*to\s*-?\s*market/i, "GTM"], [/first\s*-?\s*sales?\b/i, "FIRSTSALE"],
+  [/\bco\s*-?\s*founders?\b/i, "COFOUNDER"], [/pitch\s*-?\s*deck/i, "PITCHDECK"], [/cap\s*-?\s*table/i, "CAPTABLE"], [/project\s*-?\s*report/i, "PROJECTREPORT"],
+  [/data\s*-?\s*room/i, "DATAROOM"], [/term\s*-?\s*sheet/i, "TERMSHEET"], [/offer\s*-?\s*letter/i, "OFFERLETTER"], [/red\s*-?\s*flags?/i, "REDFLAG"],
+  [/pre\s*-?\s*seed/i, "PRESEED"], [/sweat\s*-?\s*equity/i, "SWEAT"], [/payment\s*-?\s*gateway/i, "GATEWAY"], [/trade\s*-?\s*marks?\b/i, "TRADEMARK"],
+[/ഗോ\s*ടു\s*മാർക്കറ്റ്|ആദ്യ\s*സെയിൽ/, "GTM"], [/ലീൻ|എം\s*വി\s*പി/, "LEAN"], [/പ്രീ\s*സീഡ്|ഫണ്ട്\s*റെയ്സ്/, "PRESEED"], [/ലോണോ\s*ഇൻവെസ്റ്ററോ|വർക്കിംഗ്\s*ക്യാപിറ്റൽ/, "FUNDFIT"], [/ഇൻകുബേഷൻ|ഇൻകുബേറ്റർ/, "INCUBATION"], [/ക്ലോസ്|ക്ലോസുകൾ/, "CLAUSE"], [/സ്വെറ്റ്\s*ഇക്വിറ്റി|ഇക്വിറ്റി\s*കൊടുത്ത്/, "SWEAT"], [/അപ്പോയിന്റ്മെന്റ്\s*ലെറ്റർ|ഓഫർ\s*ലെറ്റർ/, "OFFERLETTER"], [/പ്രോജക്ട്\s*റിപ്പോർട്ട്|പ്രൊജക്റ്റ്\s*റിപ്പോർട്ട്/, "PROJECTREPORT"], [/പിച്ച്\s*ഡെക്ക്|പിച്ച്ഡെക്ക്/, "PITCHDECK"], [/ക്യാപ്\s*ടേബിൾ|ഷെയർ\s*ട്രാൻസ്ഫർ/, "CAPTABLE"], [/ഇസോപ്|ഈസോപ്|ഇ\s*സോപ്/, "ESOP"], [/കരാർ|കോൺട്രാക്ട്/, "CONTRACT"], [/ഐഡിയ\s*ടെസ്റ്റ്|വാലിഡേറ്റ്/, "VALIDATE"], [/ഡാറ്റ\s*റൂം|ഡാറ്റാ\s*റൂം/, "DATAROOM"], [/ഡ്യൂ\s*ഡിലിജൻസ്/, "DILIGENCE"], [/സ്റ്റാർ?ട്ട?്?|സ്റ്റാട്ട്/, "START"], [/നെയിം|നേം|നെയിമ്/, "NAME"], [/ആഫ്റ്റർ|ആഫ്ടർ/, "AFTER"], [/ചെക്ക്[\s\u200c\u200d]*ലിസ്റ്റ്|ചെക്ലിസ്റ്റ്/, "CHECKLIST"],
   [/ജി[\s.]*എസ്[\s.]*ടി|ജിഎസ്ടി/, "GST"], [/ലിമിറ്റ്(?![\u0D00-\u0D7F])/, "LIMIT"], [/പെനാൽ?റ്റി/, "PENALTY"], [/ഇൻവെസ്റ്റ്(?![\u0D00-\u0D7F])/, "INVEST"], [/ടേം[\s\u200c]*ഷീറ്റ്/, "TERMSHEET"], [/ഫണ്ടിം?ഗ്/, "FUNDING"], [/ഡി[\s.]*പി[\s.]*ഐ[\s.]*ഐ[\s.]*ടി/, "DPIIT"], [/ബെനഫിറ്റ്/, "BENEFITS"], [/കെ[\s.]*സം|കെസം|കെ[\s.]*എസ്[\s.]*യു[\s.]*എം/, "KSUM"], [/ഗ്രാന്റ്/, "GRANT"], [/ഉദ്യാ?ം|ഉദ്യമ്/, "UDYAM"], [/എം[\s.]*എസ്[\s.]*എം[\s.]*ഇ/, "MSME"], [/ട്രേഡ്[\s\u200c]*മാർക്ക്/, "TRADEMARK"], [/ആർ[\s.]*ഒ[\s.]*സി/, "ROC"],
   [/എഫ്[\s.]*എസ്[\s.]*എസ്[\s.]*എ[\s.]*ഐ/, "FSSAI"], [/ഐ[\s.]*ഇ[\s.]*സി/, "IEC"], [/എക്സ്പോർട്ട്/, "EXPORT"], [/എൻ[\s.]*ഡി[\s.]*എ/, "NDA"], [/കോ[\s-]*ഫൗണ്ടർ/, "COFOUNDER"], [/വെസ്റ്റിംഗ്/, "VESTING"], [/പ്രൊജക്ഷൻ/, "PROJECTION"], [/ഫോർകാസ്റ്റ്/, "FORECAST"], [/വാല്യുവേഷൻ|മൂല്യനിർണ്ണയം/, "VALUATION"]];
 const KW_STOP = new Set(["star", "stars", "stat", "stats", "smart", "stark", "tart", "starts", "same", "came", "game", "fame", "lame", "tame", "made", "dame", "nam", "alter", "afer", "hater", "invent", "invents", "finding", "fending", "funding's", "limbo", "lima", "omit", "vomit", "penalt", "gift", "grand", "grants'", "udyog", "expert", "experts", "testing", "resting", "nesting", "filling", "filming", "secrets", "brand's", "branded", "giant", "grunt", "granite", "benefit's"]);
@@ -866,17 +871,21 @@ async function uniqueKw(env, text, item = null) {
   text = normKw(text);
   const toks = (text.toUpperCase().match(/[A-Z]+[0-9]*/g) || []).filter(t => t.length >= 3); if (!toks.length) return null;
   // an own keyword that is also a general keyword of another topic (old posts used INVEST, LIMIT...) counts only on its own post
-  const general = matchKeyword(text);   // "Co-founder" contains FOUNDER (another post's own keyword): a general keyword in the comment wins unless the own keyword is this post's (29 Nov)
-  try { const map = (await manifest(env)).kwmap || {}; for (const t of toks) if (map[t] && KEYWORDS.includes(map[t].base) && (!KW_TOPIC[t] || map[t].item === item) && (!general || general === map[t].base || map[t].item === item)) return { kw: t, ...map[t] }; } catch (e) {}
+  // "Co-founder" contains FOUNDER (a company-registration post's own keyword): a general keyword written in full in the
+  // comment (exact match, not a typo guess) wins over an own keyword of another topic, on any post (29 Nov)
+  const general = matchKeyword(text, true);
+  try { const map = (await manifest(env)).kwmap || {}; for (const t of toks) if (map[t] && KEYWORDS.includes(map[t].base) && (!KW_TOPIC[t] || map[t].item === item)
+      && (!general || general === t.replace(/\d+$/, "") || KW_TOPIC[general] === KW_TOPIC[map[t].base])) return { kw: t, ...map[t] }; } catch (e) {}
   return null;
 }
-function matchKeyword(text) {
+function matchKeyword(text, exactOnly = false) {
   text = normKw(text);
   for (const [re, kw] of KW_ML) if (re.test(text)) return kw;
   const w = (text.toLowerCase().match(/[a-z]+/g) || []);
   const toks = [...w, ...w.slice(1).map((x, i) => w[i] + x)];   // "check list" -> "checklist"
   const long = w.length > 4;   // in a long comment only a clear keyword counts, and "after" only when written AFTER
   for (const t of toks) for (const kw of KEYWORDS) if (t === kw.toLowerCase() && !(long && KW_UPPER_IN_LONG.has(kw) && !new RegExp(`\\b${kw}\\b`).test(text.replace(/TERM\s+SHEET/g, "TERMSHEET")))) return kw;   // exact first
+  if (exactOnly) return null;
   for (const t of toks) {
     if (t.length < 3 || KW_STOP.has(t)) continue;
     for (const kw of long ? ["CHECKLIST"] : KEYWORDS.filter(k => !KW_NOFUZZ.has(k))) if (editDist(t, kw.toLowerCase()) <= (kw.length >= 8 ? 2 : 1)) return kw;
@@ -1029,8 +1038,8 @@ async function processNudges(env, force = null) {
       const thread = await kv(env, `t:${id}`, []);
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {                  // guide pasted by hand by the team? then check in on THAT, not "your guide is ready"
         const byHand = await sentByHand(env, id, KEYWORD_REPLY[meta.pending_kw], meta.served_kw || {});
-        if (byHand) { thread.push({ role: "assistant", content: byHand }); await kvPut(env, `t:${id}`, thread);
-          meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.served = true; await kvPut(env, `m:${id}`, meta); }
+        if (byHand) { thread.push({ role: "assistant", content: byHand.text }); await kvPut(env, `t:${id}`, thread); if (KW_TOPIC[byHand.kw]) meta.topic = KW_TOPIC[byHand.kw];
+          meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now(), ...(byHand.kw ? { [byHand.kw]: Date.now() } : {}) }; delete meta.pending_kw; meta.served = true; await kvPut(env, `m:${id}`, meta); }
       }
       if (!thread.length || thread[thread.length - 1].role !== "assistant") continue;
       const nt = nudgeText(thread, meta, e.n); if (!nt) { ops[id] = null; continue; }
@@ -1080,11 +1089,13 @@ async function backfillLeadAlerts(env, max = 2) {   // one-time catch-up: stored
 
 // did someone on the team already send this guide in the chat (pasted by hand from the Instagram app)?
 async function sentByHand(env, uid, guide, served = {}) {
-  const probes = [guide, ...Object.entries(KEYWORD_REPLY).filter(([k]) => !served[k]).map(([, g]) => g)]   /* guides the bot already sent are not a hand paste */.map(g => g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase());   // any guide pasted by hand counts (e.g. the team corrected a wrong guide)
+  // any of our guides pasted by hand counts (e.g. the team corrected a wrong guide); guides the bot already sent don't.
+  // Returns { text, kw } so the chat continues on the topic of the guide that was actually sent.
+  const probes = Object.entries(KEYWORD_REPLY).filter(([k]) => !served[k] || KEYWORD_REPLY[k] === guide).map(([k, g]) => [k, g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase()]);
   try {
     const j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", user_id: uid, fields: "messages.limit(8){message,from}" }, "GET");
     for (const c of j.data || []) for (const m of c.messages?.data || [])
-      if (m.from?.id !== uid && probes.some(p => (m.message || "").toLowerCase().includes(p))) return m.message;
+      if (m.from?.id !== uid) { const hit = probes.find(([, p]) => (m.message || "").toLowerCase().includes(p)); if (hit) return { text: m.message, kw: hit[0] }; }
   } catch (e) { await log(env, `sentByHand check failed: ${e}`); }
   return null;
 }
@@ -1338,7 +1349,7 @@ async function handleWebhook(env, body) {
           await sendDM(env, uid, hi, /^something else$/i.test(txt) ? [] : TOPIC_MENU); continue;
         }
       }
-      const topic = TOPICS[meta.topic] ? meta.topic : "co";
+      let topic = TOPICS[meta.topic] ? meta.topic : "co";
       let reply, buttons = [], saidSent = false;
       if (meta.pending_kw && meta.served_kw?.[meta.pending_kw] && Date.now() - meta.served_kw[meta.pending_kw] < 7 * 864e5) { await log(env, `guide ${meta.pending_kw} already sent to @${meta.username || uid}: not resent`); meta.resend_kw = meta.pending_kw; delete meta.pending_kw; meta.follow_asks = 0; saidSent = true; }
       if (!meta.pending_kw && (saidSent || /^i'?ve followed|^followed\b|^done,? followed/i.test(ev.message.text.trim())) && Object.keys(meta.served_kw || {}).length) {
@@ -1352,8 +1363,9 @@ async function handleWebhook(env, body) {
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {   // the team may already have pasted this guide by hand: don't send it twice
         const byHand = await sentByHand(env, uid, KEYWORD_REPLY[meta.pending_kw], meta.served_kw || {});
         if (byHand) {
-          thread.splice(thread.length - 1, 0, { role: "assistant", content: byHand });
-          meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
+          thread.splice(thread.length - 1, 0, { role: "assistant", content: byHand.text });
+          if (KW_TOPIC[byHand.kw] && TOPICS[KW_TOPIC[byHand.kw]]) { meta.topic = KW_TOPIC[byHand.kw]; topic = meta.topic; }   // continue on the pasted guide's topic
+          meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now(), ...(byHand.kw ? { [byHand.kw]: Date.now() } : {}) }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
           await log(env, `guide already sent by hand to @${meta.username || uid}: bot continues the chat`);
         }
       }

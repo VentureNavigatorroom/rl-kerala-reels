@@ -12,6 +12,10 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22 }
+      - name: Keyword routing test (every keyword must reach its own topic's guide; failure stops the deploy)
+        run: |
+          git fetch -q origin library --depth 1 && git show FETCH_HEAD:manifest.json > /tmp/manifest.json || echo '{"kwmap":{}}' > /tmp/manifest.json
+          node worker/test/keywords.mjs /tmp/manifest.json
       - name: Create or find the KV store
         working-directory: worker
         run: |
