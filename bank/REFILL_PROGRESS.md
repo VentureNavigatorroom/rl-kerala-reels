@@ -24,7 +24,7 @@
 - [x] raise tip x4 -> bank/raise/batch_tips02.py — done (4 scripts)
 - [x] fundfit toon ep1-4 x4 (topic added 29 Nov afternoon; newest first) -> bank/fundfit/batch_toon01.py — done (4 scripts)
 - [x] fundfit normal x8 -> bank/fundfit/batch02.py — done (8 scripts)
-- [ ] fundfit tip x4 -> bank/fundfit/batch_tips02.py
+- (stock check 29 Nov 23:00 IST: dpr, deck, cap, esop, contract under 5 days of reels: moved to the top)
 - [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
 - [ ] dpr normal x8 -> bank/dpr/batch03.py
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
@@ -40,6 +40,7 @@
 - [ ] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py
 - [ ] contract normal x8 -> bank/contract/batch02.py
 - [ ] contract tip x4 -> bank/contract/batch_tips02.py
+- [ ] fundfit tip x4 -> bank/fundfit/batch_tips02.py
 - [ ] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py
 - [ ] idea normal x6 -> bank/idea/batch03.py
 - [ ] idea tip x2 -> bank/idea/batch_tips02.py
