@@ -6,7 +6,7 @@
 - [x] inc tip x4 -> bank/inc/batch_tips02.py — done (4 scripts)
 - [x] clause toon ep1-4 x4 -> bank/clause/batch_toon01.py — done (4 scripts)
 - [x] clause normal x8 -> bank/clause/batch02.py — done (8 scripts)
-- [ ] clause tip x4 -> bank/clause/batch_tips02.py
+- [x] clause tip x4 -> bank/clause/batch_tips02.py — done (4 scripts)
 - [ ] sweat toon ep1-4 x4 -> bank/sweat/batch_toon01.py
 - [ ] sweat normal x8 -> bank/sweat/batch02.py
 - [ ] sweat tip x4 -> bank/sweat/batch_tips02.py
