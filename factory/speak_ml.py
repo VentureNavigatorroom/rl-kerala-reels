@@ -75,6 +75,9 @@ RESPELL = {
 # audit 13 Nov: recogniser joins words (കമ്പനി ആകണം -> കമ്പനിയാകണം), runs spelled letters together (എൽ എൽ പി -> എൽഎൽപി)
 # or spells loanwords its own way (ഫയലിംഗ് -> ഫൈലിങ്, മുമ്പ് -> മുൻപ്); the voice said these right.
 REVIEWED_OK = {
+    # audit 28 Nov (80 lines): അല്ല is heard joined to the word before it (ആപ്പ് അല്ല -> ആപ്പല്ല); ഓർഡർ is heard as
+    # ഓര്ഡർ / ഓഡർ (same sound, other spelling) or inside lines the recogniser cut short. Both are recogniser quirks.
+    "അല്ല", "ഓർഡർ",
     # audit 27 Nov night (80 lines): recogniser joins words (ഡാറ്റ റൂം -> ഡാറ്റററും, റെഡി ആണോ -> റെഡ്ഡിയാണോ), drops vowel length on
     # vocatives (അനൂപേ -> അനൂപെ, നിഖിലേ -> നിക്കിലെ) and spells ഫയലിംഗുകൾ its own way; common words heard inside joined phrases
     "ആണോ", "എന്ത്", "എങ്ങനെ", "അനൂപേ", "ഫയലിംഗുകൾ", "നിഖിലേ", "റെഡി", "റൂം", "രേഖ", "ഡാറ്റ", "ആദ്യം",
