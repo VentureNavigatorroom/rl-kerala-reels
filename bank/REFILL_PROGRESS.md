@@ -4,7 +4,7 @@
 - [x] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py — done (4 scripts)
 - [x] inc normal x8 -> bank/inc/batch02.py — done (8 scripts)
 - [x] inc tip x4 -> bank/inc/batch_tips02.py — done (4 scripts)
-- [ ] clause toon ep1-4 x4 -> bank/clause/batch_toon01.py
+- [x] clause toon ep1-4 x4 -> bank/clause/batch_toon01.py — done (4 scripts)
 - [ ] clause normal x8 -> bank/clause/batch02.py
 - [ ] clause tip x4 -> bank/clause/batch_tips02.py
 - [ ] sweat toon ep1-4 x4 -> bank/sweat/batch_toon01.py
