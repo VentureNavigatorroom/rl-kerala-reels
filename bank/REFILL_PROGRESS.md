@@ -13,11 +13,17 @@
 - [x] staff toon ep1-4 x4 -> bank/staff/batch_toon01.py — done (4 scripts)
 - [x] staff normal x8 -> bank/staff/batch02.py — done (8 scripts)
 - [x] staff tip x4 -> bank/staff/batch_tips02.py — done (4 scripts)
+- [ ] raise toon ep1-4 x4 -> bank/raise/batch_toon01.py (topic added 29 Nov afternoon; newest first)
+- [ ] raise normal x8 -> bank/raise/batch02.py
+- [ ] raise tip x4 -> bank/raise/batch_tips02.py
+- [ ] fundfit toon ep1-4 x4 -> bank/fundfit/batch_toon01.py (topic added 29 Nov afternoon; newest first)
+- [ ] fundfit normal x8 -> bank/fundfit/batch02.py
+- [ ] fundfit tip x4 -> bank/fundfit/batch_tips02.py
 - [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
-- [ ] dpr normal x8 -> bank/dpr/batch02.py
+- [ ] dpr normal x8 -> bank/dpr/batch03.py
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
 - [ ] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py
-- [ ] deck normal x8 -> bank/deck/batch02.py
+- [ ] deck normal x8 -> bank/deck/batch03.py
 - [ ] deck tip x4 -> bank/deck/batch_tips02.py
 - [ ] cap toon ep1-4 x4 -> bank/cap/batch_toon01.py
 - [ ] cap normal x8 -> bank/cap/batch02.py
@@ -29,7 +35,7 @@
 - [ ] contract normal x8 -> bank/contract/batch02.py
 - [ ] contract tip x4 -> bank/contract/batch_tips02.py
 - [ ] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py
-- [ ] idea normal x6 -> bank/idea/batch02.py
+- [ ] idea normal x6 -> bank/idea/batch03.py
 - [ ] idea tip x2 -> bank/idea/batch_tips02.py
 - [ ] dr toon ep5-6 x2 -> bank/dr/batch_toon03.py
 - [ ] dr normal x6 -> bank/dr/batch03.py
@@ -41,7 +47,7 @@
 - [ ] acc tip x1 -> bank/acc/batch_tips04.py
 - [ ] kl normal x6 -> bank/kl/batch05.py
 - [ ] kl toon x2 -> bank/kl/batch_toon05.py
-- [ ] nri normal x6 -> bank/nri/batch05.py
+- [ ] nri normal x6 -> bank/nri/batch06.py
 - [ ] nri tip x2 -> bank/nri/batch_tips04.py
 - [ ] pay normal x6 -> bank/pay/batch04.py
 - [ ] pay tip x2 -> bank/pay/batch_tips03.py
@@ -56,7 +62,7 @@
 - [ ] tm normal x5 -> bank/tm/batch09.py
 - [ ] val normal x6 -> bank/val/batch08.py
 - [ ] cfa normal x3 -> bank/cfa/batch09.py
-- [ ] iec normal x3 -> bank/iec/batch09.py
+- [ ] iec normal x3 -> bank/iec/batch10.py
 - [ ] co normal x12 -> bank/batch20.py
 - [ ] inv toon ep7+ x2 -> bank/inv/batch_toon04.py
 - [ ] nda toon ep7+ x2 -> bank/nda/batch_toon04.py
@@ -73,5 +79,6 @@
 - [ ] pg normal x3 more -> bank/pg/batch04.py
 - [ ] acc normal x3 more -> bank/acc/batch05.py
 - [ ] kl normal x3 more -> bank/kl/batch06.py
-- [ ] nri normal x3 more -> bank/nri/batch06.py
+- [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
+- run 12:18 IST: 64 scripts, items done: inc, clause, sweat, staff (toon ep1-4, 8 reels, 4 tips each); added raise / fundfit items at the top of the open list (topics 32-33); plan file names moved past the new deck / dpr / idea / nri / iec files
