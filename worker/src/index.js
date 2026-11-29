@@ -866,7 +866,8 @@ async function uniqueKw(env, text, item = null) {
   text = normKw(text);
   const toks = (text.toUpperCase().match(/[A-Z]+[0-9]*/g) || []).filter(t => t.length >= 3); if (!toks.length) return null;
   // an own keyword that is also a general keyword of another topic (old posts used INVEST, LIMIT...) counts only on its own post
-  try { const map = (await manifest(env)).kwmap || {}; for (const t of toks) if (map[t] && KEYWORDS.includes(map[t].base) && (!KW_TOPIC[t] || map[t].item === item)) return { kw: t, ...map[t] }; } catch (e) {}
+  const general = matchKeyword(text);   // "Co-founder" contains FOUNDER (another post's own keyword): a general keyword in the comment wins unless the own keyword is this post's (29 Nov)
+  try { const map = (await manifest(env)).kwmap || {}; for (const t of toks) if (map[t] && KEYWORDS.includes(map[t].base) && (!KW_TOPIC[t] || map[t].item === item) && (!general || general === map[t].base || map[t].item === item)) return { kw: t, ...map[t] }; } catch (e) {}
   return null;
 }
 function matchKeyword(text) {
