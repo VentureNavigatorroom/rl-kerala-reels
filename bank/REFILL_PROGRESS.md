@@ -17,7 +17,7 @@
 - [x] raise normal x8 -> bank/raise/batch02.py — done (8 scripts)
 - [x] raise tip x4 -> bank/raise/batch_tips02.py — done (4 scripts)
 - [x] fundfit toon ep1-4 x4 (topic added 29 Nov afternoon; newest first) -> bank/fundfit/batch_toon01.py — done (4 scripts)
-- [ ] fundfit normal x8 -> bank/fundfit/batch02.py
+- [x] fundfit normal x8 -> bank/fundfit/batch02.py — done (8 scripts)
 - [ ] fundfit tip x4 -> bank/fundfit/batch_tips02.py
 - [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
 - [ ] dpr normal x8 -> bank/dpr/batch03.py

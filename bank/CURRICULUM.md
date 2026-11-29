@@ -85,17 +85,17 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 
 ## fundfit: LOAN OR INVESTOR (written 29 Nov from OPS_RULES Topics 32-33 and FACTS_FUNDFIT)
 1. Loan vs equity in one minute: interest ends, a profit share goes on as long as the investor holds (ffd001)
-2. Working capital, cash credit and overdraft explained (ffx02)
+2. Working capital, cash credit and overdraft explained (ffx02, ffd011)
 3. Is mine an investor business? Growing many times, and the investor's exit (fft001, ffx01)
 4. Cost on paper: yearly interest vs the share of profit given away (ffd001)
 5. Hidden cost of stock on credit: supplier credit prices, lost cash discounts (ffd002)
 6. CGTMSE: collateral-free loans for eligible micro and small units; ceiling 10 crore from 1 Apr 2025; the bank decides (ffx03)
-7. Partnership firm has no shares: investor as partner (shared liability) or first an LLP / private limited company; every partner's consent (ffd003)
-8. Schemes: PMEGP mainly for new units; returnee schemes such as NORKA have their own rules (link nri)
+7. Partnership firm has no shares: investor as partner (shared liability) or first an LLP / private limited company; every partner's consent (ffd003, ffd008)
+8. Schemes: PMEGP mainly for new units; returnee schemes such as NORKA have their own rules (link nri) (ffd004, ffd009)
 9. Importing stock directly: IEC, customs duty, product rules (link iec) (ffx04)
-10. One project report reused for bank, scheme and investor (link dpr)
-11. Matching the money to the need: stock and daily needs vs growth plans
-12. Mistakes: equity for routine stock, "CGTMSE means the loan is sure", choosing equity because the rate looks high
+10. One project report reused for bank, scheme and investor (link dpr) (ffd005)
+11. Matching the money to the need: stock and daily needs vs growth plans (ffd006)
+12. Mistakes: equity for routine stock, "CGTMSE means the loan is sure", choosing equity because the rate looks high (ffd010, ffd007)
 
 ## cap / esop / contract / clause / sweat / staff / idea
 Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and explainers first, then each sub-case named there (one angle per sub-case), then mistakes and fix-it situations. Writers add the angle list here the first time they write for the topic.
