@@ -47,3 +47,13 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | EPF / ESIC | provident fund / employees' state insurance |
 | Labour Codes | the four new national labour laws in force from 21 Nov 2025 |
 | TDS / ITR | tax deducted at source / income tax return |
+| Angel investor | a person who puts their own money into an early startup for shares |
+| Product-market fit | people come back and pay without being pushed |
+| Bridge round / pre-Series A | a smaller round between seed and Series A, to reach one milestone |
+| Venture capital (VC) fund | a fund that pools money from many investors to invest in startups |
+| Runway | how many months the money in hand will last |
+| MGT-14 | the ROC form for filing a special resolution |
+| PAS-4 / PAS-3 | the private placement offer letter / the return of allotment filed after shares are issued |
+| Working capital / cash credit / overdraft | money to run daily business (stock, credit to customers) / bank limits you draw from and repay as cash comes in |
+| LLP | limited liability partnership: a partnership where partners' personal liability is limited, registered with the MCA |
+| Exit | how an investor gets their money back later (selling shares in a later round, a sale of the company, a listing) |

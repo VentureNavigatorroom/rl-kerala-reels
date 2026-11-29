@@ -23,12 +23,12 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 16. Raising in stages (tranches) and showing each milestone
 17. Instruments: equity shares, CCPS, convertible notes (DPIIT, 25 lakh single tranche, 10 years) (rzd011)
 18. Valuation basics for each stage (link val); registered valuer for preferential issues
-19. Dilution and keeping room for later rounds and the ESOP pool (link esop, cap)
+19. Dilution and keeping room for later rounds and the ESOP pool (link esop, cap) (rzt002)
 20. Market size: bottom-up vs top-down; "Uber for X" comparisons (rzt001)
 21. Documents by stage: deck, projections, valuation, cap table, data room (link deck, fp, dr)
-22. Term sheet → due diligence → SSA and SHA (link clause, inv)
-23. Compliance when shares are issued: special resolution and MGT-14, PAS-4, PAS-3, register of members, demat (link cap, roc)
-24. Foreign investors: FEMA pricing, FC-GPR within 30 days (explain FEMA, RBI)
+22. Term sheet → due diligence → SSA and SHA (link clause, inv) (rzt003)
+23. Compliance when shares are issued: special resolution and MGT-14, PAS-4, PAS-3, register of members, demat (link cap, roc) (rzt004)
+24. Foreign investors: FEMA pricing, FC-GPR within 30 days (explain FEMA, RBI, rzt005)
 25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early (rzd002, rzd003)
 26. After the money: investor updates, board meetings, reporting
 
