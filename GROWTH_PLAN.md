@@ -13,6 +13,43 @@ These rules run whether the owner is present or not. The monitor (every 3 h) and
 - To pass the ~1,500-view cap without boosts, reels must earn sends: every new script's last line is a quotable line written to be forwarded ("send this to the friend who..." situations), and captions carry the keyword under the hook plus a send line (live since 27 Nov).
 - Share floor: with 21 topics, 5% each is impossible, so the floor for rule 4 is now **3.5%** (topics already below it, e.g. pay 3.4%, are not cut further).
 
+## Projection 29 Nov - 12 Dec (set at the 29 Nov weekly review from real 22-28 Nov numbers; replaces the tables below for judging)
+
+Basis (22-28 Nov, live): 660 posts, 244k reach, 270k views, 143 breakouts, 6.3 s watch; story reels 410 reach each (3D 445, toon 332),
+tips 108; still capped at ~1,500 views; 20 keyword comments (0.08 per 1,000 reach); sends 1.7 per 1,000; 7 real leads to date (4 with
+phone); followers 376 (~+40 a day). **Volume halves from 29 Nov:** Instagram's API limit is 50 posts / 24 h (reel_cap 21), so ~37 story
+reels + ~9 tips (TIP_EVERY 3) + up to 4 news + shout-out = ~50 a day over 27 topics. Shares after this review: co 7.3%, fssai / acc 4.1%,
+dpr / deck / cap / esop / contract 4.0%, sk 3.9%, gst / val 3.8%, roc / iec 3.7%, sui / tm / cfa 3.5%, idea 3.4%, inv / ud / nda / pg / web / kl / nri 3.3%, dr 3.1%, fp 2.9%, pay 2.6%.
+
+### Whole account, 29 Nov - 12 Dec (14 days)
+| | Low | Middle (best guess) | High (if sends double) |
+|---|---|---|---|
+| Views | 200k | 250-300k | 400k+ |
+| Breakout reels (1,000+ views) | 90 | 110-140 | 170+ |
+| New followers | +250 | +350-500 | +800 |
+| Keyword comments / DMs | 15 | 20-35 | 60+ |
+| Real leads | 4 | 6-10 | 15+ |
+| Meetings | 1 | 2-4 | 6+ |
+| Clients | 0 | 0-2 | 3+ |
+
+### Per topic, 29 Nov - 12 Dec (middle case; reels = ~37/day x share x 14; reach = reels x 22-28 Nov reach per post)
+| Topic | Reels | Reach | Keyword comments | Leads | Note |
+|---|---|---|---|---|---|
+| co | ~38 | ~15k | 2-4 | 1-2 | most keyword comments |
+| val | ~20 | ~6k | 0-1 | 1-2 | best leads per 1,000 reach two weeks running; share raised |
+| sk | ~20 | ~5.5k | 1-2 | 0-1 | best keyword comments per 1,000 reach; share raised; shortest runway |
+| iec | ~19 | ~9k | 1-2 | 0-1 | lead 28 Nov |
+| gst / fssai | ~20-21 each | ~10k each | 1 each | 0-1 each | highest reach per post |
+| cfa / roc | ~18-19 each | 5-7k each | 1 each | 0-1 each | |
+| tm / sui | ~18 each | 6-8k each | 0-1 each | 0 | cut to 3.5% |
+| ud / nda / inv / fp | 15-17 each | 3-8k each | 0-1 each | 0 | 0 keyword comments two weeks; at or under the floor |
+| pg / web / acc / kl / nri / pay / dr / idea / dpr / deck / cap / esop / contract | 13-21 each | unknown | - | - | judge after 5 posting days (from ~3 Dec); pay opened best (638 reach/post, ESIC comment) |
+
+2-week targets (judge at the 6 Dec weekly review): keyword comments >= 0.15 per 1,000 reach (now 0.08); sends >= 2.5 per 1,000 (now 1.7);
+1 lead every 2 days, half with a phone; story reach per reel >= 450 at the lower volume; 3D vs toon judged with 7+ days each (from today).
+Goal unchanged: 10 clients a month per topic. At half volume and the current funnel the best topics (co, val) make ~1 client a month;
+the route to 10 is the funnel (keyword comments x3-5) and sends, not volume.
+
 ## Projection 28 Nov - 11 Dec (set at the 27 Nov weekly review from real 21-27 Nov numbers; replaces the tables below for judging)
 
 Basis (21-27 Nov, live): 638 posts, 200.7k reach, 223k views, 106 breakouts, 6.1 s watch; story reels 417-501 reach a day since

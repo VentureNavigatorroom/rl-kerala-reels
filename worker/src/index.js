@@ -218,10 +218,11 @@ const live_ = i => !i.expires || i.expires >= todayIST();   // a news item is ne
 // owner, 19 Nov evening: 13 topics, same goal each; company registration keeps a little more as the original topic
 // 26 Nov review (GROWTH_PLAN rule 4): inv and fp cut to 5% (0 leads, 0 keyword comments, lowest reach per reel);
 // their 3.6 points go to val (the only real lead with a phone, qv032) and iec (best keyword comments per 1,000 reach + high reach).
-const REEL_SHARE = { co: 0.073, gst: 0.038, inv: 0.033, sui: 0.037, sk: 0.037, ud: 0.033, tm: 0.038, roc: 0.037, fssai: 0.041, iec: 0.037, nda: 0.033, cfa: 0.035, fp: 0.029, val: 0.035, pg: 0.033, web: 0.033, acc: 0.041, kl: 0.033, nri: 0.033, pay: 0.026, dr: 0.031, idea: 0.034, dpr: 0.04, deck: 0.04, cap: 0.04, esop: 0.04, contract: 0.04 };   // 27 Nov weekly review: gst, tm -0.3 pt; val, cfa +0.3 pt. 20 topics (27 Nov: acc, kl, nri, pay added); topics without stock pass their slots on
+const REEL_SHARE = { co: 0.073, gst: 0.038, inv: 0.033, sui: 0.035, sk: 0.039, ud: 0.033, tm: 0.035, roc: 0.037, fssai: 0.041, iec: 0.037, nda: 0.033, cfa: 0.035, fp: 0.029, val: 0.038, pg: 0.033, web: 0.033, acc: 0.041, kl: 0.033, nri: 0.033, pay: 0.026, dr: 0.031, idea: 0.034, dpr: 0.04, deck: 0.04, cap: 0.04, esop: 0.04, contract: 0.04 };   // 29 Nov weekly review: tm -0.3 pt, sui -0.2 pt; val +0.3 pt, sk +0.2 pt. 27 Nov weekly review: gst, tm -0.3 pt; val, cfa +0.3 pt. 20 topics (27 Nov: acc, kl, nri, pay added); topics without stock pass their slots on
 // 26 Nov review: tip reels (list format) reached ~98 people each vs ~330 for story reels, 0 breakouts in 84, 3.5 s watch.
 // Tips now post every TIP_EVERY days per topic (topics alternate, so ~7 a day); the freed slots go to normal reels.
-const TIP_EVERY = 2;
+// 29 Nov review: API limit is 50 posts / 24 h, so tips (list, ~108 reach, 3.7 s, 0 breakouts in 87) took ~25% of the slots; every 3rd day per topic now.
+const TIP_EVERY = 3;
 async function reelMaxPlan(env, day) {
   const ck = `plan2:${day}`; const cached = await kv(env, ck, null); if (cached) return cached;   // frozen once a day so slot times never move
   let total = 0; for (const [d, n] of REEL_RAMP) if (day >= d) total = n;

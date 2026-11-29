@@ -345,3 +345,66 @@ Tested: check_bank (bank OK), node --check on the worker as an ES module, shares
   tm 7/0/0 (objection reply), fssai 6/2/2, cfa 6/3/2, sui 5/3/3, acc 4/2/1, kl 2/1/2, iec 3/3/1. Not reached: pg, pay, sk, inv, nda, fp, val, co.
 - Instagram API limit is now 50 / 24 h (reel_cap 21, ~31 reels a day), so runway is long: lowest sk 5.6 d, idea 7.5, inv 7.9; most topics 10-24 d.
   Next run: sk, inv, idea, pg, pay, nda, fp first (incl. toon episodes for topics with 0 unposted toon: inv, sk, ud, tm, fp).
+
+## 29 Nov 2026 weekly growth review (22-28 Nov vs 15-21 Nov). ACTION
+Data: live Instagram insights for 882 posts of 15-28 Nov (pulled 29 Nov ~06:50 IST via /ops/graph; 27-28 Nov posts are 0-2 days old and still growing), comment texts on the 35 commented posts (counted, not stored), /public/insights (leads, outcomes), /ops/leads (no personal data), followers from the Graph API. /ops/insights still returns Cloudflare 1101, so DMs per post could not be counted.
+
+**Week on week (by posting day)**
+| | 15-21 Nov | 22-28 Nov |
+|---|---|---|
+| Posts | 222 | 660 (569 story reels, 87 tips, 4 news / correction) |
+| Reach / views | 24.6k / 27.0k | **244.2k / 269.9k** |
+| Reach per post (story reels) | 111 | 370 (410); per day 290-552 since 23 Nov |
+| Avg watch | 5.0 s | 6.3 s (story 6.6 s) |
+| Breakouts (1,000+ views) | 4 | **143** (16-35 a day since 23 Nov) |
+| Followers | ~1 on 20 Nov | **376** on 29 Nov morning (320 on 27 Nov night: ~+40 a day) |
+| Keyword comments | 2 | 20 (0.08 per 1,000 reach; 2-5 a day, 27-28 Nov only 2-3) |
+| Shares (sends) / saves per 1,000 reach | 2.4 / 3.0 | 1.7 / 2.5 |
+| Real leads (to date) | 0 | 7 (4 with phone): qv032, qv007 (val), d720 (co), ied015 (iec, new 28 Nov, no phone), 3 direct DMs (2 with phone; 1 new since 27 Nov). d401's 2 are owner tests. |
+| Meetings / clients | - | **unknown**: all 9 leads still "new" (owner said on 27 Nov he won't update outcomes) |
+
+Against the 28 Nov-11 Dec projection (per day): views ~39-58k a day on 25-27 Nov = middle-to-high, breakouts 21-35 a day = high, followers ~+40 a day = low-middle (middle 43-64), keyword comments ~3 a day = **low** (middle 4-7), leads ~0.5-1 a day = low-middle, shares 1.7/1k vs target 3 = **missed**, keyword comments 0.08/1k vs target 0.2 = **missed**. Clients unknown.
+
+**Big change from 29 Nov:** Instagram's API limit is now 50 posts / 24 h (monitor set reel_cap 21 on 28 Nov). The plan drops from ~94 to ~50 posts a day, so views, breakouts and followers for the next 2 weeks are projected about half of this week (see GROWTH_PLAN). Note: on 28 Nov Instagram still accepted 94 posts with quota_usage 95 / 50; the cap is kept to stay inside the documented limit.
+
+**Per topic, 22-28 Nov (story reels + tips; old 14 have 7 days; the 13 newer topics posted 1 day or none: not ranked)**
+| Topic | Posts | Reach/post | Watch s | 1k+ | sh/1k | KW | Leads | KW/1k | Leads/1k |
+|---|---|---|---|---|---|---|---|---|---|
+| val | 40 | 294 | 6.0 | 6 | 1.3 | 0 | 2 (both phone) | 0 | **0.17** |
+| iec | 42 | 472 | 6.1 | 13 | 1.3 | 2 | 1 (no phone) | 0.10 | 0.05 |
+| co | 70 | 404 | 7.4 | 18 | 2.4 | 5 | 1 (no phone) | 0.18 | 0.04 |
+| sk | 46 | 275 | 5.0 | 5 | 1.4 | 3 | 0 | **0.24** | 0 |
+| cfa | 38 | 264 | 6.8 | 4 | 0.8 | 2 | 0 | 0.20 | 0 |
+| roc | 40 | 357 | 5.8 | 8 | 1.8 | 2 | 0 | 0.14 | 0 |
+| fssai | 42 | 464 | 6.9 | 14 | 2.8 | 2 | 0 | 0.10 | 0 |
+| gst | 47 | 521 | 7.1 | 19 | 1.7 | 2 | 0 | 0.08 | 0 |
+| tm | 47 | 451 | 6.7 | 14 | 1.3 | 1 | 0 | 0.05 | 0 |
+| ud | 46 | 461 | 6.3 | 15 | 2.2 | 0 | 0 | 0 | 0 |
+| sui | 47 | 356 | 4.8 | 9 | 1.3 | 0 | 0 | 0 | 0 |
+| nda | 40 | 349 | 6.7 | 7 | 1.8 | 0 | 0 | 0 | 0 |
+| inv | 45 | 271 | 5.7 | 4 | 1.4 | 0 | 0 | 0 | 0 |
+| fp | 39 | 203 | 5.7 | 1 | 0.5 | 0 | 0 | 0 | 0 |
+First day of the new topics (28 Nov, 4-5 posts each, young): pay 638 reach/post, 8.7 s, 1 ESIC comment; nri 406; acc 347; kl 318; pg 132; web 124. dr, idea, dpr, deck, cap, esop, contract: no posts judged yet.
+Clients per 1,000 reach: 0 for every topic (no outcomes recorded).
+
+**Per content type (22-28 Nov, story reels)**
+- 3D duo vs toon (A/B): duo3d 434 reels, **445 reach/reel, 6.9 s, 28% breakouts**, sh 1.5 / sv 2.1 per 1k, 14 KW, 4 leads; toon 112, 332, 6.0 s, 18% breakouts, **sh 2.6 / sv 4.6 per 1k**, 5 KW (0.13/1k vs 0.07), 0 leads. Same days 23-27 Nov: 499 vs 347. Toon has 6 posting days (from 23 Nov), so the 7-day rule is met only from today: no winner declared. The split is stable for 2 weeks: 3D wins reach, watch and leads; toon wins saves, sends and keyword comments per reach. Both stay; owner told.
+- Tips vs story: tips 87 (84 list), 108 reach, 3.7 s, 0 breakouts, saves 3.6/1k vs 2.5 (1.4x, under the 2x target). 3 duo3d tips: 119 reach (too few to judge).
+- Chat 17 reels, 157 reach, 4.3 s: weakest story format (kept at 10% max). List story reels 6, 86 reach.
+- News / corrections: 4 posts, 380 reach/post; no Tier A news this week.
+- Per theme: crm 149 reels, 415 reach, **7.0 s**, 2 leads; faq 242, 397, 6.1 s, best saves 3.2/1k, 1 lead; new 112, 425, 6.7 s, but KW 0.02/1k and sends 1.1/1k (lowest). Theme rule (14 days, 10+ reels each) can be applied from 3 Dec: "new" is the candidate to cut toward crm.
+- Best reels by views: see live data; 143 breakouts, still capped at ~1,500 views.
+
+**Lead follow-up:** 0 leads marked "no answer" (no outcomes recorded), so no follow-up result to report.
+
+**Bot issue seen (not changed, owner asked):** 28 Nov 22:50 two voice messages failed to transcribe ("3030: Failed to decode audio file"), one from the qv007 lead; the bot asked them to type. Reported to the owner.
+
+**Rules**
+- Rule 1 (watch time): not fired (6.3-6.6 s).
+- Rule 2 (reach drop / spam): not fired; reach per story reel 410 (was 350). Volume is cut by the API limit, not by reach.
+- Rule 3 (funnel): keyword comments 0.08/1k (0.06 on 27-28 Nov, after the caption change): no improvement yet. Judge day stays 3 Dec; if still under 0.1, the next step is the on-screen keyword in the first 3 seconds.
+- Rule 4 (topic shares; 14 old topics with 7+ days): ranked by clients (none), then leads per 1,000 reach (val, iec, co), then keyword comments per 1,000 reach (sk, cfa, roc, fssai, gst, tm), then zero (ud, sui, nda, inv, fp). Zero topics inv, ud, nda, fp are already under the 3.5% floor. Two changes: **tm 3.8% -> 3.5%** (two weeks of high reach but 1 keyword comment and no lead) to **val 3.5% -> 3.8%** (best leads per 1,000 reach two weeks running, both with phone); **sui 3.7% -> 3.5%** (0 keyword comments two weeks, lowest watch 4.8 s) to **sk 3.7% -> 3.9%** (best keyword comments per 1,000 reach). REEL_SHARE = SHARE, sum 1.0. Writers: sk is the shortest runway, write sk first.
+- Rule 5 (other causes): 2026 guides (SocialPilot, Metricool, Hootsuite, Influencer Marketing Hub) still name sends per reach, watch time and the first 3 seconds as the main non-follower signals; originality matters (near-duplicates get less reach). Fix in our control: with only ~50 posts a day, list-format tips (108 reach, 0 breakouts) took ~25% of the slots. **TIP_EVERY 2 -> 3** (each topic a tip every third day, ~9 a day instead of ~14); the freed slots become story reels (~410 reach each), about +1.5k reach a day. Writers keep tips as toon / duo3d scenes, not lists.
+
+Tested: check_bank (bank OK), node --check on the worker as an ES module, REEL_SHARE identical to SHARE, sum 1.0.
+Owner asks: none of boosts / collabs / WhatsApp / profile / lead updates (owner's 27 Nov constraint).

@@ -170,3 +170,8 @@ Every piece of the data room now has its own topic. Already covered: registratio
 - esop ESOP (ESOP / OPTIONS, ids es): Section 62(1)(b) + Rule 12, special resolution, at least 1 year to vesting, DPIIT founder exception for 10 years, taxed at exercise and at sale, deferral only with the IMB (80-IAC) certificate. Never promise option value or tax savings.
 - contract BUSINESS CONTRACTS (CONTRACT / VENDOR, ids kc): client, vendor, service, employment agreements; Kerala Stamp Act (unstamped agreements may be refused as evidence until duty and penalty are paid). Never promise a dispute outcome; no stamp duty amounts unless from the official schedule.
 Shares: each 0.04; all other topics scaled by 0.8; total 1.0 (27 topics).
+
+## 29 Nov weekly growth review (automatic changes)
+- Shares (rule 4): tm 3.8% -> 3.5%, sui 3.7% -> 3.5%; val 3.5% -> 3.8%, sk 3.7% -> 3.9%. REEL_SHARE = topics.SHARE, sum 1.0. Writers: sk first (shortest runway, share raised).
+- Tips: TIP_EVERY 2 -> 3 (each topic a tip every third day, ~9 a day). With the 50 / 24 h API limit, list tips (~108 reach) were ~25% of all posts; freed slots go to story reels. Writers keep 4+ unposted tips per topic, written as toon / duo3d scenes.
+- 3D vs toon: no winner (3D: reach, watch, leads; toon: saves, sends, keyword comments per reach). Keep both; judge again 6 Dec with 7+ days each.
