@@ -19,9 +19,9 @@
 - [x] contract normal x8 -> bank/contract/batch02.py — done (8 scripts)
 - [x] contract tip x4 -> bank/contract/batch_tips02.py — done (4 scripts)
 - [x] fundfit tip x4 -> bank/fundfit/batch_tips02.py done (4 scripts)
-- [ ] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py
-- [ ] idea normal x6 -> bank/idea/batch03.py
-- [ ] idea tip x2 -> bank/idea/batch_tips02.py
+- [x] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py done (2 scripts)
+- [x] idea normal x6 -> bank/idea/batch03.py done (6 scripts)
+- [x] idea tip x2 -> bank/idea/batch_tips02.py done (2 scripts)
 - [ ] dr toon ep5-6 x2 -> bank/dr/batch_toon03.py
 - [ ] dr normal x6 -> bank/dr/batch03.py
 - [ ] web normal x6 -> bank/web/batch05.py

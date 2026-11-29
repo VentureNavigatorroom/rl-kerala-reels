@@ -73,3 +73,4 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Demat | shares held electronically in a depository account instead of on paper |
 | Perquisite | a benefit from your job that is taxed as salary (ESOP exercise gain) |
 | IMB | Inter-Ministerial Board: issues the startup tax-holiday certificate (Section 140, earlier 80-IAC) |
+| Niche | one small, clear group of customers you start with |

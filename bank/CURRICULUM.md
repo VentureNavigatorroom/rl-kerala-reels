@@ -114,6 +114,20 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 ## cap / esop / contract / clause / sweat / staff / idea
 Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and explainers first, then each sub-case named there (one angle per sub-case), then mistakes and fix-it situations. Writers add the angle list here the first time they write for the topic.
 
+## idea: IDEA VALIDATION (written 30 Nov from STORY_THEMES C29 and FACTS_IDEA)
+1. Validate before you build: real orders before an app (ivx01, ivd001, ivd005)
+2. One niche first (ivx02, ivt004)
+3. Test demand with real customers on social media: orders, not likes (ivd202)
+4. First orders by hand: connect buyer and seller yourself (ivd203)
+5. Unit numbers: cost to win a customer vs what an order earns, repeat buyers (ivx03, ivt001)
+6. Which side is harder: customers or reliable suppliers (ivd002, ivt003)
+7. Continue, change direction or stop, by real orders (ivd006, ivd101)
+8. Occasion products: check repeat buyers early (ivd004, ivx06)
+9. Structure in stages: proprietorship + free Udyam, then private limited; "What is Udyam?" explainer (ivx04, ivd201, ivd206)
+10. Early valuation without revenue: projections, market, model; CA vs registered valuer; one purpose and date (ivx05, ivd204, ivd205, ivt005)
+11. Side project before quitting the job (ivd003, ivt002)
+12. Mistakes: building first, many niches at once, counting orders not margins, ignoring personal liability
+
 ## esop: ESOP (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_ESOP)
 1. What an ESOP is: the option to buy shares later at a fixed exercise rate, not a share (esx01, esd001)
 2. Grant, vesting and exercise explained; "What is vesting?" and "What is exercise?" explainers (esx01, esd101, esd102)
