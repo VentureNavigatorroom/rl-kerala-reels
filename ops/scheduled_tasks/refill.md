@@ -36,6 +36,7 @@ HARD RULES
 - Never loosen check_bank.py; the only allowed edits are a verified statutory amount in RUPEE_OK or a name in voice.py.
 
 SCRIPT RULES
+- Value first, no selling (OPS_RULES): scripts and captions teach and help; never "our team will do it for you", quote, package, offer, hire us. The keyword CTA offers a free guide, nothing else.
 - EVERY topic is a series, new or old (owner, 29 Nov): plan from bank/CURRICULUM.md, taking each topic's next uncovered angles in order (basics and explainers first, then deeper, then mistakes and fix-it), and write the ids you used next to the angle. Each topic keeps an ongoing toon series that follows its map. A topic with no map yet: write its angle list into CURRICULUM.md first, from its OPS_RULES section and FACTS_ entry.
 - Plain words (owner, 29 Nov): the first time any abbreviation or scheme name appears in a script (dialogue or caption), explain it in a few plain words (bank/GLOSSARY.md); in dialogue one character can ask and the other explains in a line. Each glossary term used by a topic gets its own short "What is X?" explainer reel or tip in that topic. Add new terms to GLOSSARY.md.
 - Hook = the painful moment or a myth people believe, with numbers or a quote; no greetings. At most 6 dialogue lines; payoff by line 4-5; short quotable last line. Malayalam, casual, a little humour.
