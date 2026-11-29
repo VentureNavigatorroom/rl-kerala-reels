@@ -1080,11 +1080,11 @@ async function backfillLeadAlerts(env, max = 2) {   // one-time catch-up: stored
 
 // did someone on the team already send this guide in the chat (pasted by hand from the Instagram app)?
 async function sentByHand(env, uid, guide) {
-  const probe = guide.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase();
+  const probes = [guide, ...Object.values(KEYWORD_REPLY)].map(g => g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase());   // any guide pasted by hand counts (e.g. the team corrected a wrong guide)
   try {
     const j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", user_id: uid, fields: "messages.limit(8){message,from}" }, "GET");
     for (const c of j.data || []) for (const m of c.messages?.data || [])
-      if (m.from?.id !== uid && (m.message || "").toLowerCase().includes(probe)) return m.message;
+      if (m.from?.id !== uid && probes.some(p => (m.message || "").toLowerCase().includes(p))) return m.message;
   } catch (e) { await log(env, `sentByHand check failed: ${e}`); }
   return null;
 }
