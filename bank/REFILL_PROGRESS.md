@@ -4,7 +4,7 @@
 - (stock check 30 Nov 02:58 IST: LOW cap, contract, esop, deck, dpr: already at the top)
 - carried over from 29 Nov:
 - [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
-- [ ] dpr normal x8 -> bank/dpr/batch03.py
+- [x] dpr normal x8 -> bank/dpr/batch03.py done (8 scripts)
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
 - [x] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py — done (4 scripts)
 - [x] deck normal x8 -> bank/deck/batch03.py — done (8 scripts)
