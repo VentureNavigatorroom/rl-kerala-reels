@@ -12,7 +12,7 @@
 - [x] sweat tip x4 -> bank/sweat/batch_tips02.py — done (4 scripts)
 - [x] staff toon ep1-4 x4 -> bank/staff/batch_toon01.py — done (4 scripts)
 - [x] staff normal x8 -> bank/staff/batch02.py — done (8 scripts)
-- [ ] staff tip x4 -> bank/staff/batch_tips02.py
+- [x] staff tip x4 -> bank/staff/batch_tips02.py — done (4 scripts)
 - [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
 - [ ] dpr normal x8 -> bank/dpr/batch02.py
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
