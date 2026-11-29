@@ -1,2 +1,77 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
+## 2026-11-29 (plan: 333 scripts; first run started 12:18 IST, earlier runs did not happen)
+- [ ] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py
+- [ ] inc normal x8 -> bank/inc/batch02.py
+- [ ] inc tip x4 -> bank/inc/batch_tips02.py
+- [ ] clause toon ep1-4 x4 -> bank/clause/batch_toon01.py
+- [ ] clause normal x8 -> bank/clause/batch02.py
+- [ ] clause tip x4 -> bank/clause/batch_tips02.py
+- [ ] sweat toon ep1-4 x4 -> bank/sweat/batch_toon01.py
+- [ ] sweat normal x8 -> bank/sweat/batch02.py
+- [ ] sweat tip x4 -> bank/sweat/batch_tips02.py
+- [ ] staff toon ep1-4 x4 -> bank/staff/batch_toon01.py
+- [ ] staff normal x8 -> bank/staff/batch02.py
+- [ ] staff tip x4 -> bank/staff/batch_tips02.py
+- [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
+- [ ] dpr normal x8 -> bank/dpr/batch02.py
+- [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
+- [ ] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py
+- [ ] deck normal x8 -> bank/deck/batch02.py
+- [ ] deck tip x4 -> bank/deck/batch_tips02.py
+- [ ] cap toon ep1-4 x4 -> bank/cap/batch_toon01.py
+- [ ] cap normal x8 -> bank/cap/batch02.py
+- [ ] cap tip x4 -> bank/cap/batch_tips02.py
+- [ ] esop toon ep1-4 x4 -> bank/esop/batch_toon01.py
+- [ ] esop normal x8 -> bank/esop/batch02.py
+- [ ] esop tip x4 -> bank/esop/batch_tips02.py
+- [ ] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py
+- [ ] contract normal x8 -> bank/contract/batch02.py
+- [ ] contract tip x4 -> bank/contract/batch_tips02.py
+- [ ] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py
+- [ ] idea normal x6 -> bank/idea/batch02.py
+- [ ] idea tip x2 -> bank/idea/batch_tips02.py
+- [ ] dr toon ep5-6 x2 -> bank/dr/batch_toon03.py
+- [ ] dr normal x6 -> bank/dr/batch03.py
+- [ ] web normal x6 -> bank/web/batch05.py
+- [ ] web tip x3 -> bank/web/batch_tips03.py
+- [ ] pg normal x6 -> bank/pg/batch03.py
+- [ ] pg tip x2 -> bank/pg/batch_tips03.py
+- [ ] acc normal x6 -> bank/acc/batch04.py
+- [ ] acc tip x1 -> bank/acc/batch_tips04.py
+- [ ] kl normal x6 -> bank/kl/batch05.py
+- [ ] kl toon x2 -> bank/kl/batch_toon05.py
+- [ ] nri normal x6 -> bank/nri/batch05.py
+- [ ] nri tip x2 -> bank/nri/batch_tips04.py
+- [ ] pay normal x6 -> bank/pay/batch04.py
+- [ ] pay tip x2 -> bank/pay/batch_tips03.py
+- [ ] fssai normal x8 (new facts only) -> bank/fssai/batch10.py
+- [ ] sk normal x8 -> bank/sk/batch07.py
+- [ ] sk toon ep x2 -> bank/sk/batch_toon04.py
+- [ ] inv normal x6 -> bank/inv/batch07.py
+- [ ] nda normal x6 -> bank/nda/batch07.py
+- [ ] fp normal x5 -> bank/fp/batch07.py
+- [ ] ud normal x5 -> bank/ud/batch08.py
+- [ ] sui normal x5 -> bank/sui/batch08.py
+- [ ] tm normal x5 -> bank/tm/batch09.py
+- [ ] val normal x6 -> bank/val/batch08.py
+- [ ] cfa normal x3 -> bank/cfa/batch09.py
+- [ ] iec normal x3 -> bank/iec/batch09.py
+- [ ] co normal x12 -> bank/batch20.py
+- [ ] inv toon ep7+ x2 -> bank/inv/batch_toon04.py
+- [ ] nda toon ep7+ x2 -> bank/nda/batch_toon04.py
+- [ ] fp toon ep7+ x2 -> bank/fp/batch_toon04.py
+- [ ] ud toon ep7+ x2 -> bank/ud/batch_toon04.py
+- [ ] tm toon ep7+ x2 -> bank/tm/batch_toon04.py
+- [ ] val toon ep7+ x2 -> bank/val/batch_toon04.py
+- [ ] gst fix-it (registration rejected / notices / 3-year return bar) normal x4 -> bank/gst/batch09.py
+- [ ] gst normal x5 -> bank/gst/batch10.py
+- [ ] tm fix-it (objection reply) normal x2 -> bank/tm/batch10.py
+- [ ] roc fix-it (late fee per day) normal x3 -> bank/roc/batch08.py
+- [ ] roc normal x5 -> bank/roc/batch09.py
+- [ ] ud fix-it (Udyam ODR / MSME Samadhaan) normal x3 -> bank/ud/batch09.py
+- [ ] pg normal x3 more -> bank/pg/batch04.py
+- [ ] acc normal x3 more -> bank/acc/batch05.py
+- [ ] kl normal x3 more -> bank/kl/batch06.py
+- [ ] nri normal x3 more -> bank/nri/batch06.py
+- [ ] pay normal x3 more -> bank/pay/batch05.py
