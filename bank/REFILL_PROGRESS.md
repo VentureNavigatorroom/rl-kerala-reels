@@ -13,7 +13,7 @@
 - [x] staff toon ep1-4 x4 -> bank/staff/batch_toon01.py — done (4 scripts)
 - [x] staff normal x8 -> bank/staff/batch02.py — done (8 scripts)
 - [x] staff tip x4 -> bank/staff/batch_tips02.py — done (4 scripts)
-- [ ] raise toon ep1-4 x4 -> bank/raise/batch_toon01.py (topic added 29 Nov afternoon; newest first)
+- [x] raise toon ep1-4 x4 (topic added 29 Nov afternoon; newest first) -> bank/raise/batch_toon01.py — done (4 scripts)
 - [ ] raise normal x8 -> bank/raise/batch02.py
 - [ ] raise tip x4 -> bank/raise/batch_tips02.py
 - [ ] fundfit toon ep1-4 x4 -> bank/fundfit/batch_toon01.py (topic added 29 Nov afternoon; newest first)

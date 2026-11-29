@@ -5,10 +5,10 @@ Every topic is a SERIES, not one or two reels. Writers work down each topic's ma
 Every script must explain any abbreviation or scheme name in plain words the first time it appears (see bank/GLOSSARY.md). "Explainer" reels ("What is KSUM?", "What is DPIIT recognition?") are part of every map: one per term the topic uses.
 
 ## raise: FUNDRAISING ROUNDS (from scratch to IPO)
-1. What "raising funds" means; equity vs loan vs grant in one minute (link fundfit)
-2. Which stage am I? Signs: what's built, paying customers, revenue, team
-3. Bootstrapping and revenue first
-4. Friends and family money: write it down, as shares or a loan, never on a handshake
+1. What "raising funds" means; equity vs loan vs grant in one minute (link fundfit) (rzx01)
+2. Which stage am I? Signs: what's built, paying customers, revenue, team (rzx02)
+3. Bootstrapping and revenue first (rzx03)
+4. Friends and family money: write it down, as shares or a loan, never on a handshake (rzx04)
 5. Grants and incubators before investors (link inc); explainers: KSUM, DPIIT, NIDHI, BIRAC
 6. Pre-seed: idea or prototype to MVP; what pre-seed investors look for
 7. Angel investors and angel networks; what an angel expects
