@@ -3,7 +3,7 @@
 ## 2026-11-30 (plan: carried over 29 Nov open items, 273 scripts; first run 02:58 IST, the 00:17 slot)
 - (stock check 30 Nov 02:58 IST: LOW cap, contract, esop, deck, dpr: already at the top)
 - carried over from 29 Nov:
-- [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
+- [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
 - [ ] dpr normal x8 -> bank/dpr/batch03.py
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
 - [ ] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py
@@ -66,3 +66,4 @@
 - [ ] kl normal x3 more -> bank/kl/batch06.py
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
+- run 02:58 IST (00:17 slot): 32 scripts, items done: cap toon ep1-4 + 8 reels + 4 tips, esop toon ep1-4 + 8 reels, dpr toon ep1-4. LOW: cap, contract, esop, deck, dpr. Next run: dpr normal, dpr tip, deck, esop tip, contract.
