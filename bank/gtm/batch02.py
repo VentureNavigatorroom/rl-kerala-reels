@@ -1,0 +1,52 @@
+# gtm batch 02 (29 Nov evening, main session for the missed 19:17 refill): 8 3D reels. Facts only from topics.FACTS_GTM. No prices, statistics or promised sales.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, S, C, T, topics = _h.duo, _h.S, _h.C, _h.T, _h.topics
+
+duo('jmd004', 'first_customers', 'A', 'office', '"എല്ലാവരും"\nഎന്റെ\nകസ്റ്റമർ', [('A', 'wide', 'രാഹുലേ, എന്റെ ട്യൂഷൻ ആപ്പ് സ്കൂൾ കുട്ടികൾക്കും കോളേജ് കുട്ടികൾക്കും ജോലിക്കാർക്കും എല്ലാവർക്കും ആണ്.'), ('V', 'V', 'നേഹ, ആദ്യം ആര് പണം തരും എന്ന് പറയാമോ?'), ('A', 'A', 'അറിയില്ല.'), ('V', 'V', 'ഒരു കൂട്ടം തിരഞ്ഞെടുക്ക്. ഉദാഹരണം: ഒരു ജില്ലയിലെ പത്താം ക്ലാസ് കുട്ടികളുടെ രക്ഷിതാക്കൾ.'), ('A', 'wide', 'ആ കൂട്ടത്തിന് വേണ്ടി മെസ്സേജ്, ചാനൽ, ഓഫർ.'), ('V', 'wide', 'ഒരു കൂട്ടം ആദ്യം.')],
+ 'ഒരു കൂട്ടം\nആദ്യം', topics.CTA_GTM, theme='faq',
+ cap_ml='എല്ലാവർക്കും വേണ്ടി എന്ന് പറഞ്ഞാൽ ആദ്യ കസ്റ്റമറെ കണ്ടെത്താൻ പ്രയാസം. ആദ്യം ഒരു കൂട്ടം തിരഞ്ഞെടുക്കൂ: ഏത് ആളുകൾ, ഏത് സ്ഥലം, ഏത് പ്രശ്നം. എന്നിട്ട് അവർക്ക് വേണ്ടി മെസ്സേജും ചാനലും. നിങ്ങളുടെ ആദ്യ കസ്റ്റമർ ആരാണ്?',
+ cap_en="Saying 'it's for everyone' makes the first customer hard to find. Pick one group first: which people, which place, which problem. Then build the message and the channel for them. Who exactly is your first customer?",
+ cap_mg='Ellaavarkkum vendi ennu paranjaal aadya customer-e kandethaan prayaasam. Aadyam oru koottam thiranjedukku: ethu aalukal, ethu sthalam, ethu prashnam. Ennittu avarkku vendi message-um channel-um. Ningalude aadya customer aaraanu?')
+
+duo('jmd005', 'd2c_launch', 'B', 'metro', 'ഇൻസ്റ്റഗ്രാമിൽ\nലൈക്ക് ഉണ്ട്.\nഓർഡറില്ല', [('A', 'wide', 'കിരണേ, എന്റെ സോപ്പ് ബ്രാൻഡിന്റെ റീലിന് ഒരുപാട് ലൈക്ക്. പക്ഷേ ഓർഡർ ഇല്ല.'), ('V', 'V', 'അഞ്ജലീ, എങ്ങനെ ഓർഡർ ചെയ്യണം എന്ന് പോസ്റ്റിൽ ഉണ്ടോ?'), ('A', 'A', 'ഇല്ല, DM ചെയ്യാൻ ആളുകൾക്ക് അറിയാം എന്ന് വിചാരിച്ചു.'), ('V', 'V', 'ഓരോ പോസ്റ്റിലും വ്യക്തമായ ഒരു വഴി വേണം: വാട്സ്ആപ്പ് ലിങ്ക്, അല്ലെങ്കിൽ "ORDER എന്ന് DM ചെയ്യൂ".'), ('A', 'wide', 'ലൈക്ക് അല്ല, ഓർഡർ എണ്ണണം.'), ('V', 'wide', 'ഒരു വഴി, വ്യക്തമായി.')],
+ 'ലൈക്ക് അല്ല,\nഓർഡർ എണ്ണൂ', topics.CTA_FIRSTSALE, theme='faq',
+ cap_ml='ലൈക്കുകൾ ഓർഡർ ആകണമെന്നില്ല. ഓരോ പോസ്റ്റിലും വാങ്ങാനുള്ള ഒരു വ്യക്തമായ വഴി കൊടുക്കൂ: വാട്സ്ആപ്പ് ലിങ്ക്, അല്ലെങ്കിൽ ഒരു വാക്ക് DM ചെയ്യാൻ. എന്നിട്ട് ലൈക്കല്ല, ഓർഡർ എണ്ണൂ. നിങ്ങളുടെ പോസ്റ്റിൽ വാങ്ങാനുള്ള വഴി ഉണ്ടോ?',
+ cap_en="Likes don't automatically become orders. Give one clear way to buy on every post, like a WhatsApp link or a word to DM, and count orders, not likes. Does your post tell people how to buy?",
+ cap_mg='Likes order aakanamennilla. Oro post-ilum vaangaanulla oru vyakthamaaya vazhi kodukku: WhatsApp link, allenkil oru vaakku DM cheyyaan. Ennittu like alla, order ennu. Ningalude post-il vaangaanulla vazhi undo?')
+
+duo('jmd006', 'b2b_service_gtm', 'A', 'office', 'കമ്പനിയിൽ\nമെയിൽ അയച്ചു.\nമറുപടിയില്ല', [('A', 'wide', 'രാഹുലേ, അമ്പത് കമ്പനികളുടെ പൊതു മെയിലിലേക്ക് എന്റെ സർവീസിനെക്കുറിച്ച് എഴുതി. ഒന്നും വന്നില്ല.'), ('V', 'V', 'നേഹ, ആ കമ്പനിയിൽ ആരാണ് തീരുമാനിക്കുന്നത്?'), ('A', 'A', 'അത് നോക്കിയില്ല.'), ('V', 'V', 'തീരുമാനിക്കുന്ന ആളെ കണ്ടെത്തി, അവരുടെ ഒരു പ്രശ്നം പറഞ്ഞ് ചെറിയ പൈലറ്റ് ഓഫർ ചെയ്യൂ.'), ('A', 'wide', 'അമ്പത് മെയിലിനെക്കാൾ പത്ത് ശരിയായ ആളുകൾ.'), ('V', 'wide', 'ശരിയായ ആൾ, ശരിയായ പ്രശ്നം.')],
+ 'ശരിയായ ആൾ,\nശരിയായ പ്രശ്നം', topics.CTA_GTM, theme='faq',
+ cap_ml='കമ്പനികൾക്ക് സർവീസ് വിൽക്കുമ്പോൾ പൊതു മെയിൽ ഐഡിയിലേക്ക് എഴുതിയാൽ മറുപടി കിട്ടാൻ പ്രയാസം. തീരുമാനിക്കുന്ന ആളെ കണ്ടെത്തൂ, അവരുടെ ഒരു പ്രശ്നം പറയൂ, ഒരു ചെറിയ പൈലറ്റ് ഓഫർ ചെയ്യൂ. നിങ്ങളുടെ ക്ലയന്റ് കമ്പനിയിൽ ആരാണ് തീരുമാനിക്കുന്നത്?',
+ cap_en="Selling a service to companies? Writing to the general info address rarely gets a reply. Find the person who decides, name one problem of theirs, and offer a small pilot. Who decides in your client's company?",
+ cap_mg='Companies-inu service vilkkumpol pothu mail ID-ilekku ezhuthiyaal marupadi kittaan prayaasam. Theerumaanikkunna aale kandethu, avarude oru prashnam parayu, oru cheriya pilot offer cheyyu. Ningalude client company-il aaraanu theerumaanikkunnathu?')
+
+duo('jmd007', 'local_shop_gtm', 'B', 'metro', 'ഉദ്ഘാടന ദിവസം\nതിരക്ക്.\nപിന്നെ ആരുമില്ല', [('A', 'wide', 'കിരണേ, കഫേയുടെ ഉദ്ഘാടനത്തിന് നല്ല തിരക്കായിരുന്നു. ഒരാഴ്ച കഴിഞ്ഞപ്പോൾ ആരും വരുന്നില്ല.'), ('V', 'V', 'അഞ്ജലീ, അന്ന് വന്നവരുടെ നമ്പർ എടുത്തോ?'), ('A', 'A', 'ഇല്ല.'), ('V', 'V', 'ആദ്യ കസ്റ്റമർമാരാണ് വീണ്ടും വരേണ്ടവർ. അവരുടെ സമ്മതത്തോടെ വാട്സ്ആപ്പ് ലിസ്റ്റ്, പുതിയ മെനു അറിയിക്കുക, അഭിപ്രായം ചോദിക്കുക.'), ('A', 'wide', 'ഒരിക്കൽ വന്നവർ വീണ്ടും വരണം.'), ('V', 'wide', 'അതാണ് ശരിയായ തുടക്കം.')],
+ 'വീണ്ടും വരുന്നവരാണ്\nബിസിനസ്', topics.CTA_GTM, theme='faq',
+ cap_ml='ഉദ്ഘാടന ദിവസത്തെ തിരക്ക് മാത്രം പോരാ. ആദ്യം വന്നവർ വീണ്ടും വരണം. അവരുടെ സമ്മതത്തോടെ ഒരു വാട്സ്ആപ്പ് ലിസ്റ്റ് ഉണ്ടാക്കൂ, പുതിയത് അറിയിക്കൂ, അഭിപ്രായം ചോദിക്കൂ. നിങ്ങളുടെ കസ്റ്റമർമാർ വീണ്ടും വരുന്നുണ്ടോ?',
+ cap_en="An opening-day crowd isn't enough; the first visitors need to come back. With their permission, keep a WhatsApp list, tell them what's new and ask for feedback. Are your customers coming back?",
+ cap_mg='Udghaadana divasathe thirakku maathram poraa. Aadyam vannavar veendum varanam. Avarude sammathathode oru WhatsApp list undaakku, puthiyathu ariyikku, abhipraayam chodikku. Ningalude customers veendum varunnundo?')
+
+duo('jmd008', 'distributor_route', 'A', 'office', 'ഡിസ്ട്രിബ്യൂട്ടർ\nഎടുത്തു.\nസാധനം നീങ്ങുന്നില്ല', [('A', 'wide', 'രാഹുലേ, ഡിസ്ട്രിബ്യൂട്ടർ നൂറ് കടകളിൽ എന്റെ അച്ചാർ വെച്ചു. പക്ഷേ ആരും വാങ്ങുന്നില്ല.'), ('V', 'V', 'നേഹ, കടയിൽ വന്ന ആളുകൾക്ക് നിന്റെ ബ്രാൻഡ് അറിയാമോ?'), ('A', 'A', 'ഇല്ല, പുതിയ ബ്രാൻഡാണ്.'), ('V', 'V', 'ഷെൽഫിൽ വെച്ചാൽ മാത്രം പോരാ. കുറച്ച് കടകളിൽ നന്നായി തുടങ്ങൂ: ടേസ്റ്റിംഗ്, നാട്ടിലെ പേജുകളിൽ പരിചയപ്പെടുത്തൽ, കടക്കാരനോട് സംസാരം.'), ('A', 'wide', 'നൂറിനെക്കാൾ നന്നായി നടക്കുന്ന പത്ത്.'), ('V', 'wide', 'പിന്നെ വലുതാക്കാം.')],
+ 'പത്ത് കട,\nനന്നായി', topics.CTA_GTM, theme='faq',
+ cap_ml='ഡിസ്ട്രിബ്യൂട്ടർ ഷെൽഫിൽ എത്തിക്കും, പക്ഷേ ആളുകൾ എടുക്കാൻ ബ്രാൻഡ് അറിയണം. ആദ്യം കുറച്ച് കടകളിൽ നന്നായി തുടങ്ങൂ: ടേസ്റ്റിംഗ്, നാട്ടിലെ പരിചയപ്പെടുത്തൽ, കടക്കാരനുമായി ബന്ധം. എന്നിട്ട് വലുതാക്കൂ. നിങ്ങളുടെ സാധനം ഷെൽഫിൽ നിന്ന് നീങ്ങുന്നുണ്ടോ?',
+ cap_en='A distributor gets you on the shelf, but people pick it up only if they know the brand. Start well in a few shops first (tastings, local introductions, a good relationship with the shopkeeper), then grow. Is your product moving off the shelf?',
+ cap_mg='Distributor shelf-il ethikkum, pakshe aalukal edukkaan brand ariyanam. Aadyam kurachu kadakalil nannaayi thudangu: tasting, naattile parichayappeduthal, kadakkaaranumaayi bandham. Ennittu valuthaakku. Ningalude saadhanam shelf-il ninnu neengunnundo?')
+
+duo('jmd009', 'first_customers', 'B', 'metro', 'ഒരു കസ്റ്റമറെ\nകിട്ടാൻ\nഎത്ര ചെലവ്?', [('A', 'wide', 'കിരണേ, പരസ്യത്തിൽ നിന്ന് കസ്റ്റമർമാർ വരുന്നുണ്ട്. പക്ഷേ മാസം കഴിയുമ്പോൾ കയ്യിൽ ഒന്നുമില്ല.'), ('V', 'V', 'അഞ്ജലീ, ഒരു കസ്റ്റമറെ കിട്ടാൻ എത്ര ചെലവായി എന്ന് കണക്കാക്കിയോ?'), ('A', 'A', 'ഇല്ല.'), ('V', 'V', 'പരസ്യച്ചെലവ് കിട്ടിയ കസ്റ്റമർമാരുടെ എണ്ണം കൊണ്ട് ഹരിക്ക്. എന്നിട്ട് ഒരു കസ്റ്റമർ കാലക്രമേണ തരുന്ന ലാഭവുമായി താരതമ്യം ചെയ്യ്.'), ('A', 'wide', 'ചെലവ് കൂടുതലാണെങ്കിൽ ആ ചാനൽ മാറ്റണം.'), ('V', 'wide', 'കണക്കാണ് തീരുമാനിക്കുന്നത്.')],
+ 'കണക്കാണ്\nതീരുമാനിക്കുന്നത്', topics.CTA_FIRSTSALE, theme='faq',
+ cap_ml='കസ്റ്റമർമാർ വരുന്നുണ്ട് എന്നത് മാത്രം പോരാ. ഒരാളെ കിട്ടാൻ എത്ര ചെലവായി എന്ന് കണക്കാക്കൂ (ചെലവ് ÷ കസ്റ്റമർമാരുടെ എണ്ണം). ഒരു കസ്റ്റമർ കാലക്രമേണ തരുന്ന ലാഭത്തേക്കാൾ കൂടുതലാണെങ്കിൽ ആ ചാനൽ മാറ്റൂ. നിങ്ങൾ ഇത് കണക്കാക്കിയിട്ടുണ്ടോ?',
+ cap_en="Customers coming in isn't enough. Work out what each one cost to win (spend divided by customers). If it's more than what a customer brings you over time, change that channel. Have you worked this out?",
+ cap_mg='Customers varunnundu ennathu maathram poraa. Oraale kittaan ethra chelavaayi ennu kanakkaakku. Oru customer kaalakramena tharunna laabhathekkaal kooduthalaanenkil aa channel maattu. Ningal ithu kanakkaakkiyittundo?')
+
+duo('jmd010', 'd2c_launch', 'A', 'office', 'കേരളം മുഴുവൻ\nഒരുമിച്ച്\nലോഞ്ച്', [('A', 'wide', 'രാഹുലേ, എന്റെ ഹെൽത്ത് ഡ്രിങ്ക് കേരളം മുഴുവൻ ഒരേ ദിവസം ലോഞ്ച് ചെയ്യാനാ പ്ലാൻ.'), ('V', 'V', 'നേഹ, ഡെലിവറിയും സ്റ്റോക്കും എല്ലായിടത്തും റെഡിയാണോ?'), ('A', 'A', 'അത്... ഇനി നോക്കണം.'), ('V', 'V', 'ആദ്യം ഒരു നഗരത്തിൽ തുടങ്ങൂ. എന്ത് നടക്കുന്നു, എന്ത് തെറ്റുന്നു എന്ന് പഠിക്കൂ. പിന്നെ അടുത്ത സ്ഥലം.'), ('A', 'wide', 'ചെറുതായി തുടങ്ങി ശരിയാക്കി വലുതാക്കാം.'), ('V', 'wide', 'ഒരു സ്ഥലം, പിന്നെ അടുത്തത്.')],
+ 'ഒരു സ്ഥലം,\nപിന്നെ അടുത്തത്', topics.CTA_GTM, theme='faq',
+ cap_ml='എല്ലായിടത്തും ഒരുമിച്ച് ലോഞ്ച് ചെയ്താൽ തെറ്റുകളും എല്ലായിടത്തും ഒരുമിച്ച്. ആദ്യം ഒരു നഗരത്തിൽ തുടങ്ങൂ, ഡെലിവറിയും സ്റ്റോക്കും കസ്റ്റമർ പ്രതികരണവും ശരിയാക്കൂ, എന്നിട്ട് അടുത്ത സ്ഥലം. നിങ്ങൾ എവിടെ നിന്ന് തുടങ്ങും?',
+ cap_en='Launch everywhere at once and the mistakes happen everywhere at once. Start in one city, fix delivery, stock and customer feedback there, then move to the next place. Where will you start?',
+ cap_mg='Ellaayidathum orumichu launch cheythaal thettukalum ellaayidathum orumichu. Aadyam oru nagarathil thudangu, delivery-um stock-um customer prathikaranavum shariyaakku, ennittu aduthathu. Ningal evide ninnu thudangum?')
+
+duo('jmd011', 'b2b_service_gtm', 'B', 'metro', 'ബാങ്ക് ചോദിച്ചു:\nആര്\nവാങ്ങും?', [('A', 'wide', 'കിരണേ, ലോണിന് പ്രോജക്റ്റ് റിപ്പോർട്ട് കൊടുത്തു. ബാങ്ക് ചോദിച്ചു: നിങ്ങളുടെ സാധനം ആര് വാങ്ങും, എങ്ങനെ എത്തും?'), ('V', 'V', 'അഞ്ജലീ, റിപ്പോർട്ടിൽ മാർക്കറ്റിംഗ് ഭാഗം എന്താ എഴുതിയത്?'), ('A', 'A', 'ഒരു വരി മാത്രം.'), ('V', 'V', 'ആരാണ് കസ്റ്റമർ, ഏത് വഴി വിൽക്കും, ഇപ്പോൾ ആരെങ്കിലും ഓർഡർ തരാമെന്ന് പറഞ്ഞിട്ടുണ്ടോ: ഇതാണ് ബാങ്ക് നോക്കുന്നത്.'), ('A', 'wide', 'ഓർഡർ കത്തോ ആദ്യ വിൽപ്പനയോ ഉണ്ടെങ്കിൽ ചേർക്കാം.'), ('V', 'wide', 'വിൽപ്പനയുടെ പ്ലാൻ, വ്യക്തമായി.')],
+ 'വിൽപ്പനയുടെ\nപ്ലാൻ', topics.CTA_GTM, theme='faq',
+ cap_ml='പ്രോജക്റ്റ് റിപ്പോർട്ടിലും പിച്ച് ഡെക്കിലും ഗോ-ടു-മാർക്കറ്റ് ഭാഗം ഒരു വരിയല്ല. ആരാണ് കസ്റ്റമർ, ഏത് വഴി വിൽക്കും, ഇതുവരെയുള്ള ഓർഡറുകളോ വാക്കുകളോ: ഇതാണ് ബാങ്കും ഇൻവെസ്റ്ററും നോക്കുന്നത്. നിങ്ങളുടെ റിപ്പോർട്ടിൽ ഇത് ഉണ്ടോ?',
+ cap_en="The go-to-market part of a project report or pitch deck isn't one line. Banks and investors look for who the customer is, how you'll sell, and any orders or commitments so far. Does your report show this?",
+ cap_mg='Project report-ilum pitch deck-ilum go-to-market bhaagam oru vari alla. Aaraanu customer, ethu vazhi vilkkum, ithuvareyulla orders: ithaanu bank-um investor-um nokkunnathu. Ningalude report-il ithu undo?')

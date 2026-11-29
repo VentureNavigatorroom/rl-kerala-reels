@@ -1,0 +1,52 @@
+# lean batch 02 (29 Nov evening, main session for the missed 19:17 refill): 8 3D reels. Facts only from topics.FACTS_LEAN. No prices, statistics or promised success.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, S, C, T, topics = _h.duo, _h.S, _h.C, _h.T, _h.topics
+
+duo('lnd004', 'mvp_builder', 'B', 'metro', 'ഏറ്റവും വലിയ\nസംശയം\nഏത്?', [('A', 'wide', 'കിരണേ, എന്റെ ബൈക്ക് സർവീസ് ആപ്പിന് പത്ത് ഫീച്ചർ ഉണ്ടാക്കാൻ പ്ലാൻ ചെയ്തു.'), ('V', 'V', 'അഞ്ജലീ, ഏത് കാര്യത്തിലാണ് ഏറ്റവും സംശയം?'), ('A', 'A', 'ആളുകൾ വീട്ടിൽ വന്ന് സർവീസ് ചെയ്യാൻ പണം തരുമോ എന്ന്.'), ('V', 'V', 'എങ്കിൽ ആദ്യം അത് മാത്രം ടെസ്റ്റ് ചെയ്യ്. ഫോൺ ബുക്കിംഗ്, ഒരു മെക്കാനിക്, ഒരു ഏരിയ.'), ('A', 'wide', 'ബാക്കി ഫീച്ചറുകൾ പിന്നെ.'), ('V', 'wide', 'ഏറ്റവും വലിയ റിസ്ക് ആദ്യം.')],
+ 'വലിയ റിസ്ക്\nആദ്യം', topics.CTA_LEAN, theme='faq',
+ cap_ml='എല്ലാം ഒരുമിച്ച് ഉണ്ടാക്കുന്നതിന് മുമ്പ് ചോദിക്കൂ: ഏറ്റവും സംശയമുള്ള കാര്യം ഏത്? ആളുകൾ പണം തരുമോ, അവരിലേക്ക് എത്തുമോ, നമുക്ക് ചെയ്തുകൊടുക്കാൻ പറ്റുമോ? ആദ്യം അത് മാത്രം ചെറുതായി ടെസ്റ്റ് ചെയ്യൂ. നിങ്ങളുടെ ഏറ്റവും വലിയ സംശയം എന്താണ്?',
+ cap_en="Before building everything, ask which assumption is the riskiest: will people pay, can you reach them, can you deliver? Test only that first, in a small way. What's your biggest doubt?",
+ cap_mg='Ellaam orumichu undaakkunnathinu mumbu chodikku: ettavum samshayamulla kaaryam ethu? Aalukal panam tharumo, avarilekku ethumo, namukku cheythukodukkaan pattumo? Aadyam athu maathram cheruthaayi test cheyyu. Ningalude ettavum valiya samshayam enthaanu?')
+
+duo('lnd005', 'preorder_test', 'A', 'office', 'പ്രീ-ഓർഡർ\nഎടുത്തു.\nപിന്നെ?', [('A', 'wide', 'രാഹുലേ, കേക്ക് ബോക്സിന് ഇരുപത് പേർ പ്രീ-ഓർഡറിന് പണം തന്നു!'), ('V', 'V', 'നേഹ, നല്ലത്. എപ്പോൾ കിട്ടും എന്ന് അവരോട് പറഞ്ഞോ?'), ('A', 'A', 'അടുത്ത ആഴ്ച എന്ന് പറഞ്ഞു. പക്ഷേ പാക്കിംഗ് റെഡിയല്ല.'), ('V', 'V', 'സത്യസന്ധമായ തീയതി പറയണം. വൈകിയാൽ അറിയിക്കണം, വേണമെങ്കിൽ പണം തിരികെ കൊടുക്കണം.'), ('A', 'wide', 'വിശ്വാസമാണ് ആദ്യ കസ്റ്റമർമാരുടെ മൂലധനം.'), ('V', 'wide', 'റീഫണ്ട് നിബന്ധന വ്യക്തമാക്കൂ.')],
+ 'സത്യസന്ധമായ\nതീയതി', topics.CTA_LEAN, theme='faq',
+ cap_ml='പ്രീ-ഓർഡർ ഡിമാൻഡിന്റെ നല്ല തെളിവാണ്. പക്ഷേ എടുക്കുമ്പോൾ തന്നെ സത്യസന്ധമായ ഡെലിവറി തീയതിയും വ്യക്തമായ റീഫണ്ട് നിബന്ധനയും പറയണം. വൈകിയാൽ അറിയിക്കൂ, വേണ്ടവർക്ക് പണം തിരികെ. നിങ്ങളുടെ പ്രീ-ഓർഡറിൽ ഇത് ഉണ്ടോ?',
+ cap_en="Pre-orders are good evidence of demand, but tell people an honest delivery date and clear refund terms when you take the money. If you're late, tell them, and refund anyone who wants it. Does your pre-order say this?",
+ cap_mg='Pre-order demand-inte nalla thelivaanu. Pakshe edukkumpol thanne sathyasandhamaaya delivery theeyathiyum vyakthamaaya refund nibandhanayum parayanam. Vaikiyaal ariyikku, vendavarkku panam thirike. Ningalude pre-order-il ithu undo?')
+
+duo('lnd006', 'app_first_trap', 'B', 'metro', 'കൈകൊണ്ട്\nചെയ്തുനോക്കൂ', [('A', 'wide', 'കിരണേ, വീട്ടുജോലിക്കാരെ ബുക്ക് ചെയ്യാനുള്ള ആപ്പ് ഉണ്ടാക്കാൻ ഡെവലപ്പറോട് സംസാരിച്ചു.'), ('V', 'V', 'അഞ്ജലീ, ആദ്യത്തെ പത്ത് ബുക്കിംഗ് നീ തന്നെ ഫോണിൽ ചെയ്തുനോക്കിയോ?'), ('A', 'A', 'ഇല്ല, ആപ്പ് വന്നിട്ട് തുടങ്ങാം എന്ന് വിചാരിച്ചു.'), ('V', 'V', 'കൈകൊണ്ട് ചെയ്യുമ്പോൾ ആളുകൾ എന്ത് ചോദിക്കുന്നു, എവിടെ തെറ്റുന്നു എന്ന് പഠിക്കും. അതിന് ശേഷം ആപ്പ്.'), ('A', 'wide', 'അപ്പോൾ ആപ്പിൽ ശരിക്കും വേണ്ടത് മാത്രം.'), ('V', 'wide', 'അതെ.')],
+ 'ആദ്യം കൈകൊണ്ട്,\nപിന്നെ ആപ്പ്', topics.CTA_LEAN, theme='faq',
+ cap_ml='ആപ്പിന് മുമ്പ് സർവീസ് കൈകൊണ്ട് ചെയ്തുനോക്കൂ: ഫോൺ, വാട്സ്ആപ്പ്, ഒരു ഷീറ്റ്. ആളുകൾ എന്ത് ചോദിക്കുന്നു, എവിടെ പ്രശ്നം വരുന്നു എന്ന് പഠിച്ചിട്ട് ആപ്പിൽ ശരിക്കും വേണ്ടത് മാത്രം ഉണ്ടാക്കൂ. നിങ്ങളുടെ ആദ്യ പത്ത് ഓർഡർ നിങ്ങൾ തന്നെ ചെയ്തോ?',
+ cap_en='Before the app, run the service by hand: phone, WhatsApp, a spreadsheet. Learn what people ask and where things break, then build only what the app really needs. Did you handle your first ten orders yourself?',
+ cap_mg='App-inu mumbu service kaikondu cheythunokku: phone, WhatsApp, oru sheet. Aalukal enthu chodikkunnu, evide prashnam varunnu ennu padichittu app-il sharikkum vendathu maathram undaakku. Ningalude aadya pathu order ningal thanne cheytho?')
+
+duo('lnd007', 'interview_mistake', 'A', 'office', 'ആദ്യം\nഐഡിയ\nപറയരുത്', [('A', 'wide', 'രാഹുലേ, കസ്റ്റമർമാരെ കണ്ടപ്പോൾ ആദ്യം എന്റെ ഐഡിയ മുഴുവൻ വിവരിച്ചു. എല്ലാവരും തലയാട്ടി.'), ('V', 'V', 'നേഹ, ഐഡിയ കേട്ടാൽ ആളുകൾ മര്യാദയ്ക്ക് സമ്മതിക്കും.'), ('A', 'A', 'പിന്നെ എങ്ങനെ ചോദിക്കണം?'), ('V', 'V', 'ആദ്യം അവരുടെ ജീവിതത്തെക്കുറിച്ച്: ഈ പ്രശ്നം അവസാനം എപ്പോൾ വന്നു, എന്ത് ചെയ്തു, എത്ര ചെലവായി.'), ('A', 'wide', 'ഐഡിയ അവസാനം, അല്ലെങ്കിൽ പറയേണ്ട.'), ('V', 'wide', 'അവർ സംസാരിക്കട്ടെ.')],
+ 'അവർ\nസംസാരിക്കട്ടെ', topics.CTA_LEAN, theme='faq',
+ cap_ml='കസ്റ്റമർ ഇന്റർവ്യൂവിൽ ആദ്യം ഐഡിയ വിവരിച്ചാൽ ആളുകൾ മര്യാദയ്ക്ക് സമ്മതിക്കും. പകരം ചോദിക്കൂ: ഈ പ്രശ്നം അവസാനം എപ്പോൾ വന്നു, എന്ത് ചെയ്തു, എത്ര ചെലവായി. ഐഡിയ അവസാനം. നിങ്ങളുടെ ഇന്റർവ്യൂവിൽ ആരാണ് കൂടുതൽ സംസാരിക്കുന്നത്?',
+ cap_en='Pitch your idea first in a customer interview and people will politely agree. Instead ask when the problem last happened, what they did and what it cost them; save the idea for the end. Who talks more in your interviews?',
+ cap_mg='Customer interview-il aadyam idea vivarichaal aalukal maryaadaykku sammathikkum. Pakaram chodikku: ee prashnam avasaanam eppol vannu, enthu cheythu, ethra chelavaayi. Idea avasaanam. Ningalude interview-il aaraanu kooduthal samsaarikkunnathu?')
+
+duo('lnd008', 'pivot_point', 'B', 'metro', 'ടെസ്റ്റ് കഴിഞ്ഞ്\nപാസ് മാർക്ക്\nതാഴ്ത്തി', [('A', 'wide', 'കിരണേ, അമ്പത് ഓർഡർ വന്നാൽ തുടരും എന്ന് വെച്ചു. പന്ത്രണ്ട് വന്നു. പന്ത്രണ്ടും നല്ലതാണല്ലോ?'), ('V', 'V', 'അഞ്ജലീ, ടെസ്റ്റ് കഴിഞ്ഞ് പാസ് മാർക്ക് മാറ്റിയാൽ ടെസ്റ്റിന് അർത്ഥമില്ല.'), ('A', 'A', 'അപ്പോൾ എല്ലാം നിർത്തണോ?'), ('V', 'V', 'വേണ്ട. ആര് വാങ്ങി, എന്തുകൊണ്ട് എന്ന് നോക്ക്. ഒരു കാര്യം മാറ്റി പുതിയ പാസ് മാർക്കോടെ വീണ്ടും ടെസ്റ്റ്.'), ('A', 'wide', 'പാസ് മാർക്ക് മുമ്പേ, മാറ്റാതെ.'), ('V', 'wide', 'സത്യസന്ധമായി.')],
+ 'പാസ് മാർക്ക്\nമാറ്റരുത്', topics.CTA_PIVOT, theme='faq',
+ cap_ml='ടെസ്റ്റിന് ശേഷം പാസ് മാർക്ക് താഴ്ത്തിയാൽ ഏത് ഫലവും ജയമായി തോന്നും. ഫലം കുറവാണെങ്കിൽ ആര് വാങ്ങി, എന്തുകൊണ്ട് എന്ന് നോക്കൂ, ഒരു കാര്യം മാറ്റി പുതിയ പാസ് മാർക്കോടെ വീണ്ടും ടെസ്റ്റ് ചെയ്യൂ. നിങ്ങൾ പാസ് മാർക്ക് മുമ്പേ എഴുതിയോ?',
+ cap_en='Lower the pass mark after the test and any result looks like a win. If the result was low, look at who bought and why, change one thing, and test again with a new pass mark set beforehand. Did you write your pass mark down first?',
+ cap_mg='Test-inu shesham pass mark thaazhthiyaal ethu phalavum jayamaayi thonnum. Phalam kuravaanenkil aaru vaangi, enthukondu ennu nokku, oru kaaryam maatti puthiya pass mark-ode veendum test cheyyu. Ningal pass mark mumbe ezhuthiyo?')
+
+duo('lnd009', 'mvp_builder', 'A', 'office', 'ആപ്പ് പോലെ\nതോന്നും.\nപിന്നിൽ ആളുകൾ', [('A', 'wide', 'രാഹുലേ, AI റെസ്യൂമെ സർവീസ് ഉണ്ടാക്കാൻ മാസങ്ങൾ എടുക്കും.'), ('V', 'V', 'നേഹ, ആദ്യം ആളുകൾ ഇത് ഉപയോഗിക്കുമോ എന്ന് നോക്കാമോ?'), ('A', 'A', 'എങ്ങനെ, ഒന്നും ഉണ്ടാക്കാതെ?'), ('V', 'V', 'ഒരു ഫോം വെക്ക്. ഉപയോക്താവിന് ഓട്ടോമാറ്റിക് പോലെ തോന്നും, പക്ഷേ തുടക്കത്തിൽ നീ തന്നെ ചെയ്തുകൊടുക്ക്. ആളുകൾ വന്നാൽ മാത്രം ടെക്.'), ('A', 'wide', 'ആദ്യം ഡിമാൻഡ്, പിന്നെ ടെക്നോളജി.'), ('V', 'wide', 'അതെ.')],
+ 'ആദ്യം ഡിമാൻഡ്,\nപിന്നെ ടെക്', topics.CTA_LEAN, theme='faq',
+ cap_ml='ടെക്നോളജി ഉണ്ടാക്കുന്നതിന് മുമ്പ് ഡിമാൻഡ് ടെസ്റ്റ് ചെയ്യാം: ഉപയോക്താവിന് ഓട്ടോമാറ്റിക് പോലെ തോന്നുന്ന ഒരു ഫോം, പിന്നിൽ തുടക്കത്തിൽ നിങ്ങൾ തന്നെ ജോലി ചെയ്യുന്നു. ആളുകൾ വന്ന് ആവർത്തിച്ച് ഉപയോഗിച്ചാൽ മാത്രം ടെക്കിൽ മുടക്കൂ. നിങ്ങൾക്ക് ഇങ്ങനെ ടെസ്റ്റ് ചെയ്യാമോ?',
+ cap_en='You can test demand before building the technology: a simple form that feels automatic to the user, while you do the work behind it at first. Invest in the tech only once people come and keep using it. Could you test yours this way?',
+ cap_mg='Technology undaakkunnathinu mumbu demand test cheyyaam: user-inu automatic pole thonnunna oru form, pinnil thudakkathil ningal thanne joli cheyyunnu. Aalukal vannu aavarthichu upayogichaal maathram tech-il mudakku. Ningalkku ingane test cheyyaamo?')
+
+duo('lnd010', 'preorder_test', 'B', 'metro', 'വെയ്റ്റ്\u200cലിസ്റ്റിൽ\nനൂറ് പേർ.\nആരും വാങ്ങിയില്ല', [('A', 'wide', 'കിരണേ, വെയ്റ്റ്\u200cലിസ്റ്റിൽ നൂറ് പേർ ചേർന്നു. ലോഞ്ച് ചെയ്തപ്പോൾ ആരും വാങ്ങിയില്ല.'), ('V', 'V', 'അഞ്ജലീ, പേര് കൊടുക്കാൻ ഒന്നും ചെലവില്ല. പണം കൊടുക്കാൻ ആണ് തീരുമാനം വേണ്ടത്.'), ('A', 'A', 'അപ്പോൾ വെയ്റ്റ്\u200cലിസ്റ്റ് ഉപയോഗമില്ലേ?'), ('V', 'V', 'തുടക്കത്തിന് നല്ലത്. പക്ഷേ ശക്തമായ തെളിവ് പണമാണ്: ചെറിയ അഡ്വാൻസ് അല്ലെങ്കിൽ പ്രീ-ഓർഡർ.'), ('A', 'wide', 'പേരല്ല, പണം കൊടുത്തവരെ എണ്ണൂ.'), ('V', 'wide', 'അതാണ് സിഗ്നൽ.')],
+ 'പേരല്ല,\nപണം', topics.CTA_LEAN, theme='faq',
+ cap_ml='വെയ്റ്റ്\u200cലിസ്റ്റിൽ പേര് കൊടുക്കാൻ ഒന്നും ചെലവില്ല, അതുകൊണ്ട് അത് ദുർബലമായ സിഗ്നലാണ്. ശക്തമായ തെളിവ് പണമാണ്: അഡ്വാൻസ്, പ്രീ-ഓർഡർ, വീണ്ടും വാങ്ങൽ. നിങ്ങളുടെ ടെസ്റ്റിൽ എത്ര പേർ പണം കൊടുത്തു?',
+ cap_en="Joining a waitlist costs nothing, so it's a weak signal. The strong evidence is money: an advance, a pre-order, a repeat purchase. How many people paid in your test?",
+ cap_mg='Waitlist-il peru kodukkaan onnum chelavilla, athukondu athu durbalamaaya signal aanu. Shakthamaaya thelivu panamaanu: advance, pre-order, veendum vaangal. Ningalude test-il ethra per panam koduthu?')
+
+duo('lnd011', 'pivot_point', 'A', 'office', 'പിവറ്റ്\nഎന്നാൽ\nഎല്ലാം കളയലല്ല', [('A', 'wide', 'രാഹുലേ, വീട്ടുകാർക്കുള്ള ഓർഗാനിക് പച്ചക്കറി ഡെലിവറി നടക്കുന്നില്ല. പക്ഷേ ഹോട്ടലുകൾ ചോദിക്കുന്നു.'), ('V', 'V', 'നേഹ, അത് ഒരു സിഗ്നൽ ആണ്. കസ്റ്റമർ മാറ്റി നോക്കാം.'), ('A', 'A', 'അപ്പോൾ ഇതുവരെ ചെയ്തതൊക്കെ വെറുതെ?'), ('V', 'V', 'ഇല്ല. കർഷകരും ഡെലിവറിയും നിന്റെ കയ്യിൽ ഉണ്ട്. കസ്റ്റമർ മാത്രം മാറുന്നു. അതാണ് പിവറ്റ്.'), ('A', 'wide', 'പഠിച്ചത് വെച്ച് ദിശ മാറ്റൽ.'), ('V', 'wide', 'വീണ്ടും ചെറിയ ടെസ്റ്റ്.')],
+ 'പഠിച്ചത് വെച്ച്\nദിശ മാറ്റൽ', topics.CTA_PIVOT, theme='faq',
+ cap_ml='പിവറ്റ് എന്നാൽ പൂജ്യത്തിൽ നിന്ന് തുടങ്ങലല്ല. ഇതുവരെ പഠിച്ചതും ഉണ്ടാക്കിയതും വെച്ച് ഒരു വലിയ കാര്യം മാറ്റുന്നു: കസ്റ്റമർ, പ്രശ്നം, അല്ലെങ്കിൽ ചാനൽ. എന്നിട്ട് വീണ്ടും ചെറിയ ടെസ്റ്റ്. നിങ്ങളുടെ ടെസ്റ്റിൽ ആരാണ് അപ്രതീക്ഷിതമായി താല്പര്യം കാണിച്ചത്?',
+ cap_en="A pivot isn't starting from zero. You keep what you've learned and built, and change one big thing (the customer, the problem or the channel), then run a small test again. Who showed unexpected interest in your test?",
+ cap_mg='Pivot ennaal poojyathil ninnu thudangalalla. Ithuvare padichathum undaakkiyathum vechu oru valiya kaaryam maattunnu: customer, prashnam, allenkil channel. Ennittu veendum cheriya test. Ningalude test-il aaraanu apratheekshithamaayi thaalparyam kaanichathu?')

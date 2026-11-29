@@ -3,10 +3,10 @@
 ## 2026-11-29 (plan: 333 scripts; first run started 12:18 IST, earlier runs did not happen)
 - [x] gtm toon ep1-4 x4 + 3D x3 -> bank/gtm/batch_seed01.py — done 29 Nov 18:40 IST (new topic, main session)
 - [x] lean toon ep1-4 x4 + 3D x3 -> bank/lean/batch_seed01.py — done 29 Nov 18:40 IST (new topic, main session)
-- [ ] gtm normal x8 -> bank/gtm/batch02.py   (NEW TOPIC: do these first in the next run)
-- [ ] gtm tip x4 -> bank/gtm/batch_tips01.py
-- [ ] lean normal x8 -> bank/lean/batch02.py   (NEW TOPIC: do these first in the next run)
-- [ ] lean tip x4 -> bank/lean/batch_tips01.py
+- [x] gtm normal x8 -> bank/gtm/batch02.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
+- [x] gtm tip x4 -> bank/gtm/batch_tips01.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
+- [x] lean normal x8 -> bank/lean/batch02.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
+- [x] lean tip x4 -> bank/lean/batch_tips01.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
 - [x] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py — done (4 scripts)
 - [x] inc normal x8 -> bank/inc/batch02.py — done (8 scripts)
 - [x] inc tip x4 -> bank/inc/batch_tips02.py — done (4 scripts)
@@ -88,3 +88,4 @@
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
 - run 12:18 IST: 64 scripts, items done: inc, clause, sweat, staff (toon ep1-4, 8 reels, 4 tips each); added raise / fundfit items at the top of the open list (topics 32-33); plan file names moved past the new deck / dpr / idea / nri / iec files
+- run ~21:00 IST (main session, covering the missed 19:17 scheduled run: main account near its usage limit, resets 22:30): 24 scripts: gtm and lean 8 3D reels + 4 tips each. Next scheduled run 00:17 continues the open list.
