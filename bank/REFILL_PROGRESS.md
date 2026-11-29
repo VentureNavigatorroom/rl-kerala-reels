@@ -5,7 +5,7 @@
 - carried over from 29 Nov:
 - [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
 - [x] dpr normal x8 -> bank/dpr/batch03.py done (8 scripts)
-- [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
+- [x] dpr tip x4 -> bank/dpr/batch_tips02.py done (4 scripts)
 - [x] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py — done (4 scripts)
 - [x] deck normal x8 -> bank/deck/batch03.py — done (8 scripts)
 - [x] deck tip x4 -> bank/deck/batch_tips02.py — done (4 scripts)
@@ -14,11 +14,11 @@
 - [x] cap tip x4 -> bank/cap/batch_tips02.py — done (4 scripts)
 - [x] esop toon ep1-4 x4 -> bank/esop/batch_toon01.py — done (4 scripts)
 - [x] esop normal x8 -> bank/esop/batch02.py — done (8 scripts)
-- [ ] esop tip x4 -> bank/esop/batch_tips02.py
+- [x] esop tip x4 -> bank/esop/batch_tips02.py done (4 scripts)
 - [x] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py — done (4 scripts)
 - [x] contract normal x8 -> bank/contract/batch02.py — done (8 scripts)
 - [x] contract tip x4 -> bank/contract/batch_tips02.py — done (4 scripts)
-- [ ] fundfit tip x4 -> bank/fundfit/batch_tips02.py
+- [x] fundfit tip x4 -> bank/fundfit/batch_tips02.py done (4 scripts)
 - [ ] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py
 - [ ] idea normal x6 -> bank/idea/batch03.py
 - [ ] idea tip x2 -> bank/idea/batch_tips02.py
