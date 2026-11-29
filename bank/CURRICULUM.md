@@ -1,0 +1,87 @@
+# Topic coverage maps (owner, 29 Nov): cover every topic from scratch to the end
+
+Every topic is a SERIES, not one or two reels. Writers work down each topic's map in order: beginner basics first, then the deeper steps, then the expert and "fix-it" angles. Each angle gets 3D reels, a tip and, where it tells a story, a toon episode (the topic's toon series follows this order). Next to each angle, writers add the ids that covered it, e.g. "(rzd004, rzt002)". An angle is covered when it has at least 2 reels and 1 tip; then go deeper on it from a new situation, never repeating a situation.
+
+Every script must explain any abbreviation or scheme name in plain words the first time it appears (see bank/GLOSSARY.md). "Explainer" reels ("What is KSUM?", "What is DPIIT recognition?") are part of every map: one per term the topic uses.
+
+## raise: FUNDRAISING ROUNDS (from scratch to IPO)
+1. What "raising funds" means; equity vs loan vs grant in one minute (link fundfit)
+2. Which stage am I? Signs: what's built, paying customers, revenue, team
+3. Bootstrapping and revenue first
+4. Friends and family money: write it down, as shares or a loan, never on a handshake
+5. Grants and incubators before investors (link inc); explainers: KSUM, DPIIT, NIDHI, BIRAC
+6. Pre-seed: idea or prototype to MVP; what pre-seed investors look for
+7. Angel investors and angel networks; what an angel expects
+8. Seed: early traction, product-market fit
+9. Pre-Series A and bridge rounds
+10. Series A: repeatable business model, VC funds
+11. Series B, C and later: scaling
+12. Venture debt; revenue-based financing (what they are, when they fit)
+13. Pre-IPO and IPO; SME exchange platforms (explain, never promise)
+14. How much to raise: milestone, use of funds, runway
+15. One figure everywhere: deck, projections, the call
+16. Raising in stages (tranches) and showing each milestone
+17. Instruments: equity shares, CCPS, convertible notes (DPIIT, 25 lakh single tranche, 10 years)
+18. Valuation basics for each stage (link val); registered valuer for preferential issues
+19. Dilution and keeping room for later rounds and the ESOP pool (link esop, cap)
+20. Market size: bottom-up vs top-down; "Uber for X" comparisons
+21. Documents by stage: deck, projections, valuation, cap table, data room (link deck, fp, dr)
+22. Term sheet → due diligence → SSA and SHA (link clause, inv)
+23. Compliance when shares are issued: special resolution and MGT-14, PAS-4, PAS-3, register of members, demat (link cap, roc)
+24. Foreign investors: FEMA pricing, FC-GPR within 30 days (explain FEMA, RBI)
+25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early
+26. After the money: investor updates, board meetings, reporting
+
+## deck: PITCH DECK (every type, scratch to end)
+1. What a pitch deck is and when you need one
+2. The one-line pitch: who, what problem, your solution
+3. Investor deck: the 8-10 slide order (problem, solution, market, traction, model, competition, team, ask and use of funds)
+4. Pre-seed deck vs seed deck vs Series A deck (what changes as you grow)
+5. Demo day / pitch event deck (timed, few slides)
+6. Grant and incubator application deck (KSUM and others: idea, stage, team, use of money)
+7. Bank / lender deck (cash flows, repayment, security) vs project report (link dpr)
+8. Sales deck for clients (their problem, your proof, process)
+9. Partnership / franchise / distributor deck
+10. One-pager and teaser; email that goes with the deck
+11. Numbers must match projections and the data room
+12. Traction slide: what counts (paying users, revenue, retention), honesty
+13. Team slide; competition slide done right
+14. Ask slide: amount, milestone, use of funds
+15. Design basics: readable, one idea per slide
+16. Presenting it: the first 30 seconds, likely investor questions
+17. Mistakes: 40 slides, different numbers, no ask, "no competition"
+
+## dr: DATA ROOM (every use, scratch to end)
+1. What a data room is (secure organised folder for due diligence)
+2. Who asks for one: investors, banks and NBFCs, buyers (selling a stake or company), strategic or JV partners, large grants and incubators, big tenders
+3. What goes in: incorporation (MOA, AOA, PAN), cap table and share records, agreements, financial statements and bank statements, projections, GST / income tax / ROC filings, IP, key contracts, team and ESOPs, deck
+4. Pre-seed data room vs seed vs Series A vs loan vs sale (depth for each)
+5. Red flags investors find: pending filings, no co-founder agreement, cap table mismatch, brand not protected, no projections
+6. Fixing what's missing before you open it (registration, projections, valuation, agreements, filings: link co, fp, val, cfa, roc, tm)
+7. Folder structure, naming, versions, access control and NDAs (link nda)
+8. Due diligence Q&A: how to answer and track questions
+9. Keeping it updated after the round
+
+## inc: INCUBATION & GRANTS
+1. What an incubator is; what an accelerator is; explainers (KSUM, IEDC, TBI, AIC, NIDHI, BIRAC)
+2. Incubated is not funded: the non-money benefits
+3. Kinds of incubators (government / academic, KSUM, corporate, private accelerators, virtual)
+4. Which ones take equity, and how much is "for what"
+5. Reading the incubation agreement (equity, IP, exclusivity, lock-in, exit, clawback)
+6. How grants work: tranches, utilisation certificates, margin money, what they can't pay for
+7. Grants vs loans vs equity "funds" (KSUM seed fund is a loan; Fund of Funds is not a grant)
+8. Getting ready to apply: company, DPIIT, KSUM Unique ID, deck, projections
+9. Checking whether a scheme is open (live call only)
+10. After the grant: reports, compliance, next stage
+
+## dpr: PROJECT REPORT
+1. What a project report (DPR) is and who asks for it
+2. The 5 parts; DSCR explained simply
+3. Term loan vs working capital (CMA data) vs PMEGP vs Mudra reports
+4. New business vs expansion reports
+5. Realistic projections; numbers that match
+6. One report reused for bank, scheme and investor
+7. Mistakes banks question
+
+## cap / esop / contract / clause / sweat / staff / fundfit / idea
+Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and explainers first, then each sub-case named there (one angle per sub-case), then mistakes and fix-it situations. Writers add the angle list here the first time they write for the topic.

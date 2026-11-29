@@ -12,7 +12,7 @@ RESUME, DON'T RESTART (owner, 29 Nov): the day's work is tracked in bank/REFILL_
 5. Stop after about 60 scripts, or earlier if usage is getting low, with everything pushed. Write one line at the bottom of today's section: "run HH:MM IST: <n> scripts, items done".
 6. If another session pushed while you worked (a conflict on REFILL_PROGRESS.md), keep both sets of ticks and renumber your batch file if its name clashes.
 
-FIRST in every run: read in full the newest HANDOVER_*.md (repo root), OPS_RULES.md (all sections, incl. "Topic 21", "Topic 22", "Topics 23-27" and "Topics 28-31"), GROWTH_PLAN.md, bank/INSIGHTS.md (latest), bank/NEWS_LOG.md and bank/STORY_THEMES.md. HANDOVER and OPS_RULES are the source of truth and override anything below. To plan (first run of the day), count unposted scripts per topic (normal 3D/chat/list, toon, tip) in bank/ and the manifest (https://venturenavigatorroom.github.io/rl-kerala-reels/manifest.json), and read content_requests (GET https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev/public/content_requests).
+FIRST in every run: read in full the newest HANDOVER_*.md (repo root), OPS_RULES.md (all sections, incl. "Topic 21", "Topic 22", "Topics 23-27" and "Topics 28-31"), GROWTH_PLAN.md, bank/INSIGHTS.md (latest), bank/NEWS_LOG.md, bank/STORY_THEMES.md, bank/CURRICULUM.md and bank/GLOSSARY.md. HANDOVER and OPS_RULES are the source of truth and override anything below. To plan (first run of the day), count unposted scripts per topic (normal 3D/chat/list, toon, tip) in bank/ and the manifest (https://venturenavigatorroom.github.io/rl-kerala-reels/manifest.json), and read content_requests (GET https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev/public/content_requests).
 
 STATE (29 Nov)
 A) 33 topics (factory/topics.py DIRS and check_bank.py PREFIX are the source of truth): co, gst g, inv v, sui u, sk m, ud y, tm tm, roc rc, fssai fs, iec ie, nda nd, cfa cf, fp fp, val qv, pg pg (payment gateway KYC), web wb (TECH DEVELOPMENT: websites, mobile apps, software for teams, MVPs, automations; our service; for clients able to pay for a proper build in monthly parts), acc ac (GST returns, accounts, ITR/TDS), kl lc (Kerala trade licence K-SMART, Shops Act, professional tax), nri pv (pravasi founder), pay py (payroll, EPF, ESIC, Labour Codes, PM-VBRY), dr dr (INVESTOR DATA ROOM; toon series "നിഖിലിന്റെ ആദ്യ ഫണ്ടിംഗ്" continues from ep 5), idea iv (IDEA VALIDATION, STORY_THEMES C29; toon series "വിഷ്ണുവിന്റെ ഗിഫ്റ്റ് ബോക്സ്" continues from ep 5),
@@ -36,6 +36,8 @@ HARD RULES
 - Never loosen check_bank.py; the only allowed edits are a verified statutory amount in RUPEE_OK or a name in voice.py.
 
 SCRIPT RULES
+- EVERY topic is a series, new or old (owner, 29 Nov): plan from bank/CURRICULUM.md, taking each topic's next uncovered angles in order (basics and explainers first, then deeper, then mistakes and fix-it), and write the ids you used next to the angle. Each topic keeps an ongoing toon series that follows its map. A topic with no map yet: write its angle list into CURRICULUM.md first, from its OPS_RULES section and FACTS_ entry.
+- Plain words (owner, 29 Nov): the first time any abbreviation or scheme name appears in a script (dialogue or caption), explain it in a few plain words (bank/GLOSSARY.md); in dialogue one character can ask and the other explains in a line. Each glossary term used by a topic gets its own short "What is X?" explainer reel or tip in that topic. Add new terms to GLOSSARY.md.
 - Hook = the painful moment or a myth people believe, with numbers or a quote; no greetings. At most 6 dialogue lines; payoff by line 4-5; short quotable last line. Malayalam, casual, a little humour.
 - duo3d: scenes from factory/duo3d.py with stills (scene names: office, library, rooftop, hospital, beach, classroom, metro, gym, home); each speaker addresses the OTHER person by name; names and forms of address fit the scene's genders.
 - Every script has cap_ml, cap_en, cap_mg (2-3 specific, search-friendly sentences, often ending with a one-word comment question).
@@ -43,6 +45,7 @@ SCRIPT RULES
 
 REFILL ORDER (for the day's plan)
 1. content_requests first.
+1b. In every topic, the next uncovered angles from bank/CURRICULUM.md (explainer reels for its terms first).
 2. Newest topics first: raise, fundfit, inc, clause, sweat, staff, then dpr, deck, cap, esop, contract (each: a 4-episode toon series if none exists, AND 8+ 3D reels AND 5+ tips), then idea, dr and the widened web, then pg, acc, kl, nri, pay: toon episodes AND 3D reels.
 3. fssai: new facts only, back to 7+ days of stock.
 4. Old topics: toon series from ep 7, plus normal 3D reels by REEL_SHARE, fewest-runway first.

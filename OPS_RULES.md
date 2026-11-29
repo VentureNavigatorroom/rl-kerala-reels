@@ -190,3 +190,6 @@ Shares: each new topic 0.0375, others scaled by 0.85; total 1.0 (31 topics).
 Extra reels from the same calls: deck (one-line pitch), dpr (one report for bank, scheme and investor), iec (importing stock), nri (returnee growing), idea (community before MVP: members are not proof until they pay).
 Never use anything identifying from the calls (names, towns, products, figures, employers, the other firm's name).
 Shares: each 0.03; others scaled by 0.94; total 1.0 (33 topics).
+
+## Every topic gets the full treatment (owner, 29 Nov)
+New topics are treated exactly like the old ones: an ongoing toon series, 3D reels, daily tips, their share of the daily plan (REEL_SHARE / SHARE, adjusted weekly by leads and clients), lead follow-up, and the same checks. Depth comes from bank/CURRICULUM.md: each topic is covered from scratch to the end in order, e.g. fundraising from "which stage am I" through every round to IPO, with preparation, documents and compliance; pitch decks of every type; data rooms for every use. Plain words: every abbreviation or scheme name is explained the first time it appears (bank/GLOSSARY.md), in content and in bot replies, and each term gets a "What is X?" explainer.

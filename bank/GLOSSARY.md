@@ -1,0 +1,49 @@
+# Plain-words glossary (owner, 29 Nov: people must understand every term we use)
+
+Rule for every script, caption and bot reply: the first time an abbreviation or scheme name appears, say in a few plain words what it is and what it's for. In dialogue, a character can ask "അതെന്താ?" and the other explains in one line. Each term below should also get its own short "What is X?" explainer reel in its topic.
+
+| Term | Plain words (Malayalam idea / English) |
+|---|---|
+| KSUM | Kerala Startup Mission: the Kerala government's agency for startups (incubation, grants, events) |
+| DPIIT recognition | the central government's official "startup" certificate under Startup India; needed for many startup benefits |
+| Startup India | the central government's startup programme |
+| MCA | Ministry of Corporate Affairs: the ministry that registers and regulates companies |
+| ROC | Registrar of Companies: the MCA office where companies file their forms and returns |
+| GST / GSTIN | Goods and Services Tax / the GST registration number |
+| Udyam | free government registration for micro, small and medium businesses (MSME) |
+| MSME | micro, small and medium enterprises |
+| IEC | Import Export Code: the number you need to import or export |
+| DGFT | Directorate General of Foreign Trade: issues the IEC |
+| FSSAI | Food Safety and Standards Authority of India: food licence and registration |
+| NORKA / NDPREM | Kerala's department for non-resident Keralites / its loan-support scheme for returnees starting a business |
+| PMEGP | Prime Minister's Employment Generation Programme: a loan-with-subsidy scheme mainly for new units |
+| Mudra | small business loans through banks under the PM Mudra Yojana |
+| CGTMSE | the government-backed guarantee that lets banks give eligible micro and small businesses loans without collateral |
+| DPR | detailed project report: the business plan with numbers that banks and schemes ask for |
+| CMA data | a standard set of financial statements and projections banks ask for working-capital and larger loans |
+| DSCR | debt service coverage ratio: whether profit can cover loan repayments |
+| MVP | minimum viable product: the simplest version you can put in front of real customers |
+| Pre-seed / seed / Series A | the early funding rounds, from idea to a growing business |
+| Term sheet | the short summary of the investment terms before the full agreements |
+| SHA / SSA | shareholders' agreement / share subscription agreement |
+| CCPS | compulsorily convertible preference shares: an investor instrument that becomes equity later |
+| Convertible note | money that later turns into shares (or is repaid), allowed for DPIIT startups under conditions |
+| Cap table | the table of who owns how many shares |
+| Dilution | your percentage shrinking when new shares are issued |
+| ESOP | employee stock option plan: the right for employees to buy shares later at a fixed price |
+| Sweat equity | shares given to employees or directors for their work or know-how (not to outside agencies) |
+| Vesting / cliff | earning your shares over time / the first waiting period before any shares are earned |
+| Due diligence | the investor's or bank's check of your documents and business |
+| Data room | the organised, secure folder of documents for due diligence |
+| Valuation | what the company is worth on paper for a deal (never state a figure) |
+| Registered valuer | a professional registered with IBBI who can issue valuation reports required by law |
+| FEMA / FC-GPR | the foreign exchange law / the RBI filing after issuing shares to a foreign investor |
+| Private placement | offering shares to a limited, chosen group (max 200 persons a year) |
+| IP | intellectual property: your brand, code, designs and content |
+| NDA | non-disclosure (confidentiality) agreement |
+| Utilisation certificate | proof of how grant money was spent, needed before the next instalment |
+| Margin money | your own contribution that a loan or grant expects you to put in |
+| K-SMART | Kerala's online local-body services portal (trade licence and more) |
+| EPF / ESIC | provident fund / employees' state insurance |
+| Labour Codes | the four new national labour laws in force from 21 Nov 2025 |
+| TDS / ITR | tax deducted at source / income tax return |
