@@ -4,7 +4,7 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, chat, lst, car, tip, quiz, contact, toon, S, C, T, topics = _h.duo, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.toon, _h.S, _h.C, _h.T, _h.topics
 CTA_SWEAT, CTA_DEVSHARE = topics.CTA_SWEAT, topics.CTA_DEVSHARE
 
-duo('swt002', 'left_halfway', 'A', 'park', 'ഗുഡ് ലീവർ,\nബാഡ് ലീവർ:\n30 സെക്കൻഡിൽ', [('A', 'wide', 'അനന്തൂ, ഷെയർ കരാറിലെ ഗുഡ് ലീവർ, ബാഡ് ലീവർ എന്താ?'), ('V', 'V', 'ഗായത്രീ, നല്ല കാരണത്താൽ പോകുന്നവർ ഗുഡ് ലീവർ. വെസ്റ്റ് ആയ ഷെയർ അവർക്ക് സൂക്ഷിക്കാം.'), ('A', 'A', 'ബാഡ് ലീവർ?'), ('V', 'V', 'കരാർ ലംഘിച്ചോ മോശം കാരണത്താലോ പോകുന്നവർ. അവരുടെ ഷെയർ കമ്പനിക്ക് തിരിച്ചെടുക്കാം. നിബന്ധന കരാറിൽ എഴുതണം.'), ('A', 'wide', 'വെസ്റ്റ് ആകാത്ത ഷെയർ ആർക്കും തിരിച്ചെടുക്കാം.')],
+duo('swt002', 'left_halfway', 'A', 'park', 'ഗുഡ് ലീവർ,\nബാഡ് ലീവർ:\n30 സെക്കൻഡിൽ', [('A', 'wide', 'അനന്തൂ, ഷെയർ കരാറിലെ ഗുഡ് ലീവർ, ബാഡ് ലീവർ എന്താ?'), ('V', 'V', 'ഗായത്രീ, നല്ല കാരണത്താൽ പോകുന്നവർ ഗുഡ് ലീവർ. വെസ്റ്റ് ആയ ഷെയർ അവർക്ക് സൂക്ഷിക്കാം.'), ('A', 'A', 'ബാഡ് ലീവർ?'), ('V', 'V', 'കരാർ ലംഘിച്ചോ മോശം കാരണത്താലോ പോകുന്നവർ. അവരുടെ ഷെയർ കമ്പനിക്ക് തിരിച്ചെടുക്കാം. നിബന്ധന കരാറിൽ എഴുതണം.'), ('A', 'wide', 'രണ്ടിലും വെസ്റ്റ് ആകാത്ത ഷെയർ കമ്പനിക്ക് തിരിച്ചെടുക്കാം.')],
  'പോകുന്ന വഴി\nമുമ്പേ എഴുതൂ', CTA_DEVSHARE, theme='tip',
  cap_ml='ഗുഡ് ലീവർ: നല്ല കാരണത്താൽ പോകുന്നവർ വെസ്റ്റ് ആയ ഷെയർ സൂക്ഷിക്കും. ബാഡ് ലീവർ: കരാർ ലംഘിച്ച് പോകുന്നവരുടെ ഷെയർ കമ്പനിക്ക് തിരിച്ചെടുക്കാം. വെസ്റ്റ് ആകാത്തത് ബൈബാക്ക്. നിബന്ധനകൾ കരാറിൽ എഴുതൂ. ഇത് സേവ് ചെയ്യൂ.',
  cap_en="Good leaver, bad leaver in 30 seconds: someone who leaves for a good reason keeps vested shares; someone who breaks the agreement can have theirs bought back; unvested shares come back either way. The terms must be written in. Save this.",
