@@ -1,6 +1,12 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-11-29 (plan: 333 scripts; first run started 12:18 IST, earlier runs did not happen)
+- [x] gtm toon ep1-4 x4 + 3D x3 -> bank/gtm/batch_seed01.py — done 29 Nov 18:40 IST (new topic, main session)
+- [x] lean toon ep1-4 x4 + 3D x3 -> bank/lean/batch_seed01.py — done 29 Nov 18:40 IST (new topic, main session)
+- [ ] gtm normal x8 -> bank/gtm/batch02.py   (NEW TOPIC: do these first in the next run)
+- [ ] gtm tip x4 -> bank/gtm/batch_tips01.py
+- [ ] lean normal x8 -> bank/lean/batch02.py   (NEW TOPIC: do these first in the next run)
+- [ ] lean tip x4 -> bank/lean/batch_tips01.py
 - [x] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py — done (4 scripts)
 - [x] inc normal x8 -> bank/inc/batch02.py — done (8 scripts)
 - [x] inc tip x4 -> bank/inc/batch_tips02.py — done (4 scripts)

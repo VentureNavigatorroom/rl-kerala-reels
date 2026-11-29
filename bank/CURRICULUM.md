@@ -99,3 +99,31 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 
 ## cap / esop / contract / clause / sweat / staff / idea
 Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and explainers first, then each sub-case named there (one angle per sub-case), then mistakes and fix-it situations. Writers add the angle list here the first time they write for the topic.
+
+## gtm: GO-TO-MARKET (added 29 Nov evening, FACTS_GTM; good practice, no statistics)
+1. Who is the first customer: one niche, one place, one problem (jmx01)
+2. One channel first, then the next (jmx02)
+3. Pricing back from the shelf MRP: shop and distributor margins (jmx03)
+4. Founder-led first sales, then the sales script and team (jmx04, jmd002)
+5. Local shop launch: Google Business Profile, reviews, WhatsApp customer list (jmd001)
+6. GTM slide in a pitch deck / project report: customer, channel, cost to win a customer, sales so far (jmd003; link deck, dpr)
+7. Cost to win a customer vs what they bring over time; stop channels that don't pay back (link idea)
+8. B2B: finding the decision maker, pilots, references, payment terms (link clause, contract)
+9. Marketplaces vs own website/Instagram (link web, pg)
+10. Launch small in one place before ads everywhere
+11. Repeat customers and referrals as a channel
+12. Mistakes: selling to everyone, ads before hand-selling, every channel at once, no margin for partners
+
+## lean: LEAN VALIDATION (added 29 Nov evening, FACTS_LEAN; idea = before starting, lean = experiments, MVPs, pivots)
+1. Riskiest assumption first: pay / reach / deliver
+2. Build the app last: do it by hand first (lnx01)
+3. Interviews: past behaviour and money, not "would you buy" (lnx02, lnd002)
+4. Pass mark before the test; pre-orders with honest refund terms (lnx03)
+5. Continue, change one thing, or pivot (lnx04, lnd003)
+6. What an MVP really is: smallest test, not half an app (lnd001)
+7. MVP types: landing page / WhatsApp catalogue pre-orders, waitlist, concierge, Wizard of Oz, pilot
+8. Strong vs weak signals: payment, pre-orders, repeat use vs likes and compliments
+9. One change per test, so you know what worked (lnd003)
+10. Using test results in the pitch deck (link deck, raise)
+11. When to stop testing and build (link web)
+12. Mistakes: testing with family, moving the pass mark, changing everything at once

@@ -57,3 +57,9 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Working capital / cash credit / overdraft | money to run daily business (stock, credit to customers) / bank limits you draw from and repay as cash comes in |
 | LLP | limited liability partnership: a partnership where partners' personal liability is limited, registered with the MCA |
 | Exit | how an investor gets their money back later (selling shares in a later round, a sale of the company, a listing) |
+| GTM (go-to-market) | the plan for how you reach and win your first customers: who, which channel, what price |
+| MVP (minimum viable product) | the smallest thing that tests whether people want it (often not an app at all) |
+| Pivot | changing one big thing (the customer, the problem or the channel) based on what tests showed, keeping what you learned |
+| Pre-order | a customer pays or commits before the product is ready; needs clear refund terms |
+| Pass mark (of a test) | the result you decide BEFORE a test that counts as success |
+| Concierge MVP | doing the service by hand for the first customers before building any software |
