@@ -9,27 +9,27 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 2. Which stage am I? Signs: what's built, paying customers, revenue, team (rzx02)
 3. Bootstrapping and revenue first (rzx03)
 4. Friends and family money: write it down, as shares or a loan, never on a handshake (rzx04)
-5. Grants and incubators before investors (link inc); explainers: KSUM, DPIIT, NIDHI, BIRAC
-6. Pre-seed: idea or prototype to MVP; what pre-seed investors look for
-7. Angel investors and angel networks; what an angel expects
-8. Seed: early traction, product-market fit
-9. Pre-Series A and bridge rounds
-10. Series A: repeatable business model, VC funds
+5. Grants and incubators before investors (link inc); explainers: KSUM, DPIIT, NIDHI, BIRAC (rzd004)
+6. Pre-seed: idea or prototype to MVP; what pre-seed investors look for (rzd005)
+7. Angel investors and angel networks; what an angel expects (rzd006)
+8. Seed: early traction, product-market fit (rzd007)
+9. Pre-Series A and bridge rounds (rzd008)
+10. Series A: repeatable business model, VC funds (rzd009)
 11. Series B, C and later: scaling
 12. Venture debt; revenue-based financing (what they are, when they fit)
 13. Pre-IPO and IPO; SME exchange platforms (explain, never promise)
-14. How much to raise: milestone, use of funds, runway
-15. One figure everywhere: deck, projections, the call
+14. How much to raise: milestone, use of funds, runway (rzd010)
+15. One figure everywhere: deck, projections, the call (rzd001)
 16. Raising in stages (tranches) and showing each milestone
-17. Instruments: equity shares, CCPS, convertible notes (DPIIT, 25 lakh single tranche, 10 years)
+17. Instruments: equity shares, CCPS, convertible notes (DPIIT, 25 lakh single tranche, 10 years) (rzd011)
 18. Valuation basics for each stage (link val); registered valuer for preferential issues
 19. Dilution and keeping room for later rounds and the ESOP pool (link esop, cap)
-20. Market size: bottom-up vs top-down; "Uber for X" comparisons
+20. Market size: bottom-up vs top-down; "Uber for X" comparisons (rzt001)
 21. Documents by stage: deck, projections, valuation, cap table, data room (link deck, fp, dr)
 22. Term sheet → due diligence → SSA and SHA (link clause, inv)
 23. Compliance when shares are issued: special resolution and MGT-14, PAS-4, PAS-3, register of members, demat (link cap, roc)
 24. Foreign investors: FEMA pricing, FC-GPR within 30 days (explain FEMA, RBI)
-25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early
+25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early (rzd002, rzd003)
 26. After the money: investor updates, board meetings, reporting
 
 ## deck: PITCH DECK (every type, scratch to end)
