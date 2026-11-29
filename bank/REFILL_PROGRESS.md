@@ -1,30 +1,8 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
-## 2026-11-29 (plan: 333 scripts; first run started 12:18 IST, earlier runs did not happen)
-- [x] gtm toon ep1-4 x4 + 3D x3 -> bank/gtm/batch_seed01.py — done 29 Nov 18:40 IST (new topic, main session)
-- [x] lean toon ep1-4 x4 + 3D x3 -> bank/lean/batch_seed01.py — done 29 Nov 18:40 IST (new topic, main session)
-- [x] gtm normal x8 -> bank/gtm/batch02.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
-- [x] gtm tip x4 -> bank/gtm/batch_tips01.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
-- [x] lean normal x8 -> bank/lean/batch02.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
-- [x] lean tip x4 -> bank/lean/batch_tips01.py — done (main session, 29 Nov ~21:00 IST, for the missed 19:17 run)
-- [x] inc toon ep1-4 x4 -> bank/inc/batch_toon01.py — done (4 scripts)
-- [x] inc normal x8 -> bank/inc/batch02.py — done (8 scripts)
-- [x] inc tip x4 -> bank/inc/batch_tips02.py — done (4 scripts)
-- [x] clause toon ep1-4 x4 -> bank/clause/batch_toon01.py — done (4 scripts)
-- [x] clause normal x8 -> bank/clause/batch02.py — done (8 scripts)
-- [x] clause tip x4 -> bank/clause/batch_tips02.py — done (4 scripts)
-- [x] sweat toon ep1-4 x4 -> bank/sweat/batch_toon01.py — done (4 scripts)
-- [x] sweat normal x8 -> bank/sweat/batch02.py — done (8 scripts)
-- [x] sweat tip x4 -> bank/sweat/batch_tips02.py — done (4 scripts)
-- [x] staff toon ep1-4 x4 -> bank/staff/batch_toon01.py — done (4 scripts)
-- [x] staff normal x8 -> bank/staff/batch02.py — done (8 scripts)
-- [x] staff tip x4 -> bank/staff/batch_tips02.py — done (4 scripts)
-- [x] raise toon ep1-4 x4 (topic added 29 Nov afternoon; newest first) -> bank/raise/batch_toon01.py — done (4 scripts)
-- [x] raise normal x8 -> bank/raise/batch02.py — done (8 scripts)
-- [x] raise tip x4 -> bank/raise/batch_tips02.py — done (4 scripts)
-- [x] fundfit toon ep1-4 x4 (topic added 29 Nov afternoon; newest first) -> bank/fundfit/batch_toon01.py — done (4 scripts)
-- [x] fundfit normal x8 -> bank/fundfit/batch02.py — done (8 scripts)
-- (stock check 29 Nov 23:00 IST: dpr, deck, cap, esop, contract under 5 days of reels: moved to the top)
+## 2026-11-30 (plan: carried over 29 Nov open items, 273 scripts; first run 02:58 IST, the 00:17 slot)
+- (stock check 30 Nov 02:58 IST: LOW cap, contract, esop, deck, dpr: already at the top)
+- carried over from 29 Nov:
 - [ ] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py
 - [ ] dpr normal x8 -> bank/dpr/batch03.py
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
@@ -88,5 +66,3 @@
 - [ ] kl normal x3 more -> bank/kl/batch06.py
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
-- run 12:18 IST: 64 scripts, items done: inc, clause, sweat, staff (toon ep1-4, 8 reels, 4 tips each); added raise / fundfit items at the top of the open list (topics 32-33); plan file names moved past the new deck / dpr / idea / nri / iec files
-- run ~21:00 IST (main session, covering the missed 19:17 scheduled run: main account near its usage limit, resets 22:30): 24 scripts: gtm and lean 8 3D reels + 4 tips each. Next scheduled run 00:17 continues the open list.
