@@ -63,3 +63,6 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Pre-order | a customer pays or commits before the product is ready; needs clear refund terms |
 | Pass mark (of a test) | the result you decide BEFORE a test that counts as success |
 | Concierge MVP | doing the service by hand for the first customers before building any software |
+| Register of members | the company's own official list of shareholders and how many shares each holds |
+| Share certificate | the paper document showing that a person holds certain shares |
+| Demat | shares held electronically in a depository account instead of on paper |

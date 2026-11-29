@@ -97,8 +97,36 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 11. Matching the money to the need: stock and daily needs vs growth plans (ffd006)
 12. Mistakes: equity for routine stock, "CGTMSE means the loan is sure", choosing equity because the rate looks high (ffd010, ffd007)
 
+## cap: CAP TABLE & SHARE RECORDS (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_CAP)
+1. What is a cap table? Who owns how many shares: founders, investors, ESOP pool (ctd101, ctx01)
+2. What is a register of members? The company's own list of shareholders; the cap table must match it (ctd103, ctt002)
+3. Share certificate vs demat: paper certificates or demat (electronic) records (ctd104, ctx02)
+4. What is PAS-3? The return of allotment filed with the ROC after shares are allotted (ctd102, ctd001)
+5. Dilution: every new round reduces existing holders' percentage (ctd105, ctx03, ctt005)
+6. ESOP pool in the cap table (ctd106)
+7. Promised shares to early helpers or advisers: write down and approve properly (ctd002, ctt004)
+8. Share transfers: recorded in the register, filed with the ROC, demat where it applies (ctd108, ctx04)
+9. Rule 9B demat: private companies other than small companies issue and transfer only in demat; promoters' and directors' holdings before a new issue; small companies exempt (ctd003, ctt003)
+10. Due diligence: investors check the cap table against the records; mismatches are a red flag (ctd107, ctt001)
+11. Fixing messy records: compare, file what is missing, update the register before a round (ctd107)
+12. Mistakes: "the Excel sheet is the record", verbal promises, forgetting to file after an allotment (ctx01, ctd002, ctd001)
+
 ## cap / esop / contract / clause / sweat / staff / idea
 Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and explainers first, then each sub-case named there (one angle per sub-case), then mistakes and fix-it situations. Writers add the angle list here the first time they write for the topic.
+
+## esop: ESOP (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_ESOP)
+1. What an ESOP is: the option to buy shares later at a fixed exercise rate, not a share (esx01, esd001)
+2. Grant, vesting and exercise explained; "What is vesting?" and "What is exercise?" explainers (esx01, esd101, esd102)
+3. Law and approval: Section 62(1)(b) + Rule 12, shareholders' special resolution, a board decision alone is not enough (esd104, est001)
+4. At least 1 year between grant and vesting; the rest of the schedule is in the scheme (esx02, esd101)
+5. A promise on WhatsApp is not an ESOP: scheme + written grant first (esd107)
+6. Who can't get ESOPs: promoters and directors holding over 10%; the DPIIT startup exception for 10 years from incorporation (esd003)
+7. Tax at exercise: fair value minus exercise rate taxed as salary; "What is a perquisite?" explainer (esd002, esd108)
+8. Tax at sale: capital gains (esd002, esd108)
+9. Deferral only with the IMB certificate under Section 140 of the Income-tax Act 2025 (earlier 80-IAC); DPIIT alone is not enough; "What is the IMB certificate?" explainer (esx03, esd103)
+10. ESOP pool and dilution; the cap table investors check (esd105)
+11. ESOP is not sweat equity, and not for outside agencies or vendors (esx04, esd106)
+12. Mistakes: treating options as shares, assuming DPIIT means deferral, a pool planned without the cap table, ESOPs promised to an agency (key_hire: esd001)
 
 ## gtm: GO-TO-MARKET (added 29 Nov evening, FACTS_GTM; good practice, no statistics)
 1. Who is the first customer: one niche, one place, one problem (jmx01)

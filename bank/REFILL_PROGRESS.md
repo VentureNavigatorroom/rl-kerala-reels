@@ -9,11 +9,11 @@
 - [ ] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py
 - [ ] deck normal x8 -> bank/deck/batch03.py
 - [ ] deck tip x4 -> bank/deck/batch_tips02.py
-- [ ] cap toon ep1-4 x4 -> bank/cap/batch_toon01.py
-- [ ] cap normal x8 -> bank/cap/batch02.py
-- [ ] cap tip x4 -> bank/cap/batch_tips02.py
-- [ ] esop toon ep1-4 x4 -> bank/esop/batch_toon01.py
-- [ ] esop normal x8 -> bank/esop/batch02.py
+- [x] cap toon ep1-4 x4 -> bank/cap/batch_toon01.py — done (4 scripts)
+- [x] cap normal x8 -> bank/cap/batch02.py — done (8 scripts)
+- [x] cap tip x4 -> bank/cap/batch_tips02.py — done (4 scripts)
+- [x] esop toon ep1-4 x4 -> bank/esop/batch_toon01.py — done (4 scripts)
+- [x] esop normal x8 -> bank/esop/batch02.py — done (8 scripts)
 - [ ] esop tip x4 -> bank/esop/batch_tips02.py
 - [ ] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py
 - [ ] contract normal x8 -> bank/contract/batch02.py
