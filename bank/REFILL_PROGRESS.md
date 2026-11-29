@@ -6,18 +6,18 @@
 - [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
 - [ ] dpr normal x8 -> bank/dpr/batch03.py
 - [ ] dpr tip x4 -> bank/dpr/batch_tips02.py
-- [ ] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py
-- [ ] deck normal x8 -> bank/deck/batch03.py
-- [ ] deck tip x4 -> bank/deck/batch_tips02.py
+- [x] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py — done (4 scripts)
+- [x] deck normal x8 -> bank/deck/batch03.py — done (8 scripts)
+- [x] deck tip x4 -> bank/deck/batch_tips02.py — done (4 scripts)
 - [x] cap toon ep1-4 x4 -> bank/cap/batch_toon01.py — done (4 scripts)
 - [x] cap normal x8 -> bank/cap/batch02.py — done (8 scripts)
 - [x] cap tip x4 -> bank/cap/batch_tips02.py — done (4 scripts)
 - [x] esop toon ep1-4 x4 -> bank/esop/batch_toon01.py — done (4 scripts)
 - [x] esop normal x8 -> bank/esop/batch02.py — done (8 scripts)
 - [ ] esop tip x4 -> bank/esop/batch_tips02.py
-- [ ] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py
-- [ ] contract normal x8 -> bank/contract/batch02.py
-- [ ] contract tip x4 -> bank/contract/batch_tips02.py
+- [x] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py — done (4 scripts)
+- [x] contract normal x8 -> bank/contract/batch02.py — done (8 scripts)
+- [x] contract tip x4 -> bank/contract/batch_tips02.py — done (4 scripts)
 - [ ] fundfit tip x4 -> bank/fundfit/batch_tips02.py
 - [ ] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py
 - [ ] idea normal x6 -> bank/idea/batch03.py
@@ -67,3 +67,4 @@
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
 - run 02:58 IST (00:17 slot): 32 scripts, items done: cap toon ep1-4 + 8 reels + 4 tips, esop toon ep1-4 + 8 reels, dpr toon ep1-4. LOW: cap, contract, esop, deck, dpr. Next run: dpr normal, dpr tip, deck, esop tip, contract.
+- run ~03:20 IST (manual fire): 32 scripts, items done: deck and contract toon ep1-4 + 8 reels + 4 tips each. LOW before: contract, deck. Gap: deck angle 4 (deck by stage) needs a FACTS_DECK fact first.

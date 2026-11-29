@@ -33,23 +33,23 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 26. After the money: investor updates, board meetings, reporting
 
 ## deck: PITCH DECK (every type, scratch to end)
-1. What a pitch deck is and when you need one
-2. The one-line pitch: who, what problem, your solution
-3. Investor deck: the 8-10 slide order (problem, solution, market, traction, model, competition, team, ask and use of funds)
+1. What a pitch deck is and when you need one (dkd001, dkt005)
+2. The one-line pitch: who, what problem, your solution (dkd101)
+3. Investor deck: the 8-10 slide order (problem, solution, market, traction, model, competition, team, ask and use of funds) (dkt001)
 4. Pre-seed deck vs seed deck vs Series A deck (what changes as you grow)
-5. Demo day / pitch event deck (timed, few slides)
-6. Grant and incubator application deck (KSUM and others: idea, stage, team, use of money)
-7. Bank / lender deck (cash flows, repayment, security) vs project report (link dpr)
-8. Sales deck for clients (their problem, your proof, process)
-9. Partnership / franchise / distributor deck
-10. One-pager and teaser; email that goes with the deck
-11. Numbers must match projections and the data room
-12. Traction slide: what counts (paying users, revenue, retention), honesty
-13. Team slide; competition slide done right
-14. Ask slide: amount, milestone, use of funds
-15. Design basics: readable, one idea per slide
-16. Presenting it: the first 30 seconds, likely investor questions
-17. Mistakes: 40 slides, different numbers, no ask, "no competition"
+5. Demo day / pitch event deck (timed, few slides) (dkd002, dkt004)
+6. Grant and incubator application deck (KSUM and others: idea, stage, team, use of money) (dkx01)
+7. Bank / lender deck (cash flows, repayment, security) vs project report (link dpr) (dkx02)
+8. Sales deck for clients (their problem, your proof, process) (dkx03)
+9. Partnership / franchise / distributor deck (dkd102)
+10. One-pager and teaser; email that goes with the deck (dkx04)
+11. Numbers must match projections and the data room (dkd003)
+12. Traction slide: what counts (paying users, revenue, retention), honesty (dkd103, dkt002)
+13. Team slide; competition slide done right (dkd104, dkd105)
+14. Ask slide: amount, milestone, use of funds (dkd106, dkt003)
+15. Design basics: readable, one idea per slide (dkd107)
+16. Presenting it: the first 30 seconds, likely investor questions (dkd108)
+17. Mistakes: 40 slides, different numbers, no ask, "no competition" (dkd109)
 
 ## dr: DATA ROOM (every use, scratch to end)
 1. What a data room is (secure organised folder for due diligence)
@@ -127,6 +127,22 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 10. ESOP pool and dilution; the cap table investors check (esd105)
 11. ESOP is not sweat equity, and not for outside agencies or vendors (esx04, esd106)
 12. Mistakes: treating options as shares, assuming DPIIT means deferral, a pool planned without the cap table, ESOPs promised to an agency (key_hire: esd001)
+
+## contract: BUSINESS CONTRACTS (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_CONTRACT)
+1. What a business contract is: who does what, when and how, in writing (kcx01)
+2. The five key types: client/service, vendor/supplier, employment/consultant, rent/lease, distributor/franchise (kcx01, kct002)
+3. What a good contract covers: parties, scope, payment terms, delivery, IP, confidentiality, liability, termination, disputes (kct001)
+4. Messages and emails help prove a deal, a signed written contract is far stronger (kcd001, kct004)
+5. Kerala Stamp Act 1959: unstamped = refused as evidence until deficit duty + penalty; "What is e-stamping?" explainer (kcd003, kct003)
+6. Registration: some documents, such as leases above a certain term (kcd004)
+7. Client/service agreements: scope of work and extra work (kcx02, kcd010)
+8. Vendor/supplier agreements: specs, delivery, delays, defects (kcd002)
+9. Employment and consultant agreements: confidentiality, who owns the work (kcd005)
+10. Distributor/franchise agreements: territory, exclusivity, targets (kcd007)
+11. Who owns the work (IP) and confidentiality (kcx03, kcd006); liability limits (kcd008)
+12. Termination and dispute resolution, no promised outcome (kcx04, kcd010, kcd011)
+13. Investors check key customer and vendor contracts in due diligence; a contracts register (kcd009, kct005)
+14. Mistakes: phone OK as contract, plain unstamped paper, no exit clause, using client work without consent
 
 ## gtm: GO-TO-MARKET (added 29 Nov evening, FACTS_GTM; good practice, no statistics)
 1. Who is the first customer: one niche, one place, one problem (jmx01)

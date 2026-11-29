@@ -35,6 +35,11 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Vesting / cliff | earning your shares over time / the first waiting period before any shares are earned |
 | Due diligence | the investor's or bank's check of your documents and business |
 | Data room | the organised, secure folder of documents for due diligence |
+| Pitch deck | a short slide presentation of the business; the type depends on who reads it (investor, demo day, grant, bank, client) |
+| Traction | proof the business is really working: paying users, revenue, customers who come back |
+| The ask | the amount you ask for, what it will be used for, and the milestone it reaches |
+| Demo day | an event where startups pitch in a fixed short time |
+| One-pager | a one-page summary of the business sent before a meeting |
 | Valuation | what the company is worth on paper for a deal (never state a figure) |
 | Registered valuer | a professional registered with IBBI who can issue valuation reports required by law |
 | FEMA / FC-GPR | the foreign exchange law / the RBI filing after issuing shares to a foreign investor |
