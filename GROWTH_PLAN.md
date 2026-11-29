@@ -238,3 +238,6 @@ Added from an anonymised client call. Seed stock: toon ivx01-04, reels ivd001-00
 
 ## 28 Nov night: topics 23-27 (data room pieces)
 Project report, pitch deck, cap table, ESOP, business contracts. Seed stock 3 reels + 1 tip each; toon series start in the nightly refill. They post from 29 Nov.
+
+## 29 Nov: topics 28-31
+Incubation and grants, agreement clauses, equity for work, staff agreements (from the research report). Seed stock 3 reels + 1 tip each. Tax holiday is now Section 140 (was 80-IAC); SISFS closed 31 May 2026.
