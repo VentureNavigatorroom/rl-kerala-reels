@@ -282,21 +282,26 @@ const TIP_EVERY = 3;
 async function reelMaxPlan(env, day) {
   const ck = `plan2:${day}`; const cached = await kv(env, ck, null); if (cached) return cached;   // frozen once a day so slot times never move
   let total = 0; for (const [d, n] of REEL_RAMP) if (day >= d) total = n;
-  const rc = await env.STATE.get("reel_cap"); if (rc !== null) total = Math.min(total, +rc);
+  // 29 Nov night: size the day from Instagram's REAL limit (content_publishing_limit quota_total: 50 since 28 Nov, was 100).
+  // reel_cap 21 was set only because of the 50 limit, so it is ignored automatically on days Instagram allows 100 again.
+  let qt = 100; try { const r0 = await graph(env, `${env.IG_USER_ID}/content_publishing_limit`, { fields: "config" }, "GET"); qt = +(r0.data?.[0]?.config?.quota_total || 100); } catch (e) {}
+  await env.STATE.put("quota_total", String(qt));
+  const rc = await env.STATE.get("reel_cap"); if (rc !== null && !(qt >= 100 && +rc === 21)) total = Math.min(total, +rc);
+  const tipEvery = qt < 100 ? 6 : TIP_EVERY;   // with only 50 posts a day, tips (lowest reach, 0 breakouts) give their slots to story reels
   const m = await manifest(env); const posted = await kv(env, "posted", {});
   const avail = {}; for (const t of Object.keys(TOPICS)) avail[t] = 0;
   for (const i of m.items || []) if (!i.posted && !posted[i.id] && !SPECIAL.includes(i.theme)) avail[topicOf(i)]++;
   const live = Object.keys(TOPICS).filter(t => day >= TOPICS[t].stages[0].from);
   const dn = Math.floor(Date.parse(day + "T00:00:00Z") / 86400e3);
-  const plan = {}; live.forEach((t, k) => { plan[t] = { reel: 0, carousel: 0, story: 0, poster: 0, tip: (dn + k) % TIP_EVERY === 0 ? 1 : 0 }; });
+  const plan = {}; live.forEach((t, k) => { plan[t] = { reel: 0, carousel: 0, story: 0, poster: 0, tip: (dn + k) % tipEvery === 0 ? 1 : 0 }; });
   total += live.filter(t => !plan[t].tip).length;   // a topic's skipped tip slot becomes a normal reel (same daily post count)
   const tipsN = live.filter(t => plan[t].tip).length;   // 27 Nov night: with 21 topics this overshot Instagram's 100 posts / 24 h (a reel was skipped).
-  total = Math.min(total, 100 - 1 - NEWS_SLOTS - 1 - tipsN);   // keep reels + tips + news + the daily shout-out post + 1 spare under 100
+  total = Math.min(total, qt - 1 - NEWS_SLOTS - 1 - tipsN);   // keep reels + tips + news + the daily shout-out post + 1 spare under Instagram's limit
   let left = total;   // pass 1: each topic its share, limited by stock; pass 2: hand leftovers to topics with stock, co first
   for (const t of live) { const n = Math.min(Math.floor(total * (REEL_SHARE[t] || 0)), avail[t]); plan[t].reel = n; left -= n; }
   const order = ["co", ...live.filter(x => x !== "co")]; let moved = true;   // leftovers one at a time, round-robin over topics that still have stock
   while (left > 0 && moved) { moved = false; for (const t of order) if (plan[t] && left > 0 && plan[t].reel < avail[t]) { plan[t].reel++; left--; moved = true; } }
-  const P = { cap: total, mode: "reel-max", stages: {}, plan, news: NEWS_SLOTS, total: total - left, tips: live.filter(t => plan[t].tip).length, stock: avail };
+  const P = { cap: total, quota_total: qt, mode: "reel-max", stages: {}, plan, news: NEWS_SLOTS, total: total - left, tips: live.filter(t => plan[t].tip).length, stock: avail };
   await kvPut(env, ck, P); return P;
 }
 async function planDay(env, day) {
@@ -1675,6 +1680,16 @@ async function postKind(env, what, topic = "co") {
 }
 
 // ---------------- entry points ----------------
+async function followerReport(env) {   // 29 Nov (owner): real numbers every night, so growth is measured, not felt
+  const day = todayIST(); if (await env.STATE.get(`folrep:${day}`)) return; await env.STATE.put(`folrep:${day}`, "1", { expirationTtl: 172800 });
+  let f = null; try { f = (await graph(env, env.IG_USER_ID, { fields: "followers_count" }, "GET")).followers_count; } catch (e) { await log(env, `follower report: ${e.message}`); return; }
+  const hist = await kv(env, "followers_hist", {}); hist[day] = f; const days = Object.keys(hist).sort(); const keep = days.slice(-30); const h2 = {}; for (const d of keep) h2[d] = hist[d]; await kvPut(env, "followers_hist", h2);
+  const prev = keep.length > 1 ? h2[keep[keep.length - 2]] : null; const wk = keep.length > 7 ? h2[keep[keep.length - 8]] : null;
+  const posted = Object.values(await kv(env, "posted", {})).filter(v => v?.t && Date.now() - v.t < 86400e3).length;   // last 24 h
+  const qt = await env.STATE.get("quota_total");
+  await discord(env, `📈 **Followers today: ${f}**${prev != null ? ` (${f - prev >= 0 ? "+" : ""}${f - prev} since yesterday)` : ""}${wk != null ? `, ${f - wk >= 0 ? "+" : ""}${f - wk} in 7 days (avg ${((f - wk) / 7).toFixed(0)}/day)` : ""}\nPosts in the last 24 h: ${posted} · Instagram's daily post limit: ${qt || "?"}`, false);
+}
+
 export default {
   async scheduled(ev, env, ctx) {
     const now = IST(); const h = now.getUTCHours(), mi = now.getUTCMinutes();
@@ -1715,6 +1730,7 @@ export default {
         catch (e) { throw new Error(`${retry.what} retry also failed: ${e.message}`); }
       }
       if ([10, 12, 14, 16, 18, 20].includes(h) && mi === 13 && !(await env.STATE.get(`fud:${day}:${h}`))) { await env.STATE.put(`fud:${day}:${h}`, "1", { expirationTtl: 172800 }); try { await followupDigest(env); } catch (eF) { await log(env, `ERROR follow-up list: ${String(eF.message).slice(0, 90)}`); } }
+      if (h === 21 && mi === 47) { try { await followerReport(env); } catch (e) { await log(env, `follower report: ${String(e.message).slice(0, 80)}`); } }
       try { await processNudges(env); } catch (eN) { await log(env, `ERROR check-ins: ${String(eN.message).slice(0, 90)}`); }
       if (!snapRun && mi % 10 === 7) { try { await backfillLeadAlerts(env); } catch (eB) { await log(env, `ERROR lead alert backfill: ${String(eB.message).slice(0, 90)}`); } }   // every 10 min, at most 2 alerts per run
       if (snapRun) await snapshotTick(env, day);

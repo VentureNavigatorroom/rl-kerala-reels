@@ -209,3 +209,8 @@ Complete sentences only: comment and DM replies are trimmed to whole sentences (
 - A general keyword written in full in a comment (exact match or an English phrase like "co-founder", "working capital", "go to market") wins over another post's own keyword (FOUNDER, CAPITAL, MARKET...). An own keyword still wins on its own post, and BRAND2-style own keywords still work.
 - worker/test/keywords.mjs checks every keyword (and hyphen / space splits, phrases, and all 1,500+ own keywords against the live manifest) before every deploy; a failure stops the deploy. When you add a topic or keyword, the test must pass.
 - When the team pastes ANY of our guides by hand, the bot treats the pending guide as done and continues on the pasted guide's topic.
+
+## Daily volume follows Instagram's real limit (29 Nov night, owner asked why followers felt slower)
+- Since 28 Nov Instagram allows 50 API posts a day (was 100), so the plan dropped from ~94 to ~50 posts a day; follower growth per day is expected to drop with it (GROWTH_PLAN 29 Nov projection).
+- The daily plan now reads content_publishing_limit quota_total itself: at 50 it posts ~38 story reels + ~6 tips (tips every 6th day per topic) + news; the moment Instagram allows 100 again it goes back to the full plan automatically (reel_cap 21 is ignored then). reel_cap set for reach problems (any other value) still applies.
+- Every night at 21:47 IST Discord gets "Followers today: N (+x since yesterday, +y in 7 days)", posts in the last 24 h and the limit (KV followers_hist keeps 30 days). Judge growth from these numbers.
