@@ -267,4 +267,4 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 ## b2b: B2B DEALS & COLLABORATIONS (added 30 Nov, FACTS_B2B)
 1. WhatsApp is not a contract (bzx01) 2. Check the other business: GST, MCA, references (bzx02) 3. MoU vs contract (bzx03) 4. Late payment, Udyam 45 days, Samadhaan (bzx04)
 5. Collaboration split and invoicing (bzd001) 6. Exclusivity with limits (bzd002) 7. IP and reuse (bzd003)
-8. Advance and milestones 9. Purchase orders and vendor registration 10. TDS and GST invoices 11. Termination and notice 12. Disputes and jurisdiction (link clause, contract, nda)
+8. Advance and milestones (bzd004) 9. Purchase orders and vendor registration (bzd005) 10. TDS and GST invoices (bzd006) 11. Termination and notice (bzd007) 12. Disputes and jurisdiction (link clause, contract, nda) (bzd008)\nExplainers: GSTIN check (bzd009), MoU (bzd010), stamping (bzd011)
