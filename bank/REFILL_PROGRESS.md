@@ -29,11 +29,11 @@
 - [x] done (6 scripts) pg normal x6 -> bank/pg/batch03.py
 - [x] done (2 scripts) pg tip x2 -> bank/pg/batch_tips03.py
 - [x] done (6 scripts) acc normal x6 -> bank/acc/batch04.py
-- [ ] acc tip x1 -> bank/acc/batch_tips04.py
+- [x] acc tip x1 -> bank/acc/batch_tips04.py done (1 script)
 - [x] kl normal x6 -> bank/kl/batch05.py done (5 scripts; kl curriculum map written, angles 7-11)
 - [x] kl toon x2 -> bank/kl/batch_toon05.py done (1 script, ep9; other angles already covered by eps 1-8)
-- [ ] nri normal x6 -> bank/nri/batch06.py
-- [ ] nri tip x2 -> bank/nri/batch_tips04.py
+- [x] nri normal x6 -> bank/nri/batch06.py done (5 scripts; FC-GPR and PMEGP explainers)
+- [x] nri tip x2 -> bank/nri/batch_tips04.py done (2 scripts)
 - [ ] pay normal x6 -> bank/pay/batch04.py
 - [ ] pay tip x2 -> bank/pay/batch_tips03.py
 - [ ] fssai normal x8 (new facts only) -> bank/fssai/batch10.py
