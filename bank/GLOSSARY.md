@@ -91,3 +91,5 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | LCAS | Labour Commissionerate Automation System: Kerala's online portal for Shops Act registration and renewal |
 | Professional tax | a small tax the local body collects on salaries (employer deducts it; max Rs 2,500 a year in Kerala); not income tax |
 | Local body | panchayat, municipality or corporation: the office that gives the trade licence |
+| Soft loan | a loan on easier terms than a normal bank loan; still repaid (the KSUM seed fund is one) |
+| Tranche | one instalment of a grant or funding round, released after conditions are met |

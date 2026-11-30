@@ -37,7 +37,7 @@
 - [x] pay normal x6 -> bank/pay/batch04.py done (5 scripts; ESIC, EPF, PM-VBRY explainers)
 - [x] pay tip x2 -> bank/pay/batch_tips03.py done (2 scripts)
 - [ ] fssai normal x8 (new facts only) -> bank/fssai/batch10.py
-- [ ] sk normal x8 -> bank/sk/batch07.py
+- [x] sk normal x8 -> bank/sk/batch07.py done (8 scripts; 29 Nov grant facts: tranches, UC, margin money, no salary/rent, overall cap, seed fund loan, SISFS closed)
 - [ ] sk toon ep x2 -> bank/sk/batch_toon04.py
 - [ ] inv normal x6 -> bank/inv/batch07.py
 - [ ] nda normal x6 -> bank/nda/batch07.py
@@ -66,6 +66,7 @@
 - [ ] kl normal x3 more -> bank/kl/batch06.py
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
+- run 12:19 IST (12:17 slot): 29 scripts, items done: kl 5 reels + toon ep9, acc tip, nri 5 reels + 2 tips, pay 5 reels + 2 tips, sk 8 reels (curriculum maps for kl, nri, pay, acc; glossary +5). LOW: none (sk lowest at 5.4 days before this run). Next: fssai normal x8, sk toon, inv, nda.
 - run 02:58 IST (00:17 slot): 32 scripts, items done: cap toon ep1-4 + 8 reels + 4 tips, esop toon ep1-4 + 8 reels, dpr toon ep1-4. LOW: cap, contract, esop, deck, dpr. Next run: dpr normal, dpr tip, deck, esop tip, contract.
 - run ~03:20 IST (manual fire): 32 scripts, items done: deck and contract toon ep1-4 + 8 reels + 4 tips each. LOW before: contract, deck. Gap: deck angle 4 (deck by stage) needs a FACTS_DECK fact first.
 - run 04:4x IST (04:17 slot): 30 scripts, items done: dpr normal x8, dpr tips x4, esop tips x4, fundfit tips x4, idea toon ep5-6 + 6 reels + 2 tips (idea curriculum map written). LOW: none. Next: dr toon ep9-10, dr normal, web, pg.
