@@ -112,3 +112,7 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Deep Tech | startups built on deep science or engineering research; DPIIT allows up to 20 years and a higher turnover limit (explainer ud064) |
 | Self-certification | DPIIT startups declare on their own that they follow certain labour and environment laws; the laws still apply (explainer ud065) |
 | Inter-Ministerial Board | panel of officials from several ministries that approves the startup tax holiday (explainer ud066) |
+| Trade Marks Registry | the government office that registers brand names; filings, objections and replies go there (explainer tmd013) |
+| Trade Marks Journal | the Registry's official list of published brands; anyone may oppose within 4 months (explainer tmd014) |
+| Opposition (trademark) | a complaint someone else files against your brand within 4 months of journal publication (explainer tmd015, vs objection tmd016) |
+| Trademark class | one of 45 groups of goods and services; file in the class of what you sell (explainer tmd017) |
