@@ -1284,7 +1284,8 @@ async function handleWebhook(env, body) {
       }
       const thread = await kv(env, key, []);
       const meta = await kv(env, `m:${uid}`, { first: Date.now(), sources: [] });
-      { const tx0 = ev.message.text.trim().toLowerCase(); if (meta.last_txt === tx0 && Date.now() - (meta.last_in || 0) < 120e3) { await log(env, `duplicate DM ignored from ${uid}`); continue; } meta.last_txt = tx0; }
+      { const tx0 = ev.message.text.trim().toLowerCase(); if (meta.last_txt === tx0 && Date.now() - (meta.last_in || 0) < 120e3 && !ev.message.quick_reply && !/followed/i.test(tx0) && !BTN.test(tx0)) {   // 30 Nov: a 2nd button tap ("I've followed ✅" after the re-check) is a real answer, not a duplicate
+        await log(env, `duplicate DM ignored from ${uid}`); continue; } meta.last_txt = tx0; }
       const prevIn = meta.last_in || 0;
       meta.last_in = Date.now();                                     // 24h window starts from their last message
       try { const rn = await leadReplied(env, uid, ev.message.text); if (rn) thread.push({ role: "assistant", content: rn }); } catch (eR) { await log(env, `lead reply check: ${String(eR.message).slice(0, 60)}`); }
