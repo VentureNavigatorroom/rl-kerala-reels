@@ -34,8 +34,8 @@
 - [x] kl toon x2 -> bank/kl/batch_toon05.py done (1 script, ep9; other angles already covered by eps 1-8)
 - [x] nri normal x6 -> bank/nri/batch06.py done (5 scripts; FC-GPR and PMEGP explainers)
 - [x] nri tip x2 -> bank/nri/batch_tips04.py done (2 scripts)
-- [ ] pay normal x6 -> bank/pay/batch04.py
-- [ ] pay tip x2 -> bank/pay/batch_tips03.py
+- [x] pay normal x6 -> bank/pay/batch04.py done (5 scripts; ESIC, EPF, PM-VBRY explainers)
+- [x] pay tip x2 -> bank/pay/batch_tips03.py done (2 scripts)
 - [ ] fssai normal x8 (new facts only) -> bank/fssai/batch10.py
 - [ ] sk normal x8 -> bank/sk/batch07.py
 - [ ] sk toon ep x2 -> bank/sk/batch_toon04.py
