@@ -2,10 +2,10 @@
 
 ## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
 - carried over from 30 Nov:
-- [ ] fssai normal x8 (new facts only) -> bank/fssai/batch10.py
-- [ ] sk toon ep x2 -> bank/sk/batch_toon04.py
-- [ ] nda normal x6 -> bank/nda/batch07.py
-- [ ] fp normal x5 -> bank/fp/batch07.py
+- [x] fssai normal x8 (new facts only) -> bank/fssai/batch10.py skipped again (no new FACTS_FSSAI; stock 11.8 days)
+- [x] sk toon ep x2 -> bank/sk/batch_toon04.py done (2 scripts, ep8-9)
+- [x] nda normal x6 -> bank/nda/batch07.py done (4 scripts; NDA + injunction explainers, receiver's side, deck without NDA; other angles already covered)
+- [x] fp normal x5 -> bank/fp/batch07.py done (5 scripts; P&L, cash flow, break-even, revenue driver, assumptions explainers)
 - [ ] ud normal x5 -> bank/ud/batch08.py
 - [ ] sui normal x5 -> bank/sui/batch08.py
 - [ ] tm normal x5 -> bank/tm/batch09.py

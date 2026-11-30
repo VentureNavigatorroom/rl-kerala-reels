@@ -99,3 +99,9 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | B2B | business to business: one business selling to or working with another |
 | MoU | memorandum of understanding: a written understanding between parties, often not legally binding unless it says so |
 | Exclusivity | a promise to work only with one partner (in an area or for a time) |
+| P&L | profit and loss statement: income minus costs for a period (explainer fp039) |
+| Cash flow | when money actually comes in and goes out (explainer fp040) |
+| Break-even | the point where income covers costs; say it as a number of customers (explainer fp041) |
+| Revenue driver | what produces revenue: customers, how much each buys, the rate, growth (explainer fp042) |
+| Assumptions sheet | the written basis behind every number in a projection (explainer fp043) |
+| Injunction | a court order to stop someone using or sharing information (explainer ndd047) |
