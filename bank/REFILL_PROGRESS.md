@@ -3,9 +3,9 @@
 ## 2026-11-30 (plan: carried over 29 Nov open items, 273 scripts; first run 02:58 IST, the 00:17 slot)
 - (30 Nov ~14:00 IST, owner added topics price + b2b; seeds done in bank/price/batch_toon01.py, batch01.py and bank/b2b/batch_toon01.py, batch01.py. Next runs: put these FIRST)
 - [x] price normal x8 -> bank/price/batch02.py done (8 scripts; MRP, margin vs markup, tiers, marketplace charges, competitor check, distributor back-calc, own time, bulk discount)
-- [ ] price tip x4 -> bank/price/batch_tips01.py
+- [x] price tip x4 -> bank/price/batch_tips01.py done (4 scripts)
 - [x] b2b normal x8 -> bank/b2b/batch02.py done (8 scripts; advance+milestones, PO, TDS, termination notice, disputes, GSTIN check, MoU, stamping)
-- [ ] b2b tip x4 -> bank/b2b/batch_tips01.py
+- [x] b2b tip x4 -> bank/b2b/batch_tips01.py done (4 scripts)
 - (stock check 30 Nov 02:58 IST: LOW cap, contract, esop, deck, dpr: already at the top)
 - carried over from 29 Nov:
 - [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
@@ -71,6 +71,7 @@
 - [ ] kl normal x3 more -> bank/kl/batch06.py
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
+- run 19:2x IST (19:17 slot): 24 scripts, items done: price 8 reels + 4 tips, b2b 8 reels + 4 tips. LOW: none (price, b2b lowest at 6.1 days). Next: sk toon, nda, fp.
 - run 16:2x IST (16:17 slot): 4 scripts, items done: inv 4 reels. fssai item skipped (no new FACTS_FSSAI to write from). LOW: none. Next: sk toon, nda, fp.
 - run 12:19 IST (12:17 slot): 29 scripts, items done: kl 5 reels + toon ep9, acc tip, nri 5 reels + 2 tips, pay 5 reels + 2 tips, sk 8 reels (curriculum maps for kl, nri, pay, acc; glossary +5). LOW: none (sk lowest at 5.4 days before this run). Next: fssai normal x8, sk toon, inv, nda.
 - run 02:58 IST (00:17 slot): 32 scripts, items done: cap toon ep1-4 + 8 reels + 4 tips, esop toon ep1-4 + 8 reels, dpr toon ep1-4. LOW: cap, contract, esop, deck, dpr. Next run: dpr normal, dpr tip, deck, esop tip, contract.
