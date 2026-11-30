@@ -27,7 +27,7 @@
 - [x] done (6 scripts) web normal x6 -> bank/web/batch05.py
 - [x] done (3 scripts) web tip x3 -> bank/web/batch_tips03.py
 - [x] done (6 scripts) pg normal x6 -> bank/pg/batch03.py
-- [~] in progress (bank/pg/batch_tips03.py) pg tip x2 -> bank/pg/batch_tips03.py
+- [x] done (2 scripts) pg tip x2 -> bank/pg/batch_tips03.py
 - [ ] acc normal x6 -> bank/acc/batch04.py
 - [ ] acc tip x1 -> bank/acc/batch_tips04.py
 - [ ] kl normal x6 -> bank/kl/batch05.py
