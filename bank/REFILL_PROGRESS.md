@@ -1,6 +1,11 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-11-30 (plan: carried over 29 Nov open items, 273 scripts; first run 02:58 IST, the 00:17 slot)
+- (30 Nov ~14:00 IST, owner added topics price + b2b; seeds done in bank/price/batch_toon01.py, batch01.py and bank/b2b/batch_toon01.py, batch01.py. Next runs: put these FIRST)
+- [ ] price normal x8 -> bank/price/batch02.py
+- [ ] price tip x4 -> bank/price/batch_tips01.py
+- [ ] b2b normal x8 -> bank/b2b/batch02.py
+- [ ] b2b tip x4 -> bank/b2b/batch_tips01.py
 - (stock check 30 Nov 02:58 IST: LOW cap, contract, esop, deck, dpr: already at the top)
 - carried over from 29 Nov:
 - [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
@@ -71,3 +76,4 @@
 - run ~03:20 IST (manual fire): 32 scripts, items done: deck and contract toon ep1-4 + 8 reels + 4 tips each. LOW before: contract, deck. Gap: deck angle 4 (deck by stage) needs a FACTS_DECK fact first.
 - run 04:4x IST (04:17 slot): 30 scripts, items done: dpr normal x8, dpr tips x4, esop tips x4, fundfit tips x4, idea toon ep5-6 + 6 reels + 2 tips (idea curriculum map written). LOW: none. Next: dr toon ep9-10, dr normal, web, pg.
 - run 08:18 IST (08:17 slot): 31 scripts, items done: dr toon ep9-10 + 6 reels, web 6 reels + 3 tips, pg 6 reels + 2 tips, acc 6 reels (curriculum maps written for web and pg; glossary +15 terms; RUPEE_OK +5,000 for the statutory ITR late fee). LOW: none (sk lowest at 5.4 days). Next: acc tip, kl, nri, pay, then sk.
+

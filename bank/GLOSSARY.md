@@ -93,3 +93,9 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Local body | panchayat, municipality or corporation: the office that gives the trade licence |
 | Soft loan | a loan on easier terms than a normal bank loan; still repaid (the KSUM seed fund is one) |
 | Tranche | one instalment of a grant or funding round, released after conditions are met |
+| Margin | profit as a share of the selling price |
+| Markup | profit as a share of the cost (a 50% markup is about a 33% margin) |
+| MRP | maximum retail price printed on packaged goods, including all taxes; can't sell above it |
+| B2B | business to business: one business selling to or working with another |
+| MoU | memorandum of understanding: a written understanding between parties, often not legally binding unless it says so |
+| Exclusivity | a promise to work only with one partner (in an area or for a time) |

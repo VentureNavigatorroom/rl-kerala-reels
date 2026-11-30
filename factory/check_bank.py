@@ -64,7 +64,7 @@ for s in banks["reels"]:
 import importlib.util
 _b1 = importlib.util.spec_from_file_location("b1", f"{ROOT}/bank/batch01.py"); _m = importlib.util.module_from_spec(_b1); _b1.loader.exec_module(_m)
 ctas = {"co": {_m.CTA_START, _m.CTA_NAME, _m.CTA_AFTER, _m.CTA_DOCS}, **{t: set(v) for t, v in topics.CTAS.items()}}
-PREFIX = {"gst": "g", "inv": "v", "sui": "u", "sk": "m", "ud": "y", "tm": "tm", "roc": "rc", "fssai": "fs", "iec": "ie", "nda": "nd", "cfa": "cf", "fp": "fp", "val": "qv", "pg": "pg", "web": "wb", "acc": "ac", "kl": "lc", "nri": "pv", "pay": "py", "dr": "dr", "idea": "iv", "dpr": "dp", "deck": "dk", "cap": "ct", "esop": "es", "contract": "kc", "inc": "ib", "clause": "cl", "sweat": "sw", "staff": "sa", "raise": "rz", "fundfit": "ff", "gtm": "jm", "lean": "ln"}
+PREFIX = {"gst": "g", "inv": "v", "sui": "u", "sk": "m", "ud": "y", "tm": "tm", "roc": "rc", "fssai": "fs", "iec": "ie", "nda": "nd", "cfa": "cf", "fp": "fp", "val": "qv", "pg": "pg", "web": "wb", "acc": "ac", "kl": "lc", "nri": "pv", "pay": "py", "dr": "dr", "idea": "iv", "dpr": "dp", "deck": "dk", "cap": "ct", "esop": "es", "contract": "kc", "inc": "ib", "clause": "cl", "sweat": "sw", "staff": "sa", "raise": "rz", "fundfit": "ff", "gtm": "jm", "lean": "ln", "price": "pz", "b2b": "bz"}
 for name in ("reels", "carousels", "posters", "stories"):
     for x in banks[name]:
         t = x.get("topic") or "co"
@@ -95,7 +95,7 @@ for f in sorted(glob.glob(f"{ROOT}/bank/*.py") + glob.glob(f"{ROOT}/bank/*/*.py"
         if line.lstrip().startswith("#"): continue
         line = re.sub(r"(?i)late[ -]fees?", "", line)   # statutory GST / ROC late fees are facts, not prices
         if "₹" in line: err(f"{os.path.basename(f)}:{k}: ₹ symbol")
-        m = PRICE.search(line)
+        m = None if "/bank/price/" in f.replace(os.sep, "/") else PRICE.search(line)   # owner, 30 Nov: the pricing topic teaches pricing; ₹ and rupee amounts (4b) still apply there
         if m: err(f"{os.path.basename(f)}:{k}: price word '{m.group(2)}' (only statutory penalties may appear)")
 
 # 4b. every rupee amount must be a statutory penalty (or penalty arithmetic / a quiz's wrong option already reviewed).
