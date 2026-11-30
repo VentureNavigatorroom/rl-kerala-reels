@@ -136,3 +136,4 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Resident director | a director who lives in India; every Pvt Ltd needs at least one (explainer d2209) |
 | First auditor | the CA who independently checks the accounts; appointed within 30 days of incorporation (explainer d2210) |
 | Proprietorship | the owner and the business as one; no shares (explainer d2212) |
+| Special resolution | a decision shareholders pass with a larger majority, needed e.g. before a private placement (inv toon vx09) |

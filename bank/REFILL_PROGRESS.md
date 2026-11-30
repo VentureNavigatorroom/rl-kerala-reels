@@ -13,9 +13,9 @@
 - [x] cfa normal x3 -> bank/cfa/batch09.py done (3 scripts; leaver/buy-back, articles, non-solicit explainers)
 - [x] iec normal x3 -> bank/iec/batch10.py done (3 scripts; DGFT, Foreign Trade Policy, Status Holder explainers)
 - [x] co normal x12 -> bank/batch20.py done (12 scripts; Pvt Ltd, OPC, LLP, MCA, ROC, INC-20A, registered office, paid-up capital, resident director, first auditor, restricted words, proprietorship explainers)
-- [ ] inv toon ep7+ x2 -> bank/inv/batch_toon04.py
-- [ ] nda toon ep7+ x2 -> bank/nda/batch_toon04.py
-- [ ] fp toon ep7+ x2 -> bank/fp/batch_toon04.py
+- [x] inv toon ep7+ x2 -> bank/inv/batch_toon04.py done (2 scripts, ep8-9: 60-day allotment, separate account + PAS-4)
+- [x] nda toon ep7+ x2 -> bank/nda/batch_toon04.py done (2 scripts, ep8-9: stamping, public info not protected)
+- [x] fp toon ep7+ x2 -> bank/fp/batch_toon04.py done (2 scripts, ep8-9: 3 years / monthly year 1, hiring costs)
 - [ ] ud toon ep7+ x2 -> bank/ud/batch_toon04.py
 - [ ] tm toon ep7+ x2 -> bank/tm/batch_toon04.py
 - [ ] val toon ep7+ x2 -> bank/val/batch_toon04.py
