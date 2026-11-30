@@ -16,9 +16,9 @@
 - [x] inv toon ep7+ x2 -> bank/inv/batch_toon04.py done (2 scripts, ep8-9: 60-day allotment, separate account + PAS-4)
 - [x] nda toon ep7+ x2 -> bank/nda/batch_toon04.py done (2 scripts, ep8-9: stamping, public info not protected)
 - [x] fp toon ep7+ x2 -> bank/fp/batch_toon04.py done (2 scripts, ep8-9: 3 years / monthly year 1, hiring costs)
-- [ ] ud toon ep7+ x2 -> bank/ud/batch_toon04.py
-- [ ] tm toon ep7+ x2 -> bank/tm/batch_toon04.py
-- [ ] val toon ep7+ x2 -> bank/val/batch_toon04.py
+- [x] ud toon ep7+ x2 -> bank/ud/batch_toon04.py done (2 scripts, ep8-9: keep details updated, tender preference)
+- [x] tm toon ep7+ x2 -> bank/tm/batch_toon04.py done (2 scripts, ep8-9: new class for cafe, handle/domain not rights)
+- [x] val toon ep7+ x2 -> bank/val/batch_toon04.py done (2 scripts, ep8-9: buy-back, preferential allotment)
 - [ ] gst fix-it (registration rejected / notices / 3-year return bar) normal x4 -> bank/gst/batch09.py
 - [ ] gst normal x5 -> bank/gst/batch10.py
 - [ ] tm fix-it (objection reply) normal x2 -> bank/tm/batch10.py
@@ -76,3 +76,4 @@
 - [ ] inv normal x6 -> bank/inv/batch08.py
 - [ ] co normal x12 more -> bank/batch21.py
 - run 00:2x IST (00:17 slot): 24 scripts, items done: sk toon ep8-9, nda 4, fp 5, ud 5 + 3 fix-it, sui 5 (glossary +13; fixed clx02 TTS failure that broke reel-factory on 30 Nov). LOW: none. Next: tm normal, val, cfa, iec, co.
+- run 04:2x IST (04:17 slot): 41 scripts, items done: tm 5, val 6, cfa 3, iec 3 explainers; co 12 explainers (batch20); toon ep8-9 for inv, nda, fp, ud, tm, val (glossary +25). LOW: none (lowest clause/inc 11.1 days). Next: gst fix-it, gst, tm fix-it, roc.
