@@ -25,8 +25,8 @@
 - [x] done (2 scripts) dr toon ep9-10 x2 (eps 5-8 already exist in batch_toon02; ep8 teases the investor question list) -> bank/dr/batch_toon03.py
 - [x] done (6 scripts) dr normal x6 -> bank/dr/batch03.py
 - [x] done (6 scripts) web normal x6 -> bank/web/batch05.py
-- [~] in progress (bank/web/batch_tips03.py) web tip x3 -> bank/web/batch_tips03.py
-- [ ] pg normal x6 -> bank/pg/batch03.py
+- [x] done (3 scripts) web tip x3 -> bank/web/batch_tips03.py
+- [~] in progress (bank/pg/batch03.py) pg normal x6 -> bank/pg/batch03.py
 - [ ] pg tip x2 -> bank/pg/batch_tips03.py
 - [ ] acc normal x6 -> bank/acc/batch04.py
 - [ ] acc tip x1 -> bank/acc/batch_tips04.py
