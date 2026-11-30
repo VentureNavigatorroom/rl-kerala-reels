@@ -109,3 +109,6 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Priority sector lending | credit banks must direct to set sectors; why traders can take Udyam (explainer yd055) |
 | Section 43B(h) | a buyer paying a micro / small supplier late loses the income-tax deduction until it pays (explainer yd056) |
 | MSME Samadhaan | government portal where micro / small units complain about delayed payments (yd057) |
+| Deep Tech | startups built on deep science or engineering research; DPIIT allows up to 20 years and a higher turnover limit (explainer ud064) |
+| Self-certification | DPIIT startups declare on their own that they follow certain labour and environment laws; the laws still apply (explainer ud065) |
+| Inter-Ministerial Board | panel of officials from several ministries that approves the startup tax holiday (explainer ud066) |

@@ -7,7 +7,7 @@
 - [x] nda normal x6 -> bank/nda/batch07.py done (4 scripts; NDA + injunction explainers, receiver's side, deck without NDA; other angles already covered)
 - [x] fp normal x5 -> bank/fp/batch07.py done (5 scripts; P&L, cash flow, break-even, revenue driver, assumptions explainers)
 - [x] ud normal x5 -> bank/ud/batch08.py done (5 scripts; Udyam, MSME, CGTMSE, priority sector, 43B(h) explainers)
-- [ ] sui normal x5 -> bank/sui/batch08.py
+- [x] sui normal x5 -> bank/sui/batch08.py done (5 scripts; DPIIT, Deep Tech, self-certification, Inter-Ministerial Board, registered partnership)
 - [ ] tm normal x5 -> bank/tm/batch09.py
 - [ ] val normal x6 -> bank/val/batch08.py
 - [ ] cfa normal x3 -> bank/cfa/batch09.py
@@ -75,3 +75,4 @@
 - [ ] pay toon ep x2 -> bank/pay/batch_toon04.py
 - [ ] inv normal x6 -> bank/inv/batch08.py
 - [ ] co normal x12 more -> bank/batch21.py
+- run 00:2x IST (00:17 slot): 24 scripts, items done: sk toon ep8-9, nda 4, fp 5, ud 5 + 3 fix-it, sui 5 (glossary +13; fixed clx02 TTS failure that broke reel-factory on 30 Nov). LOW: none. Next: tm normal, val, cfa, iec, co.
