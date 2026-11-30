@@ -122,3 +122,8 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | SEBI / merchant banker | SEBI = the securities market regulator; a merchant banker is a financial firm registered with it (explainer qv058) |
 | Fair value | the value worked out by an accepted method; shares to people abroad can't be issued below it (explainer qv059) |
 | Preferential allotment | new shares issued to a selected few; needs a registered valuer's report (explainer qv060) |
+| Leaver clause / buy-back | what happens to a co-founder's shares if they leave early; usually the company buys back unvested shares (explainer cfd012) |
+| Articles of association | the company's own rulebook; must mirror the co-founder agreement and SHA (explainer cfd013) |
+| Non-solicit | a promise not to take the company's staff or customers; unlike a post-exit non-compete, it can be enforced (explainer cfd014) |
+| Foreign Trade Policy (FTP) | the central government's rules and benefits for exports and imports (explainer ied103) |
+| Status Holder | recognition under the FTP for high export performers: privileges, not cash (explainer ied104) |

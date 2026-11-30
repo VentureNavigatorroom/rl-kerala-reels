@@ -10,8 +10,8 @@
 - [x] sui normal x5 -> bank/sui/batch08.py done (5 scripts; DPIIT, Deep Tech, self-certification, Inter-Ministerial Board, registered partnership)
 - [x] tm normal x5 -> bank/tm/batch09.py done (5 scripts; Registry, Journal, opposition, objection vs opposition, class explainers)
 - [x] val normal x6 -> bank/val/batch08.py done (6 scripts; DCF, comparables, NAV, merchant banker, fair value, preferential allotment explainers)
-- [ ] cfa normal x3 -> bank/cfa/batch09.py
-- [ ] iec normal x3 -> bank/iec/batch10.py
+- [x] cfa normal x3 -> bank/cfa/batch09.py done (3 scripts; leaver/buy-back, articles, non-solicit explainers)
+- [x] iec normal x3 -> bank/iec/batch10.py done (3 scripts; DGFT, Foreign Trade Policy, Status Holder explainers)
 - [ ] co normal x12 -> bank/batch20.py
 - [ ] inv toon ep7+ x2 -> bank/inv/batch_toon04.py
 - [ ] nda toon ep7+ x2 -> bank/nda/batch_toon04.py
