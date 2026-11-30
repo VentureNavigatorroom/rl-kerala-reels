@@ -9,7 +9,7 @@
 - [x] ud normal x5 -> bank/ud/batch08.py done (5 scripts; Udyam, MSME, CGTMSE, priority sector, 43B(h) explainers)
 - [x] sui normal x5 -> bank/sui/batch08.py done (5 scripts; DPIIT, Deep Tech, self-certification, Inter-Ministerial Board, registered partnership)
 - [x] tm normal x5 -> bank/tm/batch09.py done (5 scripts; Registry, Journal, opposition, objection vs opposition, class explainers)
-- [ ] val normal x6 -> bank/val/batch08.py
+- [x] val normal x6 -> bank/val/batch08.py done (6 scripts; DCF, comparables, NAV, merchant banker, fair value, preferential allotment explainers)
 - [ ] cfa normal x3 -> bank/cfa/batch09.py
 - [ ] iec normal x3 -> bank/iec/batch10.py
 - [ ] co normal x12 -> bank/batch20.py

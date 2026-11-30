@@ -116,3 +116,9 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Trade Marks Journal | the Registry's official list of published brands; anyone may oppose within 4 months (explainer tmd014) |
 | Opposition (trademark) | a complaint someone else files against your brand within 4 months of journal publication (explainer tmd015, vs objection tmd016) |
 | Trademark class | one of 45 groups of goods and services; file in the class of what you sell (explainer tmd017) |
+| DCF (discounted cash flow) | valuation method that turns expected future cash into today's terms; only as strong as the projections (explainer qv055) |
+| Comparables method | valuing by looking at similar companies or deals; compare, never copy a number (explainer qv056) |
+| Net asset value | all assets minus debts; suits asset-heavy businesses (explainer qv057) |
+| SEBI / merchant banker | SEBI = the securities market regulator; a merchant banker is a financial firm registered with it (explainer qv058) |
+| Fair value | the value worked out by an accepted method; shares to people abroad can't be issued below it (explainer qv059) |
+| Preferential allotment | new shares issued to a selected few; needs a registered valuer's report (explainer qv060) |
