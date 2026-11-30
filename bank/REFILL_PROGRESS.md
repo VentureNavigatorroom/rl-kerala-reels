@@ -12,7 +12,7 @@
 - [x] val normal x6 -> bank/val/batch08.py done (6 scripts; DCF, comparables, NAV, merchant banker, fair value, preferential allotment explainers)
 - [x] cfa normal x3 -> bank/cfa/batch09.py done (3 scripts; leaver/buy-back, articles, non-solicit explainers)
 - [x] iec normal x3 -> bank/iec/batch10.py done (3 scripts; DGFT, Foreign Trade Policy, Status Holder explainers)
-- [ ] co normal x12 -> bank/batch20.py
+- [x] co normal x12 -> bank/batch20.py done (12 scripts; Pvt Ltd, OPC, LLP, MCA, ROC, INC-20A, registered office, paid-up capital, resident director, first auditor, restricted words, proprietorship explainers)
 - [ ] inv toon ep7+ x2 -> bank/inv/batch_toon04.py
 - [ ] nda toon ep7+ x2 -> bank/nda/batch_toon04.py
 - [ ] fp toon ep7+ x2 -> bank/fp/batch_toon04.py

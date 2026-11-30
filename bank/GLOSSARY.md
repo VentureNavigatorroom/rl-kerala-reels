@@ -127,3 +127,12 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Non-solicit | a promise not to take the company's staff or customers; unlike a post-exit non-compete, it can be enforced (explainer cfd014) |
 | Foreign Trade Policy (FTP) | the central government's rules and benefits for exports and imports (explainer ied103) |
 | Status Holder | recognition under the FTP for high export performers: privileges, not cash (explainer ied104) |
+| Private limited company | a company separate from its owners whose shares are not sold to the public; 2+ directors and shareholders; the only form that takes equity (explainer d2201) |
+| OPC | One Person Company: a company with a single owner (explainer d2202) |
+| LLP | limited liability partnership: partners' liability limited; no shares (explainer d2203) |
+| INC-20A | the form declaring the company has commenced business, within 180 days of incorporation (explainer d2206) |
+| Registered office | the company's official address for government letters; a home works with NOC + utility bill (explainer d2207) |
+| Paid-up capital | money shareholders actually put in; no minimum for a Pvt Ltd (explainer d2208) |
+| Resident director | a director who lives in India; every Pvt Ltd needs at least one (explainer d2209) |
+| First auditor | the CA who independently checks the accounts; appointed within 30 days of incorporation (explainer d2210) |
+| Proprietorship | the owner and the business as one; no shares (explainer d2212) |
