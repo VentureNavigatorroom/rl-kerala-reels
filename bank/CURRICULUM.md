@@ -185,3 +185,16 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 10. Using test results in the pitch deck (link deck, raise)
 11. When to stop testing and build (link web)
 12. Mistakes: testing with family, moving the pass mark, changing everything at once
+
+## web: TECH DEVELOPMENT (written 30 Nov from OPS_RULES Topic 21 and FACTS_WEB; our service: no price, instalment, timeline or promised result)
+1. Why a website or app is yours and an Instagram page alone can be lost (wbd001, wbx01)
+2. Website basics: mobile-friendly, fast loading, clear contact details, a domain in the business's name (wbd005-006, wbd114, wbt002)
+3. Which first: website, app, or team software (wbd115, wbd030)
+4. MVP: the smallest version that solves the main problem (wbd102, wbd108, wbd118)
+5. Software for teams and automations: bookings, orders, stock, reminders (wbd103, wbd105-106, wbd110, wbd116-117)
+6. Online selling and payments: gateways ask for website / app details in KYC (wbd111-112, wbt003)
+7. Trust pages: terms, privacy, refund (wbd029)
+8. Business-first briefs: say the problem, not the feature list (wbd104, wbd107)
+9. Ownership and handover: domain, code and admin access in the business's name (wbd028)
+10. After launch: updates, backups, small improvements from real use (wbd031-032)
+11. "What is a domain?" explainer (wbd033)

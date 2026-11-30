@@ -74,3 +74,6 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Perquisite | a benefit from your job that is taxed as salary (ESOP exercise gain) |
 | IMB | Inter-Ministerial Board: issues the startup tax-holiday certificate (Section 140, earlier 80-IAC) |
 | Niche | one small, clear group of customers you start with |
+| Domain | your website's address on the internet, like a shop signboard; renew it, keep it in the business's name |
+| Admin access | the main login that controls a website or app |
+| KYC (gateway) | the payment gateway's check of your business details before it goes live |
