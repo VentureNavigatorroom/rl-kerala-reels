@@ -2,7 +2,7 @@
 
 ## 2026-11-30 (plan: carried over 29 Nov open items, 273 scripts; first run 02:58 IST, the 00:17 slot)
 - (30 Nov ~14:00 IST, owner added topics price + b2b; seeds done in bank/price/batch_toon01.py, batch01.py and bank/b2b/batch_toon01.py, batch01.py. Next runs: put these FIRST)
-- [ ] price normal x8 -> bank/price/batch02.py
+- [x] price normal x8 -> bank/price/batch02.py done (8 scripts; MRP, margin vs markup, tiers, marketplace charges, competitor check, distributor back-calc, own time, bulk discount)
 - [ ] price tip x4 -> bank/price/batch_tips01.py
 - [ ] b2b normal x8 -> bank/b2b/batch02.py
 - [ ] b2b tip x4 -> bank/b2b/batch_tips01.py

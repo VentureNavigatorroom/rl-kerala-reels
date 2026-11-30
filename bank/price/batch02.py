@@ -1,0 +1,53 @@
+# price batch 02 (30 Nov, 19:17 run): 8 3D reels, CURRICULUM angles 8-12 + glossary explainers (MRP, margin, markup).
+# Facts only from topics.FACTS_PRICE; percentages only, never a rupee price, never our fees.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, S, C, T, topics = _h.duo, _h.S, _h.C, _h.T, _h.topics
+
+duo('pzd004', 'new_product_price', 'A', 'bakery', 'MRP എന്നാൽ\nഎന്താ?\nകൂടുതൽ വാങ്ങാമോ?', [('A', 'wide', 'സാബു ചേട്ടാ, ഈ കുക്കീസ് പാക്കറ്റിൽ MRP എന്ന് എഴുതണം എന്ന് പറഞ്ഞു. അതെന്താ?'), ('V', 'V', 'ജിഷേ, മാക്സിമം റീട്ടെയിൽ പ്രൈസ്. എല്ലാ നികുതിയും ഉൾപ്പെടെ ഏറ്റവും കൂടിയ വില.'), ('A', 'A', 'തിരക്കുള്ള ദിവസം അതിലും കൂടുതൽ വാങ്ങിയാലോ?'), ('V', 'V', 'പറ്റില്ല. പാക്ക് ചെയ്ത സാധനം MRPക്ക് മുകളിൽ വിൽക്കരുത്, ലീഗൽ മെട്രോളജി നിയമം.'), ('A', 'wide', 'അപ്പോൾ MRP ആലോചിച്ച് തന്നെ ഇടണം.'), ('V', 'wide', 'ഒരിക്കൽ ഇട്ടാൽ അതാണ് മുകളിലെ അതിര്.')],
+ 'MRP =\nമുകളിലെ അതിര്', topics.CTA_PRICING, theme='faq',
+ cap_ml='MRP എന്നാൽ മാക്സിമം റീട്ടെയിൽ പ്രൈസ്: എല്ലാ നികുതികളും ഉൾപ്പെടെ ഏറ്റവും കൂടിയ വില. പാക്ക് ചെയ്ത സാധനം MRPക്ക് മുകളിൽ വിൽക്കാൻ പാടില്ല (ലീഗൽ മെട്രോളജി നിയമങ്ങൾ). അതുകൊണ്ട് MRP ആലോചിച്ച് ഇടൂ. നിങ്ങളുടെ പാക്കറ്റിൽ MRP ഉണ്ടോ?',
+ cap_en='MRP means maximum retail price: the highest price, including all taxes. Packaged goods must not be sold above the MRP (Legal Metrology rules), so set it with care. Does your packet show an MRP?',
+ cap_mg='MRP ennaal maximum retail price: ella nikuthikalum ulppede ettavum koodiya vila. Pack cheytha saadhanam MRP-kku mukalil vilkkaan paadilla (Legal Metrology niyamangal). Athukondu MRP aalochichu idu. Ningalude packet-il MRP undo?')
+
+duo('pzd005', 'home_seller_price', 'A', 'kitchen', 'മാർജിനും\nമാർക്കപ്പും\nഒന്നല്ലേ?', [('A', 'wide', 'രാജേഷേ, ചെലവിന്റെ മുകളിൽ 50% കൂട്ടി. അപ്പോൾ എന്റെ മാർജിൻ 50% അല്ലേ?'), ('V', 'V', 'ബിന്ദു, അത് മാർക്കപ്പ്. ചെലവിന്റെ മുകളിൽ കൂട്ടുന്ന ശതമാനം.'), ('A', 'A', 'അപ്പോൾ മാർജിനോ?'), ('V', 'V', 'വിൽക്കുന്ന വിലയിൽ ലാഭം എത്ര ശതമാനം എന്നത്. 50% മാർക്കപ്പ് ഏകദേശം 33% മാർജിൻ മാത്രം.'), ('A', 'wide', 'വ്യത്യാസം ചെറുതല്ലല്ലോ.'), ('V', 'wide', 'കണക്കിൽ വാക്ക് മാറിയാൽ ലാഭം മാറും.')],
+ 'മാർക്കപ്പ് ചെലവിൽ,\nമാർജിൻ വിലയിൽ', topics.CTA_MARGIN, theme='faq',
+ cap_ml='മാർക്കപ്പ് = ചെലവിന്റെ മുകളിൽ ലാഭം എത്ര ശതമാനം. മാർജിൻ = വിൽക്കുന്ന വിലയിൽ ലാഭം എത്ര ശതമാനം. 50% മാർക്കപ്പ് ഏകദേശം 33% മാർജിൻ മാത്രമാണ്. നിങ്ങൾ ഏതാണ് കണക്കാക്കുന്നത്?',
+ cap_en='Markup is profit as a share of cost; margin is profit as a share of the selling price. A 50% markup is only about a 33% margin. Which one do you calculate?',
+ cap_mg='Markup = chelavinte mukalil laabham ethra shathamaanam. Margin = vilkkunna vilayil laabham ethra shathamaanam. 50% markup ekadesham 33% margin maathramaanu. Ningal ethaanu kanakkaakkunnathu?')
+
+duo('pzd006', 'service_pricing', 'B', 'salon', 'ഒറ്റ പാക്കേജ്.\nചിലർക്ക് കൂടുതൽ,\nചിലർക്ക് കുറവ്', [('A', 'wide', 'വിനീതേ, ബ്രൈഡൽ മേക്കപ്പിന് ഒരേ ഒരു നിരക്ക്. ചിലർ കൂടുതൽ ചോദിക്കുന്നു, ചിലർ കുറച്ച് മതി എന്ന്.'), ('V', 'V', 'സോണിയ, മൂന്ന് തട്ട് ആക്കിയാലോ? ബേസിക്, സ്റ്റാൻഡേർഡ്, ഫുൾ.'), ('A', 'A', 'ഓരോന്നിലും എന്ത് ഉണ്ട് എന്ന് എങ്ങനെ?'), ('V', 'V', 'ഓരോ തട്ടിലും എന്തൊക്കെ ഉൾപ്പെടും എന്ന് എഴുതി വെക്കൂ. ഏറ്റവും താഴത്തെ തട്ടിലും ചെലവ് കഴിഞ്ഞ് ലാഭം വേണം.'), ('A', 'wide', 'ആളുകൾക്ക് തിരഞ്ഞെടുക്കാം.'), ('V', 'wide', 'നിനക്കും നഷ്ടമില്ല.')],
+ 'മൂന്ന് തട്ട്,\nഓരോന്നിലും ലാഭം', topics.CTA_PRICING, theme='faq',
+ cap_ml='എല്ലാവർക്കും ഒരേ നിരക്ക് ആകുമ്പോൾ ചിലർക്ക് കൂടുതൽ, ചിലർക്ക് കുറവ്. ബേസിക്, സ്റ്റാൻഡേർഡ്, ഫുൾ പോലെ തട്ടുകളാക്കി ഓരോന്നിലും എന്ത് ഉൾപ്പെടും എന്ന് എഴുതൂ. ഏറ്റവും താഴത്തെ തട്ടിലും ചെലവ് കഴിഞ്ഞ് ലാഭം വേണം. നിങ്ങൾക്ക് എത്ര തട്ടുണ്ട്?',
+ cap_en="One rate for everyone is too much for some and too little for others. Make tiers like basic, standard and full, and write down what each includes. Even the lowest tier must leave profit after costs. How many tiers do you have?",
+ cap_mg='Ellaavarkkum ore nirakku aakumpol chilarkku kooduthal, chilarkku kuravu. Basic, standard, full pole thattukalaakki oronnilum enthu ulppedum ennu ezhuthu. Ettavum thaazhathe thattilum chelavu kazhinju laabham venam. Ningalkku ethra thattundu?')
+
+duo('pzd007', 'home_seller_price', 'B', 'mobileshop', 'ഓൺലൈനിൽ\nഓർഡർ കൂടി.\nകയ്യിൽ കുറവ്', [('A', 'wide', 'ഫഹദേ, മാർക്കറ്റ്‌പ്ലേസിൽ നിന്ന് ഓർഡർ കൂടി. പക്ഷേ അക്കൗണ്ടിൽ വരുന്നത് കുറവ്.'), ('V', 'V', 'ഹന്നാ, അവരുടെ കമ്മീഷൻ, ഡെലിവറി, പേയ്‌മെന്റ് ഗേറ്റ്‌വേ ചാർജ്, റിട്ടേൺ, ഇതൊക്കെ കണക്കിൽ ഉണ്ടോ?'), ('A', 'A', 'ഇല്ല, കടയിലെ നിരക്ക് തന്നെ ഇട്ടു.'), ('V', 'V', 'ഓരോ ചാനലിനും ചെലവ് വേറെ. ആ ചെലവുകൾ കൂട്ടിയിട്ട് വേണം ഓൺലൈൻ നിരക്ക് ഇടാൻ.'), ('A', 'wide', 'ഓർഡർ കൂടിയാൽ മാത്രം പോരാ.'), ('V', 'wide', 'കയ്യിൽ വരുന്നത് നോക്ക്.')],
+ 'ഓരോ ചാനലിനും\nചെലവ് വേറെ', topics.CTA_MARGIN, theme='faq',
+ cap_ml='മാർക്കറ്റ്‌പ്ലേസിൽ വിൽക്കുമ്പോൾ കമ്മീഷൻ, ഡെലിവറി, പേയ്‌മെന്റ് ഗേറ്റ്‌വേ ചാർജ്, റിട്ടേൺ എന്നിവ കൂടി ചെലവാണ്. കടയിലെ നിരക്ക് തന്നെ ഓൺലൈനിൽ ഇട്ടാൽ ഓർഡർ കൂടിയാലും ലാഭം കുറയും. ഓരോ ചാനലിന്റെയും ചെലവ് കണക്കാക്കി നിരക്ക് ഇടൂ. നിങ്ങൾ എവിടെയാണ് വിൽക്കുന്നത്?',
+ cap_en='Selling on a marketplace adds commission, delivery, payment gateway charges and returns. Using your shop rate online can cut profit even as orders grow. Price each channel after its own costs. Where do you sell?',
+ cap_mg='Marketplace-il vilkkumpol commission, delivery, payment gateway charge, return ennivayum chelavaanu. Kadayile nirakku thanne online-il ittaal order koodiyaalum laabham kurayum. Oro channel-inteyum chelavu kanakkaakki nirakku idu. Ningal evideyaanu vilkkunnathu?')
+
+duo('pzd008', 'new_product_price', 'A', 'juiceshop', 'അപ്പുറത്തെ കട\nകുറച്ചു.\nഞാനും കുറയ്ക്കണോ?', [('A', 'wide', 'നൗഷാദേ, അപ്പുറത്തെ ജ്യൂസ് കട നിരക്ക് കുറച്ചു. ഞാനും കുറയ്ക്കണോ?'), ('V', 'V', 'റസിയാ, ആദ്യം നിന്റെ ഒരു ഗ്ലാസിന്റെ ചെലവ് അറിയാമോ? പഴം, പഞ്ചസാര, ഐസ്, കപ്പ്, വാടക?'), ('A', 'A', 'കൃത്യമായി കണക്കാക്കിയിട്ടില്ല.'), ('V', 'V', 'മറ്റുള്ളവരുടെ നിരക്ക് ഒരു ചെക്ക് മാത്രം. ഉത്തരം നിന്റെ ചെലവും നീ കൊടുക്കുന്ന ഗുണവുമാണ്.'), ('A', 'wide', 'അവരുടെ ചെലവ് എന്റെ ചെലവല്ല.'), ('V', 'wide', 'അതാണ് കാര്യം.')],
+ 'അപ്പുറത്തെ നിരക്ക്\nഒരു ചെക്ക് മാത്രം', topics.CTA_PRICING, theme='faq',
+ cap_ml='അടുത്ത കട നിരക്ക് കുറച്ചു എന്ന് കേട്ട് ഉടനെ കുറയ്ക്കരുത്. ആദ്യം നിങ്ങളുടെ ഓരോ സാധനത്തിന്റെയും മുഴുവൻ ചെലവ് കണക്കാക്കൂ. മറ്റുള്ളവരുടെ നിരക്ക് ഒരു ചെക്ക് മാത്രം, ഉത്തരം നിങ്ങളുടെ ചെലവും ഗുണവുമാണ്. നിങ്ങൾ ചെലവ് കണക്കാക്കിയിട്ടുണ്ടോ?',
+ cap_en="Don't cut your rate just because the shop next door did. First work out the full cost of each item. A competitor's price is a check, not the answer; your costs and your quality are. Have you worked out your cost?",
+ cap_mg='Aduthulla kada nirakku kurachu ennu kettu udane kuraykkaruthu. Aadyam ningalude oro saadhanathinteyum muzhuvan chelavu kanakkaakku. Mattullavarude nirakku oru check maathram, utharam ningalude chelavum gunavumaanu. Ningal chelavu kanakkaakkiyittundo?')
+
+duo('pzd009', 'new_product_price', 'B', 'textile', 'ഡിസ്ട്രിബ്യൂട്ടർ\nവന്നു.\nഎനിക്കൊന്നും ബാക്കിയില്ല', [('A', 'wide', 'പ്രകാശേ, ഡിസ്ട്രിബ്യൂട്ടർ വന്നു. അവർക്കും കടക്കാർക്കും മാർജിൻ വേണം. എനിക്ക് ബാക്കിയില്ല.'), ('V', 'V', 'രമ്യേ, നീ MRP ഇട്ടത് നിന്റെ ചെലവിൽ നിന്ന് മുകളിലോട്ട് ആണോ?'), ('A', 'A', 'അതെ, ചെലവ് കൂട്ടി ഒരു ലാഭം വെച്ചു.'), ('V', 'V', 'താഴോട്ട് കണക്കാക്കണം. MRPയിൽ നിന്ന് കടയുടെ മാർജിൻ, പിന്നെ ഡിസ്ട്രിബ്യൂട്ടറുടെ മാർജിൻ, ബാക്കി ചെലവിന് മുകളിലാണോ?'), ('A', 'wide', 'അല്ലെങ്കിൽ ചെലവ് കുറയ്ക്കണം, അല്ലെങ്കിൽ MRP മാറ്റണം.'), ('V', 'wide', 'ഷെൽഫിൽ നിന്ന് പിറകോട്ട്.')],
+ 'ഷെൽഫിൽ നിന്ന്\nപിറകോട്ട്', topics.CTA_MARGIN, theme='faq',
+ cap_ml='കടക്കാർക്കും ഡിസ്ട്രിബ്യൂട്ടർക്കും അവരുടെ മാർജിൻ വേണം. ചെലവിൽ നിന്ന് മുകളിലോട്ടല്ല, ഷെൽഫിലെ MRPയിൽ നിന്ന് താഴോട്ട് കണക്കാക്കൂ: കടയുടെ മാർജിൻ, ഡിസ്ട്രിബ്യൂട്ടറുടെ മാർജിൻ, ബാക്കി നിങ്ങളുടെ ചെലവിന് മുകളിലാണോ? നിങ്ങൾ കടകളിലൂടെ വിൽക്കുന്നുണ്ടോ?',
+ cap_en="Shops and distributors need their own margin. Work back from the shelf MRP, not up from your cost: shop margin, distributor margin, and is what's left above your cost? Do you sell through shops?",
+ cap_mg='Kadakkaarkkum distributor-kkum avarude margin venam. Chelavil ninnu mukalilottalla, shelf-ile MRP-yil ninnu thaazhottu kanakkaakku: kadayude margin, distributor-ude margin, baakki ningalude chelavinu mukalilaano? Ningal kadakaliloode vilkkunnundo?')
+
+duo('pzd010', 'service_pricing', 'A', 'photocopy', 'സ്വന്തം സമയം\nഫ്രീ ആണോ?', [('A', 'wide', 'ഉണ്ണീ, ഡിസൈൻ പ്രിന്റിന് പേപ്പറും മഷിയും മാത്രം കണക്കാക്കി. ലാഭം ഉണ്ടല്ലോ.'), ('V', 'V', 'അശ്വതീ, ഓരോ ഡിസൈനും നീ ഇരുന്ന് ചെയ്യുന്ന സമയം എവിടെ?'), ('A', 'A', 'അത് എന്റെ സമയം അല്ലേ, ചെലവല്ലല്ലോ.'), ('V', 'V', 'അതും ചെലവാണ്. പിന്നെ വാടക, കറന്റ്, മെഷീൻ റിപ്പയർ. എല്ലാം കൂട്ടിയാലേ ശരിക്കുള്ള ചെലവ് കിട്ടൂ.'), ('A', 'wide', 'അപ്പോൾ എന്റെ ലാഭം എന്റെ ശമ്പളമായിരുന്നു.'), ('V', 'wide', 'കൃത്യം.')],
+ 'നിന്റെ സമയവും\nചെലവാണ്', topics.CTA_PRICING, theme='faq',
+ cap_ml='സാധനങ്ങളുടെ ചെലവ് മാത്രം കണക്കാക്കി നിരക്ക് ഇടുന്നത് വലിയ തെറ്റ്. സ്വന്തം സമയം, വാടക, കറന്റ്, റിപ്പയർ എന്നിവയും ചെലവാണ്. അവ കൂട്ടാതെ കാണുന്ന ലാഭം പലപ്പോഴും നിങ്ങളുടെ ശമ്പളം മാത്രമാണ്. നിങ്ങളുടെ സമയം കണക്കിൽ ഉണ്ടോ?',
+ cap_en='Pricing on material cost alone is a big mistake. Your own time, rent, power and repairs are costs too. Without them, the "profit" you see is often just your own wage. Is your time in the calculation?',
+ cap_mg='Saadhanangalude chelavu maathram kanakkaakki nirakku idunnathu valiya thettu. Swantham samayam, vaadaka, current, repair ennivayum chelavaanu. Ava koottaathe kaanunna laabham palappozhum ningalude shambalam maathramaanu. Ningalude samayam kanakkil undo?')
+
+duo('pzd011', 'discount_trap', 'A', 'courier', 'വലിയ ഓർഡറിന്\nവലിയ ഡിസ്കൗണ്ട്\nചോദിച്ചു', [('A', 'wide', 'അരവിന്ദേ, ഒരു കമ്പനി വലിയ ഓർഡർ തരാം, പക്ഷേ 30% കുറയ്ക്കണം എന്ന് പറയുന്നു.'), ('V', 'V', 'ജയേ, നിന്റെ മാർജിൻ എത്ര ശതമാനമാണ്?'), ('A', 'A', 'ഏകദേശം 35%. പിന്നെ അവർക്ക് പേയ്‌മെന്റ് 60 ദിവസം കഴിഞ്ഞാണ്.'), ('V', 'V', 'എങ്കിൽ കയ്യിൽ ലാഭം തീരെ കുറവ്, പണവും വൈകും. അളവ് അനുസരിച്ച് തട്ടുകളായി കുറവ് കൊടുക്കാം, ചെലവിന് താഴെ പോകരുത്.'), ('A', 'wide', 'വലിയ ഓർഡർ എപ്പോഴും വലിയ ലാഭമല്ല.'), ('V', 'wide', 'കണക്ക് ആദ്യം.')],
+ 'വലിയ ഓർഡർ ≠\nവലിയ ലാഭം', topics.CTA_MARGIN, theme='faq',
+ cap_ml='വലിയ ഓർഡറിന് വലിയ ഡിസ്കൗണ്ട് ചോദിക്കുമ്പോൾ ആദ്യം നിങ്ങളുടെ മാർജിൻ നോക്കൂ. പേയ്‌മെന്റ് വൈകുന്നതും ചെലവാണ്. അളവ് അനുസരിച്ച് തട്ടുകളായി കുറവ് കൊടുക്കാം, പക്ഷേ ചെലവിന് താഴെ പോകരുത്. നിങ്ങൾക്ക് ബൾക്ക് ഓർഡർ വരാറുണ്ടോ?',
+ cap_en="When a big buyer asks for a big discount, check your margin first. Late payment is a cost too. Give volume discounts in steps, never below cost. Do you get bulk orders?",
+ cap_mg='Valiya order-inu valiya discount chodikkumpol aadyam ningalude margin nokku. Payment vaikunnathum chelavaanu. Alavu anusarichu thattukalaayi kuravu kodukkaam, pakshe chelavinu thaazhe pokaruthu. Ningalkku bulk order varaarundo?')
