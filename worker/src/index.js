@@ -1112,8 +1112,12 @@ async function sentByHand(env, uid, guide, served = {}) {
   // Returns { text, kw } so the chat continues on the topic of the guide that was actually sent.
   const probes = Object.entries(KEYWORD_REPLY).filter(([k]) => !served[k] || KEYWORD_REPLY[k] === guide).map(([k, g]) => [k, g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase()]);
   try {
-    const j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", user_id: uid, fields: "messages.limit(8){message,from}" }, "GET");
-    for (const c of j.data || []) for (const m of c.messages?.data || [])
+    const j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", user_id: uid, fields: "participants,messages.limit(8){message,from,to}" }, "GET");
+    // 30 Nov fix: Instagram may ignore user_id and return OTHER people's chats (a guide pasted to Hilal was taken as sent to bijip).
+    // Only a conversation whose participants include this person counts, and only messages sent TO this person.
+    const mine = (j.data || []).filter(c => (c.participants?.data || []).some(p => p.id === uid));
+    for (const c of mine) for (const m of c.messages?.data || [])
+      if (m.from?.id !== uid && (!m.to?.data || m.to.data.some(t => t.id === uid)))
       if (m.from?.id !== uid) { const hit = probes.find(([, p]) => (m.message || "").toLowerCase().includes(p)); if (hit) return { text: m.message, kw: hit[0] }; }
   } catch (e) { await log(env, `sentByHand check failed: ${e}`); }
   return null;
@@ -1315,7 +1319,7 @@ async function handleWebhook(env, body) {
       }
       if (/^send it again$|^വീണ്ടും അയക്കൂ$/i.test(ev.message.text.trim()) && (meta.resend_kw || Object.keys(meta.served_kw || {}).length)) {   // they couldn't find the guide: resend it once
         const rk = meta.resend_kw || Object.entries(meta.served_kw).sort((a, b) => b[1] - a[1])[0][0]; delete meta.resend_kw;
-        const g = KEYWORD_REPLY[rk]; if (g) { const out = g.replace(/^Here you go!/, "Here it is again!"); thread.push({ role: "assistant", content: out }); await kvPut(env, `m:${uid}`, meta); await kvPut(env, key, thread); await sendDM(env, uid, out, NEXT[KW_TOPIC[rk]] || NEXT_BUTTONS); await log(env, `guide ${rk} resent on request to @${meta.username || uid}`); continue; }
+        const g = KEYWORD_REPLY[rk]; if (KW_TOPIC[rk] && TOPICS[KW_TOPIC[rk]]) meta.topic = KW_TOPIC[rk]; if (g) { const out = g.replace(/^Here you go!/, "Here it is again!"); thread.push({ role: "assistant", content: out }); await kvPut(env, `m:${uid}`, meta); await kvPut(env, key, thread); await sendDM(env, uid, out, NEXT[KW_TOPIC[rk]] || NEXT_BUTTONS); await log(env, `guide ${rk} resent on request to @${meta.username || uid}`); continue; }
       }
       if (!meta.pending_kw) {   // keyword typed straight into DMs or as a story reply (contact stories ask for this)
         const short = realWords(ev.message.text).length <= 2;   // answers like "home food business" must not trigger the FOOD guide mid-chat
@@ -1696,6 +1700,40 @@ async function postKind(env, what, topic = "co") {
 }
 
 // ---------------- entry points ----------------
+async function repairByHand(env) {   // one-time (30 Nov): undo "guide already sent by hand" marks that came from another person's chat
+  if (await env.STATE.get("fix_byhand_1130")) return; await env.STATE.put("fix_byhand_1130", "running");
+  const cutoff = Date.parse("2026-11-29T14:00:00Z"); let cursor, fixed = [];
+  do {
+    const L = await env.STATE.list({ prefix: "m:", cursor }); cursor = L.list_complete ? null : L.cursor;
+    for (const k of L.keys) {
+      const uid = k.name.slice(2); const meta = await kv(env, k.name, null); if (!meta?.served_kw) continue;
+      const thread = await kv(env, `t:${uid}`, []);
+      const inThread = kw => thread.some(m => m.role === "assistant" && m.content.toLowerCase().includes(KEYWORD_REPLY[kw].replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase()));
+      const recent = Object.entries(meta.served_kw).filter(([kw, t]) => t > cutoff && KEYWORD_REPLY[kw]);
+      if (!recent.length || recent.every(([kw]) => inThread(kw))) continue;
+      const real = await sentByHand(env, uid, KEYWORD_REPLY[recent[0][0]], {});
+      if (real) continue;                                                   // a genuine paste in THIS chat: leave it
+      const missing = recent.filter(([kw]) => !inThread(kw)).sort((a, b) => a[1] - b[1]).map(([kw]) => kw);   // marked as sent, but never sent in THIS chat
+      const back = missing[0]; if (!back) continue;
+      const tBack = meta.served_kw[back];   // the old check marked the pending guide AND the pasted guide in the same instant: both are wrong
+      for (const [kw, t] of recent) if (missing.includes(kw) || t === tBack) delete meta.served_kw[kw];
+      const foreign = Object.entries(KEYWORD_REPLY).filter(([kw]) => !meta.served_kw[kw]).map(([, g]) => g.replace(/^Here you go!\s*/, "").slice(0, 40).toLowerCase());
+      const clean = thread.filter(m => !(m.role === "assistant" && foreign.some(p => m.content.toLowerCase().includes(p))));   // drop guide texts copied in from another person's chat
+      meta.pending_kw = back; meta.topic = KW_TOPIC[back] || meta.topic; meta.follow_asks = 2;   // send without the follow gate
+      await kvPut(env, k.name, meta);
+      if (meta.last_in && Date.now() - meta.last_in < 23 * 3600e3) {            // inside Instagram's 24 h window: deliver what they asked for now
+        const out = "Sorry for the mix-up in our last message! 🙏 " + KEYWORD_REPLY[back].replace(/^Here you go!\s*/, "Here is your guide:\n\n");
+        try { await sendDM(env, uid, out, NEXT[KW_TOPIC[back]] || []); clean.push({ role: "assistant", content: out });
+          meta.served_kw = { ...(meta.served_kw || {}), [back]: Date.now() }; delete meta.pending_kw; meta.served = true; await kvPut(env, k.name, meta); } catch (e) {}
+      }
+      await kvPut(env, `t:${uid}`, clean); fixed.push(`@${meta.username || uid} ${back}`);
+    }
+  } while (cursor);
+  await env.STATE.put("fix_byhand_1130", "done");
+  await log(env, `byhand repair: ${fixed.length} chats fixed ${fixed.join(", ")}`.slice(0, 300));
+  if (fixed.length) await discord(env, `🛠 Fixed ${fixed.length} chat(s) where the bot wrongly thought a guide was already sent; each got the right guide (or gets it on their next message): ${fixed.join(", ")}`.slice(0, 1900), false);
+}
+
 async function followerReport(env) {   // 29 Nov (owner): real numbers every night, so growth is measured, not felt
   const day = todayIST(); if (await env.STATE.get(`folrep:${day}`)) return; await env.STATE.put(`folrep:${day}`, "1", { expirationTtl: 172800 });
   let f = null; try { f = (await graph(env, env.IG_USER_ID, { fields: "followers_count" }, "GET")).followers_count; } catch (e) { await log(env, `follower report: ${e.message}`); return; }
@@ -1747,6 +1785,7 @@ export default {
       }
       if ([10, 12, 14, 16, 18, 20].includes(h) && mi === 13 && !(await env.STATE.get(`fud:${day}:${h}`))) { await env.STATE.put(`fud:${day}:${h}`, "1", { expirationTtl: 172800 }); try { await followupDigest(env); } catch (eF) { await log(env, `ERROR follow-up list: ${String(eF.message).slice(0, 90)}`); } }
       if (h === 21 && mi === 47) { try { await followerReport(env); } catch (e) { await log(env, `follower report: ${String(e.message).slice(0, 80)}`); } }
+      if (!(await env.STATE.get("fix_byhand_1130"))) { try { await repairByHand(env); } catch (e) { await env.STATE.put("fix_byhand_1130", "error"); await log(env, `byhand repair: ${String(e.message).slice(0, 80)}`); } }
       try { await processNudges(env); } catch (eN) { await log(env, `ERROR check-ins: ${String(eN.message).slice(0, 90)}`); }
       if (!snapRun && mi % 10 === 7) { try { await backfillLeadAlerts(env); } catch (eB) { await log(env, `ERROR lead alert backfill: ${String(eB.message).slice(0, 90)}`); } }   // every 10 min, at most 2 alerts per run
       if (snapRun) await snapshotTick(env, day);
