@@ -77,3 +77,9 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Domain | your website's address on the internet, like a shop signboard; renew it, keep it in the business's name |
 | Admin access | the main login that controls a website or app |
 | KYC (gateway) | the payment gateway's check of your business details before it goes live |
+| CKYC | Central KYC: a central record of your KYC that can be reused, so you may not need to submit everything again |
+| UBO | ultimate beneficial owner: a person who owns or controls more than a set share of the business (gateways ask about holders above 10%) |
+| CIN | Corporate Identity Number: the company's registration number |
+| PMLA | Prevention of Money Laundering Act: the law behind KYC checks |
+| MOA | Memorandum of Association: the company's founding document saying what it may do |
+| AOA | Articles of Association: the company's internal rules (shares, directors, meetings) |
