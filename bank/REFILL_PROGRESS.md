@@ -28,7 +28,7 @@
 - [x] done (3 scripts) web tip x3 -> bank/web/batch_tips03.py
 - [x] done (6 scripts) pg normal x6 -> bank/pg/batch03.py
 - [x] done (2 scripts) pg tip x2 -> bank/pg/batch_tips03.py
-- [ ] acc normal x6 -> bank/acc/batch04.py
+- [x] done (6 scripts) acc normal x6 -> bank/acc/batch04.py
 - [ ] acc tip x1 -> bank/acc/batch_tips04.py
 - [ ] kl normal x6 -> bank/kl/batch05.py
 - [ ] kl toon x2 -> bank/kl/batch_toon05.py
@@ -69,3 +69,4 @@
 - run 02:58 IST (00:17 slot): 32 scripts, items done: cap toon ep1-4 + 8 reels + 4 tips, esop toon ep1-4 + 8 reels, dpr toon ep1-4. LOW: cap, contract, esop, deck, dpr. Next run: dpr normal, dpr tip, deck, esop tip, contract.
 - run ~03:20 IST (manual fire): 32 scripts, items done: deck and contract toon ep1-4 + 8 reels + 4 tips each. LOW before: contract, deck. Gap: deck angle 4 (deck by stage) needs a FACTS_DECK fact first.
 - run 04:4x IST (04:17 slot): 30 scripts, items done: dpr normal x8, dpr tips x4, esop tips x4, fundfit tips x4, idea toon ep5-6 + 6 reels + 2 tips (idea curriculum map written). LOW: none. Next: dr toon ep9-10, dr normal, web, pg.
+- run 08:18 IST (08:17 slot): 31 scripts, items done: dr toon ep9-10 + 6 reels, web 6 reels + 3 tips, pg 6 reels + 2 tips, acc 6 reels (curriculum maps written for web and pg; glossary +15 terms; RUPEE_OK +5,000 for the statutory ITR late fee). LOW: none (sk lowest at 5.4 days). Next: acc tip, kl, nri, pay, then sk.

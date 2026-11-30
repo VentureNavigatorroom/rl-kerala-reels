@@ -83,3 +83,8 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | PMLA | Prevention of Money Laundering Act: the law behind KYC checks |
 | MOA | Memorandum of Association: the company's founding document saying what it may do |
 | AOA | Articles of Association: the company's internal rules (shares, directors, meetings) |
+| GSTR-1 | the monthly (or quarterly) list of invoices you issued |
+| GSTR-3B | the GST return where you pay the tax; its sales figures come from GSTR-1 |
+| GSTR-1A | the form to correct GSTR-1 details before filing GSTR-3B |
+| Tax Year | the Income-tax Act, 2025 term for the year your income is earned |
+| Nil return | a GST return for a period with no sales, still due while you hold a GST number |
