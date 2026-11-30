@@ -53,14 +53,14 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 
 ## dr: DATA ROOM (every use, scratch to end)
 1. What a data room is (secure organised folder for due diligence)
-2. Who asks for one: investors, banks and NBFCs, buyers (selling a stake or company), strategic or JV partners, large grants and incubators, big tenders
+2. Who asks for one: investors, banks and NBFCs, buyers (selling a stake or company), strategic or JV partners, large grants and incubators, big tenders (drd022-023)
 3. What goes in: incorporation (MOA, AOA, PAN), cap table and share records, agreements, financial statements and bank statements, projections, GST / income tax / ROC filings, IP, key contracts, team and ESOPs, deck
-4. Pre-seed data room vs seed vs Series A vs loan vs sale (depth for each)
+4. Pre-seed data room vs seed vs Series A vs loan vs sale (depth for each) (drd024)
 5. Red flags investors find: pending filings, no co-founder agreement, cap table mismatch, brand not protected, no projections
 6. Fixing what's missing before you open it (registration, projections, valuation, agreements, filings: link co, fp, val, cfa, roc, tm)
-7. Folder structure, naming, versions, access control and NDAs (link nda)
-8. Due diligence Q&A: how to answer and track questions
-9. Keeping it updated after the round
+7. Folder structure, naming, versions, access control and NDAs (link nda) (drd025-026)
+8. Due diligence Q&A: how to answer and track questions (drx09-10)
+9. Keeping it updated after the round (drd027)
 
 ## inc: INCUBATION & GRANTS
 1. What an incubator is; what an accelerator is; explainers (KSUM, IEDC, TBI, AIC, NIDHI, BIRAC)
