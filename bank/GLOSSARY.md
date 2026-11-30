@@ -105,3 +105,7 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Revenue driver | what produces revenue: customers, how much each buys, the rate, growth (explainer fp042) |
 | Assumptions sheet | the written basis behind every number in a projection (explainer fp043) |
 | Injunction | a court order to stop someone using or sharing information (explainer ndd047) |
+| CGTMSE | credit guarantee scheme that backs banks on collateral-free MSME loans; the bank still decides (explainer yd054) |
+| Priority sector lending | credit banks must direct to set sectors; why traders can take Udyam (explainer yd055) |
+| Section 43B(h) | a buyer paying a micro / small supplier late loses the income-tax deduction until it pays (explainer yd056) |
+| MSME Samadhaan | government portal where micro / small units complain about delayed payments (yd057) |

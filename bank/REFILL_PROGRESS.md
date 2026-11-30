@@ -6,7 +6,7 @@
 - [x] sk toon ep x2 -> bank/sk/batch_toon04.py done (2 scripts, ep8-9)
 - [x] nda normal x6 -> bank/nda/batch07.py done (4 scripts; NDA + injunction explainers, receiver's side, deck without NDA; other angles already covered)
 - [x] fp normal x5 -> bank/fp/batch07.py done (5 scripts; P&L, cash flow, break-even, revenue driver, assumptions explainers)
-- [ ] ud normal x5 -> bank/ud/batch08.py
+- [x] ud normal x5 -> bank/ud/batch08.py done (5 scripts; Udyam, MSME, CGTMSE, priority sector, 43B(h) explainers)
 - [ ] sui normal x5 -> bank/sui/batch08.py
 - [ ] tm normal x5 -> bank/tm/batch09.py
 - [ ] val normal x6 -> bank/val/batch08.py
@@ -24,7 +24,7 @@
 - [ ] tm fix-it (objection reply) normal x2 -> bank/tm/batch10.py
 - [ ] roc fix-it (late fee per day) normal x3 -> bank/roc/batch08.py
 - [ ] roc normal x5 -> bank/roc/batch09.py
-- [ ] ud fix-it (Udyam ODR / MSME Samadhaan) normal x3 -> bank/ud/batch09.py
+- [x] ud fix-it (Udyam ODR / MSME Samadhaan) normal x3 -> bank/ud/batch09.py done (3 scripts; Samadhaan, 3x interest, reminder letter first; ODR left out: not in FACTS_UD)
 - [ ] pg normal x3 more -> bank/pg/batch04.py
 - [ ] acc normal x3 more -> bank/acc/batch05.py
 - [ ] kl normal x3 more -> bank/kl/batch06.py
