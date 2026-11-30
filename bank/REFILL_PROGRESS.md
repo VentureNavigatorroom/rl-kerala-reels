@@ -1,50 +1,9 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
-## 2026-11-30 (plan: carried over 29 Nov open items, 273 scripts; first run 02:58 IST, the 00:17 slot)
-- (30 Nov ~14:00 IST, owner added topics price + b2b; seeds done in bank/price/batch_toon01.py, batch01.py and bank/b2b/batch_toon01.py, batch01.py. Next runs: put these FIRST)
-- [x] price normal x8 -> bank/price/batch02.py done (8 scripts; MRP, margin vs markup, tiers, marketplace charges, competitor check, distributor back-calc, own time, bulk discount)
-- [x] price tip x4 -> bank/price/batch_tips01.py done (4 scripts)
-- [x] b2b normal x8 -> bank/b2b/batch02.py done (8 scripts; advance+milestones, PO, TDS, termination notice, disputes, GSTIN check, MoU, stamping)
-- [x] b2b tip x4 -> bank/b2b/batch_tips01.py done (4 scripts)
-- (stock check 30 Nov 02:58 IST: LOW cap, contract, esop, deck, dpr: already at the top)
-- carried over from 29 Nov:
-- [x] dpr toon ep1-4 x4 -> bank/dpr/batch_toon01.py — done (4 scripts)
-- [x] dpr normal x8 -> bank/dpr/batch03.py done (8 scripts)
-- [x] dpr tip x4 -> bank/dpr/batch_tips02.py done (4 scripts)
-- [x] deck toon ep1-4 x4 -> bank/deck/batch_toon01.py — done (4 scripts)
-- [x] deck normal x8 -> bank/deck/batch03.py — done (8 scripts)
-- [x] deck tip x4 -> bank/deck/batch_tips02.py — done (4 scripts)
-- [x] cap toon ep1-4 x4 -> bank/cap/batch_toon01.py — done (4 scripts)
-- [x] cap normal x8 -> bank/cap/batch02.py — done (8 scripts)
-- [x] cap tip x4 -> bank/cap/batch_tips02.py — done (4 scripts)
-- [x] esop toon ep1-4 x4 -> bank/esop/batch_toon01.py — done (4 scripts)
-- [x] esop normal x8 -> bank/esop/batch02.py — done (8 scripts)
-- [x] esop tip x4 -> bank/esop/batch_tips02.py done (4 scripts)
-- [x] contract toon ep1-4 x4 -> bank/contract/batch_toon01.py — done (4 scripts)
-- [x] contract normal x8 -> bank/contract/batch02.py — done (8 scripts)
-- [x] contract tip x4 -> bank/contract/batch_tips02.py — done (4 scripts)
-- [x] fundfit tip x4 -> bank/fundfit/batch_tips02.py done (4 scripts)
-- [x] idea toon ep5-6 x2 -> bank/idea/batch_toon02.py done (2 scripts)
-- [x] idea normal x6 -> bank/idea/batch03.py done (6 scripts)
-- [x] idea tip x2 -> bank/idea/batch_tips02.py done (2 scripts)
-- [x] done (2 scripts) dr toon ep9-10 x2 (eps 5-8 already exist in batch_toon02; ep8 teases the investor question list) -> bank/dr/batch_toon03.py
-- [x] done (6 scripts) dr normal x6 -> bank/dr/batch03.py
-- [x] done (6 scripts) web normal x6 -> bank/web/batch05.py
-- [x] done (3 scripts) web tip x3 -> bank/web/batch_tips03.py
-- [x] done (6 scripts) pg normal x6 -> bank/pg/batch03.py
-- [x] done (2 scripts) pg tip x2 -> bank/pg/batch_tips03.py
-- [x] done (6 scripts) acc normal x6 -> bank/acc/batch04.py
-- [x] acc tip x1 -> bank/acc/batch_tips04.py done (1 script)
-- [x] kl normal x6 -> bank/kl/batch05.py done (5 scripts; kl curriculum map written, angles 7-11)
-- [x] kl toon x2 -> bank/kl/batch_toon05.py done (1 script, ep9; other angles already covered by eps 1-8)
-- [x] nri normal x6 -> bank/nri/batch06.py done (5 scripts; FC-GPR and PMEGP explainers)
-- [x] nri tip x2 -> bank/nri/batch_tips04.py done (2 scripts)
-- [x] pay normal x6 -> bank/pay/batch04.py done (5 scripts; ESIC, EPF, PM-VBRY explainers)
-- [x] pay tip x2 -> bank/pay/batch_tips03.py done (2 scripts)
+## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
+- carried over from 30 Nov:
 - [ ] fssai normal x8 (new facts only) -> bank/fssai/batch10.py
-- [x] sk normal x8 -> bank/sk/batch07.py done (8 scripts; 29 Nov grant facts: tranches, UC, margin money, no salary/rent, overall cap, seed fund loan, SISFS closed)
 - [ ] sk toon ep x2 -> bank/sk/batch_toon04.py
-- [x] inv normal x6 -> bank/inv/batch07.py done (4 scripts; term sheet non-binding, PAS-3 before use, repatriation basis, SHA needs AoA)
 - [ ] nda normal x6 -> bank/nda/batch07.py
 - [ ] fp normal x5 -> bank/fp/batch07.py
 - [ ] ud normal x5 -> bank/ud/batch08.py
@@ -71,11 +30,48 @@
 - [ ] kl normal x3 more -> bank/kl/batch06.py
 - [ ] nri normal x3 more -> bank/nri/batch07.py
 - [ ] pay normal x3 more -> bank/pay/batch05.py
-- run 19:2x IST (19:17 slot): 24 scripts, items done: price 8 reels + 4 tips, b2b 8 reels + 4 tips. LOW: none (price, b2b lowest at 6.1 days). Next: sk toon, nda, fp.
-- run 16:2x IST (16:17 slot): 4 scripts, items done: inv 4 reels. fssai item skipped (no new FACTS_FSSAI to write from). LOW: none. Next: sk toon, nda, fp.
-- run 12:19 IST (12:17 slot): 29 scripts, items done: kl 5 reels + toon ep9, acc tip, nri 5 reels + 2 tips, pay 5 reels + 2 tips, sk 8 reels (curriculum maps for kl, nri, pay, acc; glossary +5). LOW: none (sk lowest at 5.4 days before this run). Next: fssai normal x8, sk toon, inv, nda.
-- run 02:58 IST (00:17 slot): 32 scripts, items done: cap toon ep1-4 + 8 reels + 4 tips, esop toon ep1-4 + 8 reels, dpr toon ep1-4. LOW: cap, contract, esop, deck, dpr. Next run: dpr normal, dpr tip, deck, esop tip, contract.
-- run ~03:20 IST (manual fire): 32 scripts, items done: deck and contract toon ep1-4 + 8 reels + 4 tips each. LOW before: contract, deck. Gap: deck angle 4 (deck by stage) needs a FACTS_DECK fact first.
-- run 04:4x IST (04:17 slot): 30 scripts, items done: dpr normal x8, dpr tips x4, esop tips x4, fundfit tips x4, idea toon ep5-6 + 6 reels + 2 tips (idea curriculum map written). LOW: none. Next: dr toon ep9-10, dr normal, web, pg.
-- run 08:18 IST (08:17 slot): 31 scripts, items done: dr toon ep9-10 + 6 reels, web 6 reels + 3 tips, pg 6 reels + 2 tips, acc 6 reels (curriculum maps written for web and pg; glossary +15 terms; RUPEE_OK +5,000 for the statutory ITR late fee). LOW: none (sk lowest at 5.4 days). Next: acc tip, kl, nri, pay, then sk.
-
+- new for 1 Dec:
+- [ ] raise normal x8 -> bank/raise/batch03.py
+- [ ] raise tip x4 -> bank/raise/batch_tips03.py
+- [ ] fundfit normal x8 -> bank/fundfit/batch03.py
+- [ ] fundfit tip x4 -> bank/fundfit/batch_tips03.py
+- [ ] inc normal x8 -> bank/inc/batch03.py
+- [ ] inc tip x4 -> bank/inc/batch_tips03.py
+- [ ] clause normal x8 -> bank/clause/batch03.py
+- [ ] clause tip x4 -> bank/clause/batch_tips03.py
+- [ ] sweat normal x8 -> bank/sweat/batch03.py
+- [ ] sweat tip x4 -> bank/sweat/batch_tips03.py
+- [ ] staff normal x8 -> bank/staff/batch03.py
+- [ ] staff tip x4 -> bank/staff/batch_tips03.py
+- [ ] dpr normal x8 -> bank/dpr/batch04.py
+- [ ] dpr toon ep5-6 x2 -> bank/dpr/batch_toon02.py
+- [ ] deck normal x8 -> bank/deck/batch04.py
+- [ ] deck toon ep5-6 x2 -> bank/deck/batch_toon02.py
+- [ ] cap normal x8 -> bank/cap/batch03.py
+- [ ] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py
+- [ ] esop normal x8 -> bank/esop/batch03.py
+- [ ] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py
+- [ ] contract normal x8 -> bank/contract/batch03.py
+- [ ] contract toon ep5-6 x2 -> bank/contract/batch_toon02.py
+- [ ] gtm normal x8 -> bank/gtm/batch03.py
+- [ ] gtm toon ep5-6 x2 -> bank/gtm/batch_toon02.py
+- [ ] gtm tip x4 -> bank/gtm/batch_tips02.py
+- [ ] lean normal x8 -> bank/lean/batch03.py
+- [ ] lean toon ep5-6 x2 -> bank/lean/batch_toon02.py
+- [ ] lean tip x4 -> bank/lean/batch_tips02.py
+- [ ] price normal x8 -> bank/price/batch03.py
+- [ ] price toon ep5-6 x2 -> bank/price/batch_toon02.py
+- [ ] price tip x4 -> bank/price/batch_tips02.py
+- [ ] b2b normal x8 -> bank/b2b/batch03.py
+- [ ] b2b toon ep5-6 x2 -> bank/b2b/batch_toon02.py
+- [ ] b2b tip x4 -> bank/b2b/batch_tips02.py
+- [ ] idea normal x6 -> bank/idea/batch04.py
+- [ ] dr normal x6 -> bank/dr/batch04.py
+- [ ] web normal x6 -> bank/web/batch06.py
+- [ ] pg toon ep x2 -> bank/pg/batch_toon04.py
+- [ ] acc toon ep x2 -> bank/acc/batch_toon05.py
+- [ ] kl toon ep x2 -> bank/kl/batch_toon06.py
+- [ ] nri toon ep x2 -> bank/nri/batch_toon04.py
+- [ ] pay toon ep x2 -> bank/pay/batch_toon04.py
+- [ ] inv normal x6 -> bank/inv/batch08.py
+- [ ] co normal x12 more -> bank/batch21.py
