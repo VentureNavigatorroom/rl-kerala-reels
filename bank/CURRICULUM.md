@@ -210,3 +210,50 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 8. Website / app details; policy pages no longer needed at onboarding at some gateways (pgd002, pgx05, pgd015)
 9. Special cases: director abroad, two businesses, which gateway (pgd003-004, pgd009)
 10. Fix-it: rejected or delayed activation, what to check (pgt005)
+
+## kl: KERALA LICENCES (written 30 Nov from OPS_RULES "Four more topics" and FACTS_KL; never a home-business rule, penalty, fee or validity period)
+1. Shops Act even with no staff (lcd001, lcx01, lct004)
+2. GST / FSSAI do not replace these (lcd003, lcx02)
+3. Order: local-body licence first, then Shops Act with its copy (lcd002, lct003, lcx09)
+4. 60 days from starting (lcd009, lcx09)
+5. Renewal: apply 30+ days before expiry on LCAS, check the certificate's date (lcd004, lcd007, lcx05, lcx08)
+6. Moving or a second place (lcd006, lcx06); offices count too (lcx07)
+7. "What is K-SMART?" explainer (lcd010)
+8. "What is LCAS?" explainer (lcd011)
+9. Which local body: where the shop stands, not where you live (lcd012)
+10. Professional tax: employer deducts, local body collects, max 2,500; not income tax (lcd005, lcd008, lcd013, lcx04)
+11. Fix-it: past 60 days, apply now (lcd014)
+
+## nri: PRAVASI FOUNDER (written 30 Nov from FACTS_NRI; never promise a loan or subsidy, never when a subsidy is released)
+1. "What is NORKA / NDPREM?" explainer, who qualifies (2+ years abroad, returned for good) (pvd004, pvx01)
+2. NDPREM loan range and partner banks (pvd014, pvd016)
+3. Capital subsidy 15% with its 3 lakh ceiling; interest subsidy only for on-time repayers (pvd002, pvd006, pvx02)
+4. PMEGP basics: new units only, 18+, education rule, project caps, category rates, own share (pvd003, pvd007-012)
+5. One subsidy, not two (pvd009)
+6. Mudra and Tarun Plus (pvd017, pvx06)
+7. FEMA for family investors abroad: FC-GPR, FC-TRS, FLA (pvd001, pvd005, pvd015, pvx04, pvx07)
+8. "What is FC-GPR / FC-TRS / FLA?" explainers
+9. "What is PMEGP?" explainer
+10. Fix-it: missed FEMA filing, bank says no, ask a professional
+
+## pay: PAYROLL, EPF, ESIC (written 30 Nov from FACTS_PAY; never promise an incentive, inspections go to a professional)
+1. Appointment letters required (pyd001, pyx05)
+2. "What are the Labour Codes?" (pyd005)
+3. ESIC at 10+ staff, wage ceiling, contribution shares, low daily wage rule, deposit by the 15th (pyd002, pyd008, pyd009, pyx01)
+4. EPF at 20+ staff, ceiling 25,000 from 17 Sep 2026 (pyd003, pyx02)
+5. Allowances above 50% added back to wages (pyd004, pyx03)
+6. PM-VBRY: up to 3,000, 6+ months, conditions (pyd007, pyx04)
+7. "What is ESIC / EPF / PM-VBRY?" explainers
+8. ESIC contribution periods (Apr-Sep, Oct-Mar)
+9. Fix-it: a labour office letter goes to a labour-law professional (pyx06)
+
+## acc: ACCOUNTS, GST RETURNS, ITR (written 30 Nov from FACTS_ACC; never a fixed due date, tax amount or our fee)
+1. Nil returns are still due (acd003, acd006, acd007)
+2. The 3-year bar (acd001, acd008)
+3. GSTR-1 locks 3B; fix in GSTR-1A (acd004, acd009)
+4. Rate reset 22 Sep 2025 (acd015, act004)
+5. Books: every receipt reaches the books (acd005)
+6. ITR late fee 1,000 / 5,000 (acd002, acd014)
+7. Income-tax Act, 2025 and "Tax Year" (from 1 Apr 2026)
+8. Presumptive taxation exists under conditions (acd010)
+9. "What is GSTR-1 / 3B / 1A / TDS / ITR?" explainers

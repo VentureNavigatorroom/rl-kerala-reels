@@ -88,3 +88,6 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | GSTR-1A | the form to correct GSTR-1 details before filing GSTR-3B |
 | Tax Year | the Income-tax Act, 2025 term for the year your income is earned |
 | Nil return | a GST return for a period with no sales, still due while you hold a GST number |
+| LCAS | Labour Commissionerate Automation System: Kerala's online portal for Shops Act registration and renewal |
+| Professional tax | a small tax the local body collects on salaries (employer deducts it; max Rs 2,500 a year in Kerala); not income tax |
+| Local body | panchayat, municipality or corporation: the office that gives the trade licence |
