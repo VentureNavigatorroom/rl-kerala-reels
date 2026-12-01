@@ -5,9 +5,9 @@
 - [x] hire normal x8 -> bank/hire/batch02.py done (8 scripts; appointment letter, fixed-term explainers, sourcing, onboarding, 50% rule, 10/20, freelancer, mistakes)
 - [x] hire tip x4 -> bank/hire/batch_tips01.py done (4 scripts; score sheet, short task, role first, Shops Act)
 - [x] intern normal x8 -> bank/intern/batch02.py done (8 scripts; internship, apprentice/NAPS explainers, learning plan, to staff, remote, fair stipend, POSH count, mistakes)
-- [ ] intern tip x4 -> bank/intern/batch_tips01.py
-- [ ] team normal x8 -> bank/team/batch02.py
-- [ ] team tip x4 -> bank/team/batch_tips01.py
+- [x] intern tip x4 -> bank/intern/batch_tips01.py done (4 scripts; letter contents, certificate, IP, apprentice portal)
+- [x] team normal x8 -> bank/team/batch02.py done (8 scripts; POSH, F&F, gratuity explainers, leave, reviews, notice, relieving letters, mistakes)
+- [x] team tip x4 -> bank/team/batch_tips01.py done (4 scripts; IC members, fine, written warnings, last-day access)
 - carried over from 30 Nov:
 - [x] fssai normal x8 (new facts only) -> bank/fssai/batch10.py skipped again (no new FACTS_FSSAI; stock 11.8 days)
 - [x] sk toon ep x2 -> bank/sk/batch_toon04.py done (2 scripts, ep8-9)
