@@ -2,7 +2,7 @@
 
 ## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
 - (1 Dec ~08:30 IST, owner added the hiring series: hire, intern, team; seeds done (toon ep1-4 + 2 3D reels each). Write these FIRST)
-- [ ] hire normal x8 -> bank/hire/batch02.py
+- [x] hire normal x8 -> bank/hire/batch02.py done (8 scripts; appointment letter, fixed-term explainers, sourcing, onboarding, 50% rule, 10/20, freelancer, mistakes)
 - [ ] hire tip x4 -> bank/hire/batch_tips01.py
 - [ ] intern normal x8 -> bank/intern/batch02.py
 - [ ] intern tip x4 -> bank/intern/batch_tips01.py
