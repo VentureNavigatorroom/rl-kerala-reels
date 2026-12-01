@@ -2,8 +2,8 @@
 
 ## 2026-12-02 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest jobsafe 7.9 days, cap/clause/inc 10.4-10.5)
 - carried over from 1 Dec:
-- [ ] jobsafe normal x4 (3 employer side, 1 job-seeker side) -> bank/jobsafe/batch02.py
-- [ ] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py
+- [x] jobsafe normal x4 (3 employer side, 1 job-seeker side) -> bank/jobsafe/batch02.py done (4 scripts; appointment letter, exit wages 2 days, original certificates, same-day pressure)
+- [x] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py done (2 scripts; fixed PF date + UAN, missing PF: ask then complain)
 - [ ] gst normal x5 -> bank/gst/batch10.py
 - [ ] roc normal x5 -> bank/roc/batch09.py
 - [ ] fundfit normal x8 -> bank/fundfit/batch03.py
