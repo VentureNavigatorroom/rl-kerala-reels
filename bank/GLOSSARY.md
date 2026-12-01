@@ -150,3 +150,10 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Venture debt | a loan for startups that have already raised equity; repaid with interest, no shares given |
 | IPO | initial public offer: listing on a stock exchange and offering shares to the public |
 | Investor update | a regular short note to investors: key numbers, wins, misses, help needed |
+| HS code | the number customs uses for each kind of goods; the duty and rules depend on it |
+| Bill of Entry | the import declaration filed with customs (on ICEGATE, usually by a customs broker) |
+| Customs broker | a licensed agent who files the Bill of Entry and handles customs documents, duty and inspection |
+| IGST (imports) | the GST charged on imports at customs; claimable as credit if GST-registered |
+| Bill of lading / airway bill | the shipping line's (or airline's) receipt for the cargo |
+| Anti-dumping duty | an extra duty on certain imports that come in at unusually low rates, by product and country |
+| BIS QCO | Quality Control Order: Indian standards certification is compulsory for the listed goods |

@@ -2,8 +2,8 @@
 
 ## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
 - (1 Dec ~10:00 IST, owner: import clearance angle for iec from call C32; seeds done: toon iei01-04 + 3D ied201-203)
-- [ ] iec import normal x6 (HS code, broker, samples, GST credit, documents, port charges) -> bank/iec/batch12.py
-- [ ] iec import tip x3 -> bank/iec/batch_tips06.py
+- [x] iec import normal x6 (HS code, broker, samples, GST credit, documents, port charges) -> bank/iec/batch12.py done (6 scripts; ied204-209)
+- [x] iec import tip x3 -> bank/iec/batch_tips06.py done (3 scripts; anti-dumping, BIS QCO, landed-cost page; iet022-024)
 - (1 Dec ~08:30 IST, owner added the hiring series: hire, intern, team; seeds done (toon ep1-4 + 2 3D reels each). Write these FIRST)
 - [x] hire normal x8 -> bank/hire/batch02.py done (8 scripts; appointment letter, fixed-term explainers, sourcing, onboarding, 50% rule, 10/20, freelancer, mistakes)
 - [x] hire tip x4 -> bank/hire/batch_tips01.py done (4 scripts; score sheet, short task, role first, Shops Act)
@@ -90,3 +90,4 @@
 - run 04:2x IST (04:17 slot): 41 scripts, items done: tm 5, val 6, cfa 3, iec 3 explainers; co 12 explainers (batch20); toon ep8-9 for inv, nda, fp, ud, tm, val (glossary +25). LOW: none (lowest clause/inc 11.1 days). Next: gst fix-it, gst, tm fix-it, roc.
 - run 08:2x IST (08:17 slot): 48 scripts, items done: hire 8 + 4 tips, intern 8 + 4 tips, team 8 + 4 tips, toon ep5 x3; acc 2, nri 2, pay 1 (glossary +3). gst/tm/roc fix-its, pg, kl skipped as already covered. LOW: none (hire/intern/team 5.6 days before this run). Next: gst normal, roc normal, raise.
 - run 12:2x IST (12:17 slot): 8 scripts, items done: raise normal 8 (glossary +3). gst/roc normal left open (no CURRICULUM map yet: write one first). LOW: none (lowest inv 13.8 days). Next: raise tips, fundfit, gst/roc.
+- run 16:2x IST (16:17 slot): 9 scripts, items done: iec import normal 6 + tips 3 (glossary +6). Short run: git pull hung and check_bank takes ~3 min per pass here. LOW: none (lowest roc 26.9 days by stock_days). Next: gst normal / roc normal (write CURRICULUM maps first), raise tips, fundfit.

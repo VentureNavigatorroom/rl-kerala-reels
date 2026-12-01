@@ -283,4 +283,5 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 
 ## iec add-on: IMPORT CLEARANCE (1 Dec, call C32)
 1. IEC is only the start (iei01, ied201) 2. Landed cost: duty, surcharge, IGST, anti-dumping (iei02, ied202) 3. BIS quality-control orders (iei03) 4. Bill of Entry timing (iei04) 5. Retail labels (ied203)
-6. HS code: how to find it 7. Customs broker: what they do 8. Samples vs bulk orders 9. GST credit on IGST 10. Matching documents 11. Port storage and container charges 12. Mistakes
+6. HS code: how to find it (ied204) 7. Customs broker: what they do (ied205) 8. Samples vs bulk orders (ied206) 9. GST credit on IGST (ied207) 10. Matching documents (ied208) 11. Port storage and container charges (ied209) 12. Mistakes
+   tips: anti-dumping check (iet022), BIS QCO check (iet023), landed-cost page (iet024)
