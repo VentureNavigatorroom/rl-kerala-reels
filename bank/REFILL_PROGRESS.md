@@ -13,9 +13,9 @@
 - [x] clause normal x8 -> bank/clause/batch03.py done (8 scripts; liability cap, auto-renewal, arbitration seat, liquidation preference, tag-along, lease lock-in, royalty on gross, eSign)
 - [x] clause tip x4 -> bank/clause/batch_tips03.py done (4 scripts; MSMED 45 days, deliverables + acceptance, Section 74, one-sided termination)
 - [x] sweat normal x8 -> bank/sweat/batch03.py done (8 scripts; lock-in vs vesting, milestone vesting, phantom equity, receiver's tax, advisor cap, dead equity, registered valuer, co-founder or vendor)
-- [ ] sweat tip x4 -> bank/sweat/batch_tips03.py
-- [ ] staff normal x8 -> bank/staff/batch03.py
-- [ ] staff tip x4 -> bank/staff/batch_tips03.py
+- [x] sweat tip x4 -> bank/sweat/batch_tips03.py done (4 scripts; advisor checks, cliff explainer, during-term protections, agency work value)
+- [x] staff normal x8 -> bank/staff/batch03.py done (8 scripts; training bond s74, Section 27 explainer, notice both ways, named confidentiality, laptop/data return, hours and leave, lawyer's notice, stamping)
+- [x] staff tip x4 -> bank/staff/batch_tips03.py done (4 scripts; Labour Codes explainer, registrations separate, no poaching in notice period, role and reporting)
 - [ ] dpr normal x8 -> bank/dpr/batch04.py
 - [ ] dpr toon ep5-6 x2 -> bank/dpr/batch_toon02.py
 - [ ] deck normal x8 -> bank/deck/batch04.py
@@ -61,3 +61,4 @@
 - [ ] acc normal x4 -> bank/acc/batch06.py
 - [ ] kl normal x4 -> bank/kl/batch07.py
 - run 00:2x IST (00:17 slot): 50 scripts, items done: jobsafe 4 + 2 tips, fundfit 8 + 4 tips, inc 8 + 4 tips, clause 8 + 4 tips, sweat 8. LOW: none (lowest jobsafe 7.9 days). git pull still hangs (push works); check_bank ~2.3 min per pass. Next: sweat tips, staff, gst/roc maps, dpr.
+- run 04:2x IST (04:17 slot): 16 scripts, items done: sweat 4 tips, staff 8 + 4 tips; sweat/staff angle maps added to CURRICULUM. LOW: none (lowest jobsafe 7.9 days). Stopped early (check_bank ~2.5 min per pass). Next: gst, roc, dpr.
