@@ -280,3 +280,7 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 ## team: HR, POSH & EXITS (1 Dec, FACTS_TEAM)
 1. POSH at 10+ (wxx01) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001) 6. Exit checklist (wxd002)
 7. Leave and hours 8. Appraisals 9. Notice periods 10. Relieving / experience letters 11. Disputes to a labour lawyer 12. Mistakes
+
+## iec add-on: IMPORT CLEARANCE (1 Dec, call C32)
+1. IEC is only the start (iei01, ied201) 2. Landed cost: duty, surcharge, IGST, anti-dumping (iei02, ied202) 3. BIS quality-control orders (iei03) 4. Bill of Entry timing (iei04) 5. Retail labels (ied203)
+6. HS code: how to find it 7. Customs broker: what they do 8. Samples vs bulk orders 9. GST credit on IGST 10. Matching documents 11. Port storage and container charges 12. Mistakes

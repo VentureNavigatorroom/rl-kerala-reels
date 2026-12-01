@@ -109,7 +109,7 @@ SEGMENTS = {
     "tm": ["d2c_brand", "food_brand", "salon_clinic", "app_founder", "copied_brand"],
     "roc": ["dormant_company", "new_company_roc", "late_filer", "llp_owner", "nri_director"],
     "fssai": ["home_baker", "cloud_kitchen", "spice_exporter", "cafe_owner", "packaged_food"],
-    "iec": ["first_exporter", "importer", "spice_trade", "handicraft_export", "service_export"],
+    "iec": ["first_exporter", "importer", "first_import", "spice_trade", "handicraft_export", "service_export"],
     "nda": ["founder_pitching", "agency_client", "freelancer_nda", "vendor_supplier", "employee_nda"],
     "cfa": ["friends_cofounders", "tech_nontech", "family_cofounders", "late_joiner", "remote_cofounder"],
     "val": ["raising_round", "esop_plan", "partner_exit", "nri_share_issue", "share_transfer"],
@@ -382,7 +382,8 @@ Services (checked 27 Nov 2026, DGFT / FTP 2023): for exporting services an IEC i
 benefits under the Foreign Trade Policy (or deals in specified services / technologies); under FTP 2023 the IEC must be held ON THE
 DATE the service is rendered to claim those benefits, so get it before billing foreign clients, not when claiming. The old Service
 Exports from India Scheme (SEIS, duty credit up to 7% of net foreign earnings) was discontinued under FTP 2023: never say service
-exporters get a 7% or cash incentive today. High export performers can be recognised as Status Holders (privileges) under FTP 2023."""
+exporters get a 7% or cash incentive today. High export performers can be recognised as Status Holders (privileges) under FTP 2023.
+IMPORT CLEARANCE (added 1 Dec from an anonymised call: a clothing brand got an IEC, imported fabric from China, and at arrival faced extra steps nobody had told her about, with delays and extra cost). The IEC is only the start. BEFORE ordering: find the correct HS code of the goods; work out the total landed cost: Basic Customs Duty (BCD) + Social Welfare Surcharge (10% of BCD) + IGST on (value + BCD + surcharge), plus any anti-dumping or safeguard duty notified for that product from that country (some Chinese textiles and yarns have them), plus freight, insurance, customs broker, port and transport charges; check whether a BIS Quality Control Order covers the product (some textile items such as certain polyester yarns are covered; the list changes often, so check at the time of ordering); be GST-registered to claim credit for the IGST paid at customs. Clearance: a Bill of Entry is filed on ICEGATE, usually through a licensed customs broker, by the end of the day before the ship or aircraft arrives (it may be filed up to 30 days in advance); late filing attracts per-day charges, and goods waiting at the port pile up storage and container charges. Keep the commercial invoice, packing list and bill of lading / airway bill matching each other. Goods packed for retail sale need Legal Metrology labels (importer's name and address, MRP and other details). Never state duty rates as fixed for a product (they depend on the HS code and current notifications); never promise clearance times or our fee."""
 FACTS_NDA = """NDA: enforceable contract in India if properly drafted and stamped per the state's stamp law; one-way or mutual;
 define confidential information, exclusions (already public, independently developed), duration and remedies such as
 an injunction; cannot protect what is already public; many investors don't sign NDAs at pitch stage."""

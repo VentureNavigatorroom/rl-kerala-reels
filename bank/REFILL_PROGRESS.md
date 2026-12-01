@@ -1,6 +1,9 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
+- (1 Dec ~10:00 IST, owner: import clearance angle for iec from call C32; seeds done: toon iei01-04 + 3D ied201-203)
+- [ ] iec import normal x6 (HS code, broker, samples, GST credit, documents, port charges) -> bank/iec/batch12.py
+- [ ] iec import tip x3 -> bank/iec/batch_tips06.py
 - (1 Dec ~08:30 IST, owner added the hiring series: hire, intern, team; seeds done (toon ep1-4 + 2 3D reels each). Write these FIRST)
 - [x] hire normal x8 -> bank/hire/batch02.py done (8 scripts; appointment letter, fixed-term explainers, sourcing, onboarding, 50% rule, 10/20, freelancer, mistakes)
 - [x] hire tip x4 -> bank/hire/batch_tips01.py done (4 scripts; score sheet, short task, role first, Shops Act)
