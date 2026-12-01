@@ -11,8 +11,8 @@
 - [x] inc normal x8 -> bank/inc/batch03.py done (8 scripts; TBI, AIC, NIDHI-PRAYAS/BIRAC BIG, Fund of Funds, SISFS closed, IP clause, first right/veto, utilisation certificate)
 - [x] inc tip x4 -> bank/inc/batch_tips03.py done (4 scripts; apply folder, non-money benefits, what grants can't pay, is it open)
 - [x] clause normal x8 -> bank/clause/batch03.py done (8 scripts; liability cap, auto-renewal, arbitration seat, liquidation preference, tag-along, lease lock-in, royalty on gross, eSign)
-- [ ] clause tip x4 -> bank/clause/batch_tips03.py
-- [ ] sweat normal x8 -> bank/sweat/batch03.py
+- [x] clause tip x4 -> bank/clause/batch_tips03.py done (4 scripts; MSMED 45 days, deliverables + acceptance, Section 74, one-sided termination)
+- [x] sweat normal x8 -> bank/sweat/batch03.py done (8 scripts; lock-in vs vesting, milestone vesting, phantom equity, receiver's tax, advisor cap, dead equity, registered valuer, co-founder or vendor)
 - [ ] sweat tip x4 -> bank/sweat/batch_tips03.py
 - [ ] staff normal x8 -> bank/staff/batch03.py
 - [ ] staff tip x4 -> bank/staff/batch_tips03.py
@@ -60,3 +60,4 @@
 - [ ] sk normal x6 -> bank/sk/batch10.py
 - [ ] acc normal x4 -> bank/acc/batch06.py
 - [ ] kl normal x4 -> bank/kl/batch07.py
+- run 00:2x IST (00:17 slot): 50 scripts, items done: jobsafe 4 + 2 tips, fundfit 8 + 4 tips, inc 8 + 4 tips, clause 8 + 4 tips, sweat 8. LOW: none (lowest jobsafe 7.9 days). git pull still hangs (push works); check_bank ~2.3 min per pass. Next: sweat tips, staff, gst/roc maps, dpr.
