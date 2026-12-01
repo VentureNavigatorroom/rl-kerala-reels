@@ -1,52 +1,11 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
-## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
-- (1 Dec ~21:30 IST, owner TEST niche jobsafe added; seeds done: toon jsx01-04 + jsd001-002)
+## 2026-12-02 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest jobsafe 7.9 days, cap/clause/inc 10.4-10.5)
+- carried over from 1 Dec:
 - [ ] jobsafe normal x4 (3 employer side, 1 job-seeker side) -> bank/jobsafe/batch02.py
 - [ ] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py
-- (1 Dec ~10:00 IST, owner: import clearance angle for iec from call C32; seeds done: toon iei01-04 + 3D ied201-203)
-- [x] iec import normal x6 (HS code, broker, samples, GST credit, documents, port charges) -> bank/iec/batch12.py done (6 scripts; ied204-209)
-- [x] iec import tip x3 -> bank/iec/batch_tips06.py done (3 scripts; anti-dumping, BIS QCO, landed-cost page; iet022-024)
-- (1 Dec ~08:30 IST, owner added the hiring series: hire, intern, team; seeds done (toon ep1-4 + 2 3D reels each). Write these FIRST)
-- [x] hire normal x8 -> bank/hire/batch02.py done (8 scripts; appointment letter, fixed-term explainers, sourcing, onboarding, 50% rule, 10/20, freelancer, mistakes)
-- [x] hire tip x4 -> bank/hire/batch_tips01.py done (4 scripts; score sheet, short task, role first, Shops Act)
-- [x] intern normal x8 -> bank/intern/batch02.py done (8 scripts; internship, apprentice/NAPS explainers, learning plan, to staff, remote, fair stipend, POSH count, mistakes)
-- [x] intern tip x4 -> bank/intern/batch_tips01.py done (4 scripts; letter contents, certificate, IP, apprentice portal)
-- [x] team normal x8 -> bank/team/batch02.py done (8 scripts; POSH, F&F, gratuity explainers, leave, reviews, notice, relieving letters, mistakes)
-- [x] team tip x4 -> bank/team/batch_tips01.py done (4 scripts; IC members, fine, written warnings, last-day access)
-- [x] hire/intern/team toon ep5 x3 -> bank/{hire,intern,team}/batch_toon02.py done (3 scripts: onboarding, learning plan, HR policy)
-- carried over from 30 Nov:
-- [x] fssai normal x8 (new facts only) -> bank/fssai/batch10.py skipped again (no new FACTS_FSSAI; stock 11.8 days)
-- [x] sk toon ep x2 -> bank/sk/batch_toon04.py done (2 scripts, ep8-9)
-- [x] nda normal x6 -> bank/nda/batch07.py done (4 scripts; NDA + injunction explainers, receiver's side, deck without NDA; other angles already covered)
-- [x] fp normal x5 -> bank/fp/batch07.py done (5 scripts; P&L, cash flow, break-even, revenue driver, assumptions explainers)
-- [x] ud normal x5 -> bank/ud/batch08.py done (5 scripts; Udyam, MSME, CGTMSE, priority sector, 43B(h) explainers)
-- [x] sui normal x5 -> bank/sui/batch08.py done (5 scripts; DPIIT, Deep Tech, self-certification, Inter-Ministerial Board, registered partnership)
-- [x] tm normal x5 -> bank/tm/batch09.py done (5 scripts; Registry, Journal, opposition, objection vs opposition, class explainers)
-- [x] val normal x6 -> bank/val/batch08.py done (6 scripts; DCF, comparables, NAV, merchant banker, fair value, preferential allotment explainers)
-- [x] cfa normal x3 -> bank/cfa/batch09.py done (3 scripts; leaver/buy-back, articles, non-solicit explainers)
-- [x] iec normal x3 -> bank/iec/batch10.py done (3 scripts; DGFT, Foreign Trade Policy, Status Holder explainers)
-- [x] co normal x12 -> bank/batch20.py done (12 scripts; Pvt Ltd, OPC, LLP, MCA, ROC, INC-20A, registered office, paid-up capital, resident director, first auditor, restricted words, proprietorship explainers)
-- [x] inv toon ep7+ x2 -> bank/inv/batch_toon04.py done (2 scripts, ep8-9: 60-day allotment, separate account + PAS-4)
-- [x] nda toon ep7+ x2 -> bank/nda/batch_toon04.py done (2 scripts, ep8-9: stamping, public info not protected)
-- [x] fp toon ep7+ x2 -> bank/fp/batch_toon04.py done (2 scripts, ep8-9: 3 years / monthly year 1, hiring costs)
-- [x] ud toon ep7+ x2 -> bank/ud/batch_toon04.py done (2 scripts, ep8-9: keep details updated, tender preference)
-- [x] tm toon ep7+ x2 -> bank/tm/batch_toon04.py done (2 scripts, ep8-9: new class for cafe, handle/domain not rights)
-- [x] val toon ep7+ x2 -> bank/val/batch_toon04.py done (2 scripts, ep8-9: buy-back, preferential allotment)
-- [x] gst fix-it (registration rejected / notices / 3-year return bar) normal x4 -> bank/gst/batch09.py skipped (REG-03/04/05 already covered by gd045-048, gd057, gt101; 3-year bar is acc's acd001/acd008, not in FACTS_GST)
 - [ ] gst normal x5 -> bank/gst/batch10.py
-- [x] tm fix-it (objection reply) normal x2 -> bank/tm/batch10.py skipped (already covered: tmd005, tmd006, tmd016)
-- [x] roc fix-it (late fee per day) normal x3 -> bank/roc/batch08.py skipped (Rs 100/day already in many roc reels: rcd006, rct013 etc.)
 - [ ] roc normal x5 -> bank/roc/batch09.py
-- [x] ud fix-it (Udyam ODR / MSME Samadhaan) normal x3 -> bank/ud/batch09.py done (3 scripts; Samadhaan, 3x interest, reminder letter first; ODR left out: not in FACTS_UD)
-- [x] pg normal x3 more -> bank/pg/batch04.py skipped (every CURRICULUM pg angle already has reels; needs new FACTS_PG first)
-- [x] acc normal x3 more -> bank/acc/batch05.py done (2 scripts; ITR, TDS explainers; other angles covered)
-- [x] kl normal x3 more -> bank/kl/batch06.py skipped (every CURRICULUM kl angle already has reels)
-- [x] nri normal x3 more -> bank/nri/batch07.py done (2 scripts; fix-it: late FC-GPR, bank said no)
-- [x] pay normal x3 more -> bank/pay/batch05.py done (1 script; fix-it: labour office letter; contribution-period detail not in FACTS_PAY)
-- new for 1 Dec:
-- [x] raise normal x8 -> bank/raise/batch03.py done (8 scripts; Series B/C, venture debt, IPO/SME, tranches, valuation, documents by stage, investor updates, one figure)
-- [x] raise tip x4 -> bank/raise/batch_tips03.py done (4 scripts)
 - [ ] fundfit normal x8 -> bank/fundfit/batch03.py
 - [ ] fundfit tip x4 -> bank/fundfit/batch_tips03.py
 - [ ] inc normal x8 -> bank/inc/batch03.py
@@ -89,9 +48,15 @@
 - [ ] pay toon ep x2 -> bank/pay/batch_toon04.py
 - [ ] inv normal x6 -> bank/inv/batch08.py
 - [ ] co normal x12 more -> bank/batch21.py
-- run 00:2x IST (00:17 slot): 24 scripts, items done: sk toon ep8-9, nda 4, fp 5, ud 5 + 3 fix-it, sui 5 (glossary +13; fixed clx02 TTS failure that broke reel-factory on 30 Nov). LOW: none. Next: tm normal, val, cfa, iec, co.
-- run 04:2x IST (04:17 slot): 41 scripts, items done: tm 5, val 6, cfa 3, iec 3 explainers; co 12 explainers (batch20); toon ep8-9 for inv, nda, fp, ud, tm, val (glossary +25). LOW: none (lowest clause/inc 11.1 days). Next: gst fix-it, gst, tm fix-it, roc.
-- run 08:2x IST (08:17 slot): 48 scripts, items done: hire 8 + 4 tips, intern 8 + 4 tips, team 8 + 4 tips, toon ep5 x3; acc 2, nri 2, pay 1 (glossary +3). gst/tm/roc fix-its, pg, kl skipped as already covered. LOW: none (hire/intern/team 5.6 days before this run). Next: gst normal, roc normal, raise.
-- run 12:2x IST (12:17 slot): 8 scripts, items done: raise normal 8 (glossary +3). gst/roc normal left open (no CURRICULUM map yet: write one first). LOW: none (lowest inv 13.8 days). Next: raise tips, fundfit, gst/roc.
-- run 16:2x IST (16:17 slot): 9 scripts, items done: iec import normal 6 + tips 3 (glossary +6). Short run: git pull hung and check_bank takes ~3 min per pass here. LOW: none (lowest roc 26.9 days by stock_days). Next: gst normal / roc normal (write CURRICULUM maps first), raise tips, fundfit.
-- run 19:2x IST (19:17 slot): 4 scripts, items done: raise tips 4. Short run: git pull hangs, check_bank ~3-4 min per pass. LOW: none (lowest cap/clause/inc 10.2 days). Day total 134 (<200). Next: fundfit, inc, clause, gst/roc maps.
+- new for 2 Dec:
+- [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py
+- [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips02.py
+- [ ] hire normal x6 -> bank/hire/batch03.py
+- [ ] intern normal x6 -> bank/intern/batch03.py
+- [ ] team normal x6 -> bank/team/batch03.py
+- [ ] hire/intern/team toon ep6 x3 -> bank/{hire,intern,team}/batch_toon03.py
+- [ ] fundfit toon ep x2 -> bank/fundfit/batch_toon02.py
+- [ ] raise toon ep x2 -> bank/raise/batch_toon02.py
+- [ ] sk normal x6 -> bank/sk/batch10.py
+- [ ] acc normal x4 -> bank/acc/batch06.py
+- [ ] kl normal x4 -> bank/kl/batch07.py
