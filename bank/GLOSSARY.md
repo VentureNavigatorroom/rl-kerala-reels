@@ -144,3 +144,6 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | POSH | the law against sexual harassment at work; 10+ employees need an Internal Committee |
 | Full and final settlement (F&F) | paying a leaving employee everything due; wages within two working days |
 | Gratuity | a lump sum for long service: after 5 years (permanent) or 1 year (fixed-term) |
+| Probation | the first trial months of a job; say upfront what you will look at |
+| Relieving letter | the letter proving an employee left properly; experience letter states role and period |
+| Mentor | the person responsible for teaching an intern and answering doubts |

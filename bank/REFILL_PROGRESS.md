@@ -8,6 +8,7 @@
 - [x] intern tip x4 -> bank/intern/batch_tips01.py done (4 scripts; letter contents, certificate, IP, apprentice portal)
 - [x] team normal x8 -> bank/team/batch02.py done (8 scripts; POSH, F&F, gratuity explainers, leave, reviews, notice, relieving letters, mistakes)
 - [x] team tip x4 -> bank/team/batch_tips01.py done (4 scripts; IC members, fine, written warnings, last-day access)
+- [x] hire/intern/team toon ep5 x3 -> bank/{hire,intern,team}/batch_toon02.py done (3 scripts: onboarding, learning plan, HR policy)
 - carried over from 30 Nov:
 - [x] fssai normal x8 (new facts only) -> bank/fssai/batch10.py skipped again (no new FACTS_FSSAI; stock 11.8 days)
 - [x] sk toon ep x2 -> bank/sk/batch_toon04.py done (2 scripts, ep8-9)
@@ -26,17 +27,17 @@
 - [x] ud toon ep7+ x2 -> bank/ud/batch_toon04.py done (2 scripts, ep8-9: keep details updated, tender preference)
 - [x] tm toon ep7+ x2 -> bank/tm/batch_toon04.py done (2 scripts, ep8-9: new class for cafe, handle/domain not rights)
 - [x] val toon ep7+ x2 -> bank/val/batch_toon04.py done (2 scripts, ep8-9: buy-back, preferential allotment)
-- [ ] gst fix-it (registration rejected / notices / 3-year return bar) normal x4 -> bank/gst/batch09.py
+- [x] gst fix-it (registration rejected / notices / 3-year return bar) normal x4 -> bank/gst/batch09.py skipped (REG-03/04/05 already covered by gd045-048, gd057, gt101; 3-year bar is acc's acd001/acd008, not in FACTS_GST)
 - [ ] gst normal x5 -> bank/gst/batch10.py
-- [ ] tm fix-it (objection reply) normal x2 -> bank/tm/batch10.py
-- [ ] roc fix-it (late fee per day) normal x3 -> bank/roc/batch08.py
+- [x] tm fix-it (objection reply) normal x2 -> bank/tm/batch10.py skipped (already covered: tmd005, tmd006, tmd016)
+- [x] roc fix-it (late fee per day) normal x3 -> bank/roc/batch08.py skipped (Rs 100/day already in many roc reels: rcd006, rct013 etc.)
 - [ ] roc normal x5 -> bank/roc/batch09.py
 - [x] ud fix-it (Udyam ODR / MSME Samadhaan) normal x3 -> bank/ud/batch09.py done (3 scripts; Samadhaan, 3x interest, reminder letter first; ODR left out: not in FACTS_UD)
-- [ ] pg normal x3 more -> bank/pg/batch04.py
-- [ ] acc normal x3 more -> bank/acc/batch05.py
-- [ ] kl normal x3 more -> bank/kl/batch06.py
-- [ ] nri normal x3 more -> bank/nri/batch07.py
-- [ ] pay normal x3 more -> bank/pay/batch05.py
+- [x] pg normal x3 more -> bank/pg/batch04.py skipped (every CURRICULUM pg angle already has reels; needs new FACTS_PG first)
+- [x] acc normal x3 more -> bank/acc/batch05.py done (2 scripts; ITR, TDS explainers; other angles covered)
+- [x] kl normal x3 more -> bank/kl/batch06.py skipped (every CURRICULUM kl angle already has reels)
+- [x] nri normal x3 more -> bank/nri/batch07.py done (2 scripts; fix-it: late FC-GPR, bank said no)
+- [x] pay normal x3 more -> bank/pay/batch05.py done (1 script; fix-it: labour office letter; contribution-period detail not in FACTS_PAY)
 - new for 1 Dec:
 - [ ] raise normal x8 -> bank/raise/batch03.py
 - [ ] raise tip x4 -> bank/raise/batch_tips03.py
@@ -84,3 +85,4 @@
 - [ ] co normal x12 more -> bank/batch21.py
 - run 00:2x IST (00:17 slot): 24 scripts, items done: sk toon ep8-9, nda 4, fp 5, ud 5 + 3 fix-it, sui 5 (glossary +13; fixed clx02 TTS failure that broke reel-factory on 30 Nov). LOW: none. Next: tm normal, val, cfa, iec, co.
 - run 04:2x IST (04:17 slot): 41 scripts, items done: tm 5, val 6, cfa 3, iec 3 explainers; co 12 explainers (batch20); toon ep8-9 for inv, nda, fp, ud, tm, val (glossary +25). LOW: none (lowest clause/inc 11.1 days). Next: gst fix-it, gst, tm fix-it, roc.
+- run 08:2x IST (08:17 slot): 48 scripts, items done: hire 8 + 4 tips, intern 8 + 4 tips, team 8 + 4 tips, toon ep5 x3; acc 2, nri 2, pay 1 (glossary +3). gst/tm/roc fix-its, pg, kl skipped as already covered. LOW: none (hire/intern/team 5.6 days before this run). Next: gst normal, roc normal, raise.

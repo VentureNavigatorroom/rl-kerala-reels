@@ -1,0 +1,6 @@
+# team toon series ep 5 (1 Dec, 08:17 slot). Facts only from topics.FACTS_TEAM. General information, not legal advice.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, S, C, T, topics = _h.duo, _h.toon, _h.S, _h.C, _h.T, _h.topics
+
+toon('wxx05', 'hr_policy', 'B', {'A': 'മുനീർ', 'B': 'ഉമ്മൂമ്മ', 'C': 'സാറ'}, 'അവന് ലീവ്\nകൊടുത്തു.\nഎനിക്ക് എന്താ ഇല്ലാത്തത്?', [('C', 'മുനീറേ, അവന് മൂന്ന് ദിവസം ലീവ് കൊടുത്തു. ഞാൻ ചോദിച്ചപ്പോൾ ഇല്ല. എന്താ കാരണം?'), ('A', 'ഉമ്മൂമ്മാ, ഞാൻ അന്നന്ന് തോന്നുന്നത് പോലെ തീരുമാനിക്കും.'), ('B', 'അതാ പ്രശ്നം. ജോലി സമയം, ലീവ്, ഹാജർ, പെരുമാറ്റം, ഫോണും ഡാറ്റയും: എല്ലാം എഴുതി എല്ലാവർക്കും കൊടുക്ക്.'), ('A', 'എല്ലാവർക്കും ഒരേ നിയമം.')], {'title': 'എച്ച്ആർ നിയമങ്ങൾ', 'rows': [('സമയം, ലീവ്', 'എഴുതുക'), ('ഹാജർ, പെരുമാറ്റം', 'എഴുതുക'), ('ഫോൺ, ഡാറ്റ', 'എഴുതുക')], 'total': ('എല്ലാവർക്കും', 'ഒരേ നിയമം')}, ['തോന്നൽ നോക്കിയല്ല, എഴുതിയ നിയമം നോക്കി തീരുമാനിക്കുക.', 'പുതിയ ആൾക്ക് ആദ്യ ദിവസം കൊടുക്കുക.'], 'എഴുതിയ നിയമം,\nകുറഞ്ഞ തർക്കം', topics.CTA_POSH, mentor='B', series='മുനീറിന്റെ ടീം', ep=5, next='വർഷാവസാനം റിവ്യൂ', scene='office', theme='faq')

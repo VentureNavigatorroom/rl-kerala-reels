@@ -1,0 +1,6 @@
+# hire toon series ep 5 (1 Dec, 08:17 slot). Facts only from topics.FACTS_HIRE. No fees, no amounts.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, S, C, T, topics = _h.duo, _h.toon, _h.S, _h.C, _h.T, _h.topics
+
+toon('hxx05', 'first_employee', 'B', {'A': 'നിഖിൽ', 'B': 'അപ്പൂപ്പൻ', 'C': 'ആര്യ'}, 'ആദ്യ ആഴ്ച.\nപുതിയ ആൾ\nവെറുതെ ഇരിക്കുന്നു', [('C', 'നിഖിലേ, പുതിയ ആൾ രണ്ട് ദിവസമായി ഫോണിൽ നോക്കി ഇരിക്കുന്നു.'), ('A', 'എന്ത് ചെയ്യണം എന്ന് അവൻ ചോദിച്ചില്ലല്ലോ.'), ('B', 'പറയേണ്ടത് നമ്മളാ. ആദ്യ ആഴ്ചയുടെ പ്ലാൻ എഴുതി കൊടുക്ക്: ആരെ കാണണം, എന്ത് പഠിക്കണം, ആര് സഹായിക്കും.'), ('A', 'പ്രൊബേഷനോ?'), ('B', 'പ്രൊബേഷനിൽ എന്ത് നോക്കും എന്ന് ആദ്യ ദിവസം പറ. കഴിയും മുമ്പ് ഒരു സംസാരം.')], {'title': 'ആദ്യ ആഴ്ച', 'rows': [('ആരെ കാണണം', 'എഴുതുക'), ('എന്ത് പഠിക്കണം', 'എഴുതുക'), ('ആര് സഹായിക്കും', 'ഒരു ബഡ്ഡി')], 'total': ('പ്രൊബേഷൻ', 'ലക്ഷ്യം ആദ്യമേ')}, ['ആദ്യ ദിവസം പ്ലാൻ കൈയിൽ കൊടുക്കുക.', 'പ്രൊബേഷൻ തീരും മുമ്പ് ഇരുന്ന് സംസാരിക്കുക.'], 'തുടക്കം നന്നായാൽ\nപകുതി ജയിച്ചു', topics.CTA_HIRING, mentor='B', series='നിഖിലിന്റെ ആദ്യ സ്റ്റാഫ്', ep=5, next='ശമ്പളം എങ്ങനെ എഴുതണം?', scene='office', theme='faq')

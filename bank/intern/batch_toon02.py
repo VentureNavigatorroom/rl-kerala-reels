@@ -1,0 +1,6 @@
+# intern toon series ep 5 (1 Dec, 08:17 slot). Facts only from topics.FACTS_INTERN. No amounts, no promised jobs.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, S, C, T, topics = _h.duo, _h.toon, _h.S, _h.C, _h.T, _h.topics
+
+toon('ixx05', 'student_interns', 'B', {'A': 'ലക്ഷ്മി', 'B': 'അമ്മൂമ്മ', 'C': 'അനു'}, 'ഇന്റേൺ ചോദിച്ചു:\nഞാൻ ഇവിടെ\nഎന്ത് പഠിക്കും?', [('C', 'ലക്ഷ്മീ, പുതിയ ഇന്റേൺ ചോദിക്കുന്നു, രണ്ട് മാസത്തിൽ എന്ത് പഠിക്കും എന്ന്.'), ('A', 'അമ്മൂമ്മേ, എനിക്ക് പോലും ഉത്തരമില്ല.'), ('B', 'ഒരു ലേണിംഗ് പ്ലാൻ ഉണ്ടാക്ക്: ഓരോ ആഴ്ചയും ഒരു കാര്യം പഠിക്കണം, ഒന്ന് ചെയ്യണം.'), ('A', 'ആര് നോക്കും?'), ('B', 'ഒരു മെന്റർ. ആഴ്ചയിൽ ഒരു ചെറിയ ചെക്ക്-ഇൻ. ചെയ്തത് എഴുതി വെച്ചാൽ സർട്ടിഫിക്കറ്റ് എളുപ്പം.')], {'title': 'ലേണിംഗ് പ്ലാൻ', 'rows': [('ഓരോ ആഴ്ച', 'ഒരു പഠനം'), ('ഓരോ ആഴ്ച', 'ഒരു പണി'), ('മെന്റർ', 'ആഴ്ചയിൽ ചെക്ക്-ഇൻ')], 'total': ('അവസാനം', 'സർട്ടിഫിക്കറ്റ്')}, ['പ്ലാൻ ഇല്ലാത്ത ഇന്റേൺഷിപ്പ് വെറും ജോലിയാണ്.', 'ചെയ്ത പണി എഴുതി വെക്കുക.'], 'പ്ലാൻ ഉണ്ടെങ്കിലേ\nപഠനം ഉള്ളൂ', topics.CTA_INTERNSHIP, mentor='B', series='ലക്ഷ്മിയുടെ ഇന്റേണുകൾ', ep=5, next='ഇന്റേൺ സ്റ്റാഫ് ആകുമ്പോൾ', scene='office', theme='faq')
