@@ -15,22 +15,22 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 8. Seed: early traction, product-market fit (rzd007)
 9. Pre-Series A and bridge rounds (rzd008)
 10. Series A: repeatable business model, VC funds (rzd009)
-11. Series B, C and later: scaling
-12. Venture debt; revenue-based financing (what they are, when they fit)
-13. Pre-IPO and IPO; SME exchange platforms (explain, never promise)
+11. Series B, C and later: scaling (rzd012)
+12. Venture debt; revenue-based financing (what they are, when they fit) (rzd013)
+13. Pre-IPO and IPO; SME exchange platforms (explain, never promise) (rzd014)
 14. How much to raise: milestone, use of funds, runway (rzd010)
-15. One figure everywhere: deck, projections, the call (rzd001)
-16. Raising in stages (tranches) and showing each milestone
+15. One figure everywhere: deck, projections, the call (rzd001, rzd019)
+16. Raising in stages (tranches) and showing each milestone (rzd015)
 17. Instruments: equity shares, CCPS, convertible notes (DPIIT, 25 lakh single tranche, 10 years) (rzd011)
-18. Valuation basics for each stage (link val); registered valuer for preferential issues
+18. Valuation basics for each stage (link val); registered valuer for preferential issues (rzd016)
 19. Dilution and keeping room for later rounds and the ESOP pool (link esop, cap) (rzt002)
 20. Market size: bottom-up vs top-down; "Uber for X" comparisons (rzt001)
-21. Documents by stage: deck, projections, valuation, cap table, data room (link deck, fp, dr)
+21. Documents by stage: deck, projections, valuation, cap table, data room (link deck, fp, dr) (rzd017)
 22. Term sheet → due diligence → SSA and SHA (link clause, inv) (rzt003)
 23. Compliance when shares are issued: special resolution and MGT-14, PAS-4, PAS-3, register of members, demat (link cap, roc) (rzt004)
 24. Foreign investors: FEMA pricing, FC-GPR within 30 days (explain FEMA, RBI, rzt005)
 25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early (rzd002, rzd003)
-26. After the money: investor updates, board meetings, reporting
+26. After the money: investor updates, board meetings, reporting (rzd018)
 
 ## deck: PITCH DECK (every type, scratch to end)
 1. What a pitch deck is and when you need one (dkd001, dkt005)

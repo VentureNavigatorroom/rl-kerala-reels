@@ -147,3 +147,6 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Probation | the first trial months of a job; say upfront what you will look at |
 | Relieving letter | the letter proving an employee left properly; experience letter states role and period |
 | Mentor | the person responsible for teaching an intern and answering doubts |
+| Venture debt | a loan for startups that have already raised equity; repaid with interest, no shares given |
+| IPO | initial public offer: listing on a stock exchange and offering shares to the public |
+| Investor update | a regular short note to investors: key numbers, wins, misses, help needed |

@@ -42,7 +42,7 @@
 - [x] nri normal x3 more -> bank/nri/batch07.py done (2 scripts; fix-it: late FC-GPR, bank said no)
 - [x] pay normal x3 more -> bank/pay/batch05.py done (1 script; fix-it: labour office letter; contribution-period detail not in FACTS_PAY)
 - new for 1 Dec:
-- [ ] raise normal x8 -> bank/raise/batch03.py
+- [x] raise normal x8 -> bank/raise/batch03.py done (8 scripts; Series B/C, venture debt, IPO/SME, tranches, valuation, documents by stage, investor updates, one figure)
 - [ ] raise tip x4 -> bank/raise/batch_tips03.py
 - [ ] fundfit normal x8 -> bank/fundfit/batch03.py
 - [ ] fundfit tip x4 -> bank/fundfit/batch_tips03.py
