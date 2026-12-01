@@ -6,7 +6,7 @@
 - [x] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py done (2 scripts; fixed PF date + UAN, missing PF: ask then complain)
 - [ ] gst normal x5 -> bank/gst/batch10.py
 - [ ] roc normal x5 -> bank/roc/batch09.py
-- [ ] fundfit normal x8 -> bank/fundfit/batch03.py
+- [x] fundfit normal x8 -> bank/fundfit/batch03.py done (8 scripts; collateral, exit, early-payment saving, LLP, IEC, EMI vs profit share, PMEGP explainers, rate-vs-total-cost mistake)
 - [ ] fundfit tip x4 -> bank/fundfit/batch_tips03.py
 - [ ] inc normal x8 -> bank/inc/batch03.py
 - [ ] inc tip x4 -> bank/inc/batch_tips03.py
