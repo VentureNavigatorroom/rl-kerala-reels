@@ -43,7 +43,7 @@
 - [x] pay normal x3 more -> bank/pay/batch05.py done (1 script; fix-it: labour office letter; contribution-period detail not in FACTS_PAY)
 - new for 1 Dec:
 - [x] raise normal x8 -> bank/raise/batch03.py done (8 scripts; Series B/C, venture debt, IPO/SME, tranches, valuation, documents by stage, investor updates, one figure)
-- [ ] raise tip x4 -> bank/raise/batch_tips03.py
+- [x] raise tip x4 -> bank/raise/batch_tips03.py done (4 scripts)
 - [ ] fundfit normal x8 -> bank/fundfit/batch03.py
 - [ ] fundfit tip x4 -> bank/fundfit/batch_tips03.py
 - [ ] inc normal x8 -> bank/inc/batch03.py
@@ -91,3 +91,4 @@
 - run 08:2x IST (08:17 slot): 48 scripts, items done: hire 8 + 4 tips, intern 8 + 4 tips, team 8 + 4 tips, toon ep5 x3; acc 2, nri 2, pay 1 (glossary +3). gst/tm/roc fix-its, pg, kl skipped as already covered. LOW: none (hire/intern/team 5.6 days before this run). Next: gst normal, roc normal, raise.
 - run 12:2x IST (12:17 slot): 8 scripts, items done: raise normal 8 (glossary +3). gst/roc normal left open (no CURRICULUM map yet: write one first). LOW: none (lowest inv 13.8 days). Next: raise tips, fundfit, gst/roc.
 - run 16:2x IST (16:17 slot): 9 scripts, items done: iec import normal 6 + tips 3 (glossary +6). Short run: git pull hung and check_bank takes ~3 min per pass here. LOW: none (lowest roc 26.9 days by stock_days). Next: gst normal / roc normal (write CURRICULUM maps first), raise tips, fundfit.
+- run 19:2x IST (19:17 slot): 4 scripts, items done: raise tips 4. Short run: git pull hangs, check_bank ~3-4 min per pass. LOW: none (lowest cap/clause/inc 10.2 days). Day total 134 (<200). Next: fundfit, inc, clause, gst/roc maps.
