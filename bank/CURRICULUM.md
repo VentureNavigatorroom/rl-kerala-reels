@@ -268,3 +268,15 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 1. WhatsApp is not a contract (bzx01) 2. Check the other business: GST, MCA, references (bzx02) 3. MoU vs contract (bzx03) 4. Late payment, Udyam 45 days, Samadhaan (bzx04)
 5. Collaboration split and invoicing (bzd001) 6. Exclusivity with limits (bzd002) 7. IP and reuse (bzd003)
 8. Advance and milestones (bzd004) 9. Purchase orders and vendor registration (bzd005) 10. TDS and GST invoices (bzd006) 11. Termination and notice (bzd007) 12. Disputes and jurisdiction (link clause, contract, nda) (bzd008)\nExplainers: GSTIN check (bzd009), MoU (bzd010), stamping (bzd011)
+
+## hire: HIRING EMPLOYEES (1 Dec, FACTS_HIRE)
+1. Role first (hxx01) 2. Interviews: what they did, same questions, task (hxx02) 3. Appointment letter (hxx03) 4. Fixed-term parity + gratuity (hxx04) 5. References / consent (hxd001) 6. No discrimination (hxd002)
+7. Where to find people 8. Probation and onboarding 9. Salary structure, 50% rule (link pay) 10. Thresholds 10 / 20 (link pay, team) 11. Freelancer vs employee (link staff, sweat) 12. Mistakes
+
+## intern: INTERNS & APPRENTICES (1 Dec, FACTS_INTERN)
+1. Internship letter + mentor (ixx01) 2. Not free labour (ixx02, ixd002) 3. Apprentices + NAPS (ixx03) 4. IP and confidentiality (ixx04) 5. College letters, certificates (ixd001)
+6. Learning plans 7. Converting interns to staff (link hire) 8. Remote interns 9. Stipend and fair pay 10. Interns count for POSH (link team) 11. Mistakes
+
+## team: HR, POSH & EXITS (1 Dec, FACTS_TEAM)
+1. POSH at 10+ (wxx01) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001) 6. Exit checklist (wxd002)
+7. Leave and hours 8. Appraisals 9. Notice periods 10. Relieving / experience letters 11. Disputes to a labour lawyer 12. Mistakes

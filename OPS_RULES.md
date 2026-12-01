@@ -224,3 +224,8 @@ Complete sentences only: comment and DM replies are trimmed to whole sentences (
 - Instagram's conversations call can ignore user_id and return OTHER people's chats, so a guide pasted to one person was taken as sent to another (and their chat switched topic). sentByHand now only reads a conversation whose participants include that person, and only messages sent to them.
 - A one-time repair (KV fix_byhand_1130) un-marked guides that were never sent in each chat, set the chat back to the right topic, and, inside Instagram's 24 h window, sent the right guide with a short apology; Discord got the list.
 - "Send it again" now also switches the chat to that guide's topic.
+
+## Topics 38-40 (owner, 1 Dec): hiring series
+- hire (hx, HIRING / INTERVIEW, FACTS_HIRE), intern (ix, INTERNSHIP / APPRENTICE, FACTS_INTERN), team (wx, POSH / EXIT, FACTS_TEAM). Facts checked 1 Dec: Code on Wages s.17(2) wages within 2 working days of exit (from 21 Nov 2025); fixed-term gratuity after 1 year (SS Code); NAPS government share 25% of stipend up to Rs 1,500 a month (myscheme.gov.in); POSH Internal Committee at 10+ employees, fine up to Rs 50,000.
+- The older staff (agreements) and pay (payroll / PF / ESI) topics stay; link to them. Shares: each new 2.8%, others scaled by 0.916 (40 topics). Series: hire "നിഖിലിന്റെ ആദ്യ സ്റ്റാഫ്", intern "ലക്ഷ്മിയുടെ ഇന്റേണുകൾ", team "മുനീറിന്റെ ടീം". DM menu: "Hiring staff", "Interns / apprentices", "HR, POSH / exits".
+- RUPEE_OK gets 1,500 (NAPS cap). Keyword test skips hyphen/space splits that themselves spell another keyword ("app rentice").

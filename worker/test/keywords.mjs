@@ -17,12 +17,13 @@ for (const k of m.KEYWORDS) {
   for (const [what, ok] of [["guide", m.KEYWORD_REPLY[k]], ["opener", m.KEYWORD_OPENER[k]], ["topic", m.TOPICS[t]], ["bot", m.BOT[t]], ["buttons", m.NEXT[t]]]) if (!ok) fails.push(`${k}: no ${what}`);
   const L = k.toLowerCase();
   const variants = [k, L, k[0] + L.slice(1), `${k} please`, `send ${L}`, `${k} 🙏`];
-  for (let i = 2; i <= k.length - 2; i++) variants.push(L.slice(0, i) + "-" + L.slice(i), L.slice(0, i) + " " + L.slice(i));
+  for (let i = 2; i <= k.length - 2; i++) { if (m.KEYWORDS.includes(L.slice(0, i).toUpperCase()) || m.KEYWORDS.includes(L.slice(i).toUpperCase())) continue;   // "app rentice" really says APP
+    variants.push(L.slice(0, i) + "-" + L.slice(i), L.slice(0, i) + " " + L.slice(i)); }
   const ownPost = new Set(Object.entries(map).filter(([w]) => w.replace(/\d+$/, "") === k).map(([, v]) => v.item));   // a post whose own CTA keyword is this word (old posts used e.g. EXPORT for company registration): its own guide is right there
   for (const v of variants) for (const p of (v === k ? posts : posts.slice(0, 40)).filter(p => !ownPost.has(p))) { const r = await resolve(v, p); if (T[r] !== t) { fails.push(`"${v}" on ${p} -> ${r || "nothing"} (${T[r]}), expected ${t}`); break; } }
 }
 for (const [w, v] of Object.entries(map)) { const r = await resolve(w, v.item); if (T[r] !== T[v.base]) fails.push(`own keyword ${w} on its post ${v.item} -> ${r}, expected ${v.base}`); }
-const phrases = { "co-founder": "cfa", "co founder agreement": "cfa", "trade mark": "tm", "pitch deck": "deck", "term sheet": "inv", "cap table": "cap", "project report": "dpr", "data room": "dr", "working capital": "fundfit", "pre seed": "raise", "offer letter": "staff", "red flag": "clause", "go to market": "gtm", "first sale": "gtm", "payment gateway": "pg", "sweat equity": "sweat", "pricing": "price", "how to price": "price", "profit margin": "price", "b2b deal": "b2b", "business deal": "b2b", "memorandum of understanding": "b2b", "mou": "b2b" };
+const phrases = { "co-founder": "cfa", "co founder agreement": "cfa", "trade mark": "tm", "pitch deck": "deck", "term sheet": "inv", "cap table": "cap", "project report": "dpr", "data room": "dr", "working capital": "fundfit", "pre seed": "raise", "offer letter": "staff", "red flag": "clause", "go to market": "gtm", "first sale": "gtm", "payment gateway": "pg", "sweat equity": "sweat", "pricing": "price", "how to price": "price", "profit margin": "price", "b2b deal": "b2b", "business deal": "b2b", "memorandum of understanding": "b2b", "mou": "b2b", "hiring": "hire", "interview": "hire", "internship": "intern", "apprentice": "intern", "posh": "team", "full and final settlement": "team" };
 for (const [p, t] of Object.entries(phrases)) for (const item of posts.slice(0, 60)) { const r = await resolve(p, item); if (T[r] !== t) { fails.push(`"${p}" on ${item} -> ${r}, expected ${t}`); break; } }
 console.log(fails.length ? `KEYWORD TEST FAILED (${fails.length}):\n` + fails.slice(0, 80).join("\n") : `keyword test OK: ${m.KEYWORDS.length} keywords, ${Object.keys(map).length} own keywords, ${posts.length} posts`);
 process.exit(fails.length ? 1 : 0);

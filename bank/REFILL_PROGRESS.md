@@ -1,6 +1,13 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
+- (1 Dec ~08:30 IST, owner added the hiring series: hire, intern, team; seeds done (toon ep1-4 + 2 3D reels each). Write these FIRST)
+- [ ] hire normal x8 -> bank/hire/batch02.py
+- [ ] hire tip x4 -> bank/hire/batch_tips01.py
+- [ ] intern normal x8 -> bank/intern/batch02.py
+- [ ] intern tip x4 -> bank/intern/batch_tips01.py
+- [ ] team normal x8 -> bank/team/batch02.py
+- [ ] team tip x4 -> bank/team/batch_tips01.py
 - carried over from 30 Nov:
 - [x] fssai normal x8 (new facts only) -> bank/fssai/batch10.py skipped again (no new FACTS_FSSAI; stock 11.8 days)
 - [x] sk toon ep x2 -> bank/sk/batch_toon04.py done (2 scripts, ep8-9)

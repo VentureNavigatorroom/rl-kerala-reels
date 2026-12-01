@@ -137,3 +137,10 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | First auditor | the CA who independently checks the accounts; appointed within 30 days of incorporation (explainer d2210) |
 | Proprietorship | the owner and the business as one; no shares (explainer d2212) |
 | Special resolution | a decision shareholders pass with a larger majority, needed e.g. before a private placement (inv toon vx09) |
+| Appointment letter | the written letter every employee must get: role, pay, hours, probation, notice |
+| Fixed-term employment | a job for a set period, with the same pay and benefits as permanent staff |
+| Internship | a learning placement, usually for students, with a letter, mentor and certificate |
+| Apprentice / NAPS | a trainee under the Apprentices Act; NAPS is the government scheme that shares part of the stipend |
+| POSH | the law against sexual harassment at work; 10+ employees need an Internal Committee |
+| Full and final settlement (F&F) | paying a leaving employee everything due; wages within two working days |
+| Gratuity | a lump sum for long service: after 5 years (permanent) or 1 year (fixed-term) |
