@@ -238,3 +238,5 @@ Complete sentences only: comment and DM replies are trimmed to whole sentences (
 - Purpose: test whether job-agreement awareness content works before starting a separate channel with the same system. Mostly B2B / employers (what happens if offer letters, PF, allowances, bonds are done wrong; how to do them right), a small part for job seekers (how to check an offer, PF deposits, bonds, job-offer red flags). Balanced: never hate, blame, name or accuse any company or person.
 - ids js, keywords OFFERCHECK / PFCHECK, bank/jobsafe, FACTS_JOBSAFE (appointment letters, 50% wage rule, PF deposit + EPFO passbook / UAN / EPFiGMS, non-compete after exit generally void, bonds only reasonable to real training cost, wages within 2 working days, red flags). Share 2%. Series "ആരതിയുടെ ആദ്യ ഓഫർ" (jsx01-04) + jsd001-002.
 - Weekly review reports it separately with a WORKS / MIXED / DOESN'T WORK verdict at 2 and 4 weeks (ops/scheduled_tasks/weekly.md).
+
+- New-channel decision rules (1 Dec night): weekly review answers READY? / WHAT CONTENT? / JOB-POST STAGE? (ops/scheduled_tasks/weekly.md). jobsafe refill split: about 2/3 employer / HR side, 1/3 job-seeker side.
