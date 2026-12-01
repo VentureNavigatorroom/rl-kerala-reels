@@ -1,6 +1,9 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-12-01 (plan ~330 scripts; content_requests empty; stock check 00:2x IST: LOW none, lowest clause/inc 11.1 days)
+- (1 Dec ~21:30 IST, owner TEST niche jobsafe added; seeds done: toon jsx01-04 + jsd001-002)
+- [ ] jobsafe normal x4 (3 employer side, 1 job-seeker side) -> bank/jobsafe/batch02.py
+- [ ] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py
 - (1 Dec ~10:00 IST, owner: import clearance angle for iec from call C32; seeds done: toon iei01-04 + 3D ied201-203)
 - [x] iec import normal x6 (HS code, broker, samples, GST credit, documents, port charges) -> bank/iec/batch12.py done (6 scripts; ied204-209)
 - [x] iec import tip x3 -> bank/iec/batch_tips06.py done (3 scripts; anti-dumping, BIS QCO, landed-cost page; iet022-024)

@@ -10,3 +10,6 @@ This is the WEEKLY growth review for the @rejectionlist.kerala Instagram autopil
 6. Tell the owner with a PushNotification and a short summary: honest result against the projection, best topics and content types, what changed automatically, the new 2-week projection, and clear asks only the owner can do (paid boost on named best reels, collabs, profile, WhatsApp sharing, updating lead outcomes with the links).
 
 Never state service prices or company values, never message leads or followers, never change the bot's behaviour without the owner's okay, never put CRM data in the repo.
+
+JOBSAFE TEST (owner, 1 Dec night): the jobsafe topic (offer letters, PF, bonds, job scams; mostly employer side, a small job-seeker side; no blame on any company) is a TEST for a possible separate channel. Every weekly review, report it separately against the account average per post: reach, views, avg watch, shares and saves per 1,000 reach, follows gained, keyword comments and DMs per 1,000 reach, and how many of its DMs were employers vs job seekers. After 2 full weeks of posting (and again at 4 weeks) give a clear verdict for the owner: WORKS (beats the account average on shares/saves AND follows, with real conversations), MIXED, or DOESN'T WORK, with the numbers. Don't change its 2% share without the owner's okay.
+
