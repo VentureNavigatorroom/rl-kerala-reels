@@ -7,8 +7,8 @@
 - [ ] gst normal x5 -> bank/gst/batch10.py
 - [ ] roc normal x5 -> bank/roc/batch09.py
 - [x] fundfit normal x8 -> bank/fundfit/batch03.py done (8 scripts; collateral, exit, early-payment saving, LLP, IEC, EMI vs profit share, PMEGP explainers, rate-vs-total-cost mistake)
-- [ ] fundfit tip x4 -> bank/fundfit/batch_tips03.py
-- [ ] inc normal x8 -> bank/inc/batch03.py
+- [x] fundfit tip x4 -> bank/fundfit/batch_tips03.py done (4 scripts; CGTMSE prep, equity sum, returnee schemes, import checks)
+- [x] inc normal x8 -> bank/inc/batch03.py done (8 scripts; TBI, AIC, NIDHI-PRAYAS/BIRAC BIG, Fund of Funds, SISFS closed, IP clause, first right/veto, utilisation certificate)
 - [ ] inc tip x4 -> bank/inc/batch_tips03.py
 - [ ] clause normal x8 -> bank/clause/batch03.py
 - [ ] clause tip x4 -> bank/clause/batch_tips03.py
