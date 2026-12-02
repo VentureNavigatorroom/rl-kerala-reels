@@ -1,37 +1,7 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
-## 2026-12-02 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest jobsafe 7.9 days, cap/clause/inc 10.4-10.5)
-- carried over from 1 Dec:
-- [x] jobsafe normal x4 (3 employer side, 1 job-seeker side) -> bank/jobsafe/batch02.py done (4 scripts; appointment letter, exit wages 2 days, original certificates, same-day pressure)
-- [x] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py done (2 scripts; fixed PF date + UAN, missing PF: ask then complain)
-- [x] gst normal x5 -> bank/gst/batch09.py done (5 scripts; explainers GSTIN, composition, ITC, casual taxable person, nil return; gst map added)
-- [x] roc normal x5 -> bank/roc/batch08.py done (5 scripts; explainers ROC, AOC-4, MGT-7/7A, DIR-3 KYC, LLP Form 11/8; roc map added)
-- [x] fundfit normal x8 -> bank/fundfit/batch03.py done (8 scripts; collateral, exit, early-payment saving, LLP, IEC, EMI vs profit share, PMEGP explainers, rate-vs-total-cost mistake)
-- [x] fundfit tip x4 -> bank/fundfit/batch_tips03.py done (4 scripts; CGTMSE prep, equity sum, returnee schemes, import checks)
-- [x] inc normal x8 -> bank/inc/batch03.py done (8 scripts; TBI, AIC, NIDHI-PRAYAS/BIRAC BIG, Fund of Funds, SISFS closed, IP clause, first right/veto, utilisation certificate)
-- [x] inc tip x4 -> bank/inc/batch_tips03.py done (4 scripts; apply folder, non-money benefits, what grants can't pay, is it open)
-- [x] clause normal x8 -> bank/clause/batch03.py done (8 scripts; liability cap, auto-renewal, arbitration seat, liquidation preference, tag-along, lease lock-in, royalty on gross, eSign)
-- [x] clause tip x4 -> bank/clause/batch_tips03.py done (4 scripts; MSMED 45 days, deliverables + acceptance, Section 74, one-sided termination)
-- [x] sweat normal x8 -> bank/sweat/batch03.py done (8 scripts; lock-in vs vesting, milestone vesting, phantom equity, receiver's tax, advisor cap, dead equity, registered valuer, co-founder or vendor)
-- [x] sweat tip x4 -> bank/sweat/batch_tips03.py done (4 scripts; advisor checks, cliff explainer, during-term protections, agency work value)
-- [x] staff normal x8 -> bank/staff/batch03.py done (8 scripts; training bond s74, Section 27 explainer, notice both ways, named confidentiality, laptop/data return, hours and leave, lawyer's notice, stamping)
-- [x] staff tip x4 -> bank/staff/batch_tips03.py done (4 scripts; Labour Codes explainer, registrations separate, no poaching in notice period, role and reporting)
-- [x] dpr normal x8 -> bank/dpr/batch04.py done (8 scripts; who asks, expansion, one report many formats, means of finance, margin money, project cost, promoter, market part)
-- [x] dpr toon ep5-6 x2 -> bank/dpr/batch_toon02.py done (2 scripts; one set of numbers, answering bank questions)
-- [x] deck normal x8 -> bank/deck/batch04.py done (5 scripts; stage decks, cover email, problem slide, business model, bottom-up market; 3 dropped as repeats of toon angles)
-- [x] deck toon ep5-6 x2 -> bank/deck/batch_toon02.py done (2 scripts; traction counts, one deck version)
-- [x] cap normal x8 -> bank/cap/batch03.py done (4 scripts; money without allotment, one cap table keeper, fully diluted, buyer's check; facts nearly exhausted, more needs new FACTS_CAP)
-- [x] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py done (2 scripts; register vs sheet, leaving co-founder)
-- [x] esop normal x8 -> bank/esop/batch03.py done (2 scripts; leaving before vesting, no promised option value; ESOP map and FACTS_ESOP otherwise fully covered)
-- [x] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py done (2 scripts; pool sizing, founder ESOP / DPIIT exception)
-- [x] contract normal x8 -> bank/contract/batch03.py done (3 scripts; expired contract, changes on a call, portfolio without consent; map nearly covered)
-- [x] contract toon ep5-6 x2 -> bank/contract/batch_toon02.py done (2 scripts; lease stamp/registration, supplier terms)
-- [x] gtm normal x8 -> bank/gtm/batch03.py done (8 scripts; GTM explainer, written pilot, marketplace vs own channel, referrals, one channel at a time, references with consent, ask non-buyers, launch rehearsal)
-- [x] gtm toon ep5-6 x2 -> bank/gtm/batch_toon02.py done (2 scripts; repeat + referral, marketplace check)
-- [x] gtm tip x4 -> bank/gtm/batch_tips02.py done (4 scripts; order source, one-page GTM, launch checks, customer words)
-- [x] lean normal x8 -> bank/lean/batch03.py done (8 scripts; concierge MVP explainer, weak vs strong signals, tests in the deck, testing outside friends, reach test, deliver test, B2B pilot pass mark, repeat orders)
-- [x] lean toon ep5-6 x2 -> bank/lean/batch_toon02.py done (2 scripts; WhatsApp catalogue test, when to build)
-- [x] lean tip x4 -> bank/lean/batch_tips02.py done (4 scripts; test card, ask for a commitment, test ladder, learning log)
+## 2026-12-03 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 8.0, inv 8.9, sk 9.6, b2b/price 9.8; content_requests empty; workflows green)
+- carried over from 2 Dec:
 - [ ] price normal x8 -> bank/price/batch03.py
 - [ ] price toon ep5-6 x2 -> bank/price/batch_toon02.py
 - [ ] price tip x4 -> bank/price/batch_tips02.py
@@ -48,7 +18,6 @@
 - [ ] pay toon ep x2 -> bank/pay/batch_toon04.py
 - [ ] inv normal x6 -> bank/inv/batch08.py
 - [ ] co normal x12 more -> bank/batch21.py
-- new for 2 Dec:
 - [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips02.py
 - [ ] hire normal x6 -> bank/hire/batch03.py
@@ -60,8 +29,27 @@
 - [ ] sk normal x6 -> bank/sk/batch10.py
 - [ ] acc normal x4 -> bank/acc/batch06.py
 - [ ] kl normal x4 -> bank/kl/batch07.py
-- run 00:2x IST (00:17 slot): 50 scripts, items done: jobsafe 4 + 2 tips, fundfit 8 + 4 tips, inc 8 + 4 tips, clause 8 + 4 tips, sweat 8. LOW: none (lowest jobsafe 7.9 days). git pull still hangs (push works); check_bank ~2.3 min per pass. Next: sweat tips, staff, gst/roc maps, dpr.
-- run 04:2x IST (04:17 slot): 16 scripts, items done: sweat 4 tips, staff 8 + 4 tips; sweat/staff angle maps added to CURRICULUM. LOW: none (lowest jobsafe 7.9 days). Stopped early (check_bank ~2.5 min per pass). Next: gst, roc, dpr.
-- run 08:2x IST (08:17 slot): 10 scripts, items done: gst 5, roc 5 (explainers; gst/roc maps in CURRICULUM, 8 glossary terms). LOW: none. Stopped early (check_bank ~2.2 min per pass). Next: dpr, deck, cap.
-- run 12:2x IST (12:17 slot): 37 scripts, items done: dpr 8 + toon 2, deck 5 + toon 2, cap 4 + toon 2, esop 2 + toon 2, contract 3 + toon 2. LOW: none (lowest cap 9.3 days). cap / esop / contract maps and FACTS are nearly used up: fewer reels rather than repeats; new angles need new facts. Next: gtm, lean, price, b2b.
-- run 19:2x IST (19:17 slot, last of the day): 28 scripts, items done: gtm 8 + toon 2 + 4 tips, lean 8 + toon 2 + 4 tips. LOW: none. Day total 141 (under 200: the 04:17 and 08:17 runs stopped early on slow check_bank passes, and cap / esop / contract ran out of fresh facts). Next: price, b2b.
+- new for 3 Dec (lowest runway first):
+- [ ] fssai normal x6 (new facts only) -> bank/fssai/batch10.py
+- [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch04.py
+- [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips03.py
+- [ ] esop normal x4 (if fresh facts) -> bank/esop/batch04.py
+- [ ] cap normal x4 (if fresh facts) -> bank/cap/batch04.py
+- [ ] contract normal x4 -> bank/contract/batch04.py
+- [ ] sui normal x6 -> bank/sui/batch08.py
+- [ ] hire tip x4 -> bank/hire/batch_tips02.py
+- [ ] intern tip x4 -> bank/intern/batch_tips02.py
+- [ ] team tip x4 -> bank/team/batch_tips02.py
+- [ ] inc toon ep x2 -> bank/inc/batch_toon02.py
+- [ ] clause toon ep x2 -> bank/clause/batch_toon02.py
+- [ ] sweat toon ep x2 -> bank/sweat/batch_toon02.py
+- [ ] staff toon ep x2 -> bank/staff/batch_toon02.py
+- [ ] deck normal x6 -> bank/deck/batch05.py
+- [ ] dpr normal x4 -> bank/dpr/batch05.py
+- [ ] pay normal x6 -> bank/pay/batch06.py
+- [ ] nda normal x6 -> bank/nda/batch08.py
+- [ ] gst fix-it x4 (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py
+- [ ] tm fix-it x3 (objection reply) -> bank/tm/batch10.py
+- [ ] roc fix-it x3 (late fee per day) -> bank/roc/batch09.py
+- [ ] ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
+- [ ] tips x2 each for topics under 4 unposted tips -> bank/<topic>/batch_tipsNN.py
