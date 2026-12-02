@@ -43,3 +43,6 @@ One line per watcher run: date, what was checked, tier, what was written or why 
   - MCA General Circular 05/2026 (24 Oct 2026, per corpseed/studycafe): FY 2025-26 AOC-4 to 31 Dec 2026, MGT-7/7A to 31 Jan 2027, no additional fees; AGM time not extended. GC 06/2026 (27 Oct): CRA-4 to 31 Dec 2026. Official PDF (mca.gov.in/bin/dms/getdocument?mds=5vSiNq59rdjIZwZqMbEIgQ%3D%3D&type=open) could not be fetched (permission). Outside 36 h window but a useful deadline reminder if the official text is read next run. Tier B, nothing posted.
   - Still Tier B: CBIC Notif 08/2026-CT (Rule 20, w.e.f. 1 Dec); official text not fetched this run.
   - Corrections: not re-checked (short run); no news/opportunity reels posted yet. Status: done.
+- 2026-12-02 (news run, ~23:45 IST): checked GST (CBIC) and MCA/ROC via web search for the last 36 h. No Tier A item read in the window; no news or opportunity written.
+  - Still Tier B: MCA GC 05/2026 (AOC-4 31 Dec 2026, MGT-7/7A 31 Jan 2027) official PDF not fetched; CBIC Notif 08/2026-CT (Rule 20) official text not fetched.
+  - Corrections: not re-checked (short run); no news/opportunity reels posted yet. Status: done.
