@@ -16,9 +16,9 @@
 - [x] sweat tip x4 -> bank/sweat/batch_tips03.py done (4 scripts; advisor checks, cliff explainer, during-term protections, agency work value)
 - [x] staff normal x8 -> bank/staff/batch03.py done (8 scripts; training bond s74, Section 27 explainer, notice both ways, named confidentiality, laptop/data return, hours and leave, lawyer's notice, stamping)
 - [x] staff tip x4 -> bank/staff/batch_tips03.py done (4 scripts; Labour Codes explainer, registrations separate, no poaching in notice period, role and reporting)
-- [ ] dpr normal x8 -> bank/dpr/batch04.py
-- [ ] dpr toon ep5-6 x2 -> bank/dpr/batch_toon02.py
-- [ ] deck normal x8 -> bank/deck/batch04.py
+- [x] dpr normal x8 -> bank/dpr/batch04.py done (8 scripts; who asks, expansion, one report many formats, means of finance, margin money, project cost, promoter, market part)
+- [x] dpr toon ep5-6 x2 -> bank/dpr/batch_toon02.py done (2 scripts; one set of numbers, answering bank questions)
+- [~] in progress (bank/deck/batch04.py) deck normal x8
 - [ ] deck toon ep5-6 x2 -> bank/deck/batch_toon02.py
 - [ ] cap normal x8 -> bank/cap/batch03.py
 - [ ] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py

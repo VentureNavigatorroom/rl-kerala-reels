@@ -75,12 +75,12 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 10. After the grant: reports, compliance, next stage
 
 ## dpr: PROJECT REPORT
-1. What a project report (DPR) is and who asks for it
+1. What a project report (DPR) is and who asks for it (dpd209); parts explained: means of finance (dpd212), margin money (dpd213), project cost (dpd214), promoter (dpd215), market (dpd216)
 2. The 5 parts; DSCR explained simply (dpt001, dpd201); CMA data explained (dpd202); PMEGP report (dpd203)
 3. Term loan vs working capital (CMA data) vs PMEGP vs Mudra reports (dpd204); no single format, checklist first (dpd205)
-4. New business vs expansion reports
+4. New business vs expansion reports (dpd210)
 5. Realistic projections; numbers that match (dpd206)
-6. One report reused for bank, scheme and investor
+6. One report reused for bank, scheme and investor (dpd211, dpx05); answering the bank's questions (dpx06)
 7. Mistakes banks question (dpd207 own contribution, dpd208 forgot working capital)
 
 ## fundfit: LOAN OR INVESTOR (written 29 Nov from OPS_RULES Topics 32-33 and FACTS_FUNDFIT)
