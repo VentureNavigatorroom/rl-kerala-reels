@@ -11,11 +11,11 @@
 - [x] idea normal x6 -> bank/idea/batch04.py done (6 scripts; angle 12 mistakes: many groups, orders not margins, survey yes, secret idea, free samples, long plan)
 - [x] dr normal x6 -> bank/dr/batch04.py done (4 scripts; customer contracts, team folder, deck vs projections, incubator due diligence; map nearly covered)
 - [x] web normal x6 -> bank/web/batch06.py done (6 scripts; privacy page, renewal reminders, own admin edits, one number before features, domain email, staff logins)
-- [ ] pg toon ep x2 -> bank/pg/batch_toon04.py
-- [ ] acc toon ep x2 -> bank/acc/batch_toon05.py
-- [ ] kl toon ep x2 -> bank/kl/batch_toon06.py
-- [ ] nri toon ep x2 -> bank/nri/batch_toon04.py
-- [ ] pay toon ep x2 -> bank/pay/batch_toon04.py
+- [x] pg toon ep x2 -> bank/pg/batch_toon04.py done (2 scripts; ep11 settlement account name, ep12 second gateway KYC folder)
+- [x] acc toon ep x2 -> bank/acc/batch_toon05.py done (2 scripts; ep11 3-year return bar, ep12 presumptive taxation has conditions)
+- [x] kl toon ep x2 -> bank/kl/batch_toon06.py done (2 scripts; ep10 professional tax for first staff, ep11 Shops Act renewal 30 days early)
+- [x] nri toon ep x2 -> bank/nri/batch_toon04.py done (2 scripts; ep9 PMEGP new units only, ep10 FLA / FC-GPR)
+- [x] pay toon ep x2 -> bank/pay/batch_toon04.py done (2 scripts; ep8 ESIC deposit by the 15th, ep9 low daily wage share)
 - [ ] inv normal x6 -> bank/inv/batch08.py
 - [ ] co normal x12 more -> bank/batch21.py
 - [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py
@@ -53,3 +53,4 @@
 - [ ] roc fix-it x3 (late fee per day) -> bank/roc/batch09.py
 - [ ] ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
 - [ ] tips x2 each for topics under 4 unposted tips -> bank/<topic>/batch_tipsNN.py
+- run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
