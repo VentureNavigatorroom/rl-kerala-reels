@@ -22,8 +22,8 @@
 - [x] deck toon ep5-6 x2 -> bank/deck/batch_toon02.py done (2 scripts; traction counts, one deck version)
 - [x] cap normal x8 -> bank/cap/batch03.py done (4 scripts; money without allotment, one cap table keeper, fully diluted, buyer's check; facts nearly exhausted, more needs new FACTS_CAP)
 - [x] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py done (2 scripts; register vs sheet, leaving co-founder)
-- [ ] esop normal x8 -> bank/esop/batch03.py
-- [ ] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py
+- [x] esop normal x8 -> bank/esop/batch03.py done (2 scripts; leaving before vesting, no promised option value; ESOP map and FACTS_ESOP otherwise fully covered)
+- [x] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py done (2 scripts; pool sizing, founder ESOP / DPIIT exception)
 - [ ] contract normal x8 -> bank/contract/batch03.py
 - [ ] contract toon ep5-6 x2 -> bank/contract/batch_toon02.py
 - [ ] gtm normal x8 -> bank/gtm/batch03.py

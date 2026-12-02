@@ -1,0 +1,17 @@
+# esop batch03.py (2 Dec, 12:17 slot): leaving before vesting (the scheme decides), never promise option value in a grant letter. Invented names and numbers. Never promise option value, a payout, a valuation or tax savings.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+CTA_ESOP, CTA_OPTIONS = topics.CTA_ESOP, topics.CTA_OPTIONS
+
+duo('esd109', 'esop_employee', 'A', 'library', '10 മാസം കഴിഞ്ഞ്\nജോലി മാറി.\nESOP എവിടെ?', [('A', 'wide', 'അനൂപേ, പത്ത് മാസം കഴിഞ്ഞ് ഞാൻ ജോലി മാറി. എന്റെ ESOP ഇനി എന്താകും?'), ('V', 'V', 'ഗ്രീഷ്മേ, ഗ്രാന്റിനും വെസ്റ്റിംഗിനും ഇടയിൽ കുറഞ്ഞത് ഒരു വർഷം വേണം. പത്ത് മാസത്തിൽ ഒന്നും വെസ്റ്റ് ആയിട്ടുണ്ടാവില്ല.'), ('A', 'A', 'അപ്പോൾ മുഴുവൻ പോയോ?'), ('V', 'V', 'വിട്ടുപോകുമ്പോൾ എന്ത് സംഭവിക്കുമെന്ന് കമ്പനിയുടെ ESOP സ്കീമിലും ഗ്രാന്റ് ലെറ്ററിലുമാണ് എഴുതിയിരിക്കുന്നത്. അത് വായിക്കണം.'), ('A', 'wide', 'ജോലി മാറും മുമ്പ് വായിക്കേണ്ടതായിരുന്നു.'), ('V', 'wide', 'രാജിക്ക് മുമ്പ് സ്കീം വായിക്കുക.')],
+ 'രാജിക്ക് മുമ്പ്\nസ്കീം വായിക്കുക', CTA_OPTIONS, theme='faq',
+ cap_ml='ESOP-ൽ ഗ്രാന്റിനും വെസ്റ്റിംഗിനും (ഓപ്ഷൻ ഉപയോഗിക്കാൻ അവകാശം കിട്ടുന്ന ദിവസം) ഇടയിൽ കുറഞ്ഞത് ഒരു വർഷം വേണം. ജോലി വിട്ടാൽ ഓപ്ഷനുകൾക്ക് എന്ത് സംഭവിക്കുമെന്ന് കമ്പനിയുടെ സ്കീമിലും ഗ്രാന്റ് ലെറ്ററിലുമാണ്. രാജി വെക്കും മുമ്പ് അത് വായിച്ചോ?',
+ cap_en='Under an ESOP there must be at least one year between grant and vesting (the day you earn the right to use the option). What happens to your options when you leave is written in the company’s scheme and your grant letter. Did you read it before resigning?',
+ cap_mg='ESOP-il grantinum vestinginum idayil kuranjathu oru varsham venam. Joli vittaal optionukalkku enthu sambhavikkumennu companyude schemeilum grant letterilumaanu. Raaji vekkum munpu athu vaayicho?')
+
+duo('esd110', 'first_hires', 'B', 'office', 'ഓഫർ ലെറ്ററിൽ:\n"നിങ്ങളുടെ ESOP\n3 വർഷത്തിൽ ഇരട്ടിക്കും"', [('A', 'wide', 'രാഹുലേ, പുതിയ ഡെവലപ്പറെ പിടിക്കാൻ ESOP മൂന്ന് വർഷത്തിൽ ഇരട്ടിക്കും എന്ന് ഓഫർ ലെറ്ററിൽ എഴുതാം.'), ('V', 'V', 'നേഹേ, അത് എഴുതരുത്. ഓപ്ഷന്റെ മൂല്യം കമ്പനി എങ്ങനെ പോകുന്നു എന്നതിനെ ആശ്രയിച്ചാണ്. ആർക്കും ഉറപ്പ് പറയാനാകില്ല.'), ('A', 'A', 'പിന്നെ എന്ത് എഴുതും?'), ('V', 'V', 'എത്ര ഓപ്ഷൻ, എക്സർസൈസ് നിരക്ക്, വെസ്റ്റിംഗ് ക്രമം, നികുതി എപ്പോൾ വരും. ഉള്ളത് മാത്രം.'), ('A', 'wide', 'വാഗ്ദാനം തെറ്റിയാൽ വിശ്വാസവും പോകും.'), ('V', 'wide', 'ഓപ്ഷൻ കൊടുക്കുക, ഉറപ്പ് കൊടുക്കരുത്.')],
+ 'ഓപ്ഷൻ കൊടുക്കുക,\nഉറപ്പ് കൊടുക്കരുത്', CTA_ESOP, theme='new',
+ cap_ml='ESOP ഗ്രാന്റിലോ ഓഫർ ലെറ്ററിലോ ഓപ്ഷന്റെ ഭാവി മൂല്യം ഉറപ്പ് പറയരുത്; അത് കമ്പനിയുടെ വളർച്ചയെ ആശ്രയിച്ചാണ്. എത്ര ഓപ്ഷൻ, എക്സർസൈസ് നിരക്ക്, വെസ്റ്റിംഗ് ക്രമം, നികുതി എപ്പോൾ എന്നിവ വ്യക്തമായി എഴുതുക. നിങ്ങളുടെ ലെറ്ററിൽ എന്താണുള്ളത്?',
+ cap_en='Never promise the future value of options in an ESOP grant or offer letter; it depends on how the company does. Write clearly the number of options, the exercise rate, the vesting schedule and when tax applies. What does your letter say?',
+ cap_mg='ESOP grantilo offer letterilo optionte bhaavi moolyam urappu parayaruthu; athu companyude valarcchaye aashrayicchaanu. Ethra option, exercise nirakku, vesting kramam, nikuthi eppol enniva vyakthamaayi ezhuthuka. Ningalude letteril enthaanullathu?')
