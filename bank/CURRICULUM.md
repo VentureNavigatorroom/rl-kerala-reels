@@ -179,11 +179,11 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 4. Pass mark before the test; pre-orders with honest refund terms (lnx03)
 5. Continue, change one thing, or pivot (lnx04, lnd003)
 6. What an MVP really is: smallest test, not half an app (lnd001)
-7. MVP types: landing page / WhatsApp catalogue pre-orders, waitlist, concierge, Wizard of Oz, pilot
-8. Strong vs weak signals: payment, pre-orders, repeat use vs likes and compliments
+7. MVP types: landing page / WhatsApp catalogue pre-orders, waitlist, concierge, Wizard of Oz, pilot (lnd012, lnd018, lnx05)
+8. Strong vs weak signals: payment, pre-orders, repeat use vs likes and compliments (lnd013, lnd019)
 9. One change per test, so you know what worked (lnd003)
-10. Using test results in the pitch deck (link deck, raise)
-11. When to stop testing and build (link web)
+10. Using test results in the pitch deck (link deck, raise) (lnd014)
+11. When to stop testing and build (link web) (lnx06)
 12. Mistakes: testing with family, moving the pass mark, changing everything at once
 
 ## web: TECH DEVELOPMENT (written 30 Nov from OPS_RULES Topic 21 and FACTS_WEB; our service: no price, instalment, timeline or promised result)

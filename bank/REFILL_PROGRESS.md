@@ -29,9 +29,9 @@
 - [x] gtm normal x8 -> bank/gtm/batch03.py done (8 scripts; GTM explainer, written pilot, marketplace vs own channel, referrals, one channel at a time, references with consent, ask non-buyers, launch rehearsal)
 - [x] gtm toon ep5-6 x2 -> bank/gtm/batch_toon02.py done (2 scripts; repeat + referral, marketplace check)
 - [x] gtm tip x4 -> bank/gtm/batch_tips02.py done (4 scripts; order source, one-page GTM, launch checks, customer words)
-- [ ] lean normal x8 -> bank/lean/batch03.py
-- [ ] lean toon ep5-6 x2 -> bank/lean/batch_toon02.py
-- [ ] lean tip x4 -> bank/lean/batch_tips02.py
+- [x] lean normal x8 -> bank/lean/batch03.py done (8 scripts; concierge MVP explainer, weak vs strong signals, tests in the deck, testing outside friends, reach test, deliver test, B2B pilot pass mark, repeat orders)
+- [x] lean toon ep5-6 x2 -> bank/lean/batch_toon02.py done (2 scripts; WhatsApp catalogue test, when to build)
+- [x] lean tip x4 -> bank/lean/batch_tips02.py done (4 scripts; test card, ask for a commitment, test ladder, learning log)
 - [ ] price normal x8 -> bank/price/batch03.py
 - [ ] price toon ep5-6 x2 -> bank/price/batch_toon02.py
 - [ ] price tip x4 -> bank/price/batch_tips02.py
@@ -64,3 +64,4 @@
 - run 04:2x IST (04:17 slot): 16 scripts, items done: sweat 4 tips, staff 8 + 4 tips; sweat/staff angle maps added to CURRICULUM. LOW: none (lowest jobsafe 7.9 days). Stopped early (check_bank ~2.5 min per pass). Next: gst, roc, dpr.
 - run 08:2x IST (08:17 slot): 10 scripts, items done: gst 5, roc 5 (explainers; gst/roc maps in CURRICULUM, 8 glossary terms). LOW: none. Stopped early (check_bank ~2.2 min per pass). Next: dpr, deck, cap.
 - run 12:2x IST (12:17 slot): 37 scripts, items done: dpr 8 + toon 2, deck 5 + toon 2, cap 4 + toon 2, esop 2 + toon 2, contract 3 + toon 2. LOW: none (lowest cap 9.3 days). cap / esop / contract maps and FACTS are nearly used up: fewer reels rather than repeats; new angles need new facts. Next: gtm, lean, price, b2b.
+- run 19:2x IST (19:17 slot, last of the day): 28 scripts, items done: gtm 8 + toon 2 + 4 tips, lean 8 + toon 2 + 4 tips. LOW: none. Day total 141 (under 200: the 04:17 and 08:17 runs stopped early on slow check_bank passes, and cap / esop / contract ran out of fresh facts). Next: price, b2b.
