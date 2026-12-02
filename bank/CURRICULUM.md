@@ -262,7 +262,8 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 1. Count every cost (pzx01) 2. Margin vs markup (pzx02) 3. MRP and shop / distributor margins (pzx03) 4. Raising prices (pzx04)
 5. Hourly vs value pricing for services (pzd001) 6. Discount trap (pzd002) 7. GST included or extra in quotes (pzd003)
 8. Pricing tiers / packages (pzd006) 9. Marketplace and gateway charges in price (pzd007) 10. Competitor prices as a check (pzd008) 11. Bulk / B2B pricing (link b2b) (pzd011) 12. Mistakes (pzd010)
-Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distributors (pzd009)
+Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distributors (pzd009), cost-plus vs value-based (pzd012)
+13. Delivery cost (pzd013) 14. Returns (pzd014) 15. Wastage (pzd015, pzt005) 16. Launch offer with end date (pzd016) 17. Selling below MRP (pzd017) 18. Whole-job service pricing (pzd018) 19. Break-even count (pzd019) 20. Festival bulk order + advance (pzx05) 21. GST after registration (pzx06) 22. Channel rate sheet (pzt006) 23. Cost review cycle (pzt008)
 
 ## b2b: B2B DEALS & COLLABORATIONS (added 30 Nov, FACTS_B2B)
 1. WhatsApp is not a contract (bzx01) 2. Check the other business: GST, MCA, references (bzx02) 3. MoU vs contract (bzx03) 4. Late payment, Udyam 45 days, Samadhaan (bzx04)

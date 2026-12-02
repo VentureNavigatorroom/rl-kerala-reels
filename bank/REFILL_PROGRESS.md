@@ -2,9 +2,9 @@
 
 ## 2026-12-03 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 8.0, inv 8.9, sk 9.6, b2b/price 9.8; content_requests empty; workflows green)
 - carried over from 2 Dec:
-- [ ] price normal x8 -> bank/price/batch03.py
-- [ ] price toon ep5-6 x2 -> bank/price/batch_toon02.py
-- [ ] price tip x4 -> bank/price/batch_tips02.py
+- [x] price normal x8 -> bank/price/batch03.py done (8 scripts; cost-plus vs value explainer, free delivery, returns, wastage, launch offer end date, below MRP, whole-job service pricing, break-even count)
+- [x] price toon ep5-6 x2 -> bank/price/batch_toon02.py done (2 scripts; festival bulk order, GST after registration)
+- [x] price tip x4 -> bank/price/batch_tips02.py done (4 scripts; wastage log, channel sheet, MRP label, quarterly cost check)
 - [ ] b2b normal x8 -> bank/b2b/batch03.py
 - [ ] b2b toon ep5-6 x2 -> bank/b2b/batch_toon02.py
 - [ ] b2b tip x4 -> bank/b2b/batch_tips02.py
