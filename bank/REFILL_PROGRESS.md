@@ -24,8 +24,8 @@
 - [x] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py done (2 scripts; register vs sheet, leaving co-founder)
 - [x] esop normal x8 -> bank/esop/batch03.py done (2 scripts; leaving before vesting, no promised option value; ESOP map and FACTS_ESOP otherwise fully covered)
 - [x] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py done (2 scripts; pool sizing, founder ESOP / DPIIT exception)
-- [ ] contract normal x8 -> bank/contract/batch03.py
-- [ ] contract toon ep5-6 x2 -> bank/contract/batch_toon02.py
+- [x] contract normal x8 -> bank/contract/batch03.py done (3 scripts; expired contract, changes on a call, portfolio without consent; map nearly covered)
+- [x] contract toon ep5-6 x2 -> bank/contract/batch_toon02.py done (2 scripts; lease stamp/registration, supplier terms)
 - [ ] gtm normal x8 -> bank/gtm/batch03.py
 - [ ] gtm toon ep5-6 x2 -> bank/gtm/batch_toon02.py
 - [ ] gtm tip x4 -> bank/gtm/batch_tips02.py
@@ -63,3 +63,4 @@
 - run 00:2x IST (00:17 slot): 50 scripts, items done: jobsafe 4 + 2 tips, fundfit 8 + 4 tips, inc 8 + 4 tips, clause 8 + 4 tips, sweat 8. LOW: none (lowest jobsafe 7.9 days). git pull still hangs (push works); check_bank ~2.3 min per pass. Next: sweat tips, staff, gst/roc maps, dpr.
 - run 04:2x IST (04:17 slot): 16 scripts, items done: sweat 4 tips, staff 8 + 4 tips; sweat/staff angle maps added to CURRICULUM. LOW: none (lowest jobsafe 7.9 days). Stopped early (check_bank ~2.5 min per pass). Next: gst, roc, dpr.
 - run 08:2x IST (08:17 slot): 10 scripts, items done: gst 5, roc 5 (explainers; gst/roc maps in CURRICULUM, 8 glossary terms). LOW: none. Stopped early (check_bank ~2.2 min per pass). Next: dpr, deck, cap.
+- run 12:2x IST (12:17 slot): 37 scripts, items done: dpr 8 + toon 2, deck 5 + toon 2, cap 4 + toon 2, esop 2 + toon 2, contract 3 + toon 2. LOW: none (lowest cap 9.3 days). cap / esop / contract maps and FACTS are nearly used up: fewer reels rather than repeats; new angles need new facts. Next: gtm, lean, price, b2b.

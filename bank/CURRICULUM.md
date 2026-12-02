@@ -156,7 +156,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 11. Who owns the work (IP) and confidentiality (kcx03, kcd006); liability limits (kcd008)
 12. Termination and dispute resolution, no promised outcome (kcx04, kcd010, kcd011)
 13. Investors check key customer and vendor contracts in due diligence; a contracts register (kcd009, kct005)
-14. Mistakes: phone OK as contract, plain unstamped paper, no exit clause, using client work without consent
+14. Mistakes: phone OK as contract, plain unstamped paper, no exit clause, using client work without consent (kcd014); expired contract still running (kcd012); changes agreed on a call (kcd013); lease stamp (kcx05); supplier terms (kcx06)
 
 ## gtm: GO-TO-MARKET (added 29 Nov evening, FACTS_GTM; good practice, no statistics)
 1. Who is the first customer: one niche, one place, one problem (jmx01)
