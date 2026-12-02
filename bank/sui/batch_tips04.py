@@ -27,9 +27,9 @@ duo("ut013", "grant_seeker", "A", "park", "DPIIT ചെയ്യാത്ത\n3 
  ("V","V","അപ്പോ ഇത് താക്കോൽക്കൂട്ടമാ, നിധിയല്ല."),
  ("A","wide","ശരിയായ വാതിൽ തുറന്നാലേ ഗുണമുള്ളൂ.")],
  "DPIIT താക്കോലാ,\nനിധിയല്ല", CTA_BENEFITS, theme="tip",
- cap_ml="DPIIT റെക്കഗ്നിഷൻ ചെയ്യാത്ത മൂന്ന് കാര്യം: പണം തരില്ല (സ്കീമുകൾക്ക് യോഗ്യത മാത്രം), 80-IAC ടാക്സ് ഹോളിഡേ സ്വയം വരില്ല (വേറെ അപേക്ഷ, പ്രൈവറ്റ് ലിമിറ്റഡിനും LLP-ക്കും), തൊഴിൽ, പരിസ്ഥിതി നിയമങ്ങൾ ഇല്ലാതാക്കില്ല (സ്വയം സാക്ഷ്യപ്പെടുത്തൽ മാത്രം). ഇതിൽ ഏതാ നിങ്ങൾ കരുതിയിരുന്നത്?",
- cap_en="Three things DPIIT recognition does not do: it gives no money (only eligibility for schemes and tenders), it does not bring the section 80-IAC tax holiday by itself (separate application, Pvt Ltd and LLP only), and it does not remove labour and environment laws (it allows self-certification). Which one did you believe?",
- cap_mg="DPIIT recognition cheyyaatha moonnu kaaryam: panam tharilla (scheme-ukalkku yogyatha maathram), 80-IAC tax holiday swayam varilla (vere apeksha, Pvt Ltd-inum LLP-kkum), thozhil, paristhithi niyamangal illaathaakkilla (swayam saakshyappeduthal maathram). Ithil ethaa ningal karuthiyirunnathu?")
+ cap_ml="DPIIT റെക്കഗ്നിഷൻ ചെയ്യാത്ത മൂന്ന് കാര്യം: പണം തരില്ല (സ്കീമുകൾക്ക് യോഗ്യത മാത്രം), 80-IAC (ഇപ്പോൾ സെക്ഷൻ 140) ടാക്സ് ഹോളിഡേ സ്വയം വരില്ല (വേറെ അപേക്ഷ, പ്രൈവറ്റ് ലിമിറ്റഡിനും LLP-ക്കും), തൊഴിൽ, പരിസ്ഥിതി നിയമങ്ങൾ ഇല്ലാതാക്കില്ല (സ്വയം സാക്ഷ്യപ്പെടുത്തൽ മാത്രം). ഇതിൽ ഏതാ നിങ്ങൾ കരുതിയിരുന്നത്?",
+ cap_en="Three things DPIIT recognition does not do: it gives no money (only eligibility for schemes and tenders), it does not bring the section 80-IAC (now Section 140 of the Income-tax Act 2025) tax holiday by itself (separate application, Pvt Ltd and LLP only), and it does not remove labour and environment laws (it allows self-certification). Which one did you believe?",
+ cap_mg="DPIIT recognition cheyyaatha moonnu kaaryam: panam tharilla (scheme-ukalkku yogyatha maathram), 80-IAC (ippol Section 140, Income-tax Act 2025) tax holiday swayam varilla (vere apeksha, Pvt Ltd-inum LLP-kkum), thozhil, paristhithi niyamangal illaathaakkilla (swayam saakshyappeduthal maathram). Ithil ethaa ningal karuthiyirunnathu?")
 
 # form-filling tip: three questions before typing the DPIIT number into a scheme form
 duo("ut014", "grant_seeker", "C", "akshaya", "സ്കീം ഫോമിൽ\nDPIIT നമ്പർ ഇടും മുമ്പ്\n3 ചോദ്യം", [

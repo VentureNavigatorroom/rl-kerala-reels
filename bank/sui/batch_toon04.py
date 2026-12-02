@@ -13,9 +13,9 @@ toon("ux09", "tech_founder", "B", {"A": "വാസു", "B": "അമ്മൂമ
  dict(title="ടാക്സ് ഹോളിഡേ ജനൽ", rows=[("എത്ര", "ലാഭത്തിന്റെ 100%, 3 വർഷം"), ("ഏത് വർഷം", "ആദ്യ 10-ൽ തുടർച്ചയായ 3"), ("ആർക്ക്", "പ്രൈവറ്റ് ലിമിറ്റഡ്, LLP")], total=("അപേക്ഷ", "DPIIT-ൽ നിന്ന് വേറെ")),
  ["ഇൻകോർപ്പറേഷൻ തീയതി നോക്കി 10 വർഷം എണ്ണി വെക്കുക.", "ടാക്സ് ഹോളിഡേ ഇന്റർ-മിനിസ്റ്റീരിയൽ ബോർഡ് അംഗീകരിക്കേണ്ട വേറെ അപേക്ഷയാണ്."],
  "ആദ്യ 10 വർഷം കഴിഞ്ഞാൽ\nജനൽ അടയും", topics.CTA_BENEFITS, mentor="B", series="വാസുവിന്റെ കയർ മെഷീൻ", ep=9, next="രണ്ടാം കമ്പനി", scene="office", theme="new",
- cap_ml='ടാക്സ് ഹോളിഡേ (80-IAC) ആദ്യ 10 വർഷത്തിനുള്ളിലെ തുടർച്ചയായ 3 വർഷത്തേക്കാണ്, അത് DPIIT-ൽ നിന്ന് വേറെ അപേക്ഷയും. 8 വയസ്സുള്ള കമ്പനി 3 വർഷം കാത്തിരുന്നാൽ ജനൽ അടയും. നിങ്ങളുടെ കമ്പനിക്ക് എത്ര വയസ്സായി?',
- cap_en='The section 80-IAC tax holiday covers 3 consecutive years within the first 10 years, and it is a separate application from DPIIT recognition. A company that is 8 years old and waits 3 more years will find the window closed. How old is your company?',
- cap_mg='Tax holiday (80-IAC) aadya 10 varshathinullile thudarchayaaya 3 varshathekkaanu, athu DPIIT-il ninnu vere apekshayum. 8 vayassulla company 3 varsham kaathirunnaal janal adayum. Ningalude companykku ethra vayassaayi?')
+ cap_ml='ടാക്സ് ഹോളിഡേ (80-IAC (ഇപ്പോൾ സെക്ഷൻ 140)) ആദ്യ 10 വർഷത്തിനുള്ളിലെ തുടർച്ചയായ 3 വർഷത്തേക്കാണ്, അത് DPIIT-ൽ നിന്ന് വേറെ അപേക്ഷയും. 8 വയസ്സുള്ള കമ്പനി 3 വർഷം കാത്തിരുന്നാൽ ജനൽ അടയും. നിങ്ങളുടെ കമ്പനിക്ക് എത്ര വയസ്സായി?',
+ cap_en='The section 80-IAC (now Section 140 of the Income-tax Act 2025) tax holiday covers 3 consecutive years within the first 10 years, and it is a separate application from DPIIT recognition. A company that is 8 years old and waits 3 more years will find the window closed. How old is your company?',
+ cap_mg='Tax holiday (80-IAC, ippol Section 140 of the Income-tax Act 2025) aadya 10 varshathinullile thudarchayaaya 3 varshathekkaanu, athu DPIIT-il ninnu vere apekshayum. 8 vayassulla company 3 varsham kaathirunnaal janal adayum. Ningalude companykku ethra vayassaayi?')
 
 # NEW: recognition belongs to the entity, not the founder: Vasu's new LLP must meet the criteria and apply on its own
 toon("ux10", "tech_founder", "B", {"A": "വാസു", "B": "അമ്മൂമ്മ"}, "പുതിയ LLP തുടങ്ങി.\n\"എനിക്ക് DPIIT\nഉണ്ടല്ലോ\"", [
