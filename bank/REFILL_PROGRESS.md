@@ -18,10 +18,10 @@
 - [x] staff tip x4 -> bank/staff/batch_tips03.py done (4 scripts; Labour Codes explainer, registrations separate, no poaching in notice period, role and reporting)
 - [x] dpr normal x8 -> bank/dpr/batch04.py done (8 scripts; who asks, expansion, one report many formats, means of finance, margin money, project cost, promoter, market part)
 - [x] dpr toon ep5-6 x2 -> bank/dpr/batch_toon02.py done (2 scripts; one set of numbers, answering bank questions)
-- [~] in progress (bank/deck/batch04.py) deck normal x8
-- [ ] deck toon ep5-6 x2 -> bank/deck/batch_toon02.py
-- [ ] cap normal x8 -> bank/cap/batch03.py
-- [ ] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py
+- [x] deck normal x8 -> bank/deck/batch04.py done (5 scripts; stage decks, cover email, problem slide, business model, bottom-up market; 3 dropped as repeats of toon angles)
+- [x] deck toon ep5-6 x2 -> bank/deck/batch_toon02.py done (2 scripts; traction counts, one deck version)
+- [x] cap normal x8 -> bank/cap/batch03.py done (4 scripts; money without allotment, one cap table keeper, fully diluted, buyer's check; facts nearly exhausted, more needs new FACTS_CAP)
+- [x] cap toon ep5-6 x2 -> bank/cap/batch_toon02.py done (2 scripts; register vs sheet, leaving co-founder)
 - [ ] esop normal x8 -> bank/esop/batch03.py
 - [ ] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py
 - [ ] contract normal x8 -> bank/contract/batch03.py
