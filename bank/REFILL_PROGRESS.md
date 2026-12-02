@@ -4,8 +4,8 @@
 - carried over from 1 Dec:
 - [x] jobsafe normal x4 (3 employer side, 1 job-seeker side) -> bank/jobsafe/batch02.py done (4 scripts; appointment letter, exit wages 2 days, original certificates, same-day pressure)
 - [x] jobsafe tip x2 -> bank/jobsafe/batch_tips01.py done (2 scripts; fixed PF date + UAN, missing PF: ask then complain)
-- [ ] gst normal x5 -> bank/gst/batch10.py
-- [ ] roc normal x5 -> bank/roc/batch09.py
+- [x] gst normal x5 -> bank/gst/batch09.py done (5 scripts; explainers GSTIN, composition, ITC, casual taxable person, nil return; gst map added)
+- [x] roc normal x5 -> bank/roc/batch08.py done (5 scripts; explainers ROC, AOC-4, MGT-7/7A, DIR-3 KYC, LLP Form 11/8; roc map added)
 - [x] fundfit normal x8 -> bank/fundfit/batch03.py done (8 scripts; collateral, exit, early-payment saving, LLP, IEC, EMI vs profit share, PMEGP explainers, rate-vs-total-cost mistake)
 - [x] fundfit tip x4 -> bank/fundfit/batch_tips03.py done (4 scripts; CGTMSE prep, equity sum, returnee schemes, import checks)
 - [x] inc normal x8 -> bank/inc/batch03.py done (8 scripts; TBI, AIC, NIDHI-PRAYAS/BIRAC BIG, Fund of Funds, SISFS closed, IP clause, first right/veto, utilisation certificate)
@@ -62,3 +62,4 @@
 - [ ] kl normal x4 -> bank/kl/batch07.py
 - run 00:2x IST (00:17 slot): 50 scripts, items done: jobsafe 4 + 2 tips, fundfit 8 + 4 tips, inc 8 + 4 tips, clause 8 + 4 tips, sweat 8. LOW: none (lowest jobsafe 7.9 days). git pull still hangs (push works); check_bank ~2.3 min per pass. Next: sweat tips, staff, gst/roc maps, dpr.
 - run 04:2x IST (04:17 slot): 16 scripts, items done: sweat 4 tips, staff 8 + 4 tips; sweat/staff angle maps added to CURRICULUM. LOW: none (lowest jobsafe 7.9 days). Stopped early (check_bank ~2.5 min per pass). Next: gst, roc, dpr.
+- run 08:2x IST (08:17 slot): 10 scripts, items done: gst 5, roc 5 (explainers; gst/roc maps in CURRICULUM, 8 glossary terms). LOW: none. Stopped early (check_bank ~2.2 min per pass). Next: dpr, deck, cap.

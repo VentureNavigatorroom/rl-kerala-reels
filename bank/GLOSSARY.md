@@ -157,3 +157,11 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Bill of lading / airway bill | the shipping line's (or airline's) receipt for the cargo |
 | Anti-dumping duty | an extra duty on certain imports that come in at unusually low rates, by product and country |
 | BIS QCO | Quality Control Order: Indian standards certification is compulsory for the listed goods |
+| Composition scheme | a simpler way for small businesses to pay GST (goods up to Rs 1.5 crore, services up to Rs 50 lakh turnover; conditions apply) (explainer gd060) |
+| Input tax credit (ITC) | GST paid on business purchases, set off against GST collected; only for GST-registered persons (explainer gd061) |
+| Casual taxable person | someone supplying occasionally where they have no fixed place of business; must register for GST whatever the turnover (explainer gd062) |
+| AOC-4 | the form filing a company's audited financial statements with the ROC, within 30 days of the AGM (explainer rcd020) |
+| MGT-7 / MGT-7A | the company's annual return (MGT-7A for small companies), within 60 days of the AGM (explainer rcd021) |
+| AGM | annual general meeting of a company's shareholders, by 30 September |
+| DIR-3 KYC | every director's own yearly KYC with the MCA, by 30 September (explainer rcd022) |
+| LLP Form 11 / Form 8 | the LLP's annual return (by 30 May) / statement of accounts (by 30 October) (explainer rcd023) |
