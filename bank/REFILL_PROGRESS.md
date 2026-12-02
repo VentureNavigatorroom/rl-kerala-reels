@@ -5,9 +5,9 @@
 - [x] price normal x8 -> bank/price/batch03.py done (8 scripts; cost-plus vs value explainer, free delivery, returns, wastage, launch offer end date, below MRP, whole-job service pricing, break-even count)
 - [x] price toon ep5-6 x2 -> bank/price/batch_toon02.py done (2 scripts; festival bulk order, GST after registration)
 - [x] price tip x4 -> bank/price/batch_tips02.py done (4 scripts; wastage log, channel sheet, MRP label, quarterly cost check)
-- [ ] b2b normal x8 -> bank/b2b/batch03.py
-- [ ] b2b toon ep5-6 x2 -> bank/b2b/batch_toon02.py
-- [ ] b2b tip x4 -> bank/b2b/batch_tips02.py
+- [x] b2b normal x8 -> bank/b2b/batch03.py done (8 scripts; NDA before sharing, Udyam 15/45 explainer, MCA check, LoI explainer, collab inputs and split basis, internet template, references, MSME Samadhaan explainer)
+- [x] b2b toon ep5-6 x2 -> bank/b2b/batch_toon02.py done (2 scripts; extra work outside scope, collaboration exit)
+- [x] b2b tip x4 -> bank/b2b/batch_tips02.py done (4 scripts; one-page summary, changes by email, invoice due list, legal name)
 - [ ] idea normal x6 -> bank/idea/batch04.py
 - [ ] dr normal x6 -> bank/dr/batch04.py
 - [ ] web normal x6 -> bank/web/batch06.py

@@ -268,7 +268,7 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 ## b2b: B2B DEALS & COLLABORATIONS (added 30 Nov, FACTS_B2B)
 1. WhatsApp is not a contract (bzx01) 2. Check the other business: GST, MCA, references (bzx02) 3. MoU vs contract (bzx03) 4. Late payment, Udyam 45 days, Samadhaan (bzx04)
 5. Collaboration split and invoicing (bzd001) 6. Exclusivity with limits (bzd002) 7. IP and reuse (bzd003)
-8. Advance and milestones (bzd004) 9. Purchase orders and vendor registration (bzd005) 10. TDS and GST invoices (bzd006) 11. Termination and notice (bzd007) 12. Disputes and jurisdiction (link clause, contract, nda) (bzd008)\nExplainers: GSTIN check (bzd009), MoU (bzd010), stamping (bzd011)
+8. Advance and milestones (bzd004) 9. Purchase orders and vendor registration (bzd005) 10. TDS and GST invoices (bzd006) 11. Termination and notice (bzd007) 12. Disputes and jurisdiction (link clause, contract, nda) (bzd008)\nExplainers: GSTIN check (bzd009), MoU (bzd010), stamping (bzd011)\n13. NDA before sharing (bzd012) 14. Collab inputs and split basis (bzd016) 15. Internet templates (bzd017) 16. References (bzd018) 17. Scope creep / change requests (bzx05, bzt006) 18. Collaboration exit (bzx06) 19. One-page deal summary (bzt005) 20. Invoice due list (bzt007) 21. Legal name (bzt008)\nExplainers: Udyam 15/45 days (bzd013), MCA check (bzd014), letter of intent (bzd015), MSME Samadhaan (bzd019)
 
 ## hire: HIRING EMPLOYEES (1 Dec, FACTS_HIRE)
 1. Role first (hxx01) 2. Interviews: what they did, same questions, task (hxx02) 3. Appointment letter (hxx03) 4. Fixed-term parity + gratuity (hxx04) 5. References / consent (hxd001) 6. No discrimination (hxd002)
