@@ -273,16 +273,19 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 8. Advance and milestones (bzd004) 9. Purchase orders and vendor registration (bzd005) 10. TDS and GST invoices (bzd006) 11. Termination and notice (bzd007) 12. Disputes and jurisdiction (link clause, contract, nda) (bzd008)\nExplainers: GSTIN check (bzd009), MoU (bzd010), stamping (bzd011)\n13. NDA before sharing (bzd012) 14. Collab inputs and split basis (bzd016) 15. Internet templates (bzd017) 16. References (bzd018) 17. Scope creep / change requests (bzx05, bzt006) 18. Collaboration exit (bzx06) 19. One-page deal summary (bzt005) 20. Invoice due list (bzt007) 21. Legal name (bzt008)\nExplainers: Udyam 15/45 days (bzd013), MCA check (bzd014), letter of intent (bzd015), MSME Samadhaan (bzd019)
 
 ## hire: HIRING EMPLOYEES (1 Dec, FACTS_HIRE)
-1. Role first (hxx01) 2. Interviews: what they did, same questions, task (hxx02) 3. Appointment letter (hxx03) 4. Fixed-term parity + gratuity (hxx04) 5. References / consent (hxd001) 6. No discrimination (hxd002)
-7. Where to find people 8. Probation and onboarding 9. Salary structure, 50% rule (link pay) 10. Thresholds 10 / 20 (link pay, team) 11. Freelancer vs employee (link staff, sweat) 12. Mistakes
+1. Role first (hxx01, hxd014) 2. Interviews: what they did, same questions, task (hxx02) 3. Appointment letter (hxx03, hxd016) 4. Fixed-term parity + gratuity (hxx04) 5. References / consent (hxd001) 6. No discrimination (hxd002, hxd015)
+7. Where to find people 8. Probation and onboarding 9. Salary structure, 50% rule (link pay) (hxx06) 10. Thresholds 10 / 20 (link pay, team) 11. Freelancer vs employee (link staff, sweat) 12. Mistakes
+Explainers: Labour Codes (hxd011), probation (hxd012), EPF / ESIC (hxd013)
 
 ## intern: INTERNS & APPRENTICES (1 Dec, FACTS_INTERN)
-1. Internship letter + mentor (ixx01) 2. Not free labour (ixx02, ixd002) 3. Apprentices + NAPS (ixx03) 4. IP and confidentiality (ixx04) 5. College letters, certificates (ixd001)
-6. Learning plans 7. Converting interns to staff (link hire) 8. Remote interns 9. Stipend and fair pay 10. Interns count for POSH (link team) 11. Mistakes
+1. Internship letter + mentor (ixx01, ixd014) 2. Not free labour (ixx02, ixd002) 3. Apprentices + NAPS (ixx03, ixd012) 4. IP and confidentiality (ixx04, ixd013, ixd015) 5. College letters, certificates (ixd001)
+6. Learning plans 7. Converting interns to staff (link hire) (ixx06) 8. Remote interns 9. Stipend and fair pay 10. Interns count for POSH (link team) 11. Mistakes (ixd016)
+Explainers: mentor (ixd011), NAPS share goes to the apprentice (ixd012)
 
 ## team: HR, POSH & EXITS (1 Dec, FACTS_TEAM)
-1. POSH at 10+ (wxx01) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001) 6. Exit checklist (wxd002)
-7. Leave and hours 8. Appraisals 9. Notice periods 10. Relieving / experience letters 11. Disputes to a labour lawyer 12. Mistakes
+1. POSH at 10+ (wxx01, wxd016) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03, wxd014) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001, wxd015) 6. Exit checklist (wxd002)
+7. Leave and hours 8. Appraisals (wxx06) 9. Notice periods 10. Relieving / experience letters 11. Disputes to a labour lawyer (wxd013) 12. Mistakes
+Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 
 ## iec add-on: IMPORT CLEARANCE (1 Dec, call C32)
 1. IEC is only the start (iei01, ied201) 2. Landed cost: duty, surcharge, IGST, anti-dumping (iei02, ied202) 3. BIS quality-control orders (iei03) 4. Bill of Entry timing (iei04) 5. Retail labels (ied203)
@@ -339,3 +342,31 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 9. Dormant companies still file (rcd001, rc006, rc021)
 10. LLP Form 11 by 30 May, Form 8 by 30 October (rcd003, rcd007, rct013, rcd023 explainer)
 11. NRI directors (rcd004, rc010, rct012)
+
+## jobsafe: SAFE JOBS (map written 3 Dec from FACTS_JOBSAFE and batches 01-03; ~2/3 employer / HR side, 1/3 job seeker; no blame, no company names)
+1. Appointment letter for every employee: what goes in it (jsd003, jsx01)
+2. Salary split and the 50% wage rule: employer side (jsd002); job seeker: CTC vs take-home, ask for the split (jsd010)
+3. PF deposit: one fixed date, UAN and the EPFO passbook (jst001, jsx02)
+4. PF deducted but deposited late: interest, damages, trust (jsx03, jst003)
+5. PF missing: ask HR in writing, then EPFiGMS (jst002)
+6. Training bonds tied to real training cost, not a penalty (jsx04, jsd007)
+7. Post-exit non-compete generally void (jsx04, jsd008)
+8. Wages within two working days of exit (jsd004)
+9. Original certificates without a written receipt (jsd005)
+10. Red flags for job seekers: money asked for a job, unverifiable company, same-day pressure, originals kept (jsd001, jsd006, jst004)
+11. Employer side of red flags: make your company details verifiable in the offer (jsd009)
+
+## co: COMPANY REGISTRATION (map written 3 Dec from batch01's fact list; batches 01-20 cover these angles in many situations, ids from batch21 on listed here)
+1. Only a Pvt Ltd can take equity investment (d2301)
+2. 2 directors, 2 shareholders, one resident director (d2302)
+3. About 7-15 working days: start before the order or tender (d2303)
+4. No minimum paid-up capital (d2304)
+5. Name rejected: similar to an existing company / LLP (d2305)
+6. Name clashing with a trademark (d2306)
+7. Restricted words in a name (d2307)
+8. Home address as registered office: owner's NOC + utility bill (d2308)
+9. First auditor within 30 days (d2309)
+10. INC-20A within 180 days and its penalties (d2310)
+11. Annual filings even with zero revenue; late fee per day per form (d2311)
+12. NRIs as directors / shareholders (d2312)
+13. Solo founder: OPC (next)

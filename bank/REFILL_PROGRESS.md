@@ -17,13 +17,13 @@
 - [x] nri toon ep x2 -> bank/nri/batch_toon04.py done (2 scripts; ep9 PMEGP new units only, ep10 FLA / FC-GPR)
 - [x] pay toon ep x2 -> bank/pay/batch_toon04.py done (2 scripts; ep8 ESIC deposit by the 15th, ep9 low daily wage share)
 - [ ] inv normal x6 -> bank/inv/batch08.py
-- [ ] co normal x12 more -> bank/batch21.py
-- [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py
-- [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips02.py
-- [ ] hire normal x6 -> bank/hire/batch03.py
-- [ ] intern normal x6 -> bank/intern/batch03.py
-- [ ] team normal x6 -> bank/team/batch03.py
-- [ ] hire/intern/team toon ep6 x3 -> bank/{hire,intern,team}/batch_toon03.py
+- [x] co normal x12 more -> bank/batch21.py done (12 scripts; d2301-d2312 Pvt Ltd equity, directors, timing, capital, names, office NOC, auditor, INC-20A, zero-revenue filings, NRI director)
+- [x] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py done (4 scripts; jsd007-010)
+- [x] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips02.py done (2 scripts; jst003-004)
+- [x] hire normal x6 -> bank/hire/batch03.py done (6 scripts; hxd011-016)
+- [x] intern normal x6 -> bank/intern/batch03.py done (6 scripts; ixd011-016)
+- [x] team normal x6 -> bank/team/batch03.py done (6 scripts; wxd011-016)
+- [x] hire/intern/team toon ep6 x3 -> bank/{hire,intern,team}/batch_toon03.py done (3 scripts; hxx06, ixx06, wxx06)
 - [ ] fundfit toon ep x2 -> bank/fundfit/batch_toon02.py
 - [ ] raise toon ep x2 -> bank/raise/batch_toon02.py
 - [ ] sk normal x6 -> bank/sk/batch10.py
@@ -54,3 +54,4 @@
 - [ ] ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
 - [ ] tips x2 each for topics under 4 unposted tips -> bank/<topic>/batch_tipsNN.py
 - run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
+- run 04:2x IST (04:17 slot): 39 scripts, items done: co 12, jobsafe 4 + 2 tips, hire 6, intern 6, team 6, toon ep6 hire/intern/team. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). inv batch08 still open.
