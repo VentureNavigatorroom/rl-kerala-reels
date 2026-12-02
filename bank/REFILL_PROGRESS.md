@@ -8,9 +8,9 @@
 - [x] b2b normal x8 -> bank/b2b/batch03.py done (8 scripts; NDA before sharing, Udyam 15/45 explainer, MCA check, LoI explainer, collab inputs and split basis, internet template, references, MSME Samadhaan explainer)
 - [x] b2b toon ep5-6 x2 -> bank/b2b/batch_toon02.py done (2 scripts; extra work outside scope, collaboration exit)
 - [x] b2b tip x4 -> bank/b2b/batch_tips02.py done (4 scripts; one-page summary, changes by email, invoice due list, legal name)
-- [ ] idea normal x6 -> bank/idea/batch04.py
-- [ ] dr normal x6 -> bank/dr/batch04.py
-- [ ] web normal x6 -> bank/web/batch06.py
+- [x] idea normal x6 -> bank/idea/batch04.py done (6 scripts; angle 12 mistakes: many groups, orders not margins, survey yes, secret idea, free samples, long plan)
+- [x] dr normal x6 -> bank/dr/batch04.py done (4 scripts; customer contracts, team folder, deck vs projections, incubator due diligence; map nearly covered)
+- [x] web normal x6 -> bank/web/batch06.py done (6 scripts; privacy page, renewal reminders, own admin edits, one number before features, domain email, staff logins)
 - [ ] pg toon ep x2 -> bank/pg/batch_toon04.py
 - [ ] acc toon ep x2 -> bank/acc/batch_toon05.py
 - [ ] kl toon ep x2 -> bank/kl/batch_toon06.py

@@ -61,6 +61,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 7. Folder structure, naming, versions, access control and NDAs (link nda) (drd025-026)
 8. Due diligence Q&A: how to answer and track questions (drx09-10)
 9. Keeping it updated after the round (drd027)
+10. Key customer contracts (drd028) 11. Team folder: letters, IP, ESOP papers (drd029) 12. Deck and projections match (drd030) 13. Incubator / grant due diligence (drd031)
 
 ## inc: INCUBATION & GRANTS
 1. What an incubator is; what an accelerator is; explainers (KSUM, IEDC, TBI, AIC, NIDHI, BIRAC)
@@ -126,7 +127,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 9. Structure in stages: proprietorship + free Udyam, then private limited; "What is Udyam?" explainer (ivx04, ivd201, ivd206)
 10. Early valuation without revenue: projections, market, model; CA vs registered valuer; one purpose and date (ivx05, ivd204, ivd205, ivt005)
 11. Side project before quitting the job (ivd003, ivt002)
-12. Mistakes: building first, many niches at once, counting orders not margins, ignoring personal liability
+12. Mistakes: building first, many niches at once, counting orders not margins, ignoring personal liability (ivd207-212: many groups, orders not margins, survey yes, secret idea, free samples, long plan)
 
 ## esop: ESOP (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_ESOP)
 1. What an ESOP is: the option to buy shares later at a fixed exercise rate, not a share (esx01, esd001)
@@ -198,6 +199,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 9. Ownership and handover: domain, code and admin access in the business's name (wbd028)
 10. After launch: updates, backups, small improvements from real use (wbd031-032)
 11. "What is a domain?" explainer (wbd033)
+12. Privacy page for forms (wbd119) 13. Renewal reminders (wbd120) 14. Editing your own site (wbd121) 15. One number before features (wbd122) 16. Business email on own domain (wbd123) 17. Staff logins and roles (wbd124)
 
 ## pg: PAYMENT GATEWAY KYC (written 30 Nov from OPS_RULES Topic pg and FACTS_PG; never a gateway name, fees, recommendation or activation promise)
 1. What KYC is and why every gateway does it (pgd001, pgd010)
