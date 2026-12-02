@@ -166,10 +166,10 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 5. Local shop launch: Google Business Profile, reviews, WhatsApp customer list (jmd001)
 6. GTM slide in a pitch deck / project report: customer, channel, cost to win a customer, sales so far (jmd003; link deck, dpr)
 7. Cost to win a customer vs what they bring over time; stop channels that don't pay back (link idea)
-8. B2B: finding the decision maker, pilots, references, payment terms (link clause, contract)
-9. Marketplaces vs own website/Instagram (link web, pg)
+8. B2B: finding the decision maker, pilots, references, payment terms (link clause, contract) (jmd006, jmd013, jmd017)
+9. Marketplaces vs own website/Instagram (link web, pg) (jmd014, jmx06)
 10. Launch small in one place before ads everywhere
-11. Repeat customers and referrals as a channel
+11. Repeat customers and referrals as a channel (jmd015, jmx05)
 12. Mistakes: selling to everyone, ads before hand-selling, every channel at once, no margin for partners
 
 ## lean: LEAN VALIDATION (added 29 Nov evening, FACTS_LEAN; idea = before starting, lean = experiments, MVPs, pivots)

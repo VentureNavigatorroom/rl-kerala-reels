@@ -26,9 +26,9 @@
 - [x] esop toon ep5-6 x2 -> bank/esop/batch_toon02.py done (2 scripts; pool sizing, founder ESOP / DPIIT exception)
 - [x] contract normal x8 -> bank/contract/batch03.py done (3 scripts; expired contract, changes on a call, portfolio without consent; map nearly covered)
 - [x] contract toon ep5-6 x2 -> bank/contract/batch_toon02.py done (2 scripts; lease stamp/registration, supplier terms)
-- [ ] gtm normal x8 -> bank/gtm/batch03.py
-- [ ] gtm toon ep5-6 x2 -> bank/gtm/batch_toon02.py
-- [ ] gtm tip x4 -> bank/gtm/batch_tips02.py
+- [x] gtm normal x8 -> bank/gtm/batch03.py done (8 scripts; GTM explainer, written pilot, marketplace vs own channel, referrals, one channel at a time, references with consent, ask non-buyers, launch rehearsal)
+- [x] gtm toon ep5-6 x2 -> bank/gtm/batch_toon02.py done (2 scripts; repeat + referral, marketplace check)
+- [x] gtm tip x4 -> bank/gtm/batch_tips02.py done (4 scripts; order source, one-page GTM, launch checks, customer words)
 - [ ] lean normal x8 -> bank/lean/batch03.py
 - [ ] lean toon ep5-6 x2 -> bank/lean/batch_toon02.py
 - [ ] lean tip x4 -> bank/lean/batch_tips02.py
