@@ -28,25 +28,27 @@
 - [x] fundfit toon ep x2 -> bank/fundfit/batch_toon02.py done (2 scripts; ffx05 one report three doors, ffx06 partnership has no shares)
 - [x] raise toon ep x2 -> bank/raise/batch_toon02.py done (2 scripts; rzx05 incubated is not funded, rzx06 pre-seed how much)
 - [x] sk normal x6 -> bank/sk/batch_toon05.py done (2 scripts; toon ep10 one overall cap + margin money, ep11 seed fund is a soft loan / SISFS closed; every FACTS_SK 3D angle already used in batches 01-07, needs new facts)
-- [ ] acc normal x4 -> bank/acc/batch06.py
-- [ ] kl normal x4 -> bank/kl/batch07.py
+- [x] acc normal x4 -> bank/acc/batch06.py done (1 script, session A; acd019 cash sales are not a nil month; FACTS_ACC map fully used, needs new facts)
+- [x] kl normal x4 -> bank/kl/batch06.py done (1 script, session A; lcd015 software office needs Shops Act; FACTS_KL map fully used)
 - new for 3 Dec (lowest runway first):
-- [ ] fssai normal x6 (new facts only) -> bank/fssai/batch10.py
-- [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch04.py
-- [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips03.py
-- [ ] esop normal x4 (if fresh facts) -> bank/esop/batch04.py
-- [ ] cap normal x4 (if fresh facts) -> bank/cap/batch04.py
+- [x] fssai normal x6 (new facts only) -> bank/fssai/batch_toon06.py done (1 script, session A; fsy11 annual payment ahead / annual returns; no new FSSAI facts)
+- [x] jobsafe normal x4 (day quota) -> bank/jobsafe/batch04.py done (4 scripts, session A; jsd011-014 old staff letters, bond cost record, probation / notice, fresher PF check)
+- [x] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips03.py done (2 scripts, session A; jst005-006)
+- [-] esop normal x4 (if fresh facts) -> skipped by session A: no fresh facts, every CURRICULUM esop angle has ids
+- [-] cap normal x4 (if fresh facts) -> skipped by session A: no fresh facts, every CURRICULUM cap angle has ids
 - [x] contract normal x4 -> bank/contract/batch04.py done (4 scripts; kcd015-018 parties in the company name, both-side signed copy, confidentiality with a printer, e-sign)
+- [x] contract extra (session A, written in parallel) -> bank/contract/batch05.py done (2 scripts; kcd019 defects / specs, kcd020 payment terms; its parties reel dropped as a duplicate)
 - [-] sui normal x6 -> skipped by session B 08:17: FACTS_SUI saturated (67 reels, every fact used many times); needs new facts first
 - [x] hire tip x4 -> bank/hire/batch_tips02.py done (4 scripts; hxt005-008 where to look, probation goals, references with consent, 10 / 20 thresholds)
+- [x] hire/team tips extra (session A, written in parallel) -> bank/hire/batch_tips03.py, bank/team/batch_tips03.py done (2 scripts; hxt009 fixed-term parity, wxt009 monthly reviews; 10 near-duplicates dropped)
 - [x] intern tip x4 -> bank/intern/batch_tips02.py done (4 scripts; ixt005-008 learning plan, remote interns, long full-time work, interns count for POSH)
 - [x] team tip x4 -> bank/team/batch_tips02.py done (4 scripts; wxt005-008 leave register, notice in the letter, relieving letters, fixed-term gratuity)
-- [ ] inc toon ep x2 -> bank/inc/batch_toon02.py
-- [ ] clause toon ep x2 -> bank/clause/batch_toon02.py
-- [ ] sweat toon ep x2 -> bank/sweat/batch_toon02.py
-- [ ] staff toon ep x2 -> bank/staff/batch_toon02.py
-- [ ] deck normal x6 -> bank/deck/batch05.py
-- [ ] dpr normal x4 -> bank/dpr/batch05.py
+- [~] in progress (session A 08:17) inc toon ep x2 -> bank/inc/batch_toon02.py
+- [~] in progress (session A 08:17) clause toon ep x2 -> bank/clause/batch_toon02.py
+- [~] in progress (session A 08:17) sweat toon ep x2 -> bank/sweat/batch_toon02.py
+- [~] in progress (session A 08:17) staff toon ep x2 -> bank/staff/batch_toon02.py
+- [~] in progress (session A 08:17) deck normal x6 -> bank/deck/batch05.py
+- [~] in progress (session A 08:17) dpr normal x4 -> bank/dpr/batch05.py
 - [ ] pay normal x6 -> bank/pay/batch06.py
 - [ ] nda normal x6 -> bank/nda/batch08.py
 - [~] in progress (session B 08:17) gst fix-it x4 (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py
