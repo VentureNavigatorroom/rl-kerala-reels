@@ -38,9 +38,9 @@
 - [ ] cap normal x4 (if fresh facts) -> bank/cap/batch04.py
 - [~] in progress (session B 08:17) contract normal x4 -> bank/contract/batch04.py
 - [~] in progress (session B 08:17) sui normal x6 -> bank/sui/batch08.py
-- [~] in progress (session B 08:17) hire tip x4 -> bank/hire/batch_tips02.py
-- [~] in progress (session B 08:17) intern tip x4 -> bank/intern/batch_tips02.py
-- [~] in progress (session B 08:17) team tip x4 -> bank/team/batch_tips02.py
+- [x] hire tip x4 -> bank/hire/batch_tips02.py done (4 scripts; hxt005-008 where to look, probation goals, references with consent, 10 / 20 thresholds)
+- [x] intern tip x4 -> bank/intern/batch_tips02.py done (4 scripts; ixt005-008 learning plan, remote interns, long full-time work, interns count for POSH)
+- [x] team tip x4 -> bank/team/batch_tips02.py done (4 scripts; wxt005-008 leave register, notice in the letter, relieving letters, fixed-term gratuity)
 - [ ] inc toon ep x2 -> bank/inc/batch_toon02.py
 - [ ] clause toon ep x2 -> bank/clause/batch_toon02.py
 - [ ] sweat toon ep x2 -> bank/sweat/batch_toon02.py
