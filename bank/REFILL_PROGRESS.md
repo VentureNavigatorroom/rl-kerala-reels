@@ -47,15 +47,17 @@
 - [x] clause toon ep x2 -> bank/clause/batch_toon02.py done (2 scripts, session A; clx05 franchise royalty / territory / lock-in, clx06 MSMED 45 / 15 days)
 - [x] sweat toon ep x2 -> bank/sweat/batch_toon02.py done (2 scripts, session A; swx05 store accounts + IP in the company's name, swx06 advisor equity cap + vesting)
 - [x] staff toon ep x2 -> bank/staff/batch_toon02.py done (2 scripts, session A; sax05 exit returns + access, sax06 non-solicit during employment vs post-exit non-compete)
-- [~] in progress (session A 08:17) deck normal x6 -> bank/deck/batch05.py
-- [~] in progress (session A 08:17) dpr normal x4 -> bank/dpr/batch05.py
-- [~] in progress (session A 08:17) pay normal x6 -> bank/pay/batch06.py
+- [x] deck normal x6 -> bank/deck/batch05.py done (4 scripts, session A; dkd118 sales deck starts with their problem, dkd119 bank deck, dkd120 grant deck use of money, dkd121 deck must read alone)
+- [-] dpr normal x4 -> skipped by session A: every CURRICULUM dpr angle has ids and FACTS_DPR has nothing new
+- [x] pay normal x6 -> bank/pay/batch06.py done (1 script, session A; pyd016 ESIC deposit within 15 days; other FACTS_PAY angles used)
 - [ ] nda normal x6 -> bank/nda/batch08.py
 - [x] gst fix-it (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py done (1 script; gd064 crossed the limit months ago. Rejection fix-its already covered by gd045-058; notices and the 3-year bar are not in FACTS_GST, left out until verified)
-- [~] in progress (session A 08:17) tm fix-it x3 (objection reply) -> bank/tm/batch10.py
+- [-] tm fix-it x3 (objection reply) -> skipped by session A: the 30-day objection reply is already in 11 tm files; FACTS_TM has nothing on what happens after a missed reply
 - [x] roc fix-it x3 (late fee per day) -> bank/roc/batch09.py done (3 scripts; rcd024 two forms two meters, rcd025 waiting for a waiver, rcd026 catch up before year 3)
-- [~] in progress (session A 08:17) ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
-- [~] in progress (session A 08:17: co, tm, nda, fp, which have 0 unposted tips) tips x2 each for topics under 4 unposted tips -> bank/<topic>/batch_tipsNN.py (under 4 at 08:50: co 0, tm 0, nda 0, fp 0, inv 1, ud 1, val 1, sk 2, kl 2, dpr 2, roc 3, pg 3, esop 3, contract 3)
+- [-] ud fix-it x3 (ODR / MSME Samadhaan) -> skipped by session A: ODR is not in FACTS_UD (add it first), Samadhaan / trader / update angles already in 11+ ud files
+- [x] tips x2 for co, tm, nda, fp (0 unposted each) -> bank/batch_tips04.py, bank/tm/batch_tips03.py, bank/nda/batch_tips03.py, bank/fp/batch_tips04.py done (8 scripts, session A; kt011-012, tmt011-012, ndt011-012, fpt012-013, all 3D)
+- [ ] tips x2 each for the other topics under 4 unposted tips (at 08:50): inv 1, ud 1, val 1, sk 2, kl 2, dpr 2, roc 3, pg 3, esop 3, contract 3 -> bank/<topic>/batch_tipsNN.py
 - run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
 - run 04:2x IST (04:17 slot): 39 scripts, items done: co 12, jobsafe 4 + 2 tips, hire 6, intern 6, team 6, toon ep6 hire/intern/team. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). inv batch08 still open.
 - run 08:2x IST (08:17 slot, session B, ran alongside session A): 25 scripts, items done: inv explainers 5 (batch09), hire/intern/team tips 4 each, contract 4, roc fix-it 3, gst fix-it 1; sui skipped (facts saturated). LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6).
+- run 08:2x IST (08:17 slot, session A, ran alongside session B): 43 scripts, items done: inv 3 (vd051, toon ep10-11), toon eps fundfit 2, raise 2, sk 2, inc 2, clause 2, sweat 2, staff 2, fssai 1; jobsafe 4 + 2 tips, contract 2, hire 1 + team 1 tips, acc 1, kl 1, pay 1, deck 4, zero-tip topics co / tm / nda / fp 2 each. Skipped (facts saturated, need new FACTS_*): esop, cap, dpr, tm and ud fix-its, sk / acc / kl / inv 3D mostly. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). Open: nda normal x6, tips for inv, ud, val, sk, kl, dpr, roc, pg, esop, contract.

@@ -31,6 +31,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 24. Foreign investors: FEMA pricing, FC-GPR within 30 days (explain FEMA, RBI, rzt005)
 25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early (rzd002, rzd003)
 26. After the money: investor updates, board meetings, reporting (rzd018)
+- 3 Dec: toon ep5 incubated is not funded (rzx05, angle 5), ep6 pre-seed how much (rzx06, angles 6 + 14)
 
 ## deck: PITCH DECK (every type, scratch to end)
 1. What a pitch deck is and when you need one (dkd001, dkt005)
@@ -50,6 +51,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 15. Design basics: readable, one idea per slide (dkd107)
 16. Presenting it: the first 30 seconds, likely investor questions (dkd108)
 17. Mistakes: 40 slides, different numbers, no ask, "no competition" (dkd109)
+- 3 Dec (session A): second pass, angle 8 sales deck (dkd118), 7 bank deck (dkd119), 6 grant deck (dkd120), 1 deck read before the meeting (dkd121)
 
 ## dr: DATA ROOM (every use, scratch to end)
 1. What a data room is (secure organised folder for due diligence)
@@ -74,6 +76,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 8. Getting ready to apply: company, DPIIT, KSUM Unique ID, deck, projections
 9. Checking whether a scheme is open (live call only)
 10. After the grant: reports, compliance, next stage
+- 3 Dec: toon ep5 incubation agreement terms (ibx05), ep6 grant conditions / leftover money (ibx06)
 
 ## dpr: PROJECT REPORT
 1. What a project report (DPR) is and who asks for it (dpd209); parts explained: means of finance (dpd212), margin money (dpd213), project cost (dpd214), promoter (dpd215), market (dpd216)
@@ -97,6 +100,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 10. One project report reused for bank, scheme and investor (link dpr) (ffd005)
 11. Matching the money to the need: stock and daily needs vs growth plans (ffd006)
 12. Mistakes: equity for routine stock, "CGTMSE means the loan is sure", choosing equity because the rate looks high (ffd010, ffd007)
+- 3 Dec: toon ep5 one report three doors (ffx05, angle 10), ep6 partnership has no shares (ffx06, angle 7)
 
 ## cap: CAP TABLE & SHARE RECORDS (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_CAP)
 1. What is a cap table? Who owns how many shares: founders, investors, ESOP pool (ctd101, ctx01)
@@ -158,6 +162,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 12. Termination and dispute resolution, no promised outcome (kcx04, kcd010, kcd011)
 13. Investors check key customer and vendor contracts in due diligence; a contracts register (kcd009, kct005)
 14. Mistakes: phone OK as contract, plain unstamped paper, no exit clause, using client work without consent (kcd014); expired contract still running (kcd012); changes agreed on a call (kcd013); lease stamp (kcx05); supplier terms (kcx06)
+- 3 Dec (session A): angle 8 defects / specs (kcd019), angle 3 payment terms (kcd020)
 
 ## gtm: GO-TO-MARKET (added 29 Nov evening, FACTS_GTM; good practice, no statistics)
 1. Who is the first customer: one niche, one place, one problem (jmx01)
@@ -225,6 +230,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 9. Which local body: where the shop stands, not where you live (lcd012)
 10. Professional tax: employer deducts, local body collects, max 2,500; not income tax (lcd005, lcd008, lcd013, lcx04)
 11. Fix-it: past 60 days, apply now (lcd014)
+- 3 Dec: angle 6 offices count too, 3D (lcd015)
 
 ## nri: PRAVASI FOUNDER (written 30 Nov from FACTS_NRI; never promise a loan or subsidy, never when a subsidy is released)
 1. "What is NORKA / NDPREM?" explainer, who qualifies (2+ years abroad, returned for good) (pvd004, pvx01)
@@ -248,6 +254,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 7. "What is ESIC / EPF / PM-VBRY?" explainers
 8. ESIC contribution periods (Apr-Sep, Oct-Mar)
 9. Fix-it: a labour office letter goes to a labour-law professional (pyx06)
+- 3 Dec: angle 3 ESIC deposit within 15 days, 3D (pyd016)
 
 ## acc: ACCOUNTS, GST RETURNS, ITR (written 30 Nov from FACTS_ACC; never a fixed due date, tax amount or our fee)
 1. Nil returns are still due (acd003, acd006, acd007)
@@ -259,6 +266,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 7. Income-tax Act, 2025 and "Tax Year" (from 1 Apr 2026)
 8. Presumptive taxation exists under conditions (acd010)
 9. "What is GSTR-1 / 3B / 1A / TDS / ITR?" explainers
+- 3 Dec: angles 1 + 5, cash-only sales are not a nil month (acd019)
 
 ## price: PRICING (added 30 Nov, FACTS_PRICE; method only, percentages, never a rupee price or our fees)
 1. Count every cost (pzx01) 2. Margin vs markup (pzx02) 3. MRP and shop / distributor margins (pzx03) 4. Raising prices (pzx04)
@@ -276,6 +284,7 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 1. Role first (hxx01, hxd014) 2. Interviews: what they did, same questions, task (hxx02) 3. Appointment letter (hxx03, hxd016) 4. Fixed-term parity + gratuity (hxx04) 5. References / consent (hxd001) 6. No discrimination (hxd002, hxd015)
 7. Where to find people 8. Probation and onboarding 9. Salary structure, 50% rule (link pay) (hxx06) 10. Thresholds 10 / 20 (link pay, team) 11. Freelancer vs employee (link staff, sweat) 12. Mistakes
 Explainers: Labour Codes (hxd011), probation (hxd012), EPF / ESIC (hxd013)
+- 3 Dec (session A): angle 4 fixed-term parity tip (hxt009)
 
 ## intern: INTERNS & APPRENTICES (1 Dec, FACTS_INTERN)
 1. Internship letter + mentor (ixx01, ixd014) 2. Not free labour (ixx02, ixd002) 3. Apprentices + NAPS (ixx03, ixd012) 4. IP and confidentiality (ixx04, ixd013, ixd015) 5. College letters, certificates (ixd001)
@@ -286,6 +295,7 @@ Explainers: mentor (ixd011), NAPS share goes to the apprentice (ixd012)
 1. POSH at 10+ (wxx01, wxd016) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03, wxd014) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001, wxd015) 6. Exit checklist (wxd002)
 7. Leave and hours 8. Appraisals (wxx06) 9. Notice periods 10. Relieving / experience letters 11. Disputes to a labour lawyer (wxd013) 12. Mistakes
 Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
+- 3 Dec (session A): angle 8 monthly reviews tip (wxt009)
 
 ## iec add-on: IMPORT CLEARANCE (1 Dec, call C32)
 1. IEC is only the start (iei01, ied201) 2. Landed cost: duty, surcharge, IGST, anti-dumping (iei02, ied202) 3. BIS quality-control orders (iei03) 4. Bill of Entry timing (iei04) 5. Retail labels (ied203)
@@ -303,6 +313,7 @@ Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 8. Good / bad leaver, buy-back, dead equity (swt002, swt005, swd017)
 9. Confidentiality and non-solicit during the term, post-term non-competes generally void (swt008)
 10. Co-founder or vendor; registered valuer (swd018, swd019)
+- 3 Dec: toon ep5 accounts and IP in the company's name (swx05), ep6 advisor equity cap + vesting (swx06)
 
 ## staff: STAFF AGREEMENTS (angle list written 2 Dec from FACTS_STAFF)
 1. Appointment letters required; "What are the Labour Codes?" (sad009, sat001, sat006)
@@ -315,6 +326,7 @@ Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 8. Consultants and freelancers: separate agreement (sax03, sat004)
 9. Stamping (sad019, sad010); registrations and PF / ESI are separate (sat007)
 10. Fix-it: lawyer's notice from an ex-employee, see a labour-law professional (sad018)
+- 3 Dec: toon ep5 exit returns + access (sax05), ep6 non-solicit during employment vs post-exit non-compete (sax06)
 
 ## gst: GST REGISTRATION (map written 2 Dec from FACTS_GST and batches 01-09; never promise approval, no fees of ours)
 1. Limits: 40 lakh goods / 20 lakh services, aggregate turnover (gd008, gd023, gd026)
@@ -355,6 +367,7 @@ Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 9. Original certificates without a written receipt (jsd005)
 10. Red flags for job seekers: money asked for a job, unverifiable company, same-day pressure, originals kept (jsd001, jsd006, jst004)
 11. Employer side of red flags: make your company details verifiable in the offer (jsd009)
+- 3 Dec 08:17 (session A): angle 1 old staff letters (jsd011), probation / notice (jsd013); 6 bond cost record (jsd012); 3 fresher PF check (jsd014); tips: employer red flags (jst005), leaving a job (jst006)
 
 ## co: COMPANY REGISTRATION (map written 3 Dec from batch01's fact list; batches 01-20 cover these angles in many situations, ids from batch21 on listed here)
 1. Only a Pvt Ltd can take equity investment (d2301)
@@ -370,3 +383,4 @@ Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 11. Annual filings even with zero revenue; late fee per day per form (d2311)
 12. NRIs as directors / shareholders (d2312)
 13. Solo founder: OPC (next)
+- 3 Dec tips: name checks (kt011), home address as registered office (kt012)
