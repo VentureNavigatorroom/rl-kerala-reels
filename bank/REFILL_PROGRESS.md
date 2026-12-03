@@ -10,13 +10,13 @@
 - [ ] hire / intern / team toon ep8 x3 -> bank/{hire,intern,team}/batch_toon05.py
 - [x] price normal x8 -> bank/price/batch04.py done (5 scripts, 04:17; pzd020 30% markup then 30% off = below cost, pzd021 combo packs, pzd022 rush orders, pzd023 friends-and-family discounts above cost, pzd024 free samples are a cost; CURRICULUM price 24-28; angles 1-23 already used)
 - [x] b2b normal x8 -> bank/b2b/batch04.py done (5 scripts, 04:17; bzd020 rate review in long supply contracts, bzd021 signed sample before bulk, bzd022 Udyam number on contract and invoices, bzd023 barter collab in writing, bzd024 cancellation terms; CURRICULUM b2b 22-26)
-- [~] in progress (04:17 run) price tip x4 -> bank/price/batch_tips03.py
-- [~] in progress (04:17 run) b2b tip x4 -> bank/b2b/batch_tips03.py
+- [x] price tip x4 -> bank/price/batch_tips03.py done (4 scripts, 04:17; pzt009 markup to margin, pzt010 discount floor for staff, pzt011 back from a GST-inclusive rate, pzt012 rate-change log)
+- [x] b2b tip x4 -> bank/b2b/batch_tips03.py done (3 scripts, 04:17; bzt009 one folder per client, bzt010 monthly statement of account, bzt011 one named approver per side)
 - [x] price / b2b toon ep7 x2 -> bank/{price,b2b}/batch_toon03.py done (2 scripts, 04:17, short format; pzx07 second shop: own costs and margin per shop, MRP ceiling; bzx07 customer abroad: references, signed agreement with advance, dispute place)
 - [ ] price / b2b toon ep8 x2 -> bank/{price,b2b}/batch_toon04.py
-- [ ] gtm normal x6 -> bank/gtm/batch06.py
+- [~] in progress (04:17 run) gtm normal x6 -> bank/gtm/batch06.py
 - [ ] lean normal x6 -> bank/lean/batch06.py
-- [ ] gtm / lean toon ep9-10 x4 -> bank/{gtm,lean}/batch_toon04.py
+- [~] in progress (04:17 run) gtm / lean toon ep9-10 x4 -> bank/{gtm,lean}/batch_toon04.py
 - [ ] gtm / lean tip x2 each -> bank/{gtm,lean}/batch_tips04.py
 - [ ] raise normal x6 -> bank/raise/batch_next
 - [ ] fundfit normal x6 -> bank/fundfit/batch05.py
