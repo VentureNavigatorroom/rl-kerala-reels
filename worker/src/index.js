@@ -1003,27 +1003,27 @@ async function bumpPost(env, item, field, n = 1) {        // live engagement cou
 // Someone who only commented cannot be DM'd a second time, so they get one public reply under their comment instead.
 const NUDGE_AT = [2, 9, 22].map(h => h * 3600e3), NUDGE_GAP = 3 * 3600e3, NUDGE_MAX_TOTAL = 6, NUDGE_COMMENT_AT = 1 * 3600e3;
 const NUDGE_OPEN = [
-  "Hey, just checking in 👋 We were halfway through your {noun} chat and didn't want to leave you hanging.",
-  "Hi again 🙂 No rush at all. One quick answer and we can take this forward for you.",
-  "Last check from our side 🙏 If you'd still like our team to call you, just reply here and we'll pick up where we stopped.",
+  "Hi 👋 your {noun} chat is still open.",
+  "Hi 🙂 no rush, one quick reply is enough.",
+  "Last check 🙏 reply anytime to continue.",
 ];
 const NUDGE_PUBLIC = [
-  "just checking 👋 did our DM reach you? It may be sitting in message requests (or hidden requests). Reply there and we'll take it forward.",
-  "quick check 🙂 we sent what you asked for by DM. If you can't see it, look in message requests, then reply there and we'll continue.",
+  "sent you a DM 👋 check message requests.",
+  "your guide is in DM 🙂 check message requests.",
 ];
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
 const NUDGE_OPEN_ML = [
-  "ഹായ്, ഒന്ന് check ചെയ്യുകയായിരുന്നു 👋 നമ്മുടെ {noun} chat പകുതിയിൽ നിന്നുപോയി.",
-  "ഹായ് 🙂 ഒരു തിരക്കുമില്ല. ഒരു ചെറിയ മറുപടി തന്നാൽ നമുക്ക് ഇത് മുന്നോട്ട് കൊണ്ടുപോകാം.",
-  "ഞങ്ങളുടെ ഭാഗത്ത് നിന്ന് last message ആണ് 🙏 ഞങ്ങളുടെ team വിളിക്കണമെങ്കിൽ ഇവിടെ reply ചെയ്താൽ മതി, നിർത്തിയിടത്തു നിന്ന് തുടരാം.",
+  "ഹായ് 👋 {noun} chat പകുതിയിലാണ്.",
+  "ഹായ് 🙂 ഒരു ചെറിയ reply മതി.",
+  "Last message 🙏 എപ്പോൾ വേണമെങ്കിലും reply ചെയ്യൂ.",
 ];
 const NUDGE_LEGAL = {   // gentle, no sales question: people in a dispute only get the lawyer offer again
-  en: ["Hi, hope you're doing okay 🙏 Whenever you're ready, share a phone number here and our team will connect you with a lawyer to look at your case.",
-    "No pressure at all 🙏 If a call is easier, just send a number here (WhatsApp works too).",
-    "One last note from our side 🙏 If you still want us to connect you with a lawyer, reply here anytime."],
-  ml: ["ഹായ്, സുഖമാണെന്ന് കരുതുന്നു 🙏 തയ്യാറാകുമ്പോൾ ഒരു phone number ഇവിടെ അയച്ചാൽ മതി, നിങ്ങളുടെ case നോക്കാൻ ഞങ്ങളുടെ team ഒരു lawyer-നെ connect ചെയ്തു തരും.",
-    "ഒരു തിരക്കുമില്ല 🙏 Call ആണ് എളുപ്പമെങ്കിൽ ഒരു number ഇവിടെ അയച്ചാൽ മതി (WhatsApp ആയാലും മതി).",
-    "ഞങ്ങളുടെ ഭാഗത്ത് നിന്ന് ഒരു last message 🙏 Lawyer-നെ connect ചെയ്യണമെങ്കിൽ എപ്പോൾ വേണമെങ്കിലും ഇവിടെ reply ചെയ്യൂ."],
+  en: ["Hi 🙏 share a number when ready and we'll connect you with a lawyer.",
+    "No pressure 🙏 a WhatsApp number works too.",
+    "Last note 🙏 reply anytime for a lawyer call."],
+  ml: ["ഹായ് 🙏 തയ്യാറാകുമ്പോൾ ഒരു number അയക്കൂ, lawyer-നെ connect ചെയ്യാം.",
+    "തിരക്കില്ല 🙏 WhatsApp number ആയാലും മതി.",
+    "Last message 🙏 lawyer വേണമെങ്കിൽ reply ചെയ്യൂ."],
 };
 function nudgeText(thread, meta, n) {   // check-in line + the exact step they stopped on, so a reply continues the normal flow
   const lastA = [...thread].reverse().find(m => m.role === "assistant")?.content || "";
@@ -1032,13 +1032,13 @@ function nudgeText(thread, meta, n) {   // check-in line + the exact step they s
   if (meta?.legal) return { text: NUDGE_LEGAL[ml ? "ml" : "en"][Math.min(n, 2)], buttons: [] };
   const topic = TOPICS[meta?.topic] ? meta.topic : "co";
   const open = (ml ? NUDGE_OPEN_ML : NUDGE_OPEN)[Math.min(n, NUDGE_OPEN.length - 1)].replace("{noun}", TOPICS[topic].noun);
-  if (meta?.pending_kw && !(meta.served_kw?.[meta.pending_kw] && Date.now() - meta.served_kw[meta.pending_kw] < 7 * 864e5)) return { text: `${open}\n\nYour guide is ready. Follow @rejectionlist.kerala, then tap the button below and we'll send it right away.`, buttons: ["I've followed ✅"] };
+  if (meta?.pending_kw && !(meta.served_kw?.[meta.pending_kw] && Date.now() - meta.served_kw[meta.pending_kw] < 7 * 864e5)) return { text: `${open}\nYour guide is ready: follow us, then tap below.`, buttons: ["I've followed ✅"] };
   const qLine = lastA.split("\n").reverse().find(l => l.includes("?")) || "";               // the question(s) they were last asked, as written
   let q = (qLine.match(/[^.!?•✅📄🏠📝]*\?/gu) || []).map(x => x.trim()).filter(Boolean).join(" ");
-  if (!q && /name you have in mind/i.test(lastA)) q = "Which company name do you have in mind? Send it here and we'll give it a first review.";
-  if (!q) q = ml ? "തുടരട്ടെ? ഇവിടെ reply ചെയ്താൽ നിർത്തിയിടത്തു നിന്ന് തുടരാം." : "Shall we continue? Reply here and we'll pick up right where we stopped.";
+  if (!q && /name you have in mind/i.test(lastA)) q = "Which company name do you have in mind?";
+  if (!q) q = ml ? "തുടരട്ടെ?" : "Shall we continue?";
   const buttons = /malayalam or english|മലയാളത്തിലാണോ/i.test(q) ? ["Malayalam", "English"] : Object.values(KEYWORD_REPLY).some(r => lastA.endsWith(r.slice(-60))) ? NEXT[topic] : [];
-  return { text: `${open}\n\n${q}`, buttons };
+  return { text: `${open}\n${q}`, buttons };
 }
 function nudgeStat(nx, field) { const day = IST().toISOString().slice(0, 10); if (nx._s?.day !== day) nx._s = { day }; nx._s[field] = (nx._s[field] || 0) + 1; }
 async function nudgeApply(env, ops, stats = []) {   // re-read before writing so a message that arrived meanwhile is not lost
