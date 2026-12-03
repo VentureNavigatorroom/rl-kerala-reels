@@ -278,11 +278,13 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 8. Pricing tiers / packages (pzd006) 9. Marketplace and gateway charges in price (pzd007) 10. Competitor prices as a check (pzd008) 11. Bulk / B2B pricing (link b2b) (pzd011) 12. Mistakes (pzd010)
 Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distributors (pzd009), cost-plus vs value-based (pzd012)
 13. Delivery cost (pzd013) 14. Returns (pzd014) 15. Wastage (pzd015, pzt005) 16. Launch offer with end date (pzd016) 17. Selling below MRP (pzd017) 18. Whole-job service pricing (pzd018) 19. Break-even count (pzd019) 20. Festival bulk order + advance (pzx05) 21. GST after registration (pzx06) 22. Channel rate sheet (pzt006) 23. Cost review cycle (pzt008)
+24. Markup then discount (pzd020) 25. Combo packs (pzd021) 26. Rush orders (pzd022) 27. Friends-and-family discounts (pzd023) 28. Free samples as a cost (pzd024)
 
 ## b2b: B2B DEALS & COLLABORATIONS (added 30 Nov, FACTS_B2B)
 1. WhatsApp is not a contract (bzx01) 2. Check the other business: GST, MCA, references (bzx02) 3. MoU vs contract (bzx03) 4. Late payment, Udyam 45 days, Samadhaan (bzx04)
 5. Collaboration split and invoicing (bzd001) 6. Exclusivity with limits (bzd002) 7. IP and reuse (bzd003)
 8. Advance and milestones (bzd004) 9. Purchase orders and vendor registration (bzd005) 10. TDS and GST invoices (bzd006) 11. Termination and notice (bzd007) 12. Disputes and jurisdiction (link clause, contract, nda) (bzd008)\nExplainers: GSTIN check (bzd009), MoU (bzd010), stamping (bzd011)\n13. NDA before sharing (bzd012) 14. Collab inputs and split basis (bzd016) 15. Internet templates (bzd017) 16. References (bzd018) 17. Scope creep / change requests (bzx05, bzt006) 18. Collaboration exit (bzx06) 19. One-page deal summary (bzt005) 20. Invoice due list (bzt007) 21. Legal name (bzt008)\nExplainers: Udyam 15/45 days (bzd013), MCA check (bzd014), letter of intent (bzd015), MSME Samadhaan (bzd019)
+22. Rate review in long supply contracts (bzd020) 23. Approved sample before bulk (bzd021) 24. Udyam number on contract and invoices (bzd022) 25. Barter collabs in writing (bzd023) 26. Cancellation terms (bzd024)
 
 ## hire: HIRING EMPLOYEES (1 Dec, FACTS_HIRE)
 1. Role first (hxx01, hxd014) 2. Interviews: what they did, same questions, task (hxx02) 3. Appointment letter (hxx03, hxd016) 4. Fixed-term parity + gratuity (hxx04) 5. References / consent (hxd001) 6. No discrimination (hxd002, hxd015)
@@ -290,12 +292,14 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 Explainers: Labour Codes (hxd011), probation (hxd012), EPF / ESIC (hxd013)
 - 3 Dec (session A): angle 4 fixed-term parity tip (hxt009)
 - 3 Dec 16:17: angle 3 letter for relatives (hxd017), angle 12 offer accepted then no-show (hxd018)
+- 4 Dec 04:17: angle 6 no 'men only' ads (hxd019), 7 referrals (hxd020), 1 place of work (hxd021), reporting line (hxd023), duties change = letter change (hxd026), 3 chat pay vs letter (hxd022), 2 job-related task (hxd025), 12 reply to candidates not selected (hxd024), 10 tenth staff toon (hxx07)
 
 ## intern: INTERNS & APPRENTICES (1 Dec, FACTS_INTERN)
 1. Internship letter + mentor (ixx01, ixd014) 2. Not free labour (ixx02, ixd002) 3. Apprentices + NAPS (ixx03, ixd012) 4. IP and confidentiality (ixx04, ixd013, ixd015) 5. College letters, certificates (ixd001)
 6. Learning plans 7. Converting interns to staff (link hire) (ixx06) 8. Remote interns 9. Stipend and fair pay 10. Interns count for POSH (link team) 11. Mistakes (ixd016)
 Explainers: mentor (ixd011), NAPS share goes to the apprentice (ixd012)
 - 3 Dec 16:17: angle 4 mentor review before client (ixd017), angle 11 closing review both ways (ixd018)
+- 4 Dec 04:17: angle 6 exam week (ixd019), 2 alone at the counter (ixd020), rotating interns instead of staff (ixd022), 5 no certificate without work (ixd021), 9 stipend date (ixd023), 8 remote intern files toon (ixx07)
 
 ## team: HR, POSH & EXITS (1 Dec, FACTS_TEAM)
 1. POSH at 10+ (wxx01, wxd016) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03, wxd014) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001, wxd015) 6. Exit checklist (wxd002)
@@ -303,6 +307,7 @@ Explainers: mentor (ixd011), NAPS share goes to the apprentice (ixd012)
 Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 - 3 Dec (session A): angle 8 monthly reviews tip (wxt009)
 - 3 Dec 16:17: angle 7 hours and weekly off in writing (wxd017), angle 1 committee people know about (wxd018)
+- 4 Dec 04:17: angle 2 hear their side (wxd019), 5 team chat conduct (wxd020), 12 ask why staff leave (wxd021), 7 festival leave (wxd022), 9 employer notice in slow business toon (wxx07)
 
 ## iec add-on: IMPORT CLEARANCE (1 Dec, call C32)
 1. IEC is only the start (iei01, ied201) 2. Landed cost: duty, surcharge, IGST, anti-dumping (iei02, ied202) 3. BIS quality-control orders (iei03) 4. Bill of Entry timing (iei04) 5. Retail labels (ied203)

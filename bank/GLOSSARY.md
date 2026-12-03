@@ -147,6 +147,7 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Probation | the first trial months of a job; say upfront what you will look at |
 | Relieving letter | the letter proving an employee left properly; experience letter states role and period |
 | Mentor | the person responsible for teaching an intern and answering doubts |
+| Stipend | the support amount an intern is paid; write how much, when and how in the internship letter (ixd023) |
 | Internal Committee (IC) | the POSH committee that hears workplace sexual harassment complaints; led by a senior woman, with an external member (explainer wxd011) |
 | Code on Wages | the Labour Code on pay: equal pay for the same work, wages due within two working days when someone leaves (hxd015, wxd014) |
 | Venture debt | a loan for startups that have already raised equity; repaid with interest, no shares given |

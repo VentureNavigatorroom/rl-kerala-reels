@@ -1,11 +1,13 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-12-04 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 7.0, sk 11.8, esop 12.4, acc 13.1, cap 13.5; content_requests empty; check-bank / deploy green, reel-factory run from 3 Dec 15:58 UTC still in progress at 00:2x IST; yesterday all done or skipped, nothing carried over)
-- [~] in progress (04:17 run) hire normal x8 (angles 7, 8, 10, 11, 12 as 3D reels) -> bank/hire/batch05.py
-- [~] in progress (04:17 run) intern normal x8 (angles 6, 8, 9, 11) -> bank/intern/batch05.py
-- [~] in progress (04:17 run) team normal x8 (angles 9, 10, 12) -> bank/team/batch05.py
-- [~] in progress (04:17 run) hire / intern / team tip x2 each -> bank/{hire,team}/batch_tips04.py, bank/intern/batch_tips03.py
-- [~] in progress (04:17 run) hire / intern / team toon ep7-8 x6 -> bank/{hire,intern,team}/batch_toon04.py
+- [x] hire normal x8 -> bank/hire/batch05.py done (8 scripts, 04:17; hxd019 no 'men only' job ads, hxd020 referral gets the same questions + task, hxd021 place of work in the role, hxd022 chat pay vs letter, hxd023 who they report to, hxd024 reply to candidates not selected, hxd025 job-related task, hxd026 role change = letter change; angles 1, 2, 3, 6, 7, 12: 8, 10, 11 already covered)
+- [x] intern normal x8 -> bank/intern/batch05.py done (5 scripts, 04:17; ixd019 exam week, ixd020 alone at the cash counter, ixd021 no certificate without work, ixd022 interns instead of staff, ixd023 stipend date in the letter; remote angle 8 went to toon ixx07; other angles already covered)
+- [x] team normal x8 -> bank/team/batch05.py done (4 scripts, 04:17; wxd019 hear their side after a customer complaint, wxd020 conduct rules for the team chat, wxd021 ask why good staff leave, wxd022 festival leave rules; notice angle 9 went to toon wxx07; relieving letters already in 4 files)
+- [-] hire / team tip x2 each -> skipped 04:17: hire and team have 9 tips each covering every FACTS_HIRE / FACTS_TEAM line; more needs new facts
+- [ ] intern tip x2 -> bank/intern/batch_tips03.py (only with an unused FACTS_INTERN angle)
+- [x] hire / intern / team toon ep7 x3 -> bank/{hire,intern,team}/batch_toon04.py done (3 scripts, 04:17, short format; hxx07 tenth staff: ESIC + POSH committee, EPF at 20; ixx07 remote intern: confidentiality, shared folder, daily check-in; wxx07 slow business: notice from the letter, wages in 2 working days)
+- [ ] hire / intern / team toon ep8 x3 -> bank/{hire,intern,team}/batch_toon05.py
 - [ ] price normal x8 -> bank/price/batch04.py
 - [ ] b2b normal x8 -> bank/b2b/batch04.py
 - [ ] price tip x4 -> bank/price/batch_tips03.py
