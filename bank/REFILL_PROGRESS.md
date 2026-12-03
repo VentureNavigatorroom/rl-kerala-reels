@@ -43,10 +43,10 @@
 - [x] hire/team tips extra (session A, written in parallel) -> bank/hire/batch_tips03.py, bank/team/batch_tips03.py done (2 scripts; hxt009 fixed-term parity, wxt009 monthly reviews; 10 near-duplicates dropped)
 - [x] intern tip x4 -> bank/intern/batch_tips02.py done (4 scripts; ixt005-008 learning plan, remote interns, long full-time work, interns count for POSH)
 - [x] team tip x4 -> bank/team/batch_tips02.py done (4 scripts; wxt005-008 leave register, notice in the letter, relieving letters, fixed-term gratuity)
-- [~] in progress (session A 08:17) inc toon ep x2 -> bank/inc/batch_toon02.py
-- [~] in progress (session A 08:17) clause toon ep x2 -> bank/clause/batch_toon02.py
-- [~] in progress (session A 08:17) sweat toon ep x2 -> bank/sweat/batch_toon02.py
-- [~] in progress (session A 08:17) staff toon ep x2 -> bank/staff/batch_toon02.py
+- [x] inc toon ep x2 -> bank/inc/batch_toon02.py done (2 scripts, session A; ibx05 incubation agreement terms, ibx06 grant leftover / conditions)
+- [x] clause toon ep x2 -> bank/clause/batch_toon02.py done (2 scripts, session A; clx05 franchise royalty / territory / lock-in, clx06 MSMED 45 / 15 days)
+- [x] sweat toon ep x2 -> bank/sweat/batch_toon02.py done (2 scripts, session A; swx05 store accounts + IP in the company's name, swx06 advisor equity cap + vesting)
+- [x] staff toon ep x2 -> bank/staff/batch_toon02.py done (2 scripts, session A; sax05 exit returns + access, sax06 non-solicit during employment vs post-exit non-compete)
 - [~] in progress (session A 08:17) deck normal x6 -> bank/deck/batch05.py
 - [~] in progress (session A 08:17) dpr normal x4 -> bank/dpr/batch05.py
 - [ ] pay normal x6 -> bank/pay/batch06.py
