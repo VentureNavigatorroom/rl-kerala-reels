@@ -75,6 +75,13 @@ def paste(base, im, x, y, alpha=1.0, scale=1.0):
     base.alpha_composite(im, (int(x), int(y)))
 
 # ---------- end card (same for every reel type) ----------
+def kw_badge(s):   # small pill shown during the whole reel: the CTA line, e.g. "RAISE എന്ന് കമന്റ് ചെയ്യൂ"
+    try: kw = str(s["cta"][0]).strip()
+    except Exception: return None
+    if not kw: return None
+    t = kw; pw = int(tlen(t, 40)) + 70
+    pill = rrect(pw, 84, 42, (34, 139, 84, 235)); tdraw(ImageDraw.Draw(pill), 35, 58, t, 40, (255, 255, 255)); return pill
+
 def end_card(s):
     im = Image.new("RGBA", (W, H), (250, 244, 228, 255)); d = ImageDraw.Draw(im)
     d.rectangle([0, 0, W, 26], fill=(204, 92, 52)); d.rectangle([0, H - 26, W, H], fill=(60, 150, 80))

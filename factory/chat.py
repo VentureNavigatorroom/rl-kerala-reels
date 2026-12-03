@@ -25,7 +25,7 @@ def build(s, out, seed=0):
         bd = ImageDraw.Draw(b)
         for j, l in enumerate(lines): tdraw(bd, 32, 20 + 48 + j * 64, l, 44, (255, 255, 255) if who == 0 else INK, 700)
         ev.append(dict(who=who, img=b, t=t + 0.22, typing=t)); aud.append((t + 0.22, w, who)); t += 0.25 + d + 0.05
-    t_end = t + 0.3; DUR = t_end + 4.5
+    t_end = t + 0.3; DUR = t_end + 2.4   # 3 Dec: 4.5 s still end card cut watch-time %
     base = bg(); paste(base, hook_im, (W - hook_im.width) // 2, 230)
     panel = rrect(PX1 - PX0, PY1 - PY0, 48, CREAM + (255,)); d = ImageDraw.Draw(panel)
     d.ellipse([34, 26, 114, 106], fill=TEAL); tdraw(d, 136, 72, names[1], 40, INK); tdraw(d, 136, 112, "online", 28, GREY, 600)

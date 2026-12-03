@@ -34,7 +34,7 @@ def build(s, out, seed=0):
         for j, l in enumerate(tl): tdraw(d, 180, 44 * k + 58 * k + j * 72 * k, l, round(54 * k), INK)
         for j, l in enumerate(sl): tdraw(d, 180, 44 * k + len(tl) * 72 * k + 16 * k + 46 * k + j * 60 * k, l, round(42 * k), (70, 80, 100), 600)
         cards.append(dict(img=c, y=y, t=t)); aud.append((t + 0.1, w)); t += 0.1 + wav_len(w) + 0.3; y += ch + gap
-    t_end = t + 0.3; DUR = t_end + 4.5
+    t_end = t + 0.3; DUR = t_end + 2.4   # 3 Dec: 4.5 s still end card cut watch-time %
     base = bg(); paste(base, hook_im, (W - hook_im.width) // 2, 250)
     ImageDraw.Draw(base).rounded_rectangle([440, 590, 640, 602], 6, fill=GOLD)
     END, PILL, (PX, PY) = end_card(s)

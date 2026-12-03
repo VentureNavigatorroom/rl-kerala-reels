@@ -81,7 +81,7 @@ def build(s, out, seed=0):
     for i, (who, cam, txt) in enumerate(s["lines"]):
         w = say(txt, VOICE[who]); vd = wav_len(w); wavs.append((t, w))
         segs.append(dict(kind="line", who=who, cam=cam, txt=txt, t0=t, t1=t + vd + 0.12, vd=vd)); t += vd + 0.12
-    t_end = t; DUR = t_end + 4.5
+    t_end = t; DUR = t_end + 2.4   # 3 Dec: 4.5 s still end card cut watch-time %
     # traffic plan varies per reel
     TR = []; tt0 = rng.uniform(1.5, 4) if MOV else 1e9
     while tt0 < DUR:
@@ -120,6 +120,7 @@ def build(s, out, seed=0):
     hook_im = fit_block(s["hook"], 70, (255, 214, 60), 940, 330, stroke=6, sfill=(30, 20, 10))
     HOOK_T = next((x["t1"] for x in segs if x["t1"] >= 4.0), segs[-1]["t1"])   # end of the line that crosses 4 s
     END, PILL, (PX, PY) = end_card(s)
+    KWB = kw_badge(s)   # 3 Dec: keyword visible from the first second (comments were 0.08 per 1,000 reach)
 
     def frame(tt):
         if tt >= t_end + 0.35:
@@ -139,6 +140,7 @@ def build(s, out, seed=0):
         card, chip = caption(seg); p = ease(lt / 0.2) if seg is not segs[0] else 1.0
         paste(im, card, (W - card.width) // 2, cy + (1 - p) * 24, alpha=p, scale=0.94 + 0.06 * p)
         paste(im, chip, (W - card.width) // 2 + 30, cy - 40 + (1 - p) * 24, alpha=p)
+        if KWB is not None: paste(im, KWB, (W - KWB.width) // 2, H - 470)   # above the Instagram caption overlay
         if tt >= t_end: paste(im, END, 0, 0, alpha=ease((tt - t_end) / 0.35))
         return im, None
 

@@ -350,7 +350,7 @@ def build(s, out, seed=0):
     for i, r in enumerate(s.get("rules", [])):
         w = load_wav(say(r, voice[m])); t += 0.4; aud.append((t, w)); mouths.setdefault("R" + m, {}).update(mouth_track(w, t))
         rules.append(dict(n=i + 1, txt=r, t0=t, t1=t + len(w) / SR)); t = rules[-1]["t1"] + 0.3
-    t_end = t + 0.3; DUR = t_end + 4.5
+    t_end = t + 0.3; DUR = t_end + 2.4   # 3 Dec: 4.5 s still end card cut watch-time %
 
     END, PILL, (PX, PY) = end_card(s)
     if s.get("series") and s.get("ep"):
