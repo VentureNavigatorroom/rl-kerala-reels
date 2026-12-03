@@ -28,9 +28,9 @@
 - [~] in progress (session B, 00:17) deck normal x4 -> bank/deck/batch06.py
 - [~] in progress (session B, 00:17) idea normal x4 -> bank/idea/batch05.py
 - [~] in progress (session B, 00:17) web normal x6 -> bank/web/batch07.py
-- [~] in progress (session B, 00:17) iec import add-on normal x6 (angles 6-12) -> bank/iec/batch_next
-- [~] in progress (session B, 00:17) co normal x12 -> bank/batch22.py
-- [~] in progress (session B, 00:17) toon next ep x1 each for pg, nri, pay, kl, acc, gst, roc, iec, cfa, val, fp, tm, ud, idea, dr, inc (16) -> bank/<topic>/batch_toon_next
+- [x] iec import add-on normal x6 (angles 6-12) -> bank/iec/batch13.py done (6 scripts, session B helper; ied210-215: three first-import mistakes, BIS list on order day, one HS code per item, use the days at sea, surcharge then IGST then credit, courier sample vs bulk)
+- [x] co normal x12 -> bank/batch22.py done (12 scripts, session B helper; d2313-d2324: OPC for a solo founder (angle 13), shares in which company, trust has no shares, student company unfiled, two proprietorships into one company, resident director, PAN / Aadhaar name mismatch, home office vs local licence, partnership liability, no minimum capital myth, working days, share money before INC-20A)
+- [x] toon next ep x1 each (16 topics) done (11 scripts, session B helper, short format; pyx10 pay ESIC periods vs monthly deposit, lcx13 kl missed 60-day Shops Act, gx12 gst inter-state services 20 lakh, iei05 iec IGST credit needs GST, cfx12 cfa roles in writing, qvx11 val comparables vs DCF, fpx11 fp changed projection tell investor, tmx11 tm app needs its own class, ivx07 idea suppliers before salesperson, drx11 dr reuse data room for a loan, ibx07 inc pilot contract keeps your IP; pg, nri, acc, roc, ud skipped: every FACTS_ angle already has an episode or reel)
 - [ ] tips x2 each for topics under 10 unposted tips (only where a FACTS_ line is still unused)
 - [ ] fssai normal (new facts only; else skip)
 
