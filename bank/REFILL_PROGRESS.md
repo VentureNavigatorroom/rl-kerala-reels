@@ -58,6 +58,15 @@
 - [x] tips x2 for co, tm, nda, fp (0 unposted each) -> bank/batch_tips04.py, bank/tm/batch_tips03.py, bank/nda/batch_tips03.py, bank/fp/batch_tips04.py done (8 scripts, session A; kt011-012, tmt011-012, ndt011-012, fpt012-013, all 3D)
 - [x] tips x2 each for the other topics under 4 unposted tips -> done (12:17 session B, parallel to the 6 above: 16 scripts; inv batch_tips04 vt012-013, ud batch_tips04 yt012-013, val batch_tips03 qvt011-012, sk batch_tips04 mt012-013, kl batch_tips04 lct006-007, dpr batch_tips03 dpt006-007, esop batch_tips03 est006-007, roc batch_tips05 rct016, pg batch_tips05 pgt008-009, contract batch_tips04 kct008; 2 near-duplicates of the other session dropped)
 - [x] done 12:17 run: tips roc 2 (batch_tips04), pg 2 (batch_tips04), contract 2 (batch_tips03)
+- new for the 16:17 run (all earlier items done or skipped; good-practice and hiring topics still have open CURRICULUM angles):
+- [ ] gtm normal x8 (angles 7, 10, 12 + new situations) -> bank/gtm/batch04.py
+- [ ] gtm toon ep7-8 x2 -> bank/gtm/batch_toon03.py
+- [ ] lean normal x6 (angles 1, 12 + new situations) -> bank/lean/batch04.py
+- [ ] lean toon ep7-8 x2 -> bank/lean/batch_toon03.py
+- [ ] hire normal x4 (angles 7, 8, 11, 12) -> bank/hire/batch04.py
+- [ ] intern normal x4 (angles 6, 8, 9, 11) -> bank/intern/batch04.py
+- [ ] team normal x4 (angles 7, 9, 10, 12) -> bank/team/batch04.py
+- [ ] inc normal x4 (angles 1, 3, 8, 9) -> bank/inc/batch04.py
 - run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
 - run 04:2x IST (04:17 slot): 39 scripts, items done: co 12, jobsafe 4 + 2 tips, hire 6, intern 6, team 6, toon ep6 hire/intern/team. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). inv batch08 still open.
 - run 08:2x IST (08:17 slot, session B, ran alongside session A): 25 scripts, items done: inv explainers 5 (batch09), hire/intern/team tips 4 each, contract 4, roc fix-it 3, gst fix-it 1; sui skipped (facts saturated). LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6).
