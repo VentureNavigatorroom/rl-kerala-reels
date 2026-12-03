@@ -24,13 +24,13 @@
 - [ ] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py
 - [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch05.py
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips04.py
-- [ ] contract normal x4 -> bank/contract/batch06.py
-- [ ] deck normal x4 -> bank/deck/batch06.py
-- [ ] idea normal x4 -> bank/idea/batch05.py
-- [ ] web normal x6 -> bank/web/batch07.py
-- [ ] iec import add-on normal x6 (angles 6-12) -> bank/iec/batch_next
-- [ ] co normal x12 -> bank/batch22.py
-- [ ] toon next ep x1 each for pg, nri, pay, kl, acc, gst, roc, iec, cfa, val, fp, tm, ud, idea, dr, inc (16) -> bank/<topic>/batch_toon_next
+- [~] in progress (session B, 00:17) contract normal x4 -> bank/contract/batch06.py
+- [~] in progress (session B, 00:17) deck normal x4 -> bank/deck/batch06.py
+- [~] in progress (session B, 00:17) idea normal x4 -> bank/idea/batch05.py
+- [~] in progress (session B, 00:17) web normal x6 -> bank/web/batch07.py
+- [~] in progress (session B, 00:17) iec import add-on normal x6 (angles 6-12) -> bank/iec/batch_next
+- [~] in progress (session B, 00:17) co normal x12 -> bank/batch22.py
+- [~] in progress (session B, 00:17) toon next ep x1 each for pg, nri, pay, kl, acc, gst, roc, iec, cfa, val, fp, tm, ud, idea, dr, inc (16) -> bank/<topic>/batch_toon_next
 - [ ] tips x2 each for topics under 10 unposted tips (only where a FACTS_ line is still unused)
 - [ ] fssai normal (new facts only; else skip)
 
