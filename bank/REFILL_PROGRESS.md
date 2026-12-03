@@ -1,11 +1,11 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
 ## 2026-12-04 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 7.0, sk 11.8, esop 12.4, acc 13.1, cap 13.5; content_requests empty; check-bank / deploy green, reel-factory run from 3 Dec 15:58 UTC still in progress at 00:2x IST; yesterday all done or skipped, nothing carried over)
-- [ ] hire normal x8 (angles 7, 8, 10, 11, 12 as 3D reels) -> bank/hire/batch05.py
-- [ ] intern normal x8 (angles 6, 8, 9, 11) -> bank/intern/batch05.py
-- [ ] team normal x8 (angles 9, 10, 12) -> bank/team/batch05.py
-- [ ] hire / intern / team tip x2 each -> bank/{hire,team}/batch_tips04.py, bank/intern/batch_tips03.py
-- [ ] hire / intern / team toon ep7-8 x6 -> bank/{hire,intern,team}/batch_toon04.py
+- [~] in progress (04:17 run) hire normal x8 (angles 7, 8, 10, 11, 12 as 3D reels) -> bank/hire/batch05.py
+- [~] in progress (04:17 run) intern normal x8 (angles 6, 8, 9, 11) -> bank/intern/batch05.py
+- [~] in progress (04:17 run) team normal x8 (angles 9, 10, 12) -> bank/team/batch05.py
+- [~] in progress (04:17 run) hire / intern / team tip x2 each -> bank/{hire,team}/batch_tips04.py, bank/intern/batch_tips03.py
+- [~] in progress (04:17 run) hire / intern / team toon ep7-8 x6 -> bank/{hire,intern,team}/batch_toon04.py
 - [ ] price normal x8 -> bank/price/batch04.py
 - [ ] b2b normal x8 -> bank/b2b/batch04.py
 - [ ] price tip x4 -> bank/price/batch_tips03.py
