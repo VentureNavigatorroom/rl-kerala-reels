@@ -50,7 +50,7 @@
 - [x] deck normal x6 -> bank/deck/batch05.py done (4 scripts, session A; dkd118 sales deck starts with their problem, dkd119 bank deck, dkd120 grant deck use of money, dkd121 deck must read alone)
 - [-] dpr normal x4 -> skipped by session A: every CURRICULUM dpr angle has ids and FACTS_DPR has nothing new
 - [x] pay normal x6 -> bank/pay/batch06.py done (1 script, session A; pyd016 ESIC deposit within 15 days; other FACTS_PAY angles used)
-- [ ] nda normal x6 -> bank/nda/batch08.py
+- [-] nda normal x6 -> skipped 12:17: 49 nda reels already use every FACTS_NDA line (one-way/mutual, exclusions, duration, injunction, stamping, investors at pitch); needs new FACTS_NDA first
 - [x] gst fix-it (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py done (1 script; gd064 crossed the limit months ago. Rejection fix-its already covered by gd045-058; notices and the 3-year bar are not in FACTS_GST, left out until verified)
 - [-] tm fix-it x3 (objection reply) -> skipped by session A: the 30-day objection reply is already in 11 tm files; FACTS_TM has nothing on what happens after a missed reply
 - [x] roc fix-it x3 (late fee per day) -> bank/roc/batch09.py done (3 scripts; rcd024 two forms two meters, rcd025 waiting for a waiver, rcd026 catch up before year 3)
@@ -62,3 +62,4 @@
 - run 04:2x IST (04:17 slot): 39 scripts, items done: co 12, jobsafe 4 + 2 tips, hire 6, intern 6, team 6, toon ep6 hire/intern/team. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). inv batch08 still open.
 - run 08:2x IST (08:17 slot, session B, ran alongside session A): 25 scripts, items done: inv explainers 5 (batch09), hire/intern/team tips 4 each, contract 4, roc fix-it 3, gst fix-it 1; sui skipped (facts saturated). LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6).
 - run 08:2x IST (08:17 slot, session A, ran alongside session B): 43 scripts, items done: inv 3 (vd051, toon ep10-11), toon eps fundfit 2, raise 2, sk 2, inc 2, clause 2, sweat 2, staff 2, fssai 1; jobsafe 4 + 2 tips, contract 2, hire 1 + team 1 tips, acc 1, kl 1, pay 1, deck 4, zero-tip topics co / tm / nda / fp 2 each. Skipped (facts saturated, need new FACTS_*): esop, cap, dpr, tm and ud fix-its, sk / acc / kl / inv 3D mostly. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). Open: nda normal x6, tips for inv, ud, val, sk, kl, dpr, roc, pg, esop, contract.
+- run 12:2x IST (12:17 slot): 6 scripts, items done: tips roc 2, pg 2, contract 2; nda normal skipped (facts saturated). LOW: none (lowest fssai 9.0). Open: tips for inv, ud, val, sk, kl, dpr, esop (most need new FACTS_* lines first).
