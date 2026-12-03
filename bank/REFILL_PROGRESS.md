@@ -60,11 +60,11 @@
 - [x] done 12:17 run: tips roc 2 (batch_tips04), pg 2 (batch_tips04), contract 2 (batch_tips03)
 - new for the 16:17 run (all earlier items done or skipped; good-practice and hiring topics still have open CURRICULUM angles):
 - [x] gtm normal x4 of 8 (angles 7, 10, 12) -> bank/gtm/batch04.py done by parallel session B (4 scripts; jmd020 repeat orders vs cost to win, jmd021 one town first, jmd022 hand-sell before ads, jmd023 partner margins from MRP)
-- [ ] gtm normal x4 (new situations; angles 7/10/12 now used) -> bank/gtm/batch05.py
-- [ ] gtm toon ep7-8 x2 -> bank/gtm/batch_toon03.py
+- [x] gtm normal x4 (new situations; angles 7/10/12 now used) -> bank/gtm/batch05.py done by session A (5 scripts; jmd024-028 fair follow-up, partner counter terms, company buying calendar, launch offer, consent list; 3 near-duplicates of batch04 dropped) + tips bank/gtm/batch_tips03.py (2; jmt009 monthly old-customer check, jmt010 three-step follow-up)
+- [x] gtm toon ep7-8 x2 -> bank/gtm/batch_toon03.py done (2 scripts; jmx07 purchase order, jmx08 sales page for a helper)
 - [x] lean normal x4 of 6 (angles 1, 11, 12) -> bank/lean/batch04.py done by parallel session B (4 scripts; lnd020 riskiest assumption, lnd021 when to stop testing, lnd022 testing with family, lnd023 moving the pass mark)
-- [ ] lean normal x2 (new situations) -> bank/lean/batch05.py
-- [ ] lean toon ep7-8 x2 -> bank/lean/batch_toon03.py
+- [x] lean normal x2 (new situations) -> bank/lean/batch05.py done by session A (5 scripts; lnd024-028 delivery test, payment-option test, test length, late pre-orders, channel-only pivot; reach reel dropped as near-duplicate of lnd020) + tips bank/lean/batch_tips03.py (2; lnt009 two-line test card, lnt010 time and money limits)
+- [x] lean toon ep7-8 x2 -> bank/lean/batch_toon03.py done (2 scripts; lnx07 delivery without the founder, lnx08 school pilot one change)
 - [ ] hire normal x4 (angles 7, 8, 11, 12) -> bank/hire/batch04.py
 - [ ] intern normal x4 (angles 6, 8, 9, 11) -> bank/intern/batch04.py
 - [ ] team normal x4 (angles 7, 9, 10, 12) -> bank/team/batch04.py

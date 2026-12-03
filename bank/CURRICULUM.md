@@ -178,6 +178,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 11. Repeat customers and referrals as a channel (jmd015, jmx05)
 12. Mistakes: selling to everyone, ads before hand-selling, every channel at once, no margin for partners (jmd022, jmd023)
 - 3 Dec 16:17: angle 7 (jmd020), angle 10 (jmd021)
+- 3 Dec 16:17 (session A): fairs (jmd024), partner counter terms (jmd025, link b2b), company buying calendar (jmd026), launch offer (jmd027, angle 12), consent list (jmd028), monthly old-customer check (jmt009, angle 7), follow-up steps (jmt010); toon ep7 purchase order (jmx07, angle 8), ep8 sales page (jmx08, angle 4)
 
 ## lean: LEAN VALIDATION (added 29 Nov evening, FACTS_LEAN; idea = before starting, lean = experiments, MVPs, pivots)
 1. Riskiest assumption first: pay / reach / deliver
@@ -193,6 +194,7 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 11. When to stop testing and build (link web) (lnx06)
 12. Mistakes: testing with family, moving the pass mark, changing everything at once (lnd022, lnd023)
 - 3 Dec 16:17: angle 1 (lnd020), angle 11 (lnd021)
+- 3 Dec 16:17 (session A): delivery test (lnd024, lnx07), payment-option test (lnd025), test length (lnd026), late pre-orders (lnd027, angle 4), channel-only pivot (lnd028, angle 5), one change per test (lnx08, angle 9), two-line test card (lnt009), test limits (lnt010)
 
 ## web: TECH DEVELOPMENT (written 30 Nov from OPS_RULES Topic 21 and FACTS_WEB; our service: no price, instalment, timeline or promised result)
 1. Why a website or app is yours and an Instagram page alone can be lost (wbd001, wbx01)
