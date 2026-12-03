@@ -24,15 +24,16 @@
 - [ ] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py
 - [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch05.py
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips04.py
-- [~] in progress (session B, 00:17) contract normal x4 -> bank/contract/batch06.py
-- [~] in progress (session B, 00:17) deck normal x4 -> bank/deck/batch06.py
-- [~] in progress (session B, 00:17) idea normal x4 -> bank/idea/batch05.py
-- [~] in progress (session B, 00:17) web normal x6 -> bank/web/batch07.py
+- [x] contract normal x4 -> bank/contract/batch06.py done (4 scripts, session B helper; kcd021 long lease must be registered, kcd022 franchise without territory, kcd023 consultant contract not appointment letter, kcd024 cap liability not every loss)
+- [x] deck normal x4 -> bank/deck/batch06.py done (4 scripts, session B helper; dkd122 one-line pitch (angle 2), dkd123 pre-seed using a Series A template (4), dkd124 one-pager and deck numbers differ (11), dkd125 one ask everywhere (14))
+- [x] idea normal x4 -> bank/idea/batch05.py done (4 scripts, session B helper; ivd213 30 messages 4 paid (angles 3, 5), ivd214 match first tutors by hand (4), ivd215 nurse tests on days off (11), ivd216 change one thing (7))
+- [x] web normal x6 -> bank/web/batch07.py done (6 scripts, session B helper; wbd125 banned page held every booking, wbd126 one platform first, wbd127 terms page for advances, wbd128 form but no phone / directions, wbd129 domain in ex-partner's name, wbd130 what a gateway checks on the site)
 - [x] iec import add-on normal x6 (angles 6-12) -> bank/iec/batch13.py done (6 scripts, session B helper; ied210-215: three first-import mistakes, BIS list on order day, one HS code per item, use the days at sea, surcharge then IGST then credit, courier sample vs bulk)
 - [x] co normal x12 -> bank/batch22.py done (12 scripts, session B helper; d2313-d2324: OPC for a solo founder (angle 13), shares in which company, trust has no shares, student company unfiled, two proprietorships into one company, resident director, PAN / Aadhaar name mismatch, home office vs local licence, partnership liability, no minimum capital myth, working days, share money before INC-20A)
 - [x] toon next ep x1 each (16 topics) done (11 scripts, session B helper, short format; pyx10 pay ESIC periods vs monthly deposit, lcx13 kl missed 60-day Shops Act, gx12 gst inter-state services 20 lakh, iei05 iec IGST credit needs GST, cfx12 cfa roles in writing, qvx11 val comparables vs DCF, fpx11 fp changed projection tell investor, tmx11 tm app needs its own class, ivx07 idea suppliers before salesperson, drx11 dr reuse data room for a loan, ibx07 inc pilot contract keeps your IP; pg, nri, acc, roc, ud skipped: every FACTS_ angle already has an episode or reel)
 - [ ] tips x2 each for topics under 10 unposted tips (only where a FACTS_ line is still unused)
 - [ ] fssai normal (new facts only; else skip)
+- run 00:2x IST (00:17 slot, session B, ran alongside the session that wrote the plan; that session had pushed nothing by 01:5x): 47 scripts, items done: co 12, iec import 6, contract 4, deck 4, idea 4, web 6, toon next eps 11 (pay, kl, gst, iec, cfa, val, fp, tm, idea, dr, inc); toon pg, nri, acc, roc, ud skipped (FACTS_ saturated). All short format. LOW: none (lowest fssai 7.0, sk 11.8, esop 12.4, acc 13.1, cap 13.5). Workflows green, content_requests empty. Next: hire / intern / team, price, b2b, gtm, lean, raise, fundfit items at the top.
 
 ## 2026-12-03 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 8.0, inv 8.9, sk 9.6, b2b/price 9.8; content_requests empty; workflows green)
 - carried over from 2 Dec:
