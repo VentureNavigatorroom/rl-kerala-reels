@@ -14,13 +14,14 @@
 - [x] b2b tip x4 -> bank/b2b/batch_tips03.py done (3 scripts, 04:17; bzt009 one folder per client, bzt010 monthly statement of account, bzt011 one named approver per side)
 - [x] price / b2b toon ep7 x2 -> bank/{price,b2b}/batch_toon03.py done (2 scripts, 04:17, short format; pzx07 second shop: own costs and margin per shop, MRP ceiling; bzx07 customer abroad: references, signed agreement with advance, dispute place)
 - [ ] price / b2b toon ep8 x2 -> bank/{price,b2b}/batch_toon04.py
-- [~] in progress (04:17 run) gtm normal x6 -> bank/gtm/batch06.py
-- [ ] lean normal x6 -> bank/lean/batch06.py
-- [~] in progress (04:17 run) gtm / lean toon ep9-10 x4 -> bank/{gtm,lean}/batch_toon04.py
+- [x] gtm normal x6 -> bank/gtm/batch06.py done (3 scripts, 04:17; jmd029 user vs decision maker, jmd030 go where the first customers already are, jmd031 test the rate instead of launching at the lowest; other angles already covered)
+- [-] lean normal x6 -> skipped 04:17: 33 lean scripts cover every FACTS_LEAN angle (riskiest assumption, MVP types, interviews, pass marks, pre-orders, pivots); more needs new facts or situations
+- [x] gtm / lean toon ep9 x2 -> bank/{gtm,lean}/batch_toon04.py done (2 scripts, 04:17, short format; jmx09 stop channels that don't pay back, lnx09 pilot judged by the pass mark, count only payments)
+- [ ] gtm / lean toon ep10 x2 -> bank/{gtm,lean}/batch_toon05.py
 - [ ] gtm / lean tip x2 each -> bank/{gtm,lean}/batch_tips04.py
 - [ ] raise normal x6 -> bank/raise/batch_next
 - [ ] fundfit normal x6 -> bank/fundfit/batch05.py
-- [ ] raise / fundfit toon ep7-8 x4 -> bank/{raise,fundfit}/batch_toon03.py
+- [~] in progress (04:17 run) raise / fundfit toon ep7-8 x4 -> bank/{raise,fundfit}/batch_toon03.py
 - [ ] clause normal x4 -> bank/clause/batch_next
 - [ ] sweat normal x4 -> bank/sweat/batch_next
 - [ ] staff normal x4 -> bank/staff/batch_next
