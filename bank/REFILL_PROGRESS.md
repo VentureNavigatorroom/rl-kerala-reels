@@ -1,5 +1,39 @@
 # Refill progress (one section per IST day; each run continues the first unchecked items)
 
+## 2026-12-04 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 7.0, sk 11.8, esop 12.4, acc 13.1, cap 13.5; content_requests empty; check-bank / deploy green, reel-factory run from 3 Dec 15:58 UTC still in progress at 00:2x IST; yesterday all done or skipped, nothing carried over)
+- [ ] hire normal x8 (angles 7, 8, 10, 11, 12 as 3D reels) -> bank/hire/batch05.py
+- [ ] intern normal x8 (angles 6, 8, 9, 11) -> bank/intern/batch05.py
+- [ ] team normal x8 (angles 9, 10, 12) -> bank/team/batch05.py
+- [ ] hire / intern / team tip x2 each -> bank/{hire,team}/batch_tips04.py, bank/intern/batch_tips03.py
+- [ ] hire / intern / team toon ep7-8 x6 -> bank/{hire,intern,team}/batch_toon04.py
+- [ ] price normal x8 -> bank/price/batch04.py
+- [ ] b2b normal x8 -> bank/b2b/batch04.py
+- [ ] price tip x4 -> bank/price/batch_tips03.py
+- [ ] b2b tip x4 -> bank/b2b/batch_tips03.py
+- [ ] price / b2b toon ep7-8 x4 -> bank/{price,b2b}/batch_toon03.py
+- [ ] gtm normal x6 -> bank/gtm/batch06.py
+- [ ] lean normal x6 -> bank/lean/batch06.py
+- [ ] gtm / lean toon ep9-10 x4 -> bank/{gtm,lean}/batch_toon04.py
+- [ ] gtm / lean tip x2 each -> bank/{gtm,lean}/batch_tips04.py
+- [ ] raise normal x6 -> bank/raise/batch_next
+- [ ] fundfit normal x6 -> bank/fundfit/batch05.py
+- [ ] raise / fundfit toon ep7-8 x4 -> bank/{raise,fundfit}/batch_toon03.py
+- [ ] clause normal x4 -> bank/clause/batch_next
+- [ ] sweat normal x4 -> bank/sweat/batch_next
+- [ ] staff normal x4 -> bank/staff/batch_next
+- [ ] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py
+- [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch05.py
+- [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips04.py
+- [ ] contract normal x4 -> bank/contract/batch06.py
+- [ ] deck normal x4 -> bank/deck/batch06.py
+- [ ] idea normal x4 -> bank/idea/batch05.py
+- [ ] web normal x6 -> bank/web/batch07.py
+- [ ] iec import add-on normal x6 (angles 6-12) -> bank/iec/batch_next
+- [ ] co normal x12 -> bank/batch22.py
+- [ ] toon next ep x1 each for pg, nri, pay, kl, acc, gst, roc, iec, cfa, val, fp, tm, ud, idea, dr, inc (16) -> bank/<topic>/batch_toon_next
+- [ ] tips x2 each for topics under 10 unposted tips (only where a FACTS_ line is still unused)
+- [ ] fssai normal (new facts only; else skip)
+
 ## 2026-12-03 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 8.0, inv 8.9, sk 9.6, b2b/price 9.8; content_requests empty; workflows green)
 - carried over from 2 Dec:
 - [x] price normal x8 -> bank/price/batch03.py done (8 scripts; cost-plus vs value explainer, free delivery, returns, wastage, launch offer end date, below MRP, whole-job service pricing, break-even count)
