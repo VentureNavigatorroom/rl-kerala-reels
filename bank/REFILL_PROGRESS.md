@@ -59,9 +59,11 @@
 - [x] tips x2 each for the other topics under 4 unposted tips -> done (12:17 session B, parallel to the 6 above: 16 scripts; inv batch_tips04 vt012-013, ud batch_tips04 yt012-013, val batch_tips03 qvt011-012, sk batch_tips04 mt012-013, kl batch_tips04 lct006-007, dpr batch_tips03 dpt006-007, esop batch_tips03 est006-007, roc batch_tips05 rct016, pg batch_tips05 pgt008-009, contract batch_tips04 kct008; 2 near-duplicates of the other session dropped)
 - [x] done 12:17 run: tips roc 2 (batch_tips04), pg 2 (batch_tips04), contract 2 (batch_tips03)
 - new for the 16:17 run (all earlier items done or skipped; good-practice and hiring topics still have open CURRICULUM angles):
-- [ ] gtm normal x8 (angles 7, 10, 12 + new situations) -> bank/gtm/batch04.py
+- [x] gtm normal x4 of 8 (angles 7, 10, 12) -> bank/gtm/batch04.py done by parallel session B (4 scripts; jmd020 repeat orders vs cost to win, jmd021 one town first, jmd022 hand-sell before ads, jmd023 partner margins from MRP)
+- [ ] gtm normal x4 (new situations; angles 7/10/12 now used) -> bank/gtm/batch05.py
 - [ ] gtm toon ep7-8 x2 -> bank/gtm/batch_toon03.py
-- [ ] lean normal x6 (angles 1, 12 + new situations) -> bank/lean/batch04.py
+- [x] lean normal x4 of 6 (angles 1, 11, 12) -> bank/lean/batch04.py done by parallel session B (4 scripts; lnd020 riskiest assumption, lnd021 when to stop testing, lnd022 testing with family, lnd023 moving the pass mark)
+- [ ] lean normal x2 (new situations) -> bank/lean/batch05.py
 - [ ] lean toon ep7-8 x2 -> bank/lean/batch_toon03.py
 - [ ] hire normal x4 (angles 7, 8, 11, 12) -> bank/hire/batch04.py
 - [ ] intern normal x4 (angles 6, 8, 9, 11) -> bank/intern/batch04.py
@@ -74,3 +76,4 @@
 - run 12:2x IST (12:17 slot): 6 scripts, items done: tips roc 2, pg 2, contract 2; nda normal skipped (facts saturated). LOW: none (lowest fssai 9.0). Open: tips for inv, ud, val, sk, kl, dpr, esop (most need new FACTS_* lines first).
 
 - run 12:2x IST (12:17 slot, session B, ran alongside the 12:17 session above): 16 scripts, items done: tips inv, ud, val, sk, kl, dpr, esop 2 each, pg 2, roc 1, contract 1. LOW: none (lowest fssai 9.0). Plan items all done or skipped; remaining day volume needs new FACTS_* lines (nda, sui, esop, cap, dpr, sk, acc, kl, inv saturated).
+- run 16:2x IST (16:17 slot, session B, parallel): 8 scripts, items done: gtm 4 (batch04), lean 4 (batch04). LOW: none (lowest fssai 9.0, sk 11.8). Earlier plan all done or skipped; many topics need new FACTS_* lines before more 3D.

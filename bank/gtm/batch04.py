@@ -1,0 +1,28 @@
+# gtm batch 04 (3 Dec, 16:17 refill): 4 3D reels, curriculum angles 7, 10, 12. Facts only from topics.FACTS_GTM. No prices, statistics or promised sales.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, S, C, T, topics = _h.duo, _h.S, _h.C, _h.T, _h.topics
+
+duo('jmd020', 'd2c_launch', 'A', 'office', 'ഓരോ മാസവും\nപുതിയ കസ്റ്റമർ.\nആരും രണ്ടാമത് വാങ്ങുന്നില്ല', [('A', 'wide', 'രാഹുലേ, എന്റെ ഹെർബൽ സോപ്പിന് ഓരോ മാസവും പുതിയ ആളുകൾ വരുന്നു. പക്ഷേ ലാഭം കാണുന്നില്ല.'), ('V', 'V', 'നേഹ, ഒരു കസ്റ്റമറെ കിട്ടാൻ എത്ര ചെലവായി? അവർ പിന്നെ എത്ര തവണ വാങ്ങി?'), ('A', 'A', 'അത് രണ്ടും നോക്കിയിട്ടില്ല.'), ('V', 'V', 'ഓരോ ചാനലിനും എഴുതണം: ഒരാളെ കിട്ടാനുള്ള ചെലവ്, അവർ കാലക്രമേണ കൊണ്ടുവരുന്ന തുക. തിരിച്ചു കിട്ടാത്ത ചാനൽ നിർത്തുക.'), ('A', 'wide', 'വന്നവർ തിരിച്ചു വരുന്നുണ്ടോ എന്നും നോക്കണം.'), ('V', 'wide', 'ആദ്യ ഓർഡറല്ല, രണ്ടാമത്തേതാണ് കണക്ക്.')],
+ 'രണ്ടാമത്തെ\nഓർഡറാണ് കണക്ക്', topics.CTA_GTM, theme='faq',
+ cap_ml='ഓരോ ചാനലിനും രണ്ട് കണക്ക് എഴുതൂ: ഒരു കസ്റ്റമറെ കിട്ടാനുള്ള ചെലവ്, ആ കസ്റ്റമർ റിപ്പീറ്റ് ഓർഡറുകളിലൂടെ കൊണ്ടുവരുന്നത്. ചെലവ് തിരിച്ചു കിട്ടാത്ത ചാനൽ നിർത്തൂ. നിങ്ങളുടെ കസ്റ്റമർമാർ രണ്ടാമത് വാങ്ങുന്നുണ്ടോ?',
+ cap_en="For every channel, write two numbers: what it costs to win a customer, and what that customer brings over time through repeat orders. Stop channels that don't pay back. Do your customers buy a second time?",
+ cap_mg='Oro channel-inum randu kanakku ezhuthu: oru customer-e kittaanulla chelavu, aa customer repeat orders-iloode konduvarunnathu. Chelavu thirichu kittaatha channel nirthu. Ningalude customers randaamathu vaangunnundo?')
+
+duo('jmd021', 'local_shop_gtm', 'B', 'metro', 'ആദ്യ ആഴ്ച തന്നെ\nസംസ്ഥാനം മുഴുവൻ\nപരസ്യം', [('A', 'wide', 'കിരണേ, എന്റെ ഫിൽറ്റർ കോഫി പൊടി ആദ്യ ആഴ്ച തന്നെ കേരളം മുഴുവൻ പരസ്യം ചെയ്യാൻ പോകുന്നു.'), ('V', 'V', 'അഞ്ജലീ, നിന്റെ നാട്ടിലെ പത്ത് കടകളിൽ ഇത് വിറ്റു നോക്കിയോ?'), ('A', 'A', 'ഇല്ല. എല്ലായിടത്തും ഒരുമിച്ച് തുടങ്ങാമെന്ന് കരുതി.'), ('V', 'V', 'ആദ്യം ഒരു സ്ഥലം. ആര് വാങ്ങുന്നു, എന്ത് പറയുന്നു, എന്തിന് തിരിച്ചു വരുന്നു എന്ന് പഠിക്ക്. പിന്നെ പരസ്യം.'), ('A', 'wide', 'ഒരു പട്ടണത്തിൽ ജയിച്ചിട്ട് അടുത്തത്.'), ('V', 'wide', 'ചെറുതായി തുടങ്ങി, പഠിച്ച് വളരുക.')],
+ 'ഒരു പട്ടണം\nആദ്യം', topics.CTA_GTM, theme='faq',
+ cap_ml='എല്ലായിടത്തും പരസ്യം ചെയ്യുന്നതിന് മുമ്പ് ഒരു സ്ഥലത്ത് ചെറുതായി ലോഞ്ച് ചെയ്യൂ. ആര് വാങ്ങുന്നു, അവർ എന്ത് പറയുന്നു, എന്തുകൊണ്ട് തിരിച്ചു വരുന്നു എന്ന് പഠിച്ചിട്ട് അടുത്ത സ്ഥലം. നിങ്ങളുടെ ആദ്യ പട്ടണം ഏതാണ്?',
+ cap_en="Before spending on ads everywhere, launch small in one place. Learn who buys, what they say and why they come back, then move to the next place. Which is your first town?",
+ cap_mg='Ellaayidathum parasyam cheyyunnathinu mumbu oru sthalathu cheruthaayi launch cheyyu. Aaru vaangunnu, avar enthu parayunnu, enthukondu thirichu varunnu ennu padichittu aduthha sthalam. Ningalude aadya pattanam ethaanu?')
+
+duo('jmd022', 'first_customers', 'A', 'office', 'പരസ്യത്തിന് ലൈക്ക്.\nഒരാളോടും നേരിട്ട്\nവിറ്റിട്ടില്ല', [('A', 'wide', 'രാഹുലേ, എന്റെ ടിഫിൻ സർവീസിന് പരസ്യം ഇട്ടു. ലൈക്ക് വന്നു, ഓർഡർ വന്നില്ല.'), ('V', 'V', 'നേഹ, ഇതുവരെ എത്ര പേരോട് നീ നേരിട്ട് സംസാരിച്ച് വിറ്റു?'), ('A', 'A', 'ആരോടുമില്ല. പരസ്യം ചെയ്യുമെന്ന് കരുതി.'), ('V', 'V', 'ആദ്യം കൈകൊണ്ട് വിൽക്ക്. അവരുടെ സംശയങ്ങൾ കേൾക്ക്, ഉത്തരങ്ങൾ എഴുതി വെക്ക്. അതാണ് പിന്നെ പരസ്യത്തിലെ വാക്കുകൾ.'), ('A', 'wide', 'നേരിട്ട് വിറ്റാൽ എന്ത് പറയണമെന്ന് പഠിക്കാം.'), ('V', 'wide', 'ആദ്യം സംസാരം, പിന്നെ പരസ്യം.')],
+ 'ആദ്യം സംസാരം,\nപിന്നെ പരസ്യം', topics.CTA_FIRSTSALE, theme='faq',
+ cap_ml='ആദ്യ വിൽപ്പന സാധാരണ ഫൗണ്ടർ തന്നെ നേരിട്ട് ചെയ്യുന്നതാണ്. കസ്റ്റമറുടെ സംശയങ്ങളും എതിർപ്പുകളും കേട്ട് എഴുതി വെക്കൂ; അതിൽ നിന്നാണ് സെയിൽസ് സ്ക്രിപ്റ്റും പരസ്യത്തിലെ വാക്കുകളും വരുന്നത്. നിങ്ങൾ എത്ര പേരോട് നേരിട്ട് വിറ്റു?',
+ cap_en="First sales are usually made by the founder, by hand. Listen to customers' doubts and objections and write them down; that is where your sales script and ad words come from. How many people have you sold to in person?",
+ cap_mg='Aadya vilppana saadhaarana founder thanne nerittu cheyyunnathaanu. Customer-inte samshayangalum ethirppukalum kettu ezhuthi vekku; athil ninnaanu sales script-um parasyathile vaakkukalum varunnathu. Ningal ethra perodu nerittu vittu?')
+
+duo('jmd023', 'b2b_service_gtm', 'B', 'metro', 'ഡിസ്ട്രിബ്യൂട്ടർ\nചോദിച്ചു: എന്റെ\nമാർജിൻ എവിടെ?', [('A', 'wide', 'കിരണേ, എന്റെ അച്ചാർ ഒരു ഡിസ്ട്രിബ്യൂട്ടർ എടുക്കാമെന്ന് പറഞ്ഞു. പക്ഷേ അയാൾക്കും കടയ്ക്കും മാർജിൻ ബാക്കിയില്ല.'), ('V', 'V', 'അഞ്ജലീ, പാക്കറ്റിലെ എം.ആർ.പി. തീരുമാനിച്ചത് എങ്ങനെ?'), ('A', 'A', 'എന്റെ ചെലവിന് മുകളിൽ കുറച്ച് ലാഭം വെച്ചു.'), ('V', 'V', 'എം.ആർ.പി., പാക്കറ്റിലെ പരമാവധി നിരക്കിൽ നിന്ന് പിന്നോട്ട്: കടയുടെ മാർജിൻ, ഡിസ്ട്രിബ്യൂട്ടറുടേത്, ജി.എസ്.ടി., പിന്നെ നിന്റേത്.'), ('A', 'wide', 'എല്ലാവർക്കും ഇടമുണ്ടെങ്കിലേ ഷെൽഫിൽ എത്തൂ.'), ('V', 'wide', 'പങ്കാളിക്കും മാർജിൻ വേണം.')],
+ 'പങ്കാളിക്കും\nമാർജിൻ വേണം', topics.CTA_GTM, theme='faq',
+ cap_ml='ഷോപ്പുകൾക്കും ഡിസ്ട്രിബ്യൂട്ടർമാർക്കും സ്വന്തം മാർജിൻ വേണം. MRP (പാക്കറ്റിലെ പരമാവധി ചില്ലറ നിരക്ക്) മുതൽ പിന്നോട്ട് കണക്കാക്കൂ: കടയുടെ മാർജിൻ, ഡിസ്ട്രിബ്യൂട്ടറുടെ മാർജിൻ, GST, പിന്നെ നിങ്ങളുടെ ഭാഗം. നിങ്ങളുടെ MRP എല്ലാവർക്കും ഇടം നൽകുന്നുണ്ടോ?',
+ cap_en="Shops and distributors need a margin of their own. Work back from the MRP (the highest amount printed on the pack): the shop's margin, the distributor's margin, GST, then your share. Does your MRP leave room for everyone?",
+ cap_mg='Shops-inum distributors-inum swantham margin venam. MRP (packet-ile paramaavadhi chillara nirakku) muthal pinnottu kanakkaakku: kadayude margin, distributor-inte margin, GST, pinne ningalude bhaagam. Ningalude MRP ellaavarkkum idam nalkunnundo?')

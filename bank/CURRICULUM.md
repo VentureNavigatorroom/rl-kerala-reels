@@ -176,7 +176,8 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 9. Marketplaces vs own website/Instagram (link web, pg) (jmd014, jmx06)
 10. Launch small in one place before ads everywhere
 11. Repeat customers and referrals as a channel (jmd015, jmx05)
-12. Mistakes: selling to everyone, ads before hand-selling, every channel at once, no margin for partners
+12. Mistakes: selling to everyone, ads before hand-selling, every channel at once, no margin for partners (jmd022, jmd023)
+- 3 Dec 16:17: angle 7 (jmd020), angle 10 (jmd021)
 
 ## lean: LEAN VALIDATION (added 29 Nov evening, FACTS_LEAN; idea = before starting, lean = experiments, MVPs, pivots)
 1. Riskiest assumption first: pay / reach / deliver
@@ -190,7 +191,8 @@ Each follows its OPS_RULES section and FACTS_ entry in the same way: basics and 
 9. One change per test, so you know what worked (lnd003)
 10. Using test results in the pitch deck (link deck, raise) (lnd014)
 11. When to stop testing and build (link web) (lnx06)
-12. Mistakes: testing with family, moving the pass mark, changing everything at once
+12. Mistakes: testing with family, moving the pass mark, changing everything at once (lnd022, lnd023)
+- 3 Dec 16:17: angle 1 (lnd020), angle 11 (lnd021)
 
 ## web: TECH DEVELOPMENT (written 30 Nov from OPS_RULES Topic 21 and FACTS_WEB; our service: no price, instalment, timeline or promised result)
 1. Why a website or app is yours and an Instagram page alone can be lost (wbd001, wbx01)
