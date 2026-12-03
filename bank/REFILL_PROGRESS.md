@@ -36,8 +36,8 @@
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips03.py
 - [ ] esop normal x4 (if fresh facts) -> bank/esop/batch04.py
 - [ ] cap normal x4 (if fresh facts) -> bank/cap/batch04.py
-- [~] in progress (session B 08:17) contract normal x4 -> bank/contract/batch04.py
-- [~] in progress (session B 08:17) sui normal x6 -> bank/sui/batch08.py
+- [x] contract normal x4 -> bank/contract/batch04.py done (4 scripts; kcd015-018 parties in the company name, both-side signed copy, confidentiality with a printer, e-sign)
+- [-] sui normal x6 -> skipped by session B 08:17: FACTS_SUI saturated (67 reels, every fact used many times); needs new facts first
 - [x] hire tip x4 -> bank/hire/batch_tips02.py done (4 scripts; hxt005-008 where to look, probation goals, references with consent, 10 / 20 thresholds)
 - [x] intern tip x4 -> bank/intern/batch_tips02.py done (4 scripts; ixt005-008 learning plan, remote interns, long full-time work, interns count for POSH)
 - [x] team tip x4 -> bank/team/batch_tips02.py done (4 scripts; wxt005-008 leave register, notice in the letter, relieving letters, fixed-term gratuity)
@@ -49,9 +49,9 @@
 - [ ] dpr normal x4 -> bank/dpr/batch05.py
 - [ ] pay normal x6 -> bank/pay/batch06.py
 - [ ] nda normal x6 -> bank/nda/batch08.py
-- [ ] gst fix-it x4 (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py
+- [~] in progress (session B 08:17) gst fix-it x4 (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py
 - [ ] tm fix-it x3 (objection reply) -> bank/tm/batch10.py
-- [ ] roc fix-it x3 (late fee per day) -> bank/roc/batch09.py
+- [~] in progress (session B 08:17) roc fix-it x3 (late fee per day) -> bank/roc/batch09.py
 - [ ] ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
 - [ ] tips x2 each for topics under 4 unposted tips -> bank/<topic>/batch_tipsNN.py
 - run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
