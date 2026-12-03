@@ -65,10 +65,10 @@
 - [x] lean normal x4 of 6 (angles 1, 11, 12) -> bank/lean/batch04.py done by parallel session B (4 scripts; lnd020 riskiest assumption, lnd021 when to stop testing, lnd022 testing with family, lnd023 moving the pass mark)
 - [x] lean normal x2 (new situations) -> bank/lean/batch05.py done by session A (5 scripts; lnd024-028 delivery test, payment-option test, test length, late pre-orders, channel-only pivot; reach reel dropped as near-duplicate of lnd020) + tips bank/lean/batch_tips03.py (2; lnt009 two-line test card, lnt010 time and money limits)
 - [x] lean toon ep7-8 x2 -> bank/lean/batch_toon03.py done (2 scripts; lnx07 delivery without the founder, lnx08 school pilot one change)
-- [ ] hire normal x4 (angles 7, 8, 11, 12) -> bank/hire/batch04.py
-- [ ] intern normal x4 (angles 6, 8, 9, 11) -> bank/intern/batch04.py
-- [ ] team normal x4 (angles 7, 9, 10, 12) -> bank/team/batch04.py
-- [ ] inc normal x4 (angles 1, 3, 8, 9) -> bank/inc/batch04.py
+- [x] hire normal x4 (angles 7, 8, 11, 12) -> bank/hire/batch04.py done (2 scripts, session A; hxd017 letter for relatives too, hxd018 offer accepted then no-show; angles 7, 8, 10, 11 already covered by reels and tips)
+- [x] intern normal x4 (angles 6, 8, 9, 11) -> bank/intern/batch04.py done (2 scripts, session A; ixd017 mentor checks before anything reaches a client, ixd018 closing review both ways; 6, 8, 9 already covered)
+- [x] team normal x4 (angles 7, 9, 10, 12) -> bank/team/batch04.py done (2 scripts, session A; wxd017 hours and weekly off in writing, wxd018 POSH committee everyone knows; 9, 10 already covered)
+- [-] inc normal x4 (angles 1, 3, 8, 9) -> skipped by session A: 47 inc scripts already cover every FACTS_INC line (IEDC / TBI / Atal explainers, kinds, equity terms, readiness files, live-call check)
 - run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
 - run 04:2x IST (04:17 slot): 39 scripts, items done: co 12, jobsafe 4 + 2 tips, hire 6, intern 6, team 6, toon ep6 hire/intern/team. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). inv batch08 still open.
 - run 08:2x IST (08:17 slot, session B, ran alongside session A): 25 scripts, items done: inv explainers 5 (batch09), hire/intern/team tips 4 each, contract 4, roc fix-it 3, gst fix-it 1; sui skipped (facts saturated). LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6).
@@ -77,3 +77,4 @@
 
 - run 12:2x IST (12:17 slot, session B, ran alongside the 12:17 session above): 16 scripts, items done: tips inv, ud, val, sk, kl, dpr, esop 2 each, pg 2, roc 1, contract 1. LOW: none (lowest fssai 9.0). Plan items all done or skipped; remaining day volume needs new FACTS_* lines (nda, sui, esop, cap, dpr, sk, acc, kl, inv saturated).
 - run 16:2x IST (16:17 slot, session B, parallel): 8 scripts, items done: gtm 4 (batch04), lean 4 (batch04). LOW: none (lowest fssai 9.0, sk 11.8). Earlier plan all done or skipped; many topics need new FACTS_* lines before more 3D.
+- run 16:2x IST (16:17 slot, session A, ran alongside session B): 24 scripts, items done: gtm 5 + toon ep7-8 + 2 tips, lean 5 + toon ep7-8 + 2 tips, hire 2, intern 2, team 2; inc skipped (facts saturated); 4 near-duplicates of session B dropped. LOW: none (lowest fssai 9.0, sk 11.8). Plan items all done or skipped; more volume needs new FACTS_* lines (nda, sui, esop, cap, dpr, sk, acc, kl, inv, inc saturated).

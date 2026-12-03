@@ -289,17 +289,20 @@ Explainers: MRP (pzd004), margin vs markup (pzd005), MRP back-calc for distribut
 7. Where to find people 8. Probation and onboarding 9. Salary structure, 50% rule (link pay) (hxx06) 10. Thresholds 10 / 20 (link pay, team) 11. Freelancer vs employee (link staff, sweat) 12. Mistakes
 Explainers: Labour Codes (hxd011), probation (hxd012), EPF / ESIC (hxd013)
 - 3 Dec (session A): angle 4 fixed-term parity tip (hxt009)
+- 3 Dec 16:17: angle 3 letter for relatives (hxd017), angle 12 offer accepted then no-show (hxd018)
 
 ## intern: INTERNS & APPRENTICES (1 Dec, FACTS_INTERN)
 1. Internship letter + mentor (ixx01, ixd014) 2. Not free labour (ixx02, ixd002) 3. Apprentices + NAPS (ixx03, ixd012) 4. IP and confidentiality (ixx04, ixd013, ixd015) 5. College letters, certificates (ixd001)
 6. Learning plans 7. Converting interns to staff (link hire) (ixx06) 8. Remote interns 9. Stipend and fair pay 10. Interns count for POSH (link team) 11. Mistakes (ixd016)
 Explainers: mentor (ixd011), NAPS share goes to the apprentice (ixd012)
+- 3 Dec 16:17: angle 4 mentor review before client (ixd017), angle 11 closing review both ways (ixd018)
 
 ## team: HR, POSH & EXITS (1 Dec, FACTS_TEAM)
 1. POSH at 10+ (wxx01, wxd016) 2. Warnings and fair process (wxx02) 3. F&F in 2 working days (wxx03, wxd014) 4. Gratuity 5 / 1 years (wxx04) 5. Written HR policies (wxd001, wxd015) 6. Exit checklist (wxd002)
 7. Leave and hours 8. Appraisals (wxx06) 9. Notice periods 10. Relieving / experience letters 11. Disputes to a labour lawyer (wxd013) 12. Mistakes
 Explainers: Internal Committee (wxd011), relieving vs experience letter (wxd012)
 - 3 Dec (session A): angle 8 monthly reviews tip (wxt009)
+- 3 Dec 16:17: angle 7 hours and weekly off in writing (wxd017), angle 1 committee people know about (wxd018)
 
 ## iec add-on: IMPORT CLEARANCE (1 Dec, call C32)
 1. IEC is only the start (iei01, ied201) 2. Landed cost: duty, surcharge, IGST, anti-dumping (iei02, ied202) 3. BIS quality-control orders (iei03) 4. Bill of Entry timing (iei04) 5. Retail labels (ied203)
