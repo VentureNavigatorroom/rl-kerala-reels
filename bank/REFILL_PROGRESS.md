@@ -16,7 +16,7 @@
 - [x] kl toon ep x2 -> bank/kl/batch_toon06.py done (2 scripts; ep10 professional tax for first staff, ep11 Shops Act renewal 30 days early)
 - [x] nri toon ep x2 -> bank/nri/batch_toon04.py done (2 scripts; ep9 PMEGP new units only, ep10 FLA / FC-GPR)
 - [x] pay toon ep x2 -> bank/pay/batch_toon04.py done (2 scripts; ep8 ESIC deposit by the 15th, ep9 low daily wage share)
-- [ ] inv normal x6 -> bank/inv/batch08.py
+- [x] inv normal x6 -> bank/inv/batch08.py + batch_toon05.py done (3 scripts; vd051 investor-side checklist, toon ep10 SHA vs articles, ep11 binding term-sheet lines; FACTS_INV angles nearly all used, needs new facts for more 3D)
 - [x] co normal x12 more -> bank/batch21.py done (12 scripts; d2301-d2312 Pvt Ltd equity, directors, timing, capital, names, office NOC, auditor, INC-20A, zero-revenue filings, NRI director)
 - [x] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py done (4 scripts; jsd007-010)
 - [x] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips02.py done (2 scripts; jst003-004)
