@@ -79,8 +79,8 @@
 - run 16:2x IST (16:17 slot, session B, parallel): 8 scripts, items done: gtm 4 (batch04), lean 4 (batch04). LOW: none (lowest fssai 9.0, sk 11.8). Earlier plan all done or skipped; many topics need new FACTS_* lines before more 3D.
 - run 16:2x IST (16:17 slot, session A, ran alongside session B): 24 scripts, items done: gtm 5 + toon ep7-8 + 2 tips, lean 5 + toon ep7-8 + 2 tips, hire 2, intern 2, team 2; inc skipped (facts saturated); 4 near-duplicates of session B dropped. LOW: none (lowest fssai 9.0, sk 11.8). Plan items all done or skipped; more volume needs new FACTS_* lines (nda, sui, esop, cap, dpr, sk, acc, kl, inv, inc saturated).
 - new for the 19:17 run (last of the day; every earlier item done or skipped; stock 19:2x: LOW none, lowest fssai 7.0, esop 10.4, cap 11.4, sk 11.8): toon episodes for the lowest-runway topics, then tips for topics under 4 unposted
-- [ ] esop toon ep7-8 x2 -> bank/esop/batch_toon03.py
-- [ ] cap toon ep7-8 x2 -> bank/cap/batch_toon03.py
+- [x] esop toon ep7-8 x2 -> bank/esop/batch_toon03.py done (2 scripts, short format; esx07 leaving at month 11 / read the grant letter, esx08 two taxes: exercise and sale)
+- [x] cap toon ep7-8 x2 -> bank/cap/batch_toon03.py done (2 scripts, short format; ctx07 no longer a small company: demat before the round, ctx08 update sheet + register + PAS-3 on allotment day)
 - [ ] sk, acc, sui, kl, gst, pay toon next ep x1 each -> bank/<topic>/batch_toonNN.py (next free number)
 - [x] deck ep7-8, dpr ep7-8, nda, inv, fp, tm, ud, val toon next ep (helper 1) done (10 scripts; dkx07-08 deck/batch_toon03, dpx07-08 dpr/batch_toon03, ndx10 nda/batch_toon05, vx12 inv/batch_toon06, fpx10 fp/batch_toon05, tmx10 tm/batch_toon05, yx10 ud/batch_toon05, qvx10 val/batch_toon05; CURRICULUM angles: deck 14, 16; dpr 4, 5)
 - [x] tips x2 each for co, fp, nda, tm, val, ud, sui, inv, dpr, kl (helper 2) done (9 scripts; kt013-014 batch_tips05, fpt014-015, ndt013-014, qvt013, dpt008-009; tm, ud, sui, inv, kl skipped: every FACTS_ line already used in tips and reels, need new facts)
