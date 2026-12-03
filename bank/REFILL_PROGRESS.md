@@ -21,7 +21,8 @@
 - [ ] gtm / lean tip x2 each -> bank/{gtm,lean}/batch_tips04.py
 - [ ] raise normal x6 -> bank/raise/batch_next
 - [ ] fundfit normal x6 -> bank/fundfit/batch05.py
-- [~] in progress (04:17 run) raise / fundfit toon ep7-8 x4 -> bank/{raise,fundfit}/batch_toon03.py
+- [x] raise / fundfit toon ep7 x2 -> bank/{raise,fundfit}/batch_toon03.py done (2 scripts, 04:17, short format; rzx07 one ask in the deck and the meeting, ffx07 interest ends, a share of profit doesn't)
+- [ ] raise / fundfit toon ep8 x2 -> bank/{raise,fundfit}/batch_toon04.py
 - [ ] clause normal x4 -> bank/clause/batch_next
 - [ ] sweat normal x4 -> bank/sweat/batch_next
 - [ ] staff normal x4 -> bank/staff/batch_next
@@ -38,6 +39,7 @@
 - [ ] tips x2 each for topics under 10 unposted tips (only where a FACTS_ line is still unused)
 - [ ] fssai normal (new facts only; else skip)
 - run 00:2x IST (00:17 slot, session B, ran alongside the session that wrote the plan; that session had pushed nothing by 01:5x): 47 scripts, items done: co 12, iec import 6, contract 4, deck 4, idea 4, web 6, toon next eps 11 (pay, kl, gst, iec, cfa, val, fp, tm, idea, dr, inc); toon pg, nri, acc, roc, ud skipped (FACTS_ saturated). All short format. LOW: none (lowest fssai 7.0, sk 11.8, esop 12.4, acc 13.1, cap 13.5). Workflows green, content_requests empty. Next: hire / intern / team, price, b2b, gtm, lean, raise, fundfit items at the top.
+- run 04:2x IST (04:17 slot): 46 scripts, items done: hire 8 + toon ep7, intern 5 + toon ep7, team 4 + toon ep7, price 5 + toon ep7 + 4 tips, b2b 5 + toon ep7 + 3 tips, gtm 3 + toon ep9, lean toon ep9, raise toon ep7, fundfit toon ep7 (all short format). Skipped (saturated): hire / team tips, lean normal. LOW: none (lowest fssai 6.0, sk 10.7, esop 11.4, acc 12.1, cap 12.4 days). Next: raise / fundfit normal, clause / sweat / staff, jobsafe quota, toon ep8s, intern tips.
 
 ## 2026-12-03 (plan ~360 scripts; stock check 00:2x IST: LOW none, lowest fssai 8.0, inv 8.9, sk 9.6, b2b/price 9.8; content_requests empty; workflows green)
 - carried over from 2 Dec:
