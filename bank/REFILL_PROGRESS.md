@@ -25,9 +25,9 @@
 - [x] intern normal x6 -> bank/intern/batch03.py done (6 scripts; ixd011-016)
 - [x] team normal x6 -> bank/team/batch03.py done (6 scripts; wxd011-016)
 - [x] hire/intern/team toon ep6 x3 -> bank/{hire,intern,team}/batch_toon03.py done (3 scripts; hxx06, ixx06, wxx06)
-- [ ] fundfit toon ep x2 -> bank/fundfit/batch_toon02.py
-- [ ] raise toon ep x2 -> bank/raise/batch_toon02.py
-- [ ] sk normal x6 -> bank/sk/batch10.py
+- [x] fundfit toon ep x2 -> bank/fundfit/batch_toon02.py done (2 scripts; ffx05 one report three doors, ffx06 partnership has no shares)
+- [x] raise toon ep x2 -> bank/raise/batch_toon02.py done (2 scripts; rzx05 incubated is not funded, rzx06 pre-seed how much)
+- [x] sk normal x6 -> bank/sk/batch_toon05.py done (2 scripts; toon ep10 one overall cap + margin money, ep11 seed fund is a soft loan / SISFS closed; every FACTS_SK 3D angle already used in batches 01-07, needs new facts)
 - [ ] acc normal x4 -> bank/acc/batch06.py
 - [ ] kl normal x4 -> bank/kl/batch07.py
 - new for 3 Dec (lowest runway first):
