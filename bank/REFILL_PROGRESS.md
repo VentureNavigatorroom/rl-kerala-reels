@@ -52,9 +52,9 @@
 - [ ] pay normal x6 -> bank/pay/batch06.py
 - [ ] nda normal x6 -> bank/nda/batch08.py
 - [x] gst fix-it (registration rejected, notices, 3-year bar) -> bank/gst/batch10.py done (1 script; gd064 crossed the limit months ago. Rejection fix-its already covered by gd045-058; notices and the 3-year bar are not in FACTS_GST, left out until verified)
-- [ ] tm fix-it x3 (objection reply) -> bank/tm/batch10.py
+- [~] in progress (session A 08:17) tm fix-it x3 (objection reply) -> bank/tm/batch10.py
 - [x] roc fix-it x3 (late fee per day) -> bank/roc/batch09.py done (3 scripts; rcd024 two forms two meters, rcd025 waiting for a waiver, rcd026 catch up before year 3)
-- [ ] ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
+- [~] in progress (session A 08:17) ud fix-it x3 (ODR / MSME Samadhaan) -> bank/ud/batch09.py
 - [ ] tips x2 each for topics under 4 unposted tips -> bank/<topic>/batch_tipsNN.py
 - run 00:2x IST (00:17 slot, first of the day): 54 scripts, items done: price 8 + toon 2 + 4 tips, b2b 8 + toon 2 + 4 tips, idea 6, dr 4, web 6, toon eps pg 2, acc 2, kl 2, nri 2, pay 2. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6 days). Workflows green, content_requests empty. Next: inv, co, jobsafe, hire/intern/team.
 - run 04:2x IST (04:17 slot): 39 scripts, items done: co 12, jobsafe 4 + 2 tips, hire 6, intern 6, team 6, toon ep6 hire/intern/team. LOW: none (lowest fssai 8.0, inv 8.9, sk 9.6). inv batch08 still open.
