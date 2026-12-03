@@ -17,6 +17,7 @@
 - [x] nri toon ep x2 -> bank/nri/batch_toon04.py done (2 scripts; ep9 PMEGP new units only, ep10 FLA / FC-GPR)
 - [x] pay toon ep x2 -> bank/pay/batch_toon04.py done (2 scripts; ep8 ESIC deposit by the 15th, ep9 low daily wage share)
 - [x] inv normal x6 -> bank/inv/batch08.py + batch_toon05.py done (3 scripts; vd051 investor-side checklist, toon ep10 SHA vs articles, ep11 binding term-sheet lines; FACTS_INV angles nearly all used, needs new facts for more 3D)
+- [x] inv explainers x5 (second 08:17 session) -> bank/inv/batch09.py done (5 scripts; vd052-056 SSA vs SHA, PAS-4, non-repatriation, angel tax abolished, founder vesting)
 - [x] co normal x12 more -> bank/batch21.py done (12 scripts; d2301-d2312 Pvt Ltd equity, directors, timing, capital, names, office NOC, auditor, INC-20A, zero-revenue filings, NRI director)
 - [x] jobsafe normal x4 (day quota) -> bank/jobsafe/batch03.py done (4 scripts; jsd007-010)
 - [x] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips02.py done (2 scripts; jst003-004)
@@ -35,11 +36,11 @@
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips03.py
 - [ ] esop normal x4 (if fresh facts) -> bank/esop/batch04.py
 - [ ] cap normal x4 (if fresh facts) -> bank/cap/batch04.py
-- [ ] contract normal x4 -> bank/contract/batch04.py
-- [ ] sui normal x6 -> bank/sui/batch08.py
-- [ ] hire tip x4 -> bank/hire/batch_tips02.py
-- [ ] intern tip x4 -> bank/intern/batch_tips02.py
-- [ ] team tip x4 -> bank/team/batch_tips02.py
+- [~] in progress (session B 08:17) contract normal x4 -> bank/contract/batch04.py
+- [~] in progress (session B 08:17) sui normal x6 -> bank/sui/batch08.py
+- [~] in progress (session B 08:17) hire tip x4 -> bank/hire/batch_tips02.py
+- [~] in progress (session B 08:17) intern tip x4 -> bank/intern/batch_tips02.py
+- [~] in progress (session B 08:17) team tip x4 -> bank/team/batch_tips02.py
 - [ ] inc toon ep x2 -> bank/inc/batch_toon02.py
 - [ ] clause toon ep x2 -> bank/clause/batch_toon02.py
 - [ ] sweat toon ep x2 -> bank/sweat/batch_toon02.py
