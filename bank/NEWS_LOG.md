@@ -46,3 +46,6 @@ One line per watcher run: date, what was checked, tier, what was written or why 
 - 2026-12-02 (news run, ~23:45 IST): checked GST (CBIC) and MCA/ROC via web search for the last 36 h. No Tier A item read in the window; no news or opportunity written.
   - Still Tier B: MCA GC 05/2026 (AOC-4 31 Dec 2026, MGT-7/7A 31 Jan 2027) official PDF not fetched; CBIC Notif 08/2026-CT (Rule 20) official text not fetched.
   - Corrections: not re-checked (short run); no news/opportunity reels posted yet. Status: done.
+- 2026-12-03 (news run, ~23:45 IST): checked GST (CBIC), MCA/ROC, CBDT via web search for the last 36 h. No Tier A item in the window; no news or opportunity written.
+  - Still Tier B: MCA GC 05/2026 (AOC-4 31 Dec 2026, MGT-7/7A 31 Jan 2027) official PDF not read; CBIC Notif 08/2026-CT (Rule 20) official text not read.
+  - Corrections: not re-checked (short run); no news/opportunity reels posted yet. Status: done.
