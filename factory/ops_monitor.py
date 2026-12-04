@@ -3,6 +3,7 @@ Run by .github/workflows/ops-monitor.yml. Uses OPS_KEY (secret) for the worker's
 the GitHub API (GITHUB_TOKEN) for workflow failures, and the manifest for stock runway.
 """
 import os, json, time, datetime, urllib.request, collections
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 B = "https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev"
 MAN = "https://venturenavigatorroom.github.io/rl-kerala-reels/manifest.json"
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels monitor)"}
@@ -67,6 +68,10 @@ def main():
     else: notes.append("(add the OPS_KEY secret for worker log and follower checks)")
     msg = ("🔴 Needs attention:\n- " + "\n- ".join(issues) + "\n\n" if issues else "🟢 All good.\n") + "\n".join(notes)
     print(msg)
+    try:   # same text kept in git: ops/logs/YYYY-MM.md (read by the monthly Claude check)
+        os.makedirs(os.path.join(ROOT, "ops/logs"), exist_ok=True); import datetime as _d
+        with open(os.path.join(ROOT, "ops/logs", _d.date.today().strftime("%Y-%m") + ".md"), "a") as _f: _f.write(f"\n## {_d.datetime.utcnow():%Y-%m-%d %H:%M} UTC  daily check\n" + msg + "\n")
+    except Exception as e: print("log save failed", e)
     hook = os.environ.get("DISCORD_WEBHOOK")
     if hook:
         try: urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"content": ("**Daily check**\n" + msg)[:1900]}).encode(), headers={"Content-Type": "application/json", **UA}), timeout=20)

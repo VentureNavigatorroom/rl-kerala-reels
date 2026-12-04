@@ -94,6 +94,10 @@ def main():
         f.write(f"\n## Weekly review {datetime.date.today()} (free-AI, factory/weekly_review.py)\n" + summary + "\n")
     msg = "**Weekly review**\n" + (summary_ai + "\n\n" if summary_ai else "") + summary
     print(msg)
+    try:   # same text kept in git: ops/logs/YYYY-MM.md (read by the monthly Claude check)
+        os.makedirs(os.path.join(ROOT, "ops/logs"), exist_ok=True); import datetime as _d
+        with open(os.path.join(ROOT, "ops/logs", _d.date.today().strftime("%Y-%m") + ".md"), "a") as _f: _f.write(f"\n## {_d.datetime.utcnow():%Y-%m-%d %H:%M} UTC  weekly review\n" + msg + "\n")
+    except Exception as e: print("log save failed", e)
     hook = os.environ.get("DISCORD_WEBHOOK")
     if hook:
         try: urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"content": msg[:1900]}).encode(), headers={"Content-Type": "application/json", **UA}), timeout=20)
