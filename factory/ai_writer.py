@@ -27,7 +27,9 @@ HARD RULES (a script that breaks any of them is thrown away):
 - Value first, no selling: never say "our team will do it for you", quote, package, offer, discount, hire us, our services, book now.
 - Plain words: the first time an abbreviation or scheme name appears, explain it in a few plain words (GLOSSARY block).
 - Malayalam script for the dialogue and hook. English words must be written in Malayalam letters (ബിസിനസ്, ഗിറ്റ്ഹബ്), except short abbreviations like GST, ROC, MCA, IEC, DPIIT, KSUM, ESOP, MVP, IP which stay in capitals.
-- Do not use the words "വില", "ഫീസ്", "price", "fee", "fees" anywhere, and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
+- NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "price", "fee", "fees", "cost", "charge" anywhere (not even for government fees: say "സർക്കാർ നിരക്ക്" is not allowed either; just leave money out),
+- Never promise or guarantee: no "ഉറപ്പ്", "ഉറപ്പാക്കാം", "guaranteed", "sure success", "ലാഭം ഉറപ്പ്".
+- Inside the Malayalam dialogue, hook and end, use NO English words at all except the allowed capital abbreviations; write every other English word in Malayalam letters (യൂണിക്ക് ഐഡി, ഫോം, പോർട്ടൽ). and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
 - SHORT: hook at most 7 words, max 3 short lines (use \\n between lines), naming the viewer's pain or a common myth, with a number if it comes from FACTS.
   Exactly 4 dialogue lines, each under 90 characters. Line 1: person A states the problem. Line 2: person B asks or reacts. Line 3: A or B gives the key fact or fix. Line 4: a short memorable takeaway.
   Do NOT put any names or greetings in the lines (names are added automatically).
@@ -86,13 +88,14 @@ def ask(t, n, start):
 REVIEW = """You are a strict fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
 Reject a script if it: states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
 promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services, sells ("our team will do it", offer, package),
+mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM) inside the Malayalam hook, lines or end,
 or has a hook longer than 8 words. Be strict: when unsure, reject.
 Return JSON only: {"reject": [{"i": <index starting at 0>, "why": "<short reason>"}]}"""
 
 def review(t, scripts, writer):
     """a second model (not the writer) checks facts and rules; returns the scripts that pass"""
     order = [p for p in ai_router.available() if p != writer] + [writer]
-    body = json.dumps([{k: s.get(k) for k in ("hook", "lines", "end", "cap_en")} for s in scripts], ensure_ascii=False)
+    body = json.dumps([{k: s.get(k) for k in ("hook", "lines", "end", "cap_ml", "cap_en", "cap_mg")} for s in scripts], ensure_ascii=False)
     try:
         out, prov, _ = ai_router.chat([{"role": "system", "content": REVIEW},
                                        {"role": "user", "content": f"FACTS:\n{facts(t)}\n\nSCRIPTS (index order):\n{body}"}],
@@ -144,13 +147,31 @@ def main():
         head = f"# {t}: written by a free AI ({prov} / {model}) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.\n" + HDR + "\n"
         open(path, "w").write(head + "".join(body)); files.append((path, ids, prov))
         written += len(ids); print(f"[writer] {t}: {len(ids)} scripts from {prov} -> {os.path.relpath(path, ROOT)}")
-    # gate: drop every script check_bank complains about, then re-check once more
-    for _ in range(3):
+    # gate: drop every script check_bank complains about (errors name an id, or a file:line inside a script), then re-check
+    def blocks(path):
+        """(id, first line, last line) of each duo() block in a file"""
+        out, cur = [], None
+        for n, l in enumerate(open(path).read().split("\n"), 1):
+            m = re.match(r"duo\('([a-z]+\d{3})'", l)
+            if m:
+                if cur: out.append((cur[0], cur[1], n - 1))
+                cur = (m.group(1), n)
+        if cur: out.append((cur[0], cur[1], 10 ** 9))
+        return out
+    mine = {i for _, ids, _ in files for i in ids}
+    for _ in range(4):
         okk, out = check()
         if okk: break
-        bad = set(re.findall(r"^ - ([a-z]+\d{3})\b", out, re.M))
+        bad = set()
         for l in out.splitlines():
-            if any(l.startswith(f" - {b}") for b in bad): print("[writer] rejected:", l[3:300])
+            if not l.startswith(" - "): continue
+            hit = {i for i in mine if i in l}
+            for path, ids, _ in files:
+                if not os.path.exists(path): continue
+                m = re.search(re.escape(os.path.basename(path)) + r":(\d+)", l)
+                if m:
+                    n = int(m.group(1)); hit |= {i for i, a, b in blocks(path) if a <= n <= b}
+            if hit: print("[writer] rejected:", l[3:220]); bad |= hit
         if not bad: print(out[-3000:]); break
         for path, ids, prov in files:
             if not os.path.exists(path): continue
@@ -159,7 +180,7 @@ def main():
             new = "\nduo(".join(keep)
             if new.count("\nduo(") == 0: os.remove(path)
             else: open(path, "w").write(new)
-        written -= len(bad); print(f"[writer] dropped {len(bad)} scripts that failed check_bank: {sorted(bad)[:20]}")
+        mine -= bad; print(f"[writer] dropped {len(bad)} scripts that failed check_bank")
     okk, out = check()
     if not okk:
         for path, _, _ in files:
