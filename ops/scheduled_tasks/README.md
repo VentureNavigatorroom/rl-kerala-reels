@@ -1,3 +1,5 @@
+**4 Dec: all four Claude scheduled tasks are PAUSED (owner's decision). These jobs are moving to free-AI GitHub Actions: see HANDOVER_2026-11-29.md section 11.**
+
 # Scheduled Claude tasks (source of truth)
 
 Each scheduled task's prompt is only a short starter: it saves the ops key, clones this repo and says "follow ops/scheduled_tasks/<task>.md". To change what a task does, edit its file here; no need to touch the scheduled task itself.
