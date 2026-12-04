@@ -83,6 +83,29 @@ def ask(t, n, start):
     out, prov, model = ai_router.chat([{"role": "system", "content": RULES}, {"role": "user", "content": user}], validate=ok)
     return out["scripts"], prov, model
 
+REVIEW = """You are a strict fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
+Reject a script if it: states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
+promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services, sells ("our team will do it", offer, package),
+or has a hook longer than 8 words. Be strict: when unsure, reject.
+Return JSON only: {"reject": [{"i": <index starting at 0>, "why": "<short reason>"}]}"""
+
+def review(t, scripts, writer):
+    """a second model (not the writer) checks facts and rules; returns the scripts that pass"""
+    order = [p for p in ai_router.available() if p != writer] + [writer]
+    body = json.dumps([{k: s.get(k) for k in ("hook", "lines", "end", "cap_en")} for s in scripts], ensure_ascii=False)
+    try:
+        out, prov, _ = ai_router.chat([{"role": "system", "content": REVIEW},
+                                       {"role": "user", "content": f"FACTS:\n{facts(t)}\n\nSCRIPTS (index order):\n{body}"}],
+                                      only=order, max_tokens=2000, temperature=0.1)
+    except Exception as e:
+        print(f"[writer] {t}: review failed ({str(e)[:100]}); keeping none to be safe"); return []
+    bad = {}
+    for r in out.get("reject", []) or []:
+        try: bad[int(r.get("i"))] = r.get("why", "")
+        except Exception: pass
+    for i, why in sorted(bad.items()): print(f"[writer] {t}: reviewer ({prov}) rejected #{i}: {str(why)[:160]}")
+    return [s for i, s in enumerate(scripts) if i not in bad]
+
 def render(t, sc, i):
     p = PREFIX.get(t, t[:2]); theme = sc["theme"] if sc["theme"] in ("crm", "faq", "new", "tip") else "faq"
     sid = f"{p}{'t' if theme == 'tip' else 'd'}{i:03d}"
@@ -101,7 +124,7 @@ def check():
     return r.returncode == 0, r.stdout + r.stderr
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=6)
+    ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
     ap.add_argument("--topics", default=""); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     order = [t for t in a.topics.split(",") if t] or [t for _, t in runway()]
@@ -111,6 +134,7 @@ def main():
         last, _, fno = existing(t)
         try: scripts, prov, model = ask(t, a.per_call, last + 1)
         except Exception as e: print(f"[writer] {t}: {e}"); log.append(f"{t}: failed ({str(e)[:120]})"); continue
+        scripts = review(t, scripts, prov)
         body, ids, i = [], [], last + 1
         for sc in scripts:
             try: sid, code = render(t, sc, i); body.append(code); ids.append(sid); i += 1
