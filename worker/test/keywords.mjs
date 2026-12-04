@@ -1,7 +1,7 @@
 // Keyword routing test (29 Nov): every comment keyword must reach ITS topic's guide, on any post, with the real own-keyword map.
 // Run: node worker/test/keywords.mjs <manifest.json>   (deploy-autopilot runs it before every deploy; a failure stops the deploy)
 import fs from "fs";
-const src = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8").replace(/^export default/m, "const __d =")
+const src = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8").replace(/^export default/m, "const __d =").replace(/^import RECORDER from .*$/m, "const RECORDER = \"\";")
   + "\nexport { uniqueKw, matchKeyword, KW_TOPIC, KEYWORDS, KEYWORD_REPLY, KEYWORD_OPENER, TOPICS, BOT, NEXT };\n";
 fs.writeFileSync("/tmp/_kwtest.mjs", src);
 const man = JSON.parse(fs.readFileSync(process.argv[2] || "manifest.json", "utf8"));
