@@ -1,0 +1,19 @@
+name: ops-monitor
+# 4 Dec: daily check without Claude (replaces the Claude monitor). 05:23 IST. Posts a short report to Discord.
+on:
+  schedule: [{ cron: "53 23 * * *" }]
+  workflow_dispatch: {}
+permissions: { contents: read, actions: read }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      OPS_KEY: ${{ secrets.OPS_KEY }}
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: python factory/ops_monitor.py

@@ -1,4 +1,4 @@
-**4 Dec: all four Claude scheduled tasks are PAUSED (owner's decision). These jobs are moving to free-AI GitHub Actions: see HANDOVER_2026-11-29.md section 11.**
+**4 Dec: all four Claude scheduled tasks are PAUSED (owner's decision). Their jobs now run as free-AI GitHub Actions: ai-writer (6x a day), ai-news (23:41 IST), ops-monitor (05:23 IST), weekly-review (Sunday 06:41 IST). Code: factory/ai_router.py, ai_writer.py, ai_news.py, ops_monitor.py, weekly_review.py. These .md files are kept as the rulebook the free-AI prompts follow.**
 
 # Scheduled Claude tasks (source of truth)
 
