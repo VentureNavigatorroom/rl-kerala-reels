@@ -6,7 +6,7 @@
 - [x] intern normal x8 -> bank/intern/batch05.py done (5 scripts, 04:17; ixd019 exam week, ixd020 alone at the cash counter, ixd021 no certificate without work, ixd022 interns instead of staff, ixd023 stipend date in the letter; remote angle 8 went to toon ixx07; other angles already covered)
 - [x] team normal x8 -> bank/team/batch05.py done (4 scripts, 04:17; wxd019 hear their side after a customer complaint, wxd020 conduct rules for the team chat, wxd021 ask why good staff leave, wxd022 festival leave rules; notice angle 9 went to toon wxx07; relieving letters already in 4 files)
 - [-] hire / team tip x2 each -> skipped 04:17: hire and team have 9 tips each covering every FACTS_HIRE / FACTS_TEAM line; more needs new facts
-- [ ] intern tip x2 -> bank/intern/batch_tips03.py (only with an unused FACTS_INTERN angle)
+- [~] intern tip x2 -> bank/intern/batch_tips03.py in progress (08:17 main)
 - [x] hire / intern / team toon ep7 x3 -> bank/{hire,intern,team}/batch_toon04.py done (3 scripts, 04:17, short format; hxx07 tenth staff: ESIC + POSH committee, EPF at 20; ixx07 remote intern: confidentiality, shared folder, daily check-in; wxx07 slow business: notice from the letter, wages in 2 working days)
 - [ ] hire / intern / team toon ep8 x3 -> bank/{hire,intern,team}/batch_toon05.py
 - [x] price normal x8 -> bank/price/batch04.py done (5 scripts, 04:17; pzd020 30% markup then 30% off = below cost, pzd021 combo packs, pzd022 rush orders, pzd023 friends-and-family discounts above cost, pzd024 free samples are a cost; CURRICULUM price 24-28; angles 1-23 already used)
@@ -20,14 +20,14 @@
 - [x] gtm / lean toon ep9 x2 -> bank/{gtm,lean}/batch_toon04.py done (2 scripts, 04:17, short format; jmx09 stop channels that don't pay back, lnx09 pilot judged by the pass mark, count only payments)
 - [ ] gtm / lean toon ep10 x2 -> bank/{gtm,lean}/batch_toon05.py
 - [ ] gtm / lean tip x2 each -> bank/{gtm,lean}/batch_tips04.py
-- [~] raise normal x6 -> bank/raise/batch04.py in progress (08:17 helper A)
-- [~] fundfit normal x6 -> bank/fundfit/batch05.py in progress (08:17 helper A)
+- [x] raise normal x6 -> bank/raise/batch04.py done (6 scripts, 08:17 helper A; rzd020 loan / equity / grant, rzd021 stage signs, rzd022 bootstrapping, rzd023 family money as loan or shares, rzd024 dilution room for later rounds + ESOP pool, rzd025 SSA vs SHA order; first 3D reels for angles 1-4, 19, 22)
+- [x] fundfit normal x6 -> bank/fundfit/batch05.py done (4 scripts, 08:17 helper A; ffd022 CGTMSE no third-party guarantor, ffd023 investor's no is not a verdict, ffd024 investor joining a partnership, ffd025 What is SIDBI; FACTS_FUNDFIT nearly saturated)
 - [x] raise / fundfit toon ep7 x2 -> bank/{raise,fundfit}/batch_toon03.py done (2 scripts, 04:17, short format; rzx07 one ask in the deck and the meeting, ffx07 interest ends, a share of profit doesn't)
-- [~] raise / fundfit toon ep8 x2 -> bank/{raise,fundfit}/batch_toon04.py in progress (08:17 helper A)
-- [~] clause normal x4 -> bank/clause/batch04.py in progress (08:17 helper B)
-- [~] sweat normal x4 -> bank/sweat/batch_next in progress (08:17 helper B)
-- [~] staff normal x4 -> bank/staff/batch_next in progress (08:17 helper B)
-- [~] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py in progress (08:17 helper B)
+- [x] raise / fundfit toon ep8 x2 -> bank/{raise,fundfit}/batch_toon04.py done (2 scripts, 08:17 helper A; rzx08 bottom-up market, ffx08 supplier credit vs working-capital limit)
+- [x] clause normal x4 -> bank/clause/batch04.py done (4 scripts, 08:17 helper B; cld020 founder vesting leaver lines, cld021 veto list, cld022 ROFR with no deadline, cld023 lease deposit + rent rise; clause map added to CURRICULUM)
+- [x] sweat normal x4 -> bank/sweat/batch04.py done (4 scripts, 08:17 helper B; swd020 half the shares before product, swd021 convertible for an agency, swd022 shares don't transfer logo IP, swd023 advisor non-solicit)
+- [x] staff normal x4 -> bank/staff/batch04.py done (4 scripts, 08:17 helper B; sad020 pay split / 50% rule, sad021 course bond reasonable compensation, sad022 freelancer IP assignment, sad023 ex-staff joins rival)
+- [x] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py done (6 scripts, 08:17 helper B; clx07 indirect losses, clx08 exclusivity with no target, swx07 dead equity + buy-back, swx08 agency asks for sweat equity, sax07 unstamped staff agreement, sax08 name what is confidential)
 - [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch05.py
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips04.py
 - [x] contract normal x4 -> bank/contract/batch06.py done (4 scripts, session B helper; kcd021 long lease must be registered, kcd022 franchise without territory, kcd023 consultant contract not appointment letter, kcd024 cap liability not every loss)
