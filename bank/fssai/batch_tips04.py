@@ -21,9 +21,9 @@ duo("fst019", "packaged_food", "B", "photocopy", "വർഷം തീരും �
  ("A","wide","ഉണ്ണീ, ഡിസംബറിൽ ഫുഡ് ബിസിനസുകാർ ചെയ്യേണ്ട ഒരു മൂന്ന് മിനിറ്റ് FSSAI ചെക്ക്."),
  ("A","A","ഒന്ന്: ലൈസൻസ് കിട്ടിയ തീയതി. 2026 ഏപ്രിൽ 1-ന് മുമ്പാണെങ്കിൽ FoSCoS-ൽ കാലാവധി നോക്കൂ."),
  ("V","V","രണ്ട്: ഈ വർഷത്തെ ടേൺഓവർ. 1.5 കോടി കടന്നോ? 50 കോടി കടന്നോ? ലെവൽ മാറിയോ?"),
- ("A","A","മൂന്ന്: FSSAI-ക്കുള്ള വാർഷിക അടവും വാർഷിക റിട്ടേണും സമയത്ത് ആയോ?"),
+ ("A","A","മൂന്ന്: FSSAI-ക്കുള്ള വാർഷിക അടവ് ആയോ? ലൈസൻസുള്ള നിർമ്മാതാവാണെങ്കിൽ മെയ് 31-ലെ റിട്ടേണും."),
  ("V","wide","തീയതി, ടേൺഓവർ, അടവ്. മൂന്നും നോക്കി പുതുവർഷം.")],
  "തീയതി, ടേൺഓവർ,\nഅടവ്", CTA_FSSAI, theme="tip",
- cap_ml="വർഷാവസാനം FSSAI-യിൽ 3 ചെക്ക്: ലൈസൻസ് 2026 ഏപ്രിൽ 1-ന് മുമ്പ് കിട്ടിയതാണെങ്കിൽ FoSCoS-ൽ കാലാവധി, ഈ വർഷത്തെ ടേൺഓവർ (1.5 കോടി / 50 കോടി), FSSAI-ക്കുള്ള വാർഷിക അടവും വാർഷിക റിട്ടേണും. ഫുഡ് ബിസിനസ് ചെയ്യുന്ന ഒരാൾക്ക് ഇത് അയക്കൂ.",
- cap_en="A 3-minute FSSAI check before the year ends: if your licence was issued before 1 April 2026, its expiry on FoSCoS; this year's turnover against 1.5 crore and 50 crore; and whether the yearly payment and annual return are done. Send this to a friend who runs a food business.",
- cap_mg="Varshaavasaanam FSSAI-yil 3 check: licence 2026 April 1-nu mumpu kittiyathaanenkil FoSCoS-il expiry, ee varshathe turnover (1.5 crore / 50 crore), FSSAI-kkulla annual payment-um annual return-um. Food business cheyyunna oraalkku ithu ayakku.")
+ cap_ml="വർഷാവസാനം FSSAI-യിൽ 3 ചെക്ക്: ലൈസൻസ് 2026 ഏപ്രിൽ 1-ന് മുമ്പ് കിട്ടിയതാണെങ്കിൽ FoSCoS-ൽ കാലാവധി, ഈ വർഷത്തെ ടേൺഓവർ (1.5 കോടി / 50 കോടി), FSSAI-ക്കുള്ള വാർഷിക അടവ്. ലൈസൻസുള്ള നിർമ്മാതാക്കളും ഇറക്കുമതിക്കാരും വാർഷിക റിട്ടേൺ (ഫോം D-1) മെയ് 31-നകം ഫയൽ ചെയ്യണം. ഫുഡ് ബിസിനസ് ചെയ്യുന്ന ഒരാൾക്ക് ഇത് അയക്കൂ.",
+ cap_en="A 3-minute FSSAI check before the year ends: if your licence was issued before 1 April 2026, its expiry on FoSCoS; this year's turnover against 1.5 crore and 50 crore; and whether the yearly payment to FSSAI is done. Licensed manufacturers and importers also file the annual return (Form D-1) by 31 May. Send this to a friend who runs a food business.",
+ cap_mg="Varshaavasaanam FSSAI-yil 3 check: licence 2026 April 1-nu mumpu kittiyathaanenkil FoSCoS-il expiry, ee varshathe turnover (1.5 crore / 50 crore), FSSAI-kkulla annual payment. Licence-ulla nirmaathaakkalum import cheyyunnavarum annual return (Form D-1) May 31-nakam file cheyyanam. Food business cheyyunna oraalkku ithu ayakku.")

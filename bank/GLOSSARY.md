@@ -15,6 +15,11 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | IEC | Import Export Code: the number you need to import or export |
 | DGFT | Directorate General of Foreign Trade: issues the IEC |
 | FSSAI | Food Safety and Standards Authority of India: food licence and registration |
+| FoSCoS | FSSAI's online portal (Food Safety Compliance System) for applying, modifying, paying and filing returns |
+| FoSTaC | Food Safety Training and Certification: FSSAI's training for Food Safety Supervisors (one per 25 food handlers per premises) |
+| Hygiene Rating | FSSAI's 1-5 smiley rating after an audit by a recognised agency, for eateries, bakeries, sweet and meat shops; valid 2 years |
+| Form D-1 | FSSAI annual return for licensed manufacturers and importers, filed on FoSCoS by 31 May |
+| FIFO / FEFO | first in first out / first expiry first out: using older or soonest-expiring stock first |
 | NORKA / NDPREM | Kerala's department for non-resident Keralites / its loan-support scheme for returnees starting a business |
 | PMEGP | Prime Minister's Employment Generation Programme: a loan-with-subsidy scheme mainly for new units |
 | Mudra | small business loans through banks under the PM Mudra Yojana |

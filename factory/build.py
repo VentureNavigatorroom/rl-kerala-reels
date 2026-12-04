@@ -15,7 +15,8 @@ POSTER_V = 2   # bump when the poster look changes: unposted posters get re-rend
 VERSION = 11   # bump when voices/look change: unposted reels from older versions get rebuilt
 # One-off re-renders of single unposted reels whose script text changed after they were built (no VERSION bump):
 # id -> cutoff time; a reel built before the cutoff is rebuilt once, first in the run, then its new build time is past it.
-REDO = {"ut013": 1796342564, "wbd111": 1796342564, "gt010": 1796342564}   # 4 Dec: DPIIT / LLP, KYC, GST / GSTIN explained (GLOSSARY rule)
+REDO = {"ut013": 1796342564, "wbd111": 1796342564, "gt010": 1796342564,   # 4 Dec: DPIIT / LLP, KYC, GST / GSTIN explained (GLOSSARY rule)
+        "fsd009": 1796349589, "fst014": 1796349589, "fsy11": 1796349589}   # 4 Dec: FSSAI annual return (Form D-1) only for licensed makers / importers
 
 def _load(prefix, attr):
     """Every topic's bank files (bank/<prefix>*.py, bank/gst/<prefix>*.py, bank/inv/<prefix>*.py); each entry is tagged with its topic."""

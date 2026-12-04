@@ -231,10 +231,63 @@ licence above Rs 1.5 crore up to Rs 50 crore (was Rs 20 crore); central licence 
 whatever the turnover; some kinds of business need a licence regardless of turnover, so check the category on FoSCoS.
 Registrations and licences ISSUED ON OR AFTER 1 Apr 2026 have perpetual validity (valid until suspended, cancelled or
 surrendered; no renewal application). FSSAI's FAQ does not say how licences issued before April 2026 move to it: never tell
-someone with an older licence that they can skip renewal; tell them to check its expiry on FoSCoS. In all cases the ANNUAL FEE is still payable (it can be paid ahead for several years) and annual returns continue; a business that
+someone with an older licence that they can skip renewal; tell them to check its expiry on FoSCoS. In all cases the ANNUAL FEE is still payable (it can be paid ahead for several years) and annual returns continue for those who must file them (licensed
+manufacturers / importers: see Form D-1 below; not petty registration holders or retailers); a business that
 now falls in a lower category can surrender its licence for registration. 14-digit FSSAI number printed on packaged
 food; selling without it: penalty up to Rs 5 lakh and up to 6 months' imprisonment; delivery apps ask for the number.
-NEVER quote the old Rs 12 lakh / Rs 20 crore limits or a renewal date."""
+NEVER quote the old Rs 12 lakh / Rs 20 crore limits or a renewal date.
+More FSSAI facts (all checked 4 Dec 2026 on official FSSAI / PIB pages; never state anything beyond them):
+- moving to the new category (FSSAI FAQ order on the 2026 amendment, 27 Mar 2026, fssai.gov.in/upload/advisories/2026/03/
+  69c6a23234827order_27032026.pdf): existing businesses migrate on FoSCoS by self-declaration, done automatically by the system
+  with no approval and no fee for the migration; the licence / registration NUMBER STAYS THE SAME; FSSAI will give "sufficient
+  time" (no deadline stated: never give one); a state licence holder who becomes eligible for registration gets the fee already
+  paid adjusted against the registration's annual fee; the annual fee can be paid for any number of years at once, at any time.
+- street food vendors (same FAQ, Q8): vendors, hawkers, carts and food trucks registered under the Street Vendors Act, 2014 are
+  DEEMED registered under the FSS Act (no second registration or second fee), but must still follow the hygiene and sanitary
+  rules of Schedule 4. A vendor NOT registered under that Act gets no such cover.
+- risk-based inspection (same FAQ, Q14): a computer-assisted system uses the business's compliance history (inspections,
+  surveillance, its own testing, third-party audits); compliant businesses are inspected less often, repeat offenders more.
+- records and stock rotation (PIB release 26 Jun 2026, pib.gov.in PRID=2278119): the duty to keep records and follow FIFO / FEFO
+  (first in first out / first expiry first out) now applies only to food MANUFACTURING businesses; retailers and other
+  non-manufacturers are exempted from it.
+- one premises, one licence (FoSCoS FAQ on licensing and registration, fssai.gov.in FAQs_Licensing_Registration_26_07_2022.pdf,
+  Q1, Q31, Q68, Q77): the licence is based on the premises; a separate licence or registration is needed for EACH unit / premises;
+  no business may hold more than one licence for one premises; cloud kitchens need a licence or registration like any other.
+- modification (same FAQ, Q40, Q70, Q126, Q129): a manufacturer may make a product only after it is endorsed on the licence (new
+  products are added by a modification application on FoSCoS); a rise in production capacity is reported through modification;
+  a business that changes its premises address keeps its licence / registration number. Never state a modification fee.
+- annual return Form D-1 (FSSAI advisory 16 Apr 2024, fssai.gov.in/docs/whatsnew/advisories-orders/661e73c35373eRevised annual
+  return.pdf, and the same FAQ Q47, Q95, Q96): filed online on FoSCoS only, by 31 May, for the previous financial year, by
+  licensed manufacturers (incl. repackers and relabellers), importers and manufacturer-exporters; late fee Rs 100 a day from
+  1 June (capped at five times the annual licence fee; waiver requests not considered); a revised return can be filed (free up
+  to 31 May). Retailers, distributors, wholesalers, storage and transport businesses and petty registration holders do NOT file
+  it at present. (So "annual return" talk applies to licensed manufacturers / importers, not to every home baker.)
+- petty registration and labels (same FAQ, Q4, Q119): a registration (petty food business) number is 14 digits starting with 2;
+  petty businesses must also print it on their product labels.
+- e-commerce (same FAQ, Q78-Q80): platforms that sell food need an FSSAI licence in the e-commerce category; a seller using its
+  OWN website / online platform needs the e-commerce category too; listing-only platforms must list only businesses holding a
+  valid FSSAI licence or registration.
+- water (same FAQ, Q121-Q123): water used as an ingredient is tested against BIS IS 10500 at least once every financial year; a
+  municipal supply with its bills kept needs no separate test; a private supplier's report must be under one year old.
+- labelling of pre-packaged food (FSS (Labelling and Display) Regulations 2020, FSSAI compendium version VIII, 9 Sep 2025):
+  name of the food; ingredients in descending order by weight / volume (not for single-ingredient food); nutrition information
+  per 100 g / 100 ml or per serving pack; the green veg / brown non-veg symbol on the front panel; allergens declared separately
+  as "Contains"; date of manufacture or packing and "Expiry / Use by" ("Best before" optional extra; manufacture date not needed
+  for shelf life of 7 days or less); batch / lot number; name and full address of the BRAND OWNER ("Manufactured by" /
+  "Marketed by"); the FSSAI logo and licence number, and the manufacturer's or packer's number too when someone else makes it;
+  net quantity, retail sale price and consumer care details as per the Legal Metrology Act. Packs of 100 sq cm or less are
+  exempt from some items (they go on the outer multi-pack). Online sellers must show the label information before sale
+  (except batch, dates). Hotels and caterers show minimum information, allergens and the veg / non-veg logo at the point of sale.
+- display at the premises (same regulations, 5(7)(d)): every food business displays its registration / licence number (or the
+  Food Safety Display Board where specified) at a prominent place in every premises where food is stored, made or sold.
+- Food Safety Supervisor (FSSAI press release 7 Feb 2019; fostac.fssai.gov.in): FoSTaC = Food Safety Training and Certification,
+  FSSAI's training programme (basic, advanced and special courses); food businesses are required to have at least one trained
+  and FoSTaC-certified Food Safety Supervisor for every 25 food handlers or part of 25 in each premises. The release does not
+  say whether this covers registration holders: say it for licensed businesses only, and never state a penalty for it.
+- Hygiene Rating (hygiene.fssai.gov.in guidance document): for hotels, restaurants, cafeterias, dhabas, meat shops, sweet shops,
+  bakeries; the business must hold an FSSAI licence / registration and follow Schedule 4; it chooses an FSSAI-recognised Hygiene
+  Rating Audit Agency, which audits the premises; rating 1-5 smileys (5 excellent = 81-100% score); valid two years (re-audit
+  possible on complaints); ratings 3-5 are displayed where customers can see them. Never promise a rating."""
 FACTS_ACC = """Monthly compliance (checked 27 Nov 2026): GST returns are due even with no sales (nil returns); since the July 2025
 tax period the portal blocks a return once 3 years have passed from its due date; from July 2025 GSTR-3B sales figures come
 locked from GSTR-1 (fix in GSTR-1A before 3B); GST rates reset on 22 Sep 2025 (5% / 18%, 40% for a few goods); the
