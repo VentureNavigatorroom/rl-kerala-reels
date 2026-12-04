@@ -40,8 +40,8 @@ lst('gt009', 'online_seller', "B", 'GSTR-3B വൈകി:\nഓരോ ദിവ�
  cap_en='A late GSTR-3B costs 50 rupees a day in late fees, capped at 2,000 rupees for turnover up to 1.5 crore. Is the filing date in your phone reminders?',
  cap_mg='GSTR-3B vaikiyaal divasam 50 rupees late fee. 1.5 kodi vare turnover-nu maximum 2,000. Filing date phone-il reminder vechittundo?')
 
-lst('gt010', 'service_pro', "B", 'കേരളത്തിന് പുറത്ത്\nജോലി: GST എപ്പോൾ?', [('സർവീസ് പുറത്തേക്ക്', 'ഇരുപത് ലക്ഷം വരെ ഒഴിവ് തുടരും.'), ('സാധനം പുറത്തേക്ക്', 'ആദ്യ വിൽപ്പന മുതൽ GST വേണം.'), ('മറ്റ് സംസ്ഥാനത്ത് താൽക്കാലിക സ്റ്റാൾ', 'കാഷ്വൽ ടാക്സബിൾ വ്യക്തി: ടേൺഓവർ നോക്കാതെ GST.')],
+lst('gt010', 'service_pro', "B", 'കേരളത്തിന് പുറത്ത്\nജോലി: GST എപ്പോൾ?', [('സർവീസ് പുറത്തേക്ക്', 'ഇരുപത് ലക്ഷം വരെ GST (ചരക്ക് സേവന നികുതി) ഒഴിവ് തുടരും.'), ('സാധനം പുറത്തേക്ക്', 'ആദ്യ വിൽപ്പന മുതൽ GST വേണം.'), ('മറ്റ് സംസ്ഥാനത്ത് താൽക്കാലിക സ്റ്റാൾ', 'കാഷ്വൽ ടാക്സബിൾ വ്യക്തി: ടേൺഓവർ നോക്കാതെ GST.')],
  'സർവീസും സാധനവും\nഒരുപോലെയല്ല', CTA_LIMIT, theme="tip",
- cap_ml='മറ്റ് സംസ്ഥാനങ്ങളിലേക്കുള്ള സർവീസിന് 20 ലക്ഷം വരെ GST ഒഴിവുണ്ട്. പക്ഷേ സാധനം മറ്റ് സംസ്ഥാനത്തേക്ക് വിറ്റാൽ ആദ്യ വിൽപ്പന മുതൽ GST വേണം. താൽക്കാലിക സ്റ്റാളിന് കാഷ്വൽ രജിസ്ട്രേഷനും. നിങ്ങൾ വിൽക്കുന്നത് സർവീസോ സാധനമോ?',
- cap_en='Services to other states stay exempt up to 20 lakh. Goods sold to another state need GST from the first sale, and a temporary stall in another state needs casual registration whatever the turnover. Do you sell services or goods?',
- cap_mg='Other state-ilekku service-nu 20 lakh vare GST ozhivu. Pakshe sadhanam other state-il vittaal aadya vilppana muthal GST. Temporary stall-nu casual registration. Ningal vilkkunnathu service-o sadhanamo?')
+ cap_ml='മറ്റ് സംസ്ഥാനങ്ങളിലേക്കുള്ള സർവീസിന് 20 ലക്ഷം വരെ GST (ചരക്ക് സേവന നികുതി; അതിന്റെ രജിസ്ട്രേഷൻ നമ്പറാണ് GSTIN) ഒഴിവുണ്ട്. പക്ഷേ സാധനം മറ്റ് സംസ്ഥാനത്തേക്ക് വിറ്റാൽ ആദ്യ വിൽപ്പന മുതൽ GST വേണം. താൽക്കാലിക സ്റ്റാളിന് കാഷ്വൽ രജിസ്ട്രേഷനും. നിങ്ങൾ വിൽക്കുന്നത് സർവീസോ സാധനമോ?',
+ cap_en='Services to other states stay exempt up to 20 lakh. Goods sold to another state need GST (Goods and Services Tax; the GST registration number is the GSTIN) from the first sale, and a temporary stall in another state needs casual registration whatever the turnover. Do you sell services or goods?',
+ cap_mg='Other state-ilekku service-nu 20 lakh vare GST (Goods and Services Tax; athinte registration number aanu GSTIN) ozhivu. Pakshe sadhanam other state-il vittaal aadya vilppana muthal GST. Temporary stall-nu casual registration. Ningal vilkkunnathu service-o sadhanamo?')

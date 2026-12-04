@@ -87,14 +87,15 @@ duo("wbd110", "ops_software", "A", "shop", "മൂന്ന് കട.\nരാ�
 # faq: the app is ready but payments aren't live - payments and KYC are part of building it (FACTS_WEB: gateways ask app details)
 duo("wbd111", "app_idea", "B", "mobileshop", "ആപ്പ് റെഡി.\nപേയ്മെന്റ് ബട്ടൺ\nലൈവ് അല്ല", [
  ("A","wide","വരുണേ, ബൈക്ക് റെന്റൽ ആപ്പ് റെഡി. പക്ഷേ പേയ്മെന്റ് ലൈവ് ആയിട്ടില്ല. ഡെവലപ്പർ പറയുന്നു, അത് അവന്റെ പണിയല്ല എന്ന്."),
- ("V","V","ഹന്നേ, ഗേറ്റ്‌വേ KYC-യിൽ സാധാരണ ആപ്പിന്റെ വിവരവും ബിസിനസ് രേഖകളും ചോദിക്കും. അത് തുടക്കത്തിലേ ആലോചിക്കണമായിരുന്നു."),
+ ("V","V","ഹന്നേ, ഗേറ്റ്‌വേ KYC-യിൽ, അതായത് ബിസിനസ് വിവര പരിശോധനയിൽ, സാധാരണ ആപ്പിന്റെ വിവരവും ബിസിനസ് രേഖകളും ചോദിക്കും."),
+ ("V","wide","അത് തുടക്കത്തിലേ ആലോചിക്കണമായിരുന്നു."),
  ("A","A","കോഡ് മാത്രമല്ല, പേയ്മെന്റും രേഖയും ഒക്കെ ആപ്പിന്റെ ഭാഗമാണോ?"),
  ("V","V","ബിസിനസ് അറിയുന്ന ടീം ആദ്യമേ ചോദിക്കും: പൈസ എങ്ങനെ വരും, ഏത് പേരിൽ, എന്ത് രേഖ. എന്നിട്ടാണ് ബട്ടൺ ഉണ്ടാക്കുന്നത്."),
  ("A","wide","ബട്ടൺ ഉണ്ടാക്കാൻ എളുപ്പം. പൈസ വരുന്ന വഴിയാണ് ആലോചിക്കേണ്ടത്.")],
  "ആപ്പിന് മുമ്പ്\nപൈസയുടെ വഴി", CTA_WEBPLAN, theme="faq",
- cap_ml="ആപ്പ് റെഡി, പക്ഷേ പേയ്മെന്റ് ലൈവ് അല്ലേ? ഗേറ്റ്‌വേ KYC-യിൽ സാധാരണ ആപ്പ് വിവരവും ബിസിനസ് രേഖകളും ചോദിക്കും. ബിസിനസ് അറിയുന്ന ടീം അത് തുടക്കത്തിലേ ആലോചിക്കും. നിങ്ങളുടെ ആപ്പിൽ പൈസ എങ്ങനെ വരും?",
- cap_en="The bike rental app is ready, but payments aren't live and the developer says that's not his job. Payment gateways commonly ask for app details and business documents during KYC, so a business-first team plans how money comes in, in whose name, before building the button. How will money come into your app?",
- cap_mg="App ready, pakshe payment live alle? Gateway KYC-yil saadhaarana app vivaravum business rekhakalum chodikkum. Business ariyunna team athu thudakkathile aalochikkum. Ningalude app-il paisa engane varum?", names=("ഹന്ന", "വരുൺ"))
+ cap_ml="ആപ്പ് റെഡി, പക്ഷേ പേയ്മെന്റ് ലൈവ് അല്ലേ? ഗേറ്റ്‌വേ KYC-യിൽ (ബിസിനസിന്റെ വിവര പരിശോധന) സാധാരണ ആപ്പ് വിവരവും ബിസിനസ് രേഖകളും ചോദിക്കും. ബിസിനസ് അറിയുന്ന ടീം അത് തുടക്കത്തിലേ ആലോചിക്കും. നിങ്ങളുടെ ആപ്പിൽ പൈസ എങ്ങനെ വരും?",
+ cap_en="The bike rental app is ready, but payments aren't live and the developer says that's not his job. Payment gateways commonly ask for app details and business documents during KYC (the gateway's check of your business details before it goes live), so a business-first team plans how money comes in, in whose name, before building the button. How will money come into your app?",
+ cap_mg="App ready, pakshe payment live alle? Gateway KYC-yil (business aaraanennu urappikkunna parishodhana) saadhaarana app vivaravum business rekhakalum chodikkum. Business ariyunna team athu thudakkathile aalochikkum. Ningalude app-il paisa engane varum?", names=("ഹന്ന", "വരുൺ"))
 
 # crm (#8 style, invented): a home pickle seller loses orders inside Instagram messages
 duo("wbd112", "online_shop", "A", "courier", "ഇൻസ്റ്റഗ്രാമിൽ 40 ഓർഡർ.\nപാക്ക് ചെയ്തത് 36.\nനാലെണ്ണം എവിടെ?", [

@@ -13,6 +13,9 @@ LIB = f"{ROOT}/library"; os.makedirs(f"{LIB}/media", exist_ok=True)
 MAN = f"{LIB}/manifest.json"
 POSTER_V = 2   # bump when the poster look changes: unposted posters get re-rendered
 VERSION = 11   # bump when voices/look change: unposted reels from older versions get rebuilt
+# One-off re-renders of single unposted reels whose script text changed after they were built (no VERSION bump):
+# id -> cutoff time; a reel built before the cutoff is rebuilt once, first in the run, then its new build time is past it.
+REDO = {"ut013": 1796342564, "wbd111": 1796342564, "gt010": 1796342564}   # 4 Dec: DPIIT / LLP, KYC, GST / GSTIN explained (GLOSSARY rule)
 
 def _load(prefix, attr):
     """Every topic's bank files (bank/<prefix>*.py, bank/gst/<prefix>*.py, bank/inv/<prefix>*.py); each entry is tagged with its topic."""
@@ -277,6 +280,9 @@ def main():
         if not i.get("posted") and i.get("v", 1) < VERSION:
             if needs(i): old.add(i["id"])
             else: i["v"] = VERSION
+    redo = {i["id"] for i in man["items"] if not i.get("posted") and i["id"] in byid and i.get("built", 0) < REDO.get(i["id"], 0)}
+    if redo: print("re-rendering changed scripts:", sorted(redo), flush=True)
+    old |= redo
     if old:
         print("rebuilding older-version reels:", len(old))
         man["items"] = [i for i in man["items"] if i["id"] not in old]
@@ -301,10 +307,12 @@ def main():
     tip_first = [l[0] for l in tip_lists if l]   # every topic's next missing tip, built right after news so each topic's daily tip slot has a reel
     tip_rest = [x for l in tip_lists for x in l[1:]]
     bank = [s for s in bank if s.get("theme") not in SPECIAL]   # normal reel stock never includes the reserved themes
-    if only: todo = [s for s in urgent + tips + bank if s["id"] in only]
+    forced = [byid[x] for x in sorted(redo)]   # REDO reels were just removed: rebuild them this run, right after same-day news
+    if only: todo = [s for s in urgent + forced + tips + bank if s["id"] in only]
     else:   # each topic tops up its own stock; the lists are interleaved so the time budget is shared fairly
         lists = [pick([s for s in bank if topic_of(s) == t], man, max(0, n - stock[t])) for t, n in per_topic(target).items()]
-        todo = urgent + tip_first + [x for row in __import__("itertools").zip_longest(*lists, tip_rest) for x in row if x]   # second tips interleaved so new topics still get normal reels
+        todo = urgent + forced + tip_first + [x for row in __import__("itertools").zip_longest(*lists, tip_rest) for x in row if x]   # second tips interleaved so new topics still get normal reels
+    seen = set(); todo = [s for s in todo if not (s["id"] in seen or seen.add(s["id"]))]   # a REDO tip may also be its topic's next tip
     print(f"stock {stock}, building {len(todo)}", flush=True)
     t0 = time.time()
     for s in todo:

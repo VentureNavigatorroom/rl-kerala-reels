@@ -75,6 +75,10 @@ RESPELL = {
 # audit 13 Nov: recogniser joins words (കമ്പനി ആകണം -> കമ്പനിയാകണം), runs spelled letters together (എൽ എൽ പി -> എൽഎൽപി)
 # or spells loanwords its own way (ഫയലിംഗ് -> ഫൈലിങ്, മുമ്പ് -> മുൻപ്); the voice said these right.
 REVIEWED_OK = {
+    # audit 3 Dec (80 lines, jobsafe): recogniser joins words (എച്ച് ആർനോട് -> എച്ചാറിനോട്, i.e. "HR-nod" said right; ശരിക്കും അടയ്ക്കുന്നുണ്ടോ ->
+    # ശരിക്കുമടയ്ക്കുന്നുണ്ടോ; ബോണ്ട് തുക -> ബോണ്ഡ്തുക; എഴുതി ചോദിക്ക് -> എഴുതിചോദിക്കുകയും), spells കമ്പനിയിൽ as കമ്പനിൽ, runs
+    # spelled letters together (പി എഫ് -> പീഫ്, ഇ പി എഫ് ഒ -> ഇപിഎഫ്ഒ) and drops lines it cut short: the voice said these right.
+    "ആർനോട്", "ശരിക്കും", "കമ്പനിയിൽ", "എച്ച്", "എഴുതി", "തുക", "അത്", "എന്ന്", "ചോദിക്ക്", "ബോണ്ട്", "ജോലി", "എഫ്",
     # audit 28 Nov (80 lines): അല്ല is heard joined to the word before it (ആപ്പ് അല്ല -> ആപ്പല്ല); ഓർഡർ is heard as
     # ഓര്ഡർ / ഓഡർ (same sound, other spelling) or inside lines the recogniser cut short. Both are recogniser quirks.
     "അല്ല", "ഓർഡർ",
