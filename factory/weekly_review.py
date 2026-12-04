@@ -12,6 +12,43 @@ B = "https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev"
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels weekly)"}
 FLOOR, STEP = 0.01, 0.005
 
+TARGET = 10   # clients a month per topic
+
+def target_check(posts, now):
+    """month-to-date leads per topic vs TARGET, on pace for today's date; behind topics go to bank/PRIORITY.json so the writer
+    fills them first."""
+    # rolling 30 days, so the check is fair on any date (not reset on the 1st)
+    pace = TARGET; mon = "last 30 days"
+    g = collections.Counter(); n = collections.Counter()
+    for p in posts:
+        try: a = now - datetime.datetime.fromisoformat(p["posted_at"].replace("Z", "+00:00")).timestamp()
+        except Exception: continue
+        if a < 30 * 86400: g[p.get("topic") or "co"] += p.get("leads") or 0; n[p.get("topic") or "co"] += 1
+    act = [t for t in topics.SHARE if n[t] >= 5]
+    behind = sorted([t for t in act if g[t] < pace], key=lambda t: g[t])
+    met = [t for t in act if g[t] >= TARGET]
+    json.dump({"month": mon, "pace": round(pace, 1), "behind": behind, "leads": {t: g[t] for t in act}}, open(f"{ROOT}/bank/PRIORITY.json", "w"), indent=1)
+    return [f"Target {TARGET} leads/topic in 30 days. Met: {', '.join(met) or 'none yet'}. "
+            f"Behind ({len(behind)}): " + ", ".join(f"{t} {g[t]}" for t in behind[:12])]
+
+def learn(posts, age):
+    """free AI compares the best and worst judged reels of the last 30 days (hook text, kind, segment, scene, watch, shares, leads)
+    and writes bank/LESSONS.md: do / avoid rules the writer adds to every prompt. Plain-code fallback keeps the old file."""
+    try:
+        import build; hooks = {x["id"]: (x.get("hook") or "").replace("\n", " ") for x in build.load_bank()}
+        L = [p for p in posts if age(p) < 30 * 86400 and (p.get("reach") or 0) > 0 and p["id"] in hooks]
+        if len(L) < 40: return ["Lessons: not enough judged reels yet"]
+        sc = lambda p: (p.get("leads") or 0) * 400 + (p.get("keyword_comments") or 0) * 60 + (p.get("shares") or 0) * 30 + (p.get("reach") or 0)
+        L.sort(key=sc); row = lambda p: f"{p.get('topic')}|{p.get('kind')}|{p.get('segment')}|{p.get('scene')}|reach {p.get('reach')}|watch {p.get('avg_watch_s')}|shares {p.get('shares')}|leads {p.get('leads')}| {hooks[p['id']]}"
+        data = "BEST:\n" + "\n".join(row(p) for p in L[::-1][:20]) + "\n\nWORST:\n" + "\n".join(row(p) for p in L[:20])
+        import ai_router
+        out, prov, _ = ai_router.chat([{"role": "user", "content": "These are Malayalam Instagram reels for a business-registration service (Kerala + Gulf Malayalis). Compare BEST with WORST. Return JSON {\"do\": [max 6 short concrete rules for writing hooks and scripts], \"avoid\": [max 5], \"why\": \"one line on what most separates best from worst\"}. Rules must be about writing (hook wording, angle, segment, scene, format), never about prices or promises.\n\n" + data}], json_mode=True, max_tokens=1500, temperature=0.3)
+        o = json.loads(out); do = [str(x) for x in o.get("do", [])][:6]; av = [str(x) for x in o.get("avoid", [])][:5]
+        if not do: return ["Lessons: AI gave nothing usable, kept last week's"]
+        open(f"{ROOT}/bank/LESSONS.md", "w").write(f"# Lessons {datetime.date.today()} (weekly_review, {prov})\nDO:\n" + "\n".join("- " + x for x in do) + "\nAVOID:\n" + "\n".join("- " + x for x in av) + "\n")
+        return ["Why best beat worst: " + str(o.get("why", ""))[:300], "New writing rules: " + "; ".join(do[:3])]
+    except Exception as e: return [f"Lessons: skipped ({str(e)[:100]})"]
+
 def main():
     posts = json.load(urllib.request.urlopen(urllib.request.Request(B + "/public/insights", headers=UA), timeout=60)).get("posts", [])
     now = time.time(); day = 86400
@@ -45,6 +82,8 @@ def main():
     lines.append("Weakest: " + ", ".join(ranked[:3]))
     lines.append("Best reels: " + ", ".join(f"{p['id']} {p.get('reach')}" for p in best))
     lines.append("Share changes: " + (", ".join(changes) if changes else "none (not enough data)"))
+    lines += target_check(posts, now)
+    lines += learn(posts, age)
     summary = "\n".join(lines)
     try:
         import ai_router

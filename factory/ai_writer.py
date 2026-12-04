@@ -68,6 +68,11 @@ def runway():
     per_day = 85
     return sorted(((left.get(t, 0) / max(0.5, topics.SHARE.get(t, 0.02) * per_day), t) for t in topics.DIRS if t != "co" and t in PREFIX))
 
+def lessons():
+    """bank/LESSONS.md, written every Sunday by weekly_review.py from the best vs worst reels"""
+    try: return "\n\nLESSONS FROM OUR OWN RESULTS (follow them, rules above still win):\n" + open(f"{ROOT}/bank/LESSONS.md").read()[:1500]
+    except Exception: return ""
+
 def ask(t, n, start):
     _, avoid, _ = existing(t)
     segs = topics.SEGMENTS.get(t, ["general"])
@@ -75,7 +80,7 @@ def ask(t, n, start):
     user = (f"TOPIC: {t}\nWrite {n} scripts: {n - 1} reels (theme crm/faq/new, mixed) and 1 tip (theme tip).\n"
             f"SEGMENTS: {segs}\nSCENES: {list(SC)}\nCTA 0 = {ctas[0][0] if ctas else ''} ; CTA 1 = {ctas[1][0] if len(ctas) > 1 else ''}\n"
             f"FACTS:\n{facts(t)}\n\nCOVERAGE MAP (pick angles not yet covered, beginner basics first):\n{curriculum(t)}\n\n"
-            f"GLOSSARY:\n{glossary()}\n\nAVOID (hooks already used):\n" + "\n".join(avoid[-40:]))
+            f"GLOSSARY:\n{glossary()}\n\nAVOID (hooks already used):\n" + "\n".join(avoid[-40:]) + lessons())
     def ok(o):
         s = o.get("scripts")
         if not isinstance(s, list) or not s: raise ValueError("no scripts")
@@ -199,6 +204,9 @@ def main():
     ap.add_argument("--topics", default=""); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     order = [t for t in a.topics.split(",") if t] or [t for _, t in runway()]
+    if not a.topics:   # topics behind the monthly lead target (bank/PRIORITY.json, weekly) are written first
+        try: pr = [t for t in json.load(open(f"{ROOT}/bank/PRIORITY.json")).get("behind", []) if t in order]; order = pr + [t for t in order if t not in pr]
+        except Exception: pass
     written, files, log = 0, [], []
     for t in order:
         if written >= a.target: break
