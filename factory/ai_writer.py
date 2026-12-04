@@ -125,6 +125,8 @@ def main():
         okk, out = check()
         if okk: break
         bad = set(re.findall(r"^ - ([a-z]+\d{3})\b", out, re.M))
+        for l in out.splitlines():
+            if any(l.startswith(f" - {b}") for b in bad): print("[writer] rejected:", l[3:300])
         if not bad: print(out[-3000:]); break
         for path, ids, prov in files:
             if not os.path.exists(path): continue
