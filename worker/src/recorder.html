@@ -23,7 +23,7 @@ button.big{min-height:56px;font-size:17px;padding:0 22px}
 input[type=password]{font:16px Inter;padding:10px;border-radius:10px;border:1px solid var(--line);width:100%;max-width:340px;background:var(--card);color:var(--ink)}</style>
 <h1>DM voice studio</h1>
 <div class="mute">Read, record, fix, save. Saved clips go straight to the bot under the right name.</div>
-<div id="keybox" class="card" style="display:none"><b>One-time setup:</b> paste your main ops key (the one saved in GitHub as OPS_KEY). It stays only in this browser.
+<div id="keybox" class="card" style="display:none"><b>One-time setup:</b> paste your main ops key (or your voice studio key). It stays only in this browser.
  <div class="row" style="margin-top:10px"><input id="key" type="password" placeholder="ops key" autocomplete="off"><button class="b go" id="savekey">Save</button></div><div id="keymsg" class="msg"></div></div>
 <div class="bar"><i id="prog"></i></div><div class="mute" id="count">0 of 14 saved</div>
 <div class="chips" id="chips"></div>
@@ -123,7 +123,7 @@ $("tts").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUt
 async function api(p,o={}){const r=await fetch(p,{...o,headers:{"x-ops-key":key,...(o.headers||{})}});if(r.status===403)throw new Error("key");if(!r.ok)throw new Error(await r.text());return r}
 async function load(){if(!key){$("keybox").style.display="block";return}
  try{const r=await api("/voice");saved={};(await r.json()).forEach(x=>saved[x.name]=x.t||1);$("keybox").style.display="none";draw();if(saved[L[i].n])loadSaved()}
- catch(e){$("keybox").style.display="block";$("keymsg").textContent=e.message==="key"?"That key didn't work. Use the main ops key (not the backup-kit one).":"Couldn't reach the bot: "+e.message;$("keymsg").className="msg err"}}
+ catch(e){$("keybox").style.display="block";$("keymsg").textContent=e.message==="key"?"That key didn't work. Use your voice studio key or the main ops key.":"Couldn't reach the bot: "+e.message;$("keymsg").className="msg err"}}
 $("savekey").onclick=()=>{key=$("key").value.trim();try{localStorage.setItem("rlk_ops",key)}catch(e){}load()};
 async function loadSaved(){const n=L[i].n;try{const r=await fetch("/voice/"+n+"?t="+saved[n]);const b=await actx().decodeAudioData(await r.arrayBuffer());
  if(L[i].n!==n)return;const d=resample(b);(takes[n]=takes[n]||[]).unshift({raw:d,oops:[],pre:true,label:"Saved"});cur=0;process();msg("This is the clip saved on the bot. Record a new take to compare.")}catch(e){}}

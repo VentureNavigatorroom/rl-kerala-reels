@@ -1889,7 +1889,8 @@ export default {
         const { value, metadata } = await env.STATE.getWithMetadata(`voice:${name}`, "arrayBuffer");
         return value ? new Response(value, { headers: { ...cors, "content-type": (metadata && metadata.type) || "audio/wav", "cache-control": "public, max-age=300" } }) : new Response("not found", { status: 404, headers: cors });
       }
-      if ((await opsOk(env, req.headers.get("x-ops-key"))) !== "owner") return new Response("no", { status: 403, headers: cors });
+      const vk = req.headers.get("x-ops-key") || "", vh = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(vk)))].map(b => b.toString(16).padStart(2, "0")).join("");
+      if ((await opsOk(env, vk)) !== "owner" && !(env.VOICE_KEY_SHA256 && vh === env.VOICE_KEY_SHA256)) return new Response("no", { status: 403, headers: cors });   // owner key, or the voice-only key
       if (req.method === "GET") { const r = await env.STATE.list({ prefix: "voice:" }); return new Response(JSON.stringify(r.keys.map(k => ({ name: k.name.slice(6), ...(k.metadata || {}) }))), { headers: { ...cors, "content-type": "application/json" } }); }
       if (!/^v[1-7]_[a-z]+_(ml|en)(_final)?$/.test(name)) return new Response("bad name", { status: 400, headers: cors });
       if (req.method === "DELETE") { await env.STATE.delete(`voice:${name}`); return new Response(JSON.stringify({ ok: true }), { headers: cors }); }

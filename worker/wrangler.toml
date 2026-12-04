@@ -18,4 +18,5 @@ IG_USER_ID = "17841417749063213"
 VERIFY_TOKEN = "rlk-verify-x7qbBIBfWYC"
 OPS_KEY_SHA256 = "8015a5678ec64ba7b4b2353fc2fe9b6e8085d6d2ed93d5b9b1912b34339f761f"
 OPS_KEY_MONITOR_SHA256 = "409d50263f6532d2914eedab3e84c7f2e572869811932eaaec9972971c602dd2"   # scheduled tasks' key: read-only plus stage holds (see opsRole); limited 13 Nov
+VOICE_KEY_SHA256 = "6c90b04dcbc2d0c27266db7e0e53109f24c0c52e4ab26f63d5f76bd234744c3f"   # voice studio key: can only save/list/delete the 14 DM voice clips (5 Dec)
 LIB_BASE = "https://venturenavigatorroom.github.io/rl-kerala-reels"
