@@ -176,3 +176,7 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | AGM | annual general meeting of a company's shareholders, by 30 September |
 | DIR-3 KYC | every director's own yearly KYC with the MCA, by 30 September (explainer rcd022) |
 | LLP Form 11 / Form 8 | the LLP's annual return (by 30 May) / statement of accounts (by 30 October) (explainer rcd023) |
+| Founder vesting | the founder's own shares are earned over time while they stay; investors often ask for it (explainer cld020) |
+| Reserved matters / veto | decisions the company can't take without the investor's consent; the investor can block them (explainer cld021) |
+| Right of first refusal (ROFR) | before a shareholder sells to an outsider, existing holders get the first chance to buy; needs a deadline (explainer cld022) |
+| Indirect loss | a loss that follows on from a problem, like lost business, not the direct damage itself; usually excluded from liability (clx07) |
