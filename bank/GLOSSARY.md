@@ -24,6 +24,9 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | PMEGP | Prime Minister's Employment Generation Programme: a loan-with-subsidy scheme mainly for new units |
 | Mudra | small business loans through banks under the PM Mudra Yojana |
 | CGTMSE | the government-backed guarantee that lets banks give eligible micro and small businesses loans without collateral |
+| SIDBI | Small Industries Development Bank of India: the development bank for small industries; runs CGTMSE with the MSME ministry, but the loans come from member banks (explainer ffd025) |
+| Bootstrapping | growing a business on your own money and its revenue, without investors (explainer rzd022) |
+| Third-party guarantee | someone else (a relative, a friend) signing to repay if you don't; CGTMSE loans don't need one (ffd022) |
 | DPR | detailed project report: the business plan with numbers that banks and schemes ask for |
 | CMA data | a standard set of financial statements and projections banks ask for working-capital and larger loans |
 | DSCR | debt service coverage ratio: whether profit can cover loan repayments |

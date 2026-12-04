@@ -32,6 +32,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 25. Mistakes: promising fixed returns or exits; collecting money from a community (200-person private placement limit); giving away too much too early (rzd002, rzd003)
 26. After the money: investor updates, board meetings, reporting (rzd018)
 - 3 Dec: toon ep5 incubated is not funded (rzx05, angle 5), ep6 pre-seed how much (rzx06, angles 6 + 14)
+- 4 Dec 08:17 (helper A): first 3D pass, short format: angle 1 (rzd020), 2 (rzd021), 3 (rzd022), 4 (rzd023), 19 (rzd024), 22 (rzd025); toon ep8 angle 20 bottom-up market (rzx08)
 
 ## deck: PITCH DECK (every type, scratch to end)
 1. What a pitch deck is and when you need one (dkd001, dkt005)
@@ -101,6 +102,7 @@ Every script must explain any abbreviation or scheme name in plain words the fir
 11. Matching the money to the need: stock and daily needs vs growth plans (ffd006)
 12. Mistakes: equity for routine stock, "CGTMSE means the loan is sure", choosing equity because the rate looks high (ffd010, ffd007)
 - 3 Dec: toon ep5 one report three doors (ffx05, angle 10), ep6 partnership has no shares (ffx06, angle 7)
+- 4 Dec 08:17 (helper A): angle 6 no third-party guarantor (ffd022), "What is SIDBI?" (ffd025); angle 3 an investor's no is not a verdict (ffd023); angle 7 the investor's side: partner = shared liability (ffd024); toon ep8 angle 5 supplier credit vs limit (ffx08). Few unused sub-angles left in FACTS_FUNDFIT.
 
 ## cap: CAP TABLE & SHARE RECORDS (written 30 Nov from OPS_RULES Topics 23-27 and FACTS_CAP)
 1. What is a cap table? Who owns how many shares: founders, investors, ESOP pool (ctd101, ctx01)
