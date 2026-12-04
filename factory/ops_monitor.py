@@ -42,7 +42,13 @@ def main():
         try:
             runs = get(f"https://api.github.com/repos/{repo}/actions/runs?per_page=100", {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"})["workflow_runs"]
             recent = [r for r in runs if now - datetime.datetime.fromisoformat(r["created_at"].replace("Z", "+00:00")).timestamp() < day]
-            fails = collections.Counter(r["name"] for r in recent if r.get("conclusion") == "failure")
+            # a failure only counts if that workflow has not succeeded since (runs are newest first)
+            fails = collections.Counter()
+            for name in {r["name"] for r in recent}:
+                rs = [r for r in recent if r["name"] == name]
+                for r in rs:
+                    if r.get("conclusion") == "success": break
+                    if r.get("conclusion") == "failure": fails[name] += 1
             writer = [r for r in recent if r["name"] == "ai-writer" and r.get("conclusion") == "success"]
             notes.append(f"ai-writer successful runs in 24 h: {len(writer)}")
             if fails: issues.append("failed workflows in 24 h: " + ", ".join(f"{k} ×{v}" for k, v in fails.items()))
