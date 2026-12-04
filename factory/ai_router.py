@@ -81,6 +81,8 @@ def _call(name, messages, json_mode, max_tokens, temperature, timeout):
     last = None
     for m in models:
         body = {"model": m, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
+        if name == "gemini": body["reasoning_effort"] = "low"; body["max_tokens"] = max(max_tokens, 4000)   # thinking tokens count against max_tokens
+        if name == "nvidia": timeout = min(timeout, 90)
         if json_mode and name not in ("cohere",): body["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(),
                                      headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", **UA, **hdr})
