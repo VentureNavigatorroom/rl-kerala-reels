@@ -1877,6 +1877,26 @@ export default {
       return u.searchParams.get("hub.verify_token") === env.VERIFY_TOKEN ? new Response(u.searchParams.get("hub.challenge")) : new Response("no", { status: 403 });
     }
     if (u.pathname === "/webhook" && req.method === "POST") { const b = await req.json(); ctx.waitUntil(handleWebhook(env, b).catch(e => log(env, `webhook ERROR ${e.message}`))); return new Response("ok"); }
+    // Owner's DM voice clips (5 Dec). The recorder page uploads here with the owner key; Instagram fetches /voice/<name> publicly.
+    // Names: v1_welcome_ml ... v7_checkin_en (raw take) and the same + "_final" (cleaned by Claude, what the bot sends).
+    if (u.pathname.startsWith("/voice")) {
+      const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,DELETE,OPTIONS", "Access-Control-Allow-Headers": "x-ops-key,content-type" };
+      if (req.method === "OPTIONS") return new Response(null, { headers: cors });
+      const name = decodeURIComponent(u.pathname.split("/")[2] || "");
+      if (req.method === "GET" && name) {
+        const { value, metadata } = await env.STATE.getWithMetadata(`voice:${name}`, "arrayBuffer");
+        return value ? new Response(value, { headers: { ...cors, "content-type": (metadata && metadata.type) || "audio/wav", "cache-control": "public, max-age=300" } }) : new Response("not found", { status: 404, headers: cors });
+      }
+      if ((await opsOk(env, req.headers.get("x-ops-key"))) !== "owner") return new Response("no", { status: 403, headers: cors });
+      if (req.method === "GET") { const r = await env.STATE.list({ prefix: "voice:" }); return new Response(JSON.stringify(r.keys.map(k => ({ name: k.name.slice(6), ...(k.metadata || {}) }))), { headers: { ...cors, "content-type": "application/json" } }); }
+      if (!/^v[1-7]_[a-z]+_(ml|en)(_final)?$/.test(name)) return new Response("bad name", { status: 400, headers: cors });
+      if (req.method === "DELETE") { await env.STATE.delete(`voice:${name}`); return new Response(JSON.stringify({ ok: true }), { headers: cors }); }
+      if (req.method === "PUT") {
+        const buf = await req.arrayBuffer(); if (buf.byteLength < 2000 || buf.byteLength > 8e6) return new Response("bad size", { status: 400, headers: cors });
+        await env.STATE.put(`voice:${name}`, buf, { metadata: { type: req.headers.get("content-type") || "audio/wav", bytes: buf.byteLength, t: Date.now() } });
+        return new Response(JSON.stringify({ ok: true, bytes: buf.byteLength }), { headers: { ...cors, "content-type": "application/json" } });
+      }
+    }
     if (u.pathname.startsWith("/ops/")) {
       const role = await opsOk(env, req.headers.get("x-ops-key"));
       if (!role || (role === "monitor" && !(await monitorAllowed(req, u)))) return new Response("no", { status: 403 });
