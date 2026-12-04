@@ -26,7 +26,7 @@ USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
 def available():
-    order = [x.strip() for x in os.environ.get("AI_ORDER", ",".join(DEFAULT_ORDER)).split(",") if x.strip()]
+    order = [x.strip() for x in (os.environ.get("AI_ORDER") or ",".join(DEFAULT_ORDER)).split(",") if x.strip()]
     return [p for p in order if p in PROVIDERS and os.environ.get(PROVIDERS[p][0])]
 
 def _usage():
