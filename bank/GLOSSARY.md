@@ -180,3 +180,4 @@ Rule for every script, caption and bot reply: the first time an abbreviation or 
 | Reserved matters / veto | decisions the company can't take without the investor's consent; the investor can block them (explainer cld021) |
 | Right of first refusal (ROFR) | before a shareholder sells to an outsider, existing holders get the first chance to buy; needs a deadline (explainer cld022) |
 | Indirect loss | a loss that follows on from a problem, like lost business, not the direct damage itself; usually excluded from liability (clx07) |
+| Convertible arrangement | a contract that gives no shares today but can turn into shares later, on terms written in advance (explainer swd021) |
