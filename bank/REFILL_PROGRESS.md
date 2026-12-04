@@ -20,14 +20,14 @@
 - [x] gtm / lean toon ep9 x2 -> bank/{gtm,lean}/batch_toon04.py done (2 scripts, 04:17, short format; jmx09 stop channels that don't pay back, lnx09 pilot judged by the pass mark, count only payments)
 - [ ] gtm / lean toon ep10 x2 -> bank/{gtm,lean}/batch_toon05.py
 - [ ] gtm / lean tip x2 each -> bank/{gtm,lean}/batch_tips04.py
-- [ ] raise normal x6 -> bank/raise/batch_next
-- [ ] fundfit normal x6 -> bank/fundfit/batch05.py
+- [~] raise normal x6 -> bank/raise/batch04.py in progress (08:17 helper A)
+- [~] fundfit normal x6 -> bank/fundfit/batch05.py in progress (08:17 helper A)
 - [x] raise / fundfit toon ep7 x2 -> bank/{raise,fundfit}/batch_toon03.py done (2 scripts, 04:17, short format; rzx07 one ask in the deck and the meeting, ffx07 interest ends, a share of profit doesn't)
-- [ ] raise / fundfit toon ep8 x2 -> bank/{raise,fundfit}/batch_toon04.py
-- [ ] clause normal x4 -> bank/clause/batch_next
-- [ ] sweat normal x4 -> bank/sweat/batch_next
-- [ ] staff normal x4 -> bank/staff/batch_next
-- [ ] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py
+- [~] raise / fundfit toon ep8 x2 -> bank/{raise,fundfit}/batch_toon04.py in progress (08:17 helper A)
+- [~] clause normal x4 -> bank/clause/batch04.py in progress (08:17 helper B)
+- [~] sweat normal x4 -> bank/sweat/batch_next in progress (08:17 helper B)
+- [~] staff normal x4 -> bank/staff/batch_next in progress (08:17 helper B)
+- [~] clause / sweat / staff toon ep7-8 x6 -> bank/{clause,sweat,staff}/batch_toon03.py in progress (08:17 helper B)
 - [ ] jobsafe normal x4 (day quota) -> bank/jobsafe/batch05.py
 - [ ] jobsafe tip x2 (day quota) -> bank/jobsafe/batch_tips04.py
 - [x] contract normal x4 -> bank/contract/batch06.py done (4 scripts, session B helper; kcd021 long lease must be registered, kcd022 franchise without territory, kcd023 consultant contract not appointment letter, kcd024 cap liability not every loss)
