@@ -10,18 +10,18 @@ import os, json, time, urllib.request, urllib.error, datetime
 
 # name: (env key, OpenAI-compatible base URL, default model, extra headers)
 PROVIDERS = {
-    "gemini":     ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai", "gemini-2.5-flash", {}),
-    "groq":       ("GROQ_API_KEY", "https://api.groq.com/openai/v1", "openai/gpt-oss-120b", {}),
+    "gemini":     ("GEMINI_API_KEY", "https://generativelanguage.googleapis.com/v1beta/openai", "auto", {}),
+    "groq":       ("GROQ_API_KEY", "https://api.groq.com/openai/v1", "auto", {}),
     "openrouter": ("OPENROUTER_API_KEY", "https://openrouter.ai/api/v1", "auto:free", {"HTTP-Referer": "https://github.com/VentureNavigatorroom/rl-kerala-reels", "X-Title": "rl-kerala-reels"}),
-    "mistral":    ("MISTRAL_API_KEY", "https://api.mistral.ai/v1", "mistral-small-latest", {}),
-    "nvidia":     ("NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1", "meta/llama-3.3-70b-instruct", {}),
+    "mistral":    ("MISTRAL_API_KEY", "https://api.mistral.ai/v1", "auto", {}),
+    "nvidia":     ("NVIDIA_API_KEY", "https://integrate.api.nvidia.com/v1", "auto", {}),
     "cloudflare": ("CF_AI_TOKEN", "https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT_ID}/ai/v1", "@cf/meta/llama-3.3-70b-instruct-fp8-fast", {}),
     "xai":        ("XAI_API_KEY", "https://api.x.ai/v1", "grok-3-mini", {}),
     "zai":        ("ZAI_API_KEY", "https://api.z.ai/api/paas/v4", "glm-4.5-flash", {}),
     "cohere":     ("COHERE_API_KEY", "https://api.cohere.ai/compatibility/v1", "command-a-03-2025", {}),
     "sambanova":  ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1", "Meta-Llama-3.3-70B-Instruct", {}),
 }
-DEFAULT_ORDER = ["gemini", "openrouter", "groq", "mistral", "nvidia", "zai", "sambanova", "cohere", "xai", "cloudflare"]
+DEFAULT_ORDER = ["openrouter", "gemini", "groq", "mistral", "nvidia", "zai", "sambanova", "cohere", "xai", "cloudflare"]
 USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
@@ -40,12 +40,31 @@ def _save(u):
     try: json.dump(u, open(USAGE, "w"))
     except Exception: pass
 
+UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels ai-writer)", "Accept": "application/json"}   # Groq's Cloudflare blocks the default Python agent (error 1010)
+# "auto": list the provider's models and take the first that matches these preferences (free model names change often)
+PREF = {"gemini": ["gemini-3.5-flash", "gemini-3-flash", "gemini-flash-latest", "gemini-2.5-flash", "flash"],
+        "groq": ["gpt-oss-120b", "llama-4-maverick", "qwen3", "llama-3.3-70b", "kimi"],
+        "mistral": ["mistral-medium-latest", "mistral-small-latest", "mistral-large-latest"],
+        "nvidia": ["deepseek-v3", "qwen3", "llama-4-maverick", "gpt-oss-120b", "llama-3.3-nemotron", "mistral-large"]}
+_auto = {}
+def _auto_models(name, base, key, hdr):
+    if name in _auto: return _auto[name]
+    req = urllib.request.Request(base + "/models", headers={"Authorization": f"Bearer {key}", **UA, **hdr})
+    ids = [m.get("id", "") for m in json.load(urllib.request.urlopen(req, timeout=30)).get("data", [])]
+    ids = [i[len("models/"):] if i.startswith("models/") else i for i in ids]
+    bad = ("embed", "vision", "tts", "whisper", "guard", "image", "audio", "rerank", "ocr", "moderation", "live", "preview-tts", "lite-preview")
+    out = []
+    for p in PREF.get(name, []):
+        out += [i for i in ids if p in i and i not in out and not any(b in i for b in bad)]
+    _auto[name] = out[:3] or ids[:2]
+    return _auto[name]
+
 _or_free = None
 def _openrouter_free(key):
     """pick a currently free OpenRouter model, largest context first"""
     global _or_free
     if _or_free: return _or_free
-    req = urllib.request.Request("https://openrouter.ai/api/v1/models", headers={"Authorization": f"Bearer {key}"})
+    req = urllib.request.Request("https://openrouter.ai/api/v1/models", headers={"Authorization": f"Bearer {key}", **UA})
     data = json.load(urllib.request.urlopen(req, timeout=30)).get("data", [])
     free = [m for m in data if m.get("id", "").endswith(":free")]
     pref = ["deepseek", "qwen", "llama-3.3", "gemma", "mistral"]
@@ -58,13 +77,13 @@ def _call(name, messages, json_mode, max_tokens, temperature, timeout):
     key = os.environ[env]
     model = os.environ.get(name.upper() + "_MODEL", model)
     base = base.replace("{CF_ACCOUNT_ID}", os.environ.get("CF_ACCOUNT_ID", ""))
-    models = _openrouter_free(key) if model == "auto:free" else [model]
+    models = _openrouter_free(key) if model == "auto:free" else _auto_models(name, base, key, hdr) if model == "auto" else [m.strip() for m in model.split(",")]
     last = None
     for m in models:
         body = {"model": m, "messages": messages, "max_tokens": max_tokens, "temperature": temperature}
         if json_mode and name not in ("cohere",): body["response_format"] = {"type": "json_object"}
         req = urllib.request.Request(base + "/chat/completions", data=json.dumps(body).encode(),
-                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", **hdr})
+                                     headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json", **UA, **hdr})
         try:
             r = json.load(urllib.request.urlopen(req, timeout=timeout))
             txt = r["choices"][0]["message"]["content"] or ""
