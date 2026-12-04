@@ -1,3 +1,4 @@
+import RECORDER from "./recorder.html";
 // rl-kerala-autopilot: runs 24/7 on Cloudflare, independent of Claude.
 //  - cron: posts reels (with cover, trial reels when allowed) and Stories at IST slots from the GitHub Pages library
 //  - cron: pulls insights daily and rewrites content-mix weights (optimiser)
@@ -1879,6 +1880,7 @@ export default {
     if (u.pathname === "/webhook" && req.method === "POST") { const b = await req.json(); ctx.waitUntil(handleWebhook(env, b).catch(e => log(env, `webhook ERROR ${e.message}`))); return new Response("ok"); }
     // Owner's DM voice clips (5 Dec). The recorder page uploads here with the owner key; Instagram fetches /voice/<name> publicly.
     // Names: v1_welcome_ml ... v7_checkin_en (raw take) and the same + "_final" (cleaned by Claude, what the bot sends).
+    if (u.pathname === "/rec") return new Response(RECORDER, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
     if (u.pathname.startsWith("/voice")) {
       const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,DELETE,OPTIONS", "Access-Control-Allow-Headers": "x-ops-key,content-type" };
       if (req.method === "OPTIONS") return new Response(null, { headers: cors });

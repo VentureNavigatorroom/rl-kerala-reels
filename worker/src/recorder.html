@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DM voice recorder</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Malayalam:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f1ea,#15130f);--card:light-dark(#fff,#211e18);--ink:light-dark(#1d1a14,#f1ece2);--mute:light-dark(#6d665a,#a79f90);--rec:#d8342b;--ok:#2f8a4c;--line:light-dark(#e2dccf,#3a352c)}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+.wrap{max-width:760px;margin:auto;padding:20px 16px 60px}h1{font-size:26px;margin:0 0 4px}.mute{color:var(--mute);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 16px}.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:20px;padding:6px 11px;font:600 13px Inter;cursor:pointer}
+.chip.on{outline:2px solid var(--ink)}.chip.done{background:var(--ok);color:#fff;border-color:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.when{font-size:14px;color:var(--mute)}.script{font-family:"Noto Sans Malayalam",Inter,sans-serif;font-size:clamp(22px,4.6vw,30px);line-height:1.6;margin:14px 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button.b{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 16px Inter;cursor:pointer}
+button.b:disabled{opacity:.35;cursor:default}button.rec{background:var(--rec);color:#fff;border-color:var(--rec)}button.go{background:var(--ink);color:var(--bg)}
+.timer{font:600 20px Inter;font-variant-numeric:tabular-nums;min-width:64px}.dot{width:12px;height:12px;border-radius:50%;background:var(--rec);display:inline-block;animation:p 1s infinite}@keyframes p{50%{opacity:.2}}
+.msg{margin-top:12px;font-size:14px}.msg.err{color:var(--rec)}.msg.good{color:var(--ok)}audio{width:100%;margin-top:14px}
+label.t{display:flex;gap:8px;align-items:center;font-size:14px;margin-top:12px}input[type=password]{font:16px Inter;padding:10px;border-radius:10px;border:1px solid var(--line);width:100%;max-width:360px;background:var(--card);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><div class="wrap">
+<h1>DM voice notes</h1>
+<div class="mute">Pick a clip, read the script aloud, stop. It's cleaned up and saved straight to the bot, already named. Re-record any time; the newest take wins.</div>
+<div id="keybox" class="card" style="margin-top:16px;display:none">
+  <b>One-time setup:</b> paste your ops key (from BACKUP_CLAUDE_KIT.md). It stays only in this browser.
+  <div class="row" style="margin-top:10px"><input id="key" type="password" placeholder="ops key" autocomplete="off"><button class="b go" id="savekey">Save</button></div>
+  <div id="keymsg" class="msg"></div>
+</div>
+<div class="bar"><i id="prog"></i></div><div class="mute" id="count">0 of 14 saved</div>
+<div class="chips" id="chips"></div>
+<div class="card">
+  <div class="when" id="when"></div>
+  <div class="script" id="script"></div>
+  <div class="row">
+    <button class="b rec" id="rec">● Record</button>
+    <button class="b" id="pause" disabled>Pause</button>
+    <button class="b go" id="stop" disabled>■ Stop &amp; save</button>
+    <span class="timer" id="timer"></span>
+  </div>
+  <audio id="player" controls hidden></audio>
+  <div class="row" style="margin-top:12px"><button class="b" id="del" disabled>Delete this take</button><button class="b" id="next">Next clip →</button></div>
+  <label class="t"><input type="checkbox" id="enh" checked> Clean up the sound (noise reduction, steady volume, trim silence)</label>
+  <div class="msg" id="msg"></div>
+</div>
+<p class="mute">Tips: quiet room, fan off, phone or laptop a hand's length away. Speak warmly, don't rush. No name, prices or offers. Under ~15 seconds.</p>
+</div>
+<script>
+{
+const C=[
+["v1_welcome","First reply after someone comments a keyword or DMs","ഹായ്, മെസേജ് കണ്ടു, സന്തോഷം. നിങ്ങൾ ചോദിച്ച ഗൈഡ് ഇപ്പോൾ തന്നെ അയക്കുന്നുണ്ട്. ഒപ്പം ഒന്ന് രണ്ട് ചോദ്യങ്ങൾ ചോദിക്കും, അത് നിങ്ങളുടെ കാര്യത്തിന് കൃത്യമായ വിവരം തരാൻ വേണ്ടി മാത്രമാണ്.","Hi, thanks for reaching out. I'm sending the guide you asked for right now. I'll ask a couple of quick questions too, just so the information fits your situation."],
+["v2_guide","Sent with the guide","ഗൈഡ് അയച്ചിട്ടുണ്ട്. ആദ്യം മുകളിലെ ഭാഗം നോക്കൂ, കൂടുതൽ പേർക്കും അവിടെയാണ് തെറ്റ് പറ്റുന്നത്. എന്തെങ്കിലും സംശയം ഉണ്ടെങ്കിൽ ഇവിടെ തന്നെ ചോദിക്കാം.","The guide is in. Look at the first part first; that's where most people slip up. Any doubts, just ask me right here."],
+["v3_number","Asking for the phone number (after something useful was given)","ഓരോരുത്തരുടെയും കാര്യം കുറച്ച് വ്യത്യസ്തമാണ്. ഈ വിഷയം നന്നായി അറിയുന്ന ഒരാൾ നിങ്ങളുടെ കാര്യം ഒന്ന് നോക്കിയാൽ ശരിയായ വഴി വ്യക്തമാകും. നമ്പർ തന്നാൽ ഒരു ചെറിയ കോൾ ചെയ്യാം, ഒരു ബാധ്യതയുമില്ല.","Every case is a little different. If someone who knows this area looks at yours, the right next step becomes clear. Share your number and we'll give you a short call, no obligation at all."],
+["v4_thanks","After they share their number","നന്ദി. നമ്മുടെ ടീമിൽ നിന്ന് ഒരാൾ ഉടൻ വിളിക്കും. അതിന് മുമ്പ് എന്തെങ്കിലും പറയാനുണ്ടെങ്കിൽ ഇവിടെ മെസേജ് ചെയ്താൽ മതി.","Thank you. Someone from our team will call you soon. If there's anything you'd like us to know before that, just message here."],
+["v5_reminder","Reminder before an agreed call time","ഹായ്, ഓർമ്മിപ്പിക്കാനാണ്. നമ്മൾ പറഞ്ഞ സമയത്ത് വിളിക്കുന്നുണ്ട്. സമയം മാറ്റണമെങ്കിൽ ഒരു മെസേജ് ഇട്ടാൽ മതി.","Hi, just a quick reminder: we'll call you at the time we agreed. If you need to change it, just drop a message."],
+["v6_missed","After a call they didn't answer","ഹായ്, നേരത്തെ വിളിച്ചിരുന്നു, കിട്ടിയില്ല. തിരക്കായിരിക്കും, കുഴപ്പമില്ല. സൗകര്യമുള്ള ഒരു സമയം പറഞ്ഞാൽ അപ്പോൾ വിളിക്കാം.","Hi, we tried calling earlier but couldn't reach you. No problem, I know you're busy. Tell me a time that suits you and we'll call then."],
+["v7_checkin","Gentle follow-up when they've gone quiet (once at most)","ഹായ്, ഒന്ന് അന്വേഷിക്കാൻ. ഗൈഡ് ഉപകാരപ്പെട്ടോ? എന്തെങ്കിലും സംശയം ബാക്കിയുണ്ടെങ്കിൽ ചോദിക്കാൻ മടിക്കേണ്ട.","Hi, just checking in. Was the guide useful? If any doubt is still left, feel free to ask."]];
+const L=[];C.forEach(c=>{L.push({n:c[0]+"_ml",lab:c[0].slice(1,2)+" ML",when:c[1]+" · Malayalam",t:c[2]});L.push({n:c[0]+"_en",lab:c[0].slice(1,2)+" EN",when:c[1]+" · English",t:c[3]})});
+const $=id=>document.getElementById(id);let i=0,saved={},key="",mr=null,chunks=[],t0=0,acc=0,tick=null,stream=null;
+try{key=localStorage.getItem("rlk_ops")||""}catch(e){}
+const msg=(s,c)=>{$("msg").textContent=s;$("msg").className="msg "+(c||"")};
+function draw(){const c=L[i];$("when").textContent=(i+1)+" / 14 · "+c.when;$("script").textContent=c.t;
+ $("chips").innerHTML=L.map((x,k)=>`<button class="chip${k===i?" on":""}${saved[x.n]?" done":""}" data-k="${k}">${x.lab}</button>`).join("");
+ const n=Object.keys(saved).filter(k=>!k.endsWith("_final")&&L.some(x=>x.n===k)).length;$("count").textContent=n+" of 14 saved"+(n===14?" — all done! Tell Claude \"all done\".":"");$("prog").style.width=(n/14*100)+"%";
+ const p=$("player");if(saved[c.n]){p.hidden=false;p.src="/voice/"+c.n+"?t="+saved[c.n];$("del").disabled=false}else{p.hidden=true;p.removeAttribute("src");$("del").disabled=true}}
+$("chips").onclick=e=>{const b=e.target.closest(".chip");if(b&&!mr){i=+b.dataset.k;msg("");draw()}};
+$("next").onclick=()=>{if(!mr){i=(i+1)%14;msg("");draw()}};
+async function api(path,opt={}){const r=await fetch(path,{...opt,headers:{"x-ops-key":key,...(opt.headers||{})}});if(r.status===403)throw new Error("key");if(!r.ok)throw new Error(await r.text());return r}
+async function load(){if(!key){$("keybox").style.display="block";return}
+ try{const r=await api("/voice");saved={};(await r.json()).forEach(x=>saved[x.name]=x.t||1);$("keybox").style.display="none";draw()}
+ catch(e){$("keybox").style.display="block";$("keymsg").textContent=e.message==="key"?"That key didn't work. Check it and paste again.":"Couldn't reach the bot: "+e.message;$("keymsg").className="msg err"}}
+$("savekey").onclick=()=>{key=$("key").value.trim();try{localStorage.setItem("rlk_ops",key)}catch(e){}load()};
+function clock(){const s=(acc+(t0?Date.now()-t0:0))/1000;$("timer").innerHTML=(mr&&mr.state==="recording"?'<span class="dot"></span> ':"")+s.toFixed(1)+"s"}
+$("rec").onclick=async()=>{if(!key){$("keybox").style.display="block";return}
+ try{stream=await navigator.mediaDevices.getUserMedia({audio:{noiseSuppression:true,echoCancellation:true,autoGainControl:true,channelCount:1}})}
+ catch(e){msg("Microphone blocked. Allow the microphone for this page (address bar icon) and try again.","err");return}
+ chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=e=>e.data.size&&chunks.push(e.data);mr.onstop=finish;mr.start(250);
+ acc=0;t0=Date.now();tick=setInterval(clock,100);$("rec").disabled=true;$("pause").disabled=false;$("stop").disabled=false;$("pause").textContent="Pause";msg("Recording… read the script, then press Stop & save.")};
+$("pause").onclick=()=>{if(!mr)return;if(mr.state==="recording"){mr.pause();acc+=Date.now()-t0;t0=0;$("pause").textContent="Resume";msg("Paused.")}else{mr.resume();t0=Date.now();$("pause").textContent="Pause";msg("Recording…")}clock()};
+$("stop").onclick=()=>{if(mr&&mr.state!=="inactive"){if(t0){acc+=Date.now()-t0;t0=0}mr.stop()}};
+async function finish(){clearInterval(tick);stream.getTracks().forEach(t=>t.stop());const c=L[i];const rec=mr;mr=null;
+ $("rec").disabled=false;$("pause").disabled=true;$("stop").disabled=true;msg("Cleaning up and saving…");
+ try{const blob=new Blob(chunks,{type:rec.mimeType||"audio/webm"});const wav=await toWav(blob,$("enh").checked);
+  if(wav.dur<1.2){msg("That was too short — nothing saved. Try again.","err");return}
+  await api("/voice/"+c.n,{method:"PUT",headers:{"content-type":"audio/wav"},body:wav.data});saved[c.n]=Date.now();
+  msg(`Saved (${wav.dur.toFixed(1)}s). Listen below — happy? Press Next. Not happy? Just record again.`,"good");if(wav.dur>18)msg(`Saved (${wav.dur.toFixed(1)}s) — a bit long; under 15s works best. Re-record if you like.`,"good");draw()}
+ catch(e){msg(e.message==="key"?"Key rejected — paste it again above.":"Save failed: "+e.message+". Record again.","err");if(e.message==="key")$("keybox").style.display="block"}}
+$("del").onclick=async()=>{const c=L[i];try{await api("/voice/"+c.n,{method:"DELETE"});delete saved[c.n];msg("Deleted. Record it again when ready.");draw()}catch(e){msg("Delete failed: "+e.message,"err")}};
+async function toWav(blob,enh){const ac=new (window.AudioContext||window.webkitAudioContext)();const src=await ac.decodeAudioData(await blob.arrayBuffer());ac.close();
+ const sr=44100,len=Math.ceil(src.duration*sr),oc=new OfflineAudioContext(1,len,sr),s=oc.createBufferSource();s.buffer=src;let node=s;
+ if(enh){const hp=oc.createBiquadFilter();hp.type="highpass";hp.frequency.value=85;const lp=oc.createBiquadFilter();lp.type="lowpass";lp.frequency.value=9000;
+  const pr=oc.createBiquadFilter();pr.type="peaking";pr.frequency.value=3000;pr.gain.value=2.5;const cp=oc.createDynamicsCompressor();cp.threshold.value=-26;cp.ratio.value=3;cp.attack.value=.005;cp.release.value=.2;
+  node.connect(hp);hp.connect(lp);lp.connect(pr);pr.connect(cp);node=cp}
+ node.connect(oc.destination);s.start();let d=(await oc.startRendering()).getChannelData(0);
+ if(enh){let pk=0;for(const v of d)pk=Math.max(pk,Math.abs(v));const th=Math.max(.02,pk*.08),w=Math.round(sr*.02);let a=0,b=d.length;
+  const loud=k=>{let m=0;for(let j=k;j<Math.min(k+w,d.length);j++)m=Math.max(m,Math.abs(d[j]));return m>th};
+  while(a<b&&!loud(a))a+=w;while(b>a&&!loud(b-w))b-=w;a=Math.max(0,a-Math.round(sr*.25));b=Math.min(d.length,b+Math.round(sr*.35));d=d.slice(a,b);
+  const g=pk>0?.89/pk:1;const f=Math.round(sr*.015);d=d.map((v,k)=>v*g*Math.min(1,k/f,(d.length-k)/f))}
+ const buf=new ArrayBuffer(44+d.length*2),v=new DataView(buf),ws=(o,s)=>[...s].forEach((ch,k)=>v.setUint8(o+k,ch.charCodeAt(0)));
+ ws(0,"RIFF");v.setUint32(4,36+d.length*2,true);ws(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,"data");v.setUint32(40,d.length*2,true);
+ for(let k=0;k<d.length;k++)v.setInt16(44+k*2,Math.max(-1,Math.min(1,d[k]))*32767,true);return{data:buf,dur:d.length/sr}}
+draw();load();
+}
+</script></body></html>
