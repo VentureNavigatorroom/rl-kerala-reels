@@ -504,7 +504,9 @@ async function postReel(env, topic = "co", want = "reel") {
 async function publishReel(env, it, topic, m, posted) {
   const p = { media_type: "REELS", video_url: `${env.LIB_BASE}/${it.video}`, cover_url: `${env.LIB_BASE}/${it.cover}`, caption: fixCaption(it.caption), share_to_feed: "true" };
   if (it.collab?.length) p.collaborators = JSON.stringify(it.collab.slice(0, 3));   // collab invite: shows on their profile too if they accept
-  const trialOff = await kv(env, "trial_unavailable", false);
+  let trialOff = await kv(env, "trial_unavailable", false);
+  if (trialOff && typeof trialOff === "number" && Date.now() - trialOff > 7 * 864e5) trialOff = false;   // 4 Dec: retry trial reels every 7 days (eligibility can change as followers grow)
+  if (trialOff === true) { await kvPut(env, "trial_unavailable", Date.now()); }
   const asTrial = !trialOff && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && Math.random() < TRIAL_SHARE;   // news goes to followers too
   let c;
   try { c = await graph(env, `${env.IG_USER_ID}/media`, asTrial ? { ...p, trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : p); }
@@ -512,12 +514,12 @@ async function publishReel(env, it, topic, m, posted) {
     if (!asTrial && p.collaborators) { await log(env, `collab invite refused (${String(e.message).slice(0, 80)}); posting without it`); delete p.collaborators; c = await graph(env, `${env.IG_USER_ID}/media`, p); }
     else if (!asTrial) throw e;
     else {
-    await kvPut(env, "trial_unavailable", true); await log(env, `trial reels not available yet (${e.message}); posting normally`);
+    await kvPut(env, "trial_unavailable", Date.now()); await log(env, `trial reels not available yet (${e.message}); posting normally, retry in 7 days`);
     c = await graph(env, `${env.IG_USER_ID}/media`, p); }
   }
   await waitReady(env, c.id);
   const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
-  posted[it.id] = { media: pub.id, t: Date.now(), topic, theme: it.theme || null, kind: it.kind, segment: it.segment, scene: it.scene || null, trial: asTrial && !(await kv(env, "trial_unavailable", false)) };
+  posted[it.id] = { media: pub.id, t: Date.now(), topic, theme: it.theme || null, kind: it.kind, segment: it.segment, scene: it.scene || null, trial: asTrial && !trialOff && !(await kv(env, "trial_unavailable", false)) };
   await kvPut(env, "posted", posted); await log(env, `${topic} reel ${it.id} posted (${pub.id})${posted[it.id].trial ? " as trial" : ""}`);
 }
 async function postStory(env, topic = "co") {
