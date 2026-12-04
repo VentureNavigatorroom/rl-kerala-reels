@@ -116,7 +116,8 @@ def chat(messages, json_mode=True, max_tokens=6000, temperature=0.8, timeout=180
         try:
             txt, model = _call(name, messages, json_mode, max_tokens, temperature, timeout)
             u["calls"][name] = u["calls"].get(name, 0) + 1; _save(u)
-            out = parse_json(txt) if json_mode else txt
+            try: out = parse_json(txt) if json_mode else txt
+            except Exception: raise ValueError(f"{model} gave non-JSON: {txt[:200]!r}")
             if validate: validate(out)
             print(f"[ai] {name} ({model}) answered in {time.time() - t0:.0f}s", flush=True)
             return out, name, model
