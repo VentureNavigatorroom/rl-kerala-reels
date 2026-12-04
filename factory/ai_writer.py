@@ -16,7 +16,7 @@ SC = {"office": ("രാഹുലേ", "നേഹ"), "library": ("അനൂപ�
       "beach": ("നിഖിലേ", "ദിവ്യേ"), "classroom": ("ആദർശേ", "നിമ്മീ"), "metro": ("കിരണേ", "അഞ്ജലീ"), "gym": ("ജസ്റ്റിനേ", "റിയാ"), "home": ("അരുണേ", "സ്നേഹേ")}
 HDR = '''import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
-duo, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 '''
 
 RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @rejectionlist.kerala,
@@ -122,6 +122,74 @@ def render(t, sc, i):
     return sid, (f"duo({sid!r}, {seg!r}, {random.choice('AB')!r}, {scene!r}, {sc['hook'].strip()!r}, {lines!r},\n {sc['end'].strip()!r}, {cta}, theme={theme!r},\n"
                  f" cap_ml={sc['cap_ml'].strip()!r},\n cap_en={sc['cap_en'].strip()!r},\n cap_mg={sc['cap_mg'].strip()!r})\n\n")
 
+TOON_RULES = """You continue a numbered 2D cartoon story series for the Instagram account @rejectionlist.kerala (Malayalam, Kerala small business owners).
+Same characters every episode: a hero (A), a wise elder mentor (B) who gives the lesson, sometimes a friend (C). Each episode teaches ONE point from the FACTS block,
+continues naturally from the previous episode's "next" teaser, and ends with a teaser for the episode after.
+""" + RULES.split("HARD RULES", 1)[1].split("- SHORT:", 1)[0] + """- hook: at most 7 words, max 3 short lines (use \\n), a quote or the painful moment.
+- lines: 3 or 4 dialogue lines as [speaker, text], speakers only from CAST keys; each under 110 characters; the mentor B gives the key fact; a speaker may address another by the cast name in Malayalam vocative (e.g. "അനഘേ", "അമ്മൂമ്മേ").
+- card: {"title": short, "rows": [[label, value], [label, value], [label, value]], "total": [label, value]} summarising the lesson in words (NO numbers of money, no amounts).
+- rules: exactly 2 short lessons the mentor states. end: 2-line takeaway (\\n). next: one-line teaser for the next episode.
+- cap_ml / cap_en / cap_mg start with "<series name>, എപ്പിസോഡ് <n>:" / "<series in English>, episode <n>:" / Manglish, then 2-3 specific sentences, last a short question.
+- theme: crm, faq or new.
+Return JSON only: {"episodes": [{"segment": <one of SEGMENTS>, "theme": "...", "hook": "...", "lines": [["A","..."],["B","..."],["A","..."],["B","..."]], "card": {...}, "rules": ["...","..."], "end": "...", "next": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
+
+_toons = None
+def toon_series(t):
+    """latest episode of the topic's cartoon series (cast, series name, ep, mentor, scene, id stem) or None"""
+    global _toons
+    if _toons is None:
+        import build
+        _toons = [x for x in build.load_bank() if x.get("kind") == "toon"]
+    L = sorted([x for x in _toons if x.get("topic") == t and x.get("series")], key=lambda x: (x.get("ep") or 0))
+    return L[-1] if L else None
+
+def ask_toon(t, n):
+    last = toon_series(t)
+    if not last: return [], None, None, None
+    _, avoid, _ = existing(t)
+    user = (f"TOPIC: {t}\nSERIES: {last['series']}\nCAST: {json.dumps(last['cast'], ensure_ascii=False)}\nMENTOR: B\n"
+            f"PREVIOUS EPISODE {last.get('ep')}: hook {last['hook']!r}; lesson {last.get('rules')}; teaser for next: {last.get('next')!r}\n"
+            f"Write episodes {last.get('ep', 0) + 1} to {last.get('ep', 0) + n} ({n} episodes).\nSEGMENTS: {topics.SEGMENTS.get(t)}\n"
+            f"CTA 0 = {topics.CTAS[t][0][0]} ; CTA 1 = {topics.CTAS[t][1][0] if len(topics.CTAS[t]) > 1 else ''}\n"
+            f"FACTS:\n{facts(t)}\n\nCOVERAGE MAP:\n{curriculum(t)}\n\nGLOSSARY:\n{glossary()}\n\nAVOID (hooks already used):\n" + "\n".join(avoid[-30:]))
+    def ok(o):
+        e = o.get("episodes")
+        if not isinstance(e, list) or not e: raise ValueError("no episodes")
+        for x in e:
+            for k in ("hook", "lines", "card", "rules", "end", "next", "cap_ml", "cap_en", "cap_mg"):
+                if k not in x: raise ValueError("missing " + k)
+    out, prov, model = ai_router.chat([{"role": "system", "content": TOON_RULES}, {"role": "user", "content": user}], validate=ok)
+    return out["episodes"], prov, model, last
+
+def render_toon(t, ep, last, num, sid):
+    keys = set(last["cast"])
+    lines = [(str(a).strip(), str(b).strip()) for a, b in ep["lines"]][:4]
+    if len(lines) < 3 or any(a not in keys for a, _ in lines): raise ValueError("bad speakers")
+    c = ep["card"]; rows = [tuple(map(str, r))[:2] for r in c.get("rows", [])][:3]
+    if len(rows) < 3: raise ValueError("card needs 3 rows")
+    card = dict(title=str(c.get("title", ""))[:40], rows=rows, total=tuple(map(str, c.get("total", ["", ""])))[:2])
+    rules = [str(r) for r in ep["rules"]][:2]
+    theme = ep.get("theme") if ep.get("theme") in ("crm", "faq", "new") else "faq"
+    segs = topics.SEGMENTS.get(t, ["general"]); seg = ep.get("segment") if ep.get("segment") in segs else segs[0]
+    cta = f"topics.CTAS[{t!r}][{1 if ep.get('cta') == 1 and len(topics.CTAS.get(t, [])) > 1 else 0}]"
+    return (f"toon({sid!r}, {seg!r}, 'B', {last['cast']!r}, {ep['hook'].strip()!r}, {lines!r},\n {card!r},\n {rules!r},\n {ep['end'].strip()!r}, {cta},"
+            f" mentor='B', series={last['series']!r}, ep={num}, next={str(ep['next']).strip()!r}, scene={last.get('scene') or 'home'!r}, theme={theme!r},\n"
+            f" cap_ml={ep['cap_ml'].strip()!r},\n cap_en={ep['cap_en'].strip()!r},\n cap_mg={ep['cap_mg'].strip()!r})\n\n")
+
+def toon_id(t, last):
+    stem = re.match(r"([a-z]+?)(\d+)$", last["id"]).group(1)
+    nums = [int(m) for m in re.findall(r"['\"]" + stem + r"(\d+)['\"]", "".join(open(f).read() for f in glob.glob(ROOT + "/" + topics.DIRS[t] + "/*.py")))]
+    return stem, (max(nums) if nums else 0)
+
+def toon_due(t):
+    """write cartoon episodes when the topic has fewer than 6 unposted ones (about a quarter of posts are cartoons)"""
+    try:
+        posted = set(json.load(urllib.request.urlopen(urllib.request.Request("https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev/public/posted", headers={"User-Agent": "Mozilla/5.0"}), timeout=30)))
+    except Exception: posted = set()
+    toon_series(t)
+    left = [x for x in _toons if x.get("topic") == t and x["id"] not in posted]
+    return len(left) < 6
+
 def check():
     r = subprocess.run([sys.executable, CB], capture_output=True, text=True, cwd=ROOT)
     return r.returncode == 0, r.stdout + r.stderr
@@ -143,6 +211,18 @@ def main():
             try: sid, code = render(t, sc, i); body.append(code); ids.append(sid); i += 1
             except Exception as e: print(f"[writer] {t}: dropped one ({e})")
         if not body: continue
+        if toon_due(t):
+            try:
+                eps, tprov, tmodel, last = ask_toon(t, 2)
+                stem, mx = toon_id(t, last)
+                for k, ep in enumerate(eps[:2]):
+                    try:
+                        sid = f"{stem}{mx + 1 + k:02d}"
+                        rv = review(t, [{"hook": ep["hook"], "lines": [b for _, b in ep["lines"]], "end": ep["end"], "cap_ml": ep["cap_ml"], "cap_en": ep["cap_en"], "cap_mg": ep["cap_mg"]}], tprov)
+                        if not rv: continue
+                        body.append(render_toon(t, ep, last, (last.get("ep") or 0) + 1 + k, sid)); ids.append(sid)
+                    except Exception as e: print(f"[writer] {t}: toon episode dropped ({e})")
+            except Exception as e: print(f"[writer] {t}: toon failed ({str(e)[:120]})")
         path = f"{ROOT}/{topics.DIRS[t]}/batch_ai{fno + 1:02d}.py"
         head = f"# {t}: written by a free AI ({prov} / {model}) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.\n" + HDR + "\n"
         open(path, "w").write(head + "".join(body)); files.append((path, ids, prov))
@@ -152,7 +232,7 @@ def main():
         """(id, first line, last line) of each duo() block in a file"""
         out, cur = [], None
         for n, l in enumerate(open(path).read().split("\n"), 1):
-            m = re.match(r"duo\('([a-z]+\d{3})'", l)
+            m = re.match(r"(?:duo|toon)\('([a-z]+\d{2,3})'", l)
             if m:
                 if cur: out.append((cur[0], cur[1], n - 1))
                 cur = (m.group(1), n)
@@ -170,23 +250,24 @@ def main():
                 if not os.path.exists(path): continue
                 m = re.search(re.escape(os.path.basename(path)) + r":(\d+)", l)
                 if m:
-                    n = int(m.group(1)); hit |= {i for i, a, b in blocks(path) if a <= n <= b}
+                    n = int(m.group(1)); hit |= {i for i, b0, b1 in blocks(path) if b0 <= n <= b1}
             if hit: print("[writer] rejected:", l[3:220]); bad |= hit
         if not bad: print(out[-3000:]); break
         for path, ids, prov in files:
             if not os.path.exists(path): continue
-            src = open(path).read(); parts = src.split("\nduo(")
-            keep = [parts[0]] + [p for p in parts[1:] if not any(p.startswith(repr(b)) for b in bad)]
-            new = "\nduo(".join(keep)
-            if new.count("\nduo(") == 0: os.remove(path)
-            else: open(path, "w").write(new)
+            L = open(path).read().split("\n"); drop = set()
+            for i, b0, b1 in blocks(path):
+                if i in bad: drop |= set(range(b0, min(b1, len(L)) + 1))
+            keep = [l for n, l in enumerate(L, 1) if n not in drop]
+            if not any(re.match(r"(?:duo|toon)\(", l) for l in keep): os.remove(path)
+            else: open(path, "w").write("\n".join(keep))
         mine -= bad; print(f"[writer] dropped {len(bad)} scripts that failed check_bank")
     okk, out = check()
     if not okk:
         for path, _, _ in files:
             if os.path.exists(path): os.remove(path)
         print("[writer] check_bank still failing; removed this run's files.\n" + out[-2000:]); sys.exit(1)
-    kept = sum(open(p).read().count("\nduo(") for p, _, _ in files if os.path.exists(p))
+    kept = sum(len(re.findall(r"^(?:duo|toon)\(", open(p).read(), re.M)) for p, _, _ in files if os.path.exists(p))
     print(f"[writer] done: {kept} scripts kept in {sum(os.path.exists(p) for p, _, _ in files)} files; " + "; ".join(log))
     if a.dry:
         for p, _, _ in files:
