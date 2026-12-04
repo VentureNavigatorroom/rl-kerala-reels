@@ -3,6 +3,7 @@ name: deploy-autopilot
 on:
   push: { branches: [main], paths: ["worker/**", ".github/workflows/deploy-worker.yml"] }
   workflow_dispatch: {}
+concurrency: { group: deploy-worker, cancel-in-progress: false }   # two deploys at once clash on Cloudflare secrets (5 Dec)
 jobs:
   deploy:
     runs-on: ubuntu-latest
