@@ -70,8 +70,14 @@ def runway():
 
 def lessons():
     """bank/LESSONS.md, written every Sunday by weekly_review.py from the best vs worst reels"""
-    try: return "\n\nLESSONS FROM OUR OWN RESULTS (follow them, rules above still win):\n" + open(f"{ROOT}/bank/LESSONS.md").read()[:1500]
-    except Exception: return ""
+    out = ""
+    try: out += "\n\nLESSONS FROM OUR OWN RESULTS (follow them, rules above still win):\n" + open(f"{ROOT}/bank/LESSONS.md").read()[:1500]
+    except Exception: pass
+    try:   # weekly DM insights: real questions people ask in our DMs (anonymised); bot suggestions are left out
+        dm = open(f"{ROOT}/bank/DM_INSIGHTS.md").read().split("BOT SUGGESTIONS")[0]
+        out += "\n\nWHAT REAL PEOPLE ASK US IN DMs (use these questions and words for hooks when they fit this topic; rules above still win):\n" + dm[:1800]
+    except Exception: pass
+    return out
 
 def ask(t, n, start):
     _, avoid, _ = existing(t)

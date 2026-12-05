@@ -49,12 +49,48 @@ def learn(posts, age):
         return ["Why best beat worst: " + str(o.get("why", ""))[:300], "New writing rules: " + "; ".join(do[:3])]
     except Exception as e: return [f"Lessons: skipped ({str(e)[:100]})"]
 
+def story_report(stories):
+    """reply stories (5 Dec): replies / follows / reach per design this week"""
+    if not stories: return ["Stories: none posted this week"]
+    g = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+    for p in stories:
+        x = g[(p.get("theme") or "story").replace("story_", "")]; x[0] += 1; x[1] += p.get("reach") or 0; x[2] += p.get("replies") or 0; x[3] += p.get("follows") or 0; x[4] += p.get("leads") or 0
+    return ["Stories (design: posts, reach, replies, follows, leads): " + "; ".join(f"{k} {v[0]}, {v[1]}, {v[2]}, {v[3]}, {v[4]}" for k, v in sorted(g.items(), key=lambda kv: -(kv[1][2] + 2 * kv[1][3])))]
+
+def dm_insights():
+    """learn from real DM conversations (anonymised by the worker): questions, doubts, drop-off points, what gets numbers.
+    Writes bank/DM_INSIGHTS.md; ai_writer puts its content ideas and real questions into every script prompt.
+    Bot suggestions go to Discord / ops logs for the Thursday Claude check (the bot itself is never changed automatically)."""
+    key = os.environ.get("OPS_KEY")
+    if not key: return ["DM insights: skipped (no OPS_KEY)"]
+    try:
+        d = json.load(urllib.request.urlopen(urllib.request.Request(B + "/ops/dmdigest?days=8", headers={**UA, "x-ops-key": key}), timeout=90))
+        items = d.get("items", [])
+        if len(items) < 3: return [f"DM insights: only {len(items)} conversations this week, nothing to learn yet"]
+        txt = "\n\n".join(f"#{k+1} via {','.join(c['via'])} topic {c['topic']} keywords {','.join(c['kw'])} {'GAVE NUMBER' if c['lead'] else 'no number'}\n" + "\n".join(f"{t['r']}: {t['c']}" for t in c["turns"]) for k, c in enumerate(items))[:60000]
+        import ai_router
+        out, prov, _ = ai_router.chat([{"role": "user", "content": "These are anonymised Instagram DM conversations between people (Kerala and Gulf Malayalis) and our bot for a business-registration service. Study them and return JSON: "
+            '{"questions": [max 10 real questions people ask, in their words, most common first], "doubts": [max 6 worries or objections], "dropoff": "one line: where people stop replying and why", '
+            '"number_givers": "one line: what the conversations that ended with a phone number have in common", "content_ideas": [max 8 reel ideas that answer the real questions, each one line], '
+            '"bot_suggestions": [max 5 concrete improvements to the bot\'s replies]}. Never include names, numbers or anything identifying. Never suggest prices, fees or promises.\n\n' + txt}],
+            json_mode=True, max_tokens=2500, temperature=0.3)
+        o = json.loads(out)
+        L = lambda k: [str(x) for x in (o.get(k) or [])]
+        md = (f"# DM insights {datetime.date.today()} ({len(items)} conversations, {prov})\n\nREAL QUESTIONS (answer these in reels, in these words):\n" + "\n".join("- " + x for x in L("questions")) +
+              "\n\nDOUBTS:\n" + "\n".join("- " + x for x in L("doubts")) + f"\n\nWHERE PEOPLE GO QUIET: {o.get('dropoff', '')}\nWHAT NUMBER-GIVERS HAVE IN COMMON: {o.get('number_givers', '')}\n\nCONTENT IDEAS:\n" + "\n".join("- " + x for x in L("content_ideas")) +
+              "\n\nBOT SUGGESTIONS (for the Thursday Claude check; never applied automatically):\n" + "\n".join("- " + x for x in L("bot_suggestions")) + "\n")
+        open(f"{ROOT}/bank/DM_INSIGHTS.md", "w").write(md)
+        return [f"DM insights from {len(items)} conversations. Top questions: " + " | ".join(L("questions")[:3]), "Where people go quiet: " + str(o.get("dropoff", ""))[:200], "Bot suggestions: " + " | ".join(L("bot_suggestions")[:3])]
+    except Exception as e: return [f"DM insights: skipped ({str(e)[:120]})"]
+
 def main():
     posts = json.load(urllib.request.urlopen(urllib.request.Request(B + "/public/insights", headers=UA), timeout=60)).get("posts", [])
     now = time.time(); day = 86400
     def age(p):
         try: return now - datetime.datetime.fromisoformat(p["posted_at"].replace("Z", "+00:00")).timestamp()
         except Exception: return 1e12
+    stories = [p for p in posts if p.get("kind") == "story" and age(p) < 8 * day]
+    posts = [p for p in posts if p.get("kind") != "story"]   # stories are judged separately (story_report)
     wk = [p for p in posts if 2.5 * day < age(p) < 9.5 * day]; prev = [p for p in posts if 9.5 * day <= age(p) < 16.5 * day]
     def agg(L):
         g = collections.defaultdict(lambda: [0, 0, 0, 0])
@@ -84,6 +120,8 @@ def main():
     lines.append("Share changes: " + (", ".join(changes) if changes else "none (not enough data)"))
     lines += target_check(posts, now)
     lines += learn(posts, age)
+    lines += story_report(stories)
+    lines += dm_insights()
     summary = "\n".join(lines)
     try:
         import ai_router

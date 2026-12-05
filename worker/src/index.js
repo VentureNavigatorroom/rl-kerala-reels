@@ -339,7 +339,8 @@ async function reelMaxPlan(env, day) {
   const plan = {}; live.forEach((t, k) => { plan[t] = { reel: 0, carousel: 0, story: 0, poster: 0, tip: (dn + k) % tipEvery === 0 ? 1 : 0 }; });
   total += live.filter(t => !plan[t].tip).length;   // a topic's skipped tip slot becomes a normal reel (same daily post count)
   const tipsN = live.filter(t => plan[t].tip).length;   // 27 Nov night: with 21 topics this overshot Instagram's 100 posts / 24 h (a reel was skipped).
-  total = Math.min(total, qt - 1 - NEWS_SLOTS - 1 - tipsN);   // keep reels + tips + news + the daily shout-out post + 1 spare under Instagram's limit
+  const rsOn = (await env.STATE.get("reply_stories")) === "on" ? 1 : 0;   // the daily reply story (5 Dec) takes one reel slot
+  total = Math.min(total, qt - 1 - NEWS_SLOTS - 1 - tipsN - rsOn);   // keep reels + tips + news + the daily shout-out post + 1 spare under Instagram's limit
   let left = total;   // pass 1: each topic its share, limited by stock; pass 2: hand leftovers to topics with stock, co first
   for (const t of live) { const n = Math.min(Math.floor(total * (REEL_SHARE[t] || 0)), avail[t]); plan[t].reel = n; left -= n; }
   const order = ["co", ...live.filter(x => x !== "co")]; let moved = true;   // leftovers one at a time, round-robin over topics that still have stock
@@ -980,7 +981,7 @@ async function opsOk(env, key) {
 // hold or release a volume stage, and make GET-only Graph calls. It cannot change tokens, post, or see lead phone numbers.
 async function monitorAllowed(req, u) {
   const p = u.pathname;
-  if (req.method === "GET") return ["/ops/status", "/ops/insights", "/ops/nudge", "/ops/leads"].includes(p);
+  if (req.method === "GET") return ["/ops/status", "/ops/insights", "/ops/nudge", "/ops/leads", "/ops/dmdigest"].includes(p);   // dmdigest is anonymised (5 Dec)
   if (req.method !== "POST") return false;
   const b = await req.clone().json().catch(() => ({}));
   if (p === "/ops/run") return ["slots", "snapshot", "optimise", "poll", "nudge", "lead_links"].includes(b.what) && !b.id;
@@ -1811,7 +1812,76 @@ async function testStory(env) {
     const n = x => (x === undefined || x === null ? "?" : x);
     await discord(env, `🧪 **Test story results (23 h)**\nReach (people who saw it): ${n(m.reach)}\nViews: ${n(m.views)}\nReplies (DMs): ${n(m.replies)}\nShares: ${n(m.shares)}\nProfile visits from it: ${n(m.profile_visits)}\nNew follows from it: ${n(m.follows)}\nFollowers ${n(st.f0)} → ${n(f1)} (all sources, same 23 h)${m.error ? "\n(insights error: " + m.error + ")" : ""}\nAny lead from a reply shows up in the normal lead alerts.`);
     await log(env, `test story results ${JSON.stringify(st.result)}`);
+    await storyDecision(env, "test", m);
   }
+}
+
+// ---- reply stories (5 Dec, owner): after the test, one reply-bait story a day at 20:30 IST if people reply ----
+// Strong = 5+ replies or 3+ follows. Weak test -> one retest next day with the "name" design at 21:15; weak again -> off.
+// While on: designs rotate; each runs twice, then the best (replies + 2*follows per reach) gets 7 days in 10, others 3.
+const RS_BASE = "https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/ops/stories";
+const RS = ["start", "name", "gst", "checklist", "udyam", "dpiit", "ksum"];
+const rsStrong = m => (+m.replies || 0) >= 5 || (+m.follows || 0) >= 3;
+async function storyDecision(env, which, m) {
+  const strong = rsStrong(m);
+  if (strong) { await env.STATE.put("reply_stories", "on"); await discord(env, `✅ Story ${which === "test" ? "test" : "retest"} worked (${m.replies ?? 0} replies, ${m.follows ?? 0} follows). From tomorrow one reply story posts daily at 8:30 pm IST, rotating 7 designs (START, NAME, GST, CHECKLIST, UDYAM, DPIIT, KSUM); the best ones get more days. One reel a day gives its slot.`); return; }
+  if (which === "test") { await kvPut(env, "rs_retest", { at: Date.parse(IST(new Date(Date.now() + 86400e3)).toISOString().slice(0, 10) + "T00:00:00Z") - 5.5 * 3600e3 + (21 * 60 + 15) * 60e3 }); await discord(env, `🔁 Story test was weak (${m.replies ?? 0} replies, ${m.follows ?? 0} follows). Retesting tomorrow at 9:15 pm IST with a different hook ("company name rejected? reply NAME").`); return; }
+  await env.STATE.put("reply_stories", "off"); await discord(env, `⏸️ Story retest was also weak (${m.replies ?? 0} replies, ${m.follows ?? 0} follows). Reply stories stay off; all slots stay with reels. Claude's Thursday check will look at it.`);
+}
+async function storyInsights(env, media) {
+  const m = {}; const r = await graph(env, `${media}/insights`, { metric: "reach,views,replies,shares,total_interactions,follows,profile_visits" }, "GET");
+  for (const x of r.data || []) m[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? 0; return m;
+}
+async function postReplyStory(env, design) {
+  const c = await graph(env, `${env.IG_USER_ID}/media`, { media_type: "STORIES", image_url: `${RS_BASE}/rs_${design}.jpg` });
+  await waitReady(env, c.id); const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
+  const id = `rs_${design}_${IST().toISOString().slice(0, 10)}`;
+  const posted = await kv(env, "posted", {}); posted[id] = { media: pub.id, t: Date.now(), topic: "co", kind: "story", segment: null, story_kind: "reply", theme: "story_" + design }; await kvPut(env, "posted", posted);
+  return pub.id;
+}
+async function replyStories(env) {
+  const now = Date.now(), ist = IST(), day = ist.toISOString().slice(0, 10), nm = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+  const H = await kv(env, "rs_hist", []);
+  // results ~23 h after each story (retest result decides on/off)
+  for (const x of H) if (!x.res && now >= x.t + 23 * 3600e3 && !x.tried) {
+    x.tried = 1; await kvPut(env, "rs_hist", H);
+    try { x.res = await storyInsights(env, x.media); } catch (e) { x.res = { error: e.message.slice(0, 60) }; }
+    await kvPut(env, "rs_hist", H); await log(env, `reply story ${x.design} ${x.day}: ${JSON.stringify(x.res)}`);
+    if (x.retest) await storyDecision(env, "retest", x.res);
+    return;
+  }
+  const rt = await kv(env, "rs_retest", null);
+  if (rt && now >= rt.at) { await env.STATE.delete("rs_retest"); const media = await postReplyStory(env, "name"); H.push({ day, design: "name", media, t: now, retest: 1 }); await kvPut(env, "rs_hist", H); await log(env, "reply story retest posted"); return; }
+  if ((await env.STATE.get("reply_stories")) !== "on" || nm < 20 * 60 + 30 || nm > 21 * 60 + 30 || H.some(x => x.day === day)) return;
+  if (await env.STATE.get(`rs_lock:${day}`)) return; await env.STATE.put(`rs_lock:${day}`, "1", { expirationTtl: 172800 });
+  const runs = d => H.filter(x => x.design === d).length;
+  const score = d => { const L = H.filter(x => x.design === d && x.res && !x.res.error); const r = L.reduce((a, x) => a + (+x.res.reach || 0), 0); return L.reduce((a, x) => a + (+x.res.replies || 0) + 2 * (+x.res.follows || 0), 0) / Math.max(r, 1); };
+  let design = RS.find(d => runs(d) < 2);
+  if (!design) { const dn = Math.floor(Date.parse(day) / 86400e3), best = [...RS].sort((a, b) => score(b) - score(a)); design = dn % 10 < 7 ? best[0] : best[1 + dn % (RS.length - 1)]; }
+  try { const media = await postReplyStory(env, design); H.push({ day, design, media, t: now }); await kvPut(env, "rs_hist", H.slice(-120)); await log(env, `reply story ${design} posted`); }
+  catch (e) { await log(env, `ERROR reply story: ${e.message.slice(0, 90)}`); }
+}
+
+// ---- DM digest (5 Dec): anonymised conversations of the last N days, for the weekly AI review (learning from real questions) ----
+function anon(t, names) {
+  let x = String(t || "").replace(/https?:\/\/\S+/g, "[link]").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/@[\w.]{2,}/g, "[handle]").replace(/\+?\d[\d\s-]{5,}\d/g, "[number]");
+  for (const n of names) if (n && n.length > 2) x = x.split(n).join("[name]");
+  return x.slice(0, 500);
+}
+async function dmDigest(env, days = 8) {
+  const cut = Date.now() - days * 86400e3, out = []; let cursor, seen = 0;
+  do {
+    const L = await env.STATE.list({ prefix: "m:", cursor }); cursor = L.list_complete ? null : L.cursor;
+    for (const k of L.keys) {
+      if (seen >= +(env.DMD_SCAN || 250) || out.length >= 80) { cursor = null; break; } seen++;
+      const meta = await kv(env, k.name, null); if (!meta) continue;
+      const nums = JSON.stringify(meta).match(/\b1[78]\d{11}\b/g) || []; if (!nums.some(n => +n >= cut)) continue;
+      const th = await kv(env, `t:${k.name.slice(2)}`, []); if (!th.length) continue;
+      const names = [meta.name, meta.username, meta.full_name].filter(Boolean).flatMap(n => [n, ...String(n).split(/\s+/)]);
+      out.push({ via: [...new Set((meta.sources || []).map(s => s.via))].slice(0, 4), topic: meta.topic || null, kw: Object.keys(meta.served_kw || {}).slice(0, 5), lead: !!(meta.phone || meta.lead || meta.number), turns: th.slice(-30).map(m => ({ r: m.role === "user" ? "user" : "bot", c: anon(m.content, names) })) });
+    }
+  } while (cursor);
+  return { days, conversations: out.length, scanned: seen, items: out };
 }
 
 // ---------------- entry points ----------------
@@ -1870,6 +1940,7 @@ export default {
     const snapRun = h === 3 && mi >= 1 && !(await env.STATE.get(`snapdone:${day}`));
     if (IST().getUTCDay() === 0 && h === 9 && mi === 41 && !(await env.STATE.get(`shoutplan:${day}`))) { await env.STATE.put(`shoutplan:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPlan(env).catch(e => log(env, `shout plan: ${e.message}`))); }
     ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
+    ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
@@ -1946,6 +2017,7 @@ export default {
     if (u.pathname.startsWith("/ops/")) {
       const role = await opsOk(env, req.headers.get("x-ops-key"));
       if (!role || (role === "monitor" && !(await monitorAllowed(req, u)))) return new Response("no", { status: 403 });
+      if (u.pathname === "/ops/dmdigest") return json(await dmDigest(env, +(u.searchParams.get("days") || 8)));
       if (u.pathname === "/ops/leads") { const L = await kv(env, "leads", {}); if (role === "owner") return json(L);
         return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, t: l.t || null }]))); }
       if (u.pathname === "/ops/insights") {

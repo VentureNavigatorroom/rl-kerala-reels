@@ -20,6 +20,7 @@ jobs:
       CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
       CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+      OPS_KEY: ${{ secrets.OPS_KEY }}
       AI_USAGE_FILE: /tmp/ai_usage.json
       MSG: "weekly-review: numbers, share changes"
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
