@@ -55,7 +55,7 @@ def performance(posts, ts, now, notes, issues):
             v = row[k] - prev[k]; return f" ({fmt.format(round(v, 1) if isinstance(v, float) else v)} vs {prev['date'][5:]})"
         out.insert(0, f"Today vs yesterday: posts {row['posts']}{dlt('posts')}, leads {l1}{dlt('leads_1d')}, keyword comments {kc}{dlt('keyword_comments_1d')}, median reach {r_now}{dlt('median_reach')}, watch {row['watch_s']}s{dlt('watch_s', '{:+.1f}')}, followers {fnow}{dlt('followers')}")
         wk = rows[-7:]
-        if len(wk) >= 2: out.insert(1, "Last days (date: leads / reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r['median_reach']}/{r['watch_s']}/{r.get('followers')}" for r in wk))
+        if len(wk) >= 2: out.insert(1, "Last days (date: leads / reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r['median_reach'] or '–'}/{r['watch_s'] or '–'}/{r.get('followers') or '–'}" for r in wk) + "  (– = not measured yet)")
     except Exception as e: out.append(f"(daily history failed: {str(e)[:100]})")
     acts = []
     try: out += W.target_check(posts, now); acts.append("behind-target topics set to be written first (bank/PRIORITY.json)")
