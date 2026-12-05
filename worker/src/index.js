@@ -978,20 +978,22 @@ async function sendDM(env, to, text, buttons = []) { return sendMsg(env, { id: t
 // only in their first conversation (first contact < 3 days ago); only after they replied; 1-3 min after the bot's text;
 // only 08:00-22:00 IST (otherwise skipped, text only); never after they asked whether this is a bot or recorded.
 const VOICE_MOMENTS = [
-  ["guide", /^(Here you go!|ഇതാ)/],
+  ["guide", /^(Here you go!|ഇതാ|Thanks for following! 🙌 Here you go!|No worries, here it is anyway)/],
   ["v3_number", /phone number/i],
   ["v4_thanks", /call you shortly|team will call you|ഉടനെ നിങ്ങളെ വിളിക്കും/i],
   ["v7_checkin", /^Hi 🙂 no rush|^ഹായ് 🙂 ഒരു ചെറിയ reply/],
 ];
 const BOT_Q = /\b(bot|robot|automated|auto ?reply|recorded|recording|ai)\b|ബോട്ട്|റെക്കോർഡ്/i;
-async function voiceQueue(env, uid, clip, why = "") {
+const VOICE_TEST = new Set(["shaazamaan.shaji"]);   // owner's test account: skips the once-only / first-conversation limits (night rule still applies)
+async function voiceQueue(env, uid, clip, why = "", uname = "") {
   try {
     const meta = await kv(env, `m:${uid}`, null); if (!meta || meta.no_nudge) return;
     const vs = await kv(env, `vs:${uid}`, { sent: {} }), sent = vs.sent;   // own key: the DM handler's later meta write can't erase it
     if (clip === "guide") clip = parseInt(uid.slice(-2), 10) % 2 ? "v1_welcome" : "v2_guide";   // both fit the guide moment: variety across people
-    if (Object.keys(sent).length >= 2 || sent[clip] || vs.q) return;
-    if (Date.now() - (meta.first || Date.now()) > 3 * 86400e3) return;          // returning person: text only
-    if (!meta.last_in) return;                                                  // they have not replied yet
+    const test = VOICE_TEST.has(uname || meta.username);
+    if (!test && (Object.keys(sent).length >= 2 || sent[clip])) return; if (vs.q) return;
+    if (!test && Date.now() - (meta.first || Date.now()) > 3 * 86400e3) return;   // returning person: text only
+    // (that they replied is checked at send time: the DM handler saves last_in after this runs)
     const th = await kv(env, `t:${uid}`, []); if (th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
     const due = Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
     const q = await kv(env, "voice_q", []); if (q.some(x => x.uid === uid)) return;
@@ -1010,7 +1012,8 @@ async function voiceSend(env) {   // every minute
   for (const x of due.slice(0, 5)) {
     const meta = await kv(env, `m:${x.uid}`, {}), vs = await kv(env, `vs:${x.uid}`, { sent: {} }); delete vs.q;
     const sent = vs.sent;
-    const ok = hm >= 8 * 60 && hm <= 22 * 60 && !sent[x.clip] && Object.keys(sent).length < 2 && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
+    const test = VOICE_TEST.has(meta.username);
+    const ok = hm >= 8 * 60 && hm <= 22 * 60 && (test || (!sent[x.clip] && Object.keys(sent).length < 2)) && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
     if (ok) {
       const lang = meta.lang === "ml" ? "ml" : "en", url = `${BASE}/voice/${x.clip}_${lang}_final.m4a`;
       try { await igMsg(env, { recipient: JSON.stringify({ id: x.uid }), message: JSON.stringify({ attachment: { type: "audio", payload: { url } } }) });
@@ -1529,6 +1532,7 @@ async function handleWebhook(env, body) {
           delete meta.pending_more;
           buttons = NEXT[topic];
           await log(env, `sent ${meta.pending_kw} resource to @${meta.username || uid} (follows: ${prof.follows})`);
+          await voiceQueue(env, uid, "guide", "guide " + meta.pending_kw, meta.username);
           if (FOLLOWED.test(ev.message.text.trim())) meta.guide_on_follow = Date.now(); else delete meta.guide_on_follow;   // a copy of this tap must not get "already delivered"
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
         }
