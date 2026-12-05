@@ -964,7 +964,7 @@ async function refreshIgToken(env) {   // Instagram-login tokens last 60 days; r
 }
 async function sendMsg(env, recipient, text, buttons = []) {
   const msg = buttons.length ? { text, quick_replies: qr(buttons) } : { text };
-  try { return await igMsg(env, { recipient: JSON.stringify(recipient), message: JSON.stringify(msg) }); }
+  try { const r = await igMsg(env, { recipient: JSON.stringify(recipient), message: JSON.stringify(msg) }); if (recipient.id) await voiceHook(env, recipient.id, text); return r; }
   catch (e) {   // if Instagram rejects the buttons, still deliver the text
     if (!buttons.length || /already has a reply/i.test(e.message)) throw e;
     await log(env, `buttons rejected, sent plain text: ${e.message}`);
@@ -972,6 +972,55 @@ async function sendMsg(env, recipient, text, buttons = []) {
   }
 }
 async function sendDM(env, to, text, buttons = []) { return sendMsg(env, { id: to }, text, buttons); }
+
+// ---- Owner's voice notes in DMs (5 Dec). Clips: KV voice:<clip>_<ml|en>_final (m4a), served at /voice/<name>.m4a.
+// Rules (owner: nobody should feel it is a recording): each clip at most once per person; at most 2 clips per person;
+// only in their first conversation (first contact < 3 days ago); only after they replied; 1-3 min after the bot's text;
+// only 08:00-22:00 IST (otherwise skipped, text only); never after they asked whether this is a bot or recorded.
+const VOICE_MOMENTS = [
+  ["guide", /^(Here you go!|ഇതാ)/],
+  ["v3_number", /phone number/i],
+  ["v4_thanks", /call you shortly|team will call you|ഉടനെ നിങ്ങളെ വിളിക്കും/i],
+  ["v7_checkin", /^Hi 🙂 no rush|^ഹായ് 🙂 ഒരു ചെറിയ reply/],
+];
+const BOT_Q = /\b(bot|robot|automated|auto ?reply|recorded|recording|ai)\b|ബോട്ട്|റെക്കോർഡ്/i;
+async function voiceQueue(env, uid, clip, why = "") {
+  try {
+    const meta = await kv(env, `m:${uid}`, null); if (!meta || meta.no_nudge) return;
+    const vs = await kv(env, `vs:${uid}`, { sent: {} }), sent = vs.sent;   // own key: the DM handler's later meta write can't erase it
+    if (clip === "guide") clip = parseInt(uid.slice(-2), 10) % 2 ? "v1_welcome" : "v2_guide";   // both fit the guide moment: variety across people
+    if (Object.keys(sent).length >= 2 || sent[clip] || vs.q) return;
+    if (Date.now() - (meta.first || Date.now()) > 3 * 86400e3) return;          // returning person: text only
+    if (!meta.last_in) return;                                                  // they have not replied yet
+    const th = await kv(env, `t:${uid}`, []); if (th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
+    const due = Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
+    const q = await kv(env, "voice_q", []); if (q.some(x => x.uid === uid)) return;
+    q.push({ uid, clip, due, why }); await kvPut(env, "voice_q", q.slice(-200));
+    vs.q = clip; await kvPut(env, `vs:${uid}`, vs);
+  } catch (e) { await log(env, `ERROR voice queue: ${String(e.message).slice(0, 80)}`); }
+}
+async function voiceHook(env, uid, text) {
+  for (const [clip, re] of VOICE_MOMENTS) if (re.test(text || "")) return voiceQueue(env, uid, clip, "after: " + String(text).slice(0, 30));
+}
+async function voiceSend(env) {   // every minute
+  const q = await kv(env, "voice_q", []); if (!q.length) return;
+  const now = Date.now(), due = q.filter(x => x.due <= now); if (!due.length) return;
+  await kvPut(env, "voice_q", q.filter(x => x.due > now));
+  const hm = IST().getUTCHours() * 60 + IST().getUTCMinutes();
+  for (const x of due.slice(0, 5)) {
+    const meta = await kv(env, `m:${x.uid}`, {}), vs = await kv(env, `vs:${x.uid}`, { sent: {} }); delete vs.q;
+    const sent = vs.sent;
+    const ok = hm >= 8 * 60 && hm <= 22 * 60 && !sent[x.clip] && Object.keys(sent).length < 2 && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
+    if (ok) {
+      const lang = meta.lang === "ml" ? "ml" : "en", url = `${BASE}/voice/${x.clip}_${lang}_final.m4a`;
+      try { await igMsg(env, { recipient: JSON.stringify({ id: x.uid }), message: JSON.stringify({ attachment: { type: "audio", payload: { url } } }) });
+        vs.sent = { ...sent, [x.clip]: now }; await log(env, `voice ${x.clip}_${lang} sent to @${meta.username || x.uid}`);
+        const th = await kv(env, `t:${x.uid}`, []); th.push({ role: "assistant", content: `[voice note from the owner: ${x.clip}]` }); await kvPut(env, `t:${x.uid}`, th.slice(-60));
+      } catch (e) { await log(env, `ERROR voice send ${x.clip}: ${String(e.message).slice(0, 90)}`); }
+    } else await log(env, `voice ${x.clip} skipped for @${meta.username || x.uid} (night, window or limit)`);
+    await kvPut(env, `vs:${x.uid}`, vs);
+  }
+}
 async function opsOk(env, key) {
   if (!key) return false;
   const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(key)))].map(b => b.toString(16).padStart(2, "0")).join("");
@@ -1941,6 +1990,7 @@ export default {
     if (IST().getUTCDay() === 0 && h === 9 && mi === 41 && !(await env.STATE.get(`shoutplan:${day}`))) { await env.STATE.put(`shoutplan:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPlan(env).catch(e => log(env, `shout plan: ${e.message}`))); }
     ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
+    ctx.waitUntil(voiceSend(env).catch(e => log(env, `ERROR voice send: ${String(e.message).slice(0, 90)}`)));
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
@@ -1998,7 +2048,7 @@ export default {
     if (u.pathname.startsWith("/voice")) {
       const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,DELETE,OPTIONS", "Access-Control-Allow-Headers": "x-ops-key,content-type" };
       if (req.method === "OPTIONS") return new Response(null, { headers: cors });
-      const name = decodeURIComponent(u.pathname.split("/")[2] || "");
+      const name = decodeURIComponent(u.pathname.split("/")[2] || "").replace(/\.(m4a|wav)$/, "");
       if (req.method === "GET" && name) {
         const { value, metadata } = await env.STATE.getWithMetadata(`voice:${name}`, "arrayBuffer");
         return value ? new Response(value, { headers: { ...cors, "content-type": (metadata && metadata.type) || "audio/wav", "cache-control": "public, max-age=300" } }) : new Response("not found", { status: 404, headers: cors });
@@ -2245,11 +2295,11 @@ async function leadAction(env, id, f) {
   let msg = "";
   if (a === "meeting") {
     const t = Date.parse((f.when || "") + ":00+05:30"); if (!t || t < now - 3600e3) return { ok: false, msg: "Please pick the meeting date and time." };
-    fu[id] = { kind: "meeting", at: t, sent: {}, set: now }; L.meeting = f.when; msg = `Meeting saved for ${f.when.replace("T", " ")} IST. You'll get a reminder that morning and 30 minutes before, with the confirmation message ready.`;
+    fu[id] = { kind: "meeting", at: t, sent: {}, set: now }; L.meeting = f.when; await voiceQueue(env, id, "v5_reminder", "owner: meeting set"); msg = `Meeting saved for ${f.when.replace("T", " ")} IST. You'll get a reminder that morning and 30 minutes before, with the confirmation message ready.`;
     const conf = isML(L) ? `ഹായ്, ${f.when.slice(8, 10)}/${f.when.slice(5, 7)} ${f.when.slice(11)}-ന് ഞങ്ങൾ വിളിക്കാം (${nounOf(L)}). ഈ നമ്പറിൽ തന്നെ വിളിക്കട്ടെ?` : `Hi, confirming our call on ${f.when.slice(8, 10)}/${f.when.slice(5, 7)} at ${f.when.slice(11)} about ${nounOf(L)}. Shall I call you on this number?`;
     const wa = waLink(L.phone, conf); if (wa) msg += `<br><br>Send the confirmation now: <a href="${wa}">open WhatsApp with the message ready</a>`;
   } else if (a === "noanswer") {
-    fu[id] = { kind: "ghost", start: now, step: 0, sent: {} };
+    fu[id] = { kind: "ghost", start: now, step: 0, sent: {} }; await voiceQueue(env, id, "v6_missed", "owner: no answer");
     const ig = await leadIgNudge(env, id, L);
     msg = `Follow-ups started (day 0, 2, 4, 7, 12 and 42). Instagram nudge: ${ig === "sent" ? "sent ✅ (up to 2 more, spaced out, inside Instagram's 24 h window; any reply stops them and comes to Discord)" : "not sent by the bot (" + ig + "). You can still message them yourself in the Instagram app with the same text."}.`;
     const wa = waLink(L.phone, fuMsg(0, L)); if (wa) msg += `<br><br>Step 1 now: <a href="${wa}">send this WhatsApp message</a><br><i>${fuMsg(0, L)}</i>`;
