@@ -1015,10 +1015,10 @@ async function voiceSend(env) {   // every minute
     const test = VOICE_TEST.has(meta.username);
     const ok = hm >= 8 * 60 && hm <= 22 * 60 && (test || (!sent[x.clip] && Object.keys(sent).length < 2)) && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
     if (ok) {
-      const lang = meta.lang === "ml" ? "ml" : "en", heard = vs.heard || {};
+      const lang = meta.lang === "ml" ? "ml" : "en", heard = Object.fromEntries(Object.entries(vs.heard || {}).filter(([, t]) => now - t < 90 * 86400e3));   // after 90 days a version may be heard again
       // versions A/B/C of this clip (owner can record extra wording); never one this person has heard before
       const names = (await env.STATE.list({ prefix: `voice:${x.clip}_${lang}` })).keys.map(k => k.name.slice(6));
-      const vers = {}; for (const n of names) { const m = n.match(/_(ml|en)(?:_([bc]))?(_final)?$/); if (!m) continue; const v = m[2] || "a"; if (!vers[v] || m[3]) vers[v] = n; }
+      const vers = {}; for (const n of names) { const m = n.match(/_(ml|en)(?:_([b-z]))?(_final)?$/); if (!m) continue; const v = m[2] || "a"; if (!vers[v] || m[3]) vers[v] = n; }
       const fresh = Object.keys(vers).filter(v => !heard[`${x.clip}:${v}`] || test);
       if (!fresh.length) { await log(env, `voice ${x.clip} skipped for @${meta.username || x.uid} (heard every version)`); await kvPut(env, `vs:${x.uid}`, vs); continue; }
       const v = fresh[Math.floor(Math.random() * fresh.length)], nm = vers[v], url = `${BASE}/voice/${nm}${nm.endsWith("_final") ? ".m4a" : ".wav"}`;
@@ -2066,7 +2066,7 @@ export default {
       const vk = req.headers.get("x-ops-key") || "", vh = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(vk)))].map(b => b.toString(16).padStart(2, "0")).join("");
       if ((await opsOk(env, vk)) !== "owner" && !(env.VOICE_KEY_SHA256 && vh === env.VOICE_KEY_SHA256)) return new Response("no", { status: 403, headers: cors });   // owner key, or the voice-only key
       if (req.method === "GET") { const r = await env.STATE.list({ prefix: "voice:" }); return new Response(JSON.stringify(r.keys.map(k => ({ name: k.name.slice(6), ...(k.metadata || {}) }))), { headers: { ...cors, "content-type": "application/json" } }); }
-      if (!/^v[1-7]_[a-z]+_(ml|en)(_[bc])?(_final)?$/.test(name)) return new Response("bad name", { status: 400, headers: cors });
+      if (!/^v[1-7]_[a-z]+_(ml|en)(_[b-z])?(_final)?$/.test(name)) return new Response("bad name", { status: 400, headers: cors });
       if (req.method === "DELETE") { await env.STATE.delete(`voice:${name}`); return new Response(JSON.stringify({ ok: true }), { headers: cors }); }
       if (req.method === "PUT") {
         const buf = await req.arrayBuffer(); if (buf.byteLength < 2000 || buf.byteLength > 8e6) return new Response("bad size", { status: 400, headers: cors });
