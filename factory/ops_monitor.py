@@ -11,6 +11,62 @@ def get(url, hdr=None, data=None):
     req = urllib.request.Request(url, headers={**UA, **(hdr or {})}, data=data)
     return json.load(urllib.request.urlopen(req, timeout=60))
 
+def past_values(label, n=8):
+    """numbers from earlier daily checks in ops/logs (e.g. 'Followers: 720'), newest last"""
+    import glob, re
+    vals = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "ops/logs", "*.md")))[-2:]:
+        for m in re.finditer(r"## (\S+) .*daily check[\s\S]*?" + re.escape(label) + r":? (\d+)", open(f).read()): vals.append((m.group(1), int(m.group(2))))
+    return vals[-n:]
+
+def performance(posts, ts, now, notes, issues):
+    """5 Dec, owner: daily goal tracking and safe automatic optimisation, free AIs only (no Claude).
+    Goal: 10 leads per topic per 30 days. Daily actions (all reversible): behind-target topics written first (bank/PRIORITY.json),
+    writing lessons refreshed when reach or watch time drops, and a free-AI diagnosis with today's focus."""
+    import sys; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import weekly_review as W
+    day = 86400; out = []
+    L = lambda a, b: [p for p in posts if a * day <= now - ts(p) < b * day and p.get("kind") != "story"]
+    l1, l7, l30 = (sum(p.get("leads") or 0 for p in L(0, d)) for d in (1, 7, 30))
+    act = len({p.get("topic") for p in L(0, 30)}); goal = W.TARGET * max(1, act)
+    proj = round(l7 * 30 / 7)
+    out.append(f"Leads: {l1} today, {l7} in 7 days, {l30} in 30 days. Goal {goal}/30 days ({W.TARGET} × {act} topics). On the 7-day pace: ~{proj}/30 days = {proj * 100 // max(1, goal)}% of goal.")
+    def med(L_):
+        r = sorted(p.get("reach") or 0 for p in L_ if p.get("reach") is not None); w = [p["avg_watch_s"] for p in L_ if p.get("avg_watch_s")]
+        return (r[len(r) // 2] if r else 0, sum(w) / len(w) if w else 0)
+    (r_now, w_now), (r_prev, w_prev) = med(L(2.5, 5.5)), med(L(9.5, 12.5))
+    out.append(f"Median reach {r_now} (a week earlier {r_prev}), watch {w_now:.1f}s (was {w_prev:.1f}s)")
+    fol = past_values("Followers"); fnow = next((int(n.split(": ")[1]) for n in notes if n.startswith("Followers: ") and n.split(": ")[1].isdigit()), None)
+    if fnow and fol: out.append(f"Followers {fnow}: {fnow - fol[-1][1]:+d} since the last check, {fnow - fol[0][1]:+d} over {len(fol)} checks")
+    acts = []
+    try: out += W.target_check(posts, now); acts.append("behind-target topics set to be written first (bank/PRIORITY.json)")
+    except Exception as e: out.append(f"(target check failed: {e})")
+    drop = (r_prev and r_now < r_prev * 0.85) or (w_prev and w_now < w_prev * 0.85)
+    if drop:
+        def age(p): return now - ts(p)
+        out += W.learn(posts, age); acts.append("reach/watch dropped 15%+ vs last week: writing lessons refreshed from best vs worst reels")
+    # free-AI diagnosis with a small, safe action: up to 3 focus topics moved to the front of the writing queue
+    try:
+        import ai_router
+        hist = "\n".join(f"{d}: {v}" for d, v in past_values("Leads credited to posts of the last 24 h", 14))
+        pr = json.load(open(os.path.join(ROOT, "bank/PRIORITY.json")))
+        try: les = open(os.path.join(ROOT, "bank/LESSONS.md")).read()[:800]
+        except Exception: les = ""
+        q = ("Daily check of a faceless Instagram lead engine (Malayalam reels for business registration, Kerala + Gulf). Goal: 10 leads per topic per 30 days. "
+             "Numbers today:\n" + "\n".join(notes + out) + f"\n\nLeads per day in earlier checks:\n{hist}\n\nTopic leads (30 d): {json.dumps(pr.get('leads', {}))}\n\nCurrent writing lessons:\n{les}\n\n"
+             'Return JSON {"verdict": "on track" | "behind" | "off track", "why": one line, "focus_topics": [up to 3 topic codes from the topic list that deserve extra scripts today], "today": one short line on what the system should focus on, "owner": one short line only if the owner must do something, else ""}. No prices, fees or promises.')
+        o, prov, _ = ai_router.chat([{"role": "user", "content": q}], json_mode=True, max_tokens=800, temperature=0.2); o = json.loads(o)
+        ft = [t for t in o.get("focus_topics", []) if t in pr.get("leads", {})][:3]
+        if ft:
+            pr["behind"] = ft + [t for t in pr.get("behind", []) if t not in ft]; pr["focus_today"] = ft
+            json.dump(pr, open(os.path.join(ROOT, "bank/PRIORITY.json"), "w"), indent=1); acts.append("focus topics written first today: " + ", ".join(ft))
+        out.append(f"AI verdict ({prov}): {o.get('verdict', '?')}: {o.get('why', '')}")
+        if o.get("today"): out.append("Today's focus: " + str(o["today"])[:200])
+        if o.get("owner"): issues.append("owner: " + str(o["owner"])[:200])
+    except Exception as e: out.append(f"(AI diagnosis skipped: {str(e)[:100]})")
+    out.append("Done automatically: " + ("; ".join(acts) if acts else "nothing needed"))
+    return out
+
 def main():
     issues, notes = [], []
     now = time.time(); day = 86400
@@ -33,7 +89,7 @@ def main():
         m = get(MAN); stock = sum(1 for i in m.get("items", []) if not i.get("posted"))
         left = 0
         for v in m.get("bank_left_by_topic", {}).values(): left += v.get("reel_scripts", 0) if isinstance(v, dict) else v
-        days = (stock + left) / 90
+        days = (stock + left) / 125   # ~125 posts a day (5 Dec)
         notes.append(f"Stock: {stock} built + {left} scripts to build ≈ {days:.0f} days")
         if days < 4: issues.append(f"stock runway only {days:.1f} days: check ai-writer and the factory")
     except Exception as e: issues.append(f"manifest unreadable: {e}")
@@ -60,13 +116,18 @@ def main():
     if key:
         try:
             st = get(B + "/ops/status", {"x-ops-key": key}); lg = [str(x) for x in st.get("log", [])]
-            bad = [l for l in lg if any(w in l.lower() for w in ("error", "failed", "crash", "limit", "blocked", "spam"))]
+            # 5 Dec: only real error lines in the last 24 h. Message excerpts ("inbox poll sees ...: So you have an LLP (Limited Li...") are not errors.
+            cut = (datetime.datetime.utcnow() + datetime.timedelta(hours=5.5) - datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M")
+            import re as _re
+            bad = [l for l in lg if l[:16] >= cut and not _re.search(r"inbox poll sees|inbox poll: \d+ new", l) and _re.search(r"\bERROR\b|\bfailed\b|\bcrash|rate limit|action blocked|\bspam\b", l)]
             if len(bad) >= 5: issues.append(f"{len(bad)} error lines in the worker log, e.g. {bad[0][:160]}")
             f = get(B + "/ops/graph", {"x-ops-key": key, "Content-Type": "application/json"}, json.dumps({"ig": True, "path": "me", "params": {"fields": "followers_count"}}).encode())
             notes.append(f"Followers: {f.get('followers_count')}")
         except Exception as e: issues.append(f"worker status unreadable: {e}")
     else: notes.append("(add the OPS_KEY secret for worker log and follower checks)")
-    msg = ("🔴 Needs attention:\n- " + "\n- ".join(issues) + "\n\n" if issues else "🟢 All good.\n") + "\n".join(notes)
+    try: perf = performance(posts, ts, now, notes, issues)
+    except Exception as e: perf = [f"(performance check failed: {str(e)[:120]})"]
+    msg = ("🔴 Needs attention:\n- " + "\n- ".join(issues) + "\n\n" if issues else "🟢 All good.\n") + "\n".join(notes) + "\n\n📈 Goal & optimisation (daily)\n" + "\n".join(perf)
     print(msg)
     try:   # same text kept in git: ops/logs/YYYY-MM.md (read by the monthly Claude check)
         os.makedirs(os.path.join(ROOT, "ops/logs"), exist_ok=True); import datetime as _d
