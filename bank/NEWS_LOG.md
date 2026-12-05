@@ -52,3 +52,5 @@ One line per watcher run: date, what was checked, tier, what was written or why 
   - Corrections: 176 tips posted, no news/opportunity reels yet. Posted tips mentioning cancellation, late fees or ROC dates (kt009, gt004, gt009, rct005, rct007, rct009, rct010) checked: statutory rules still stand (GC 05/2026 is a one-time fee waiver, not an override). Nothing to correct. Status: done.
 
 - 2026-12-05 (free-AI news watch): 37 official items checked; nothing relevant
+
+- 2026-12-05 (free-AI news watch): 35 official items checked; nothing relevant
