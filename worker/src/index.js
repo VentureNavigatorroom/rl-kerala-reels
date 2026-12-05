@@ -988,11 +988,11 @@ const VOICE_TEST = new Set(["shaazamaan.shaji"]);   // owner's test account: ski
 async function voiceQueue(env, uid, clip, why = "", uname = "") {
   try {
     const meta = await kv(env, `m:${uid}`, null); if (!meta || meta.no_nudge) return;
-    const vs = await kv(env, `vs:${uid}`, { sent: {} }), sent = vs.sent;   // own key: the DM handler's later meta write can't erase it
+    const vs = await kv(env, `vs:${uid}`, { sent: {} });   // own key: the DM handler's later meta write can't erase it
     if (clip === "guide") clip = parseInt(uid.slice(-2), 10) % 2 ? "v1_welcome" : "v2_guide";   // both fit the guide moment: variety across people
     const test = VOICE_TEST.has(uname || meta.username);
-    if (!test && (Object.keys(sent).length >= 2 || sent[clip])) return; if (vs.q) return;
-    if (!test && Date.now() - (meta.first || Date.now()) > 3 * 86400e3) return;   // returning person: text only
+    if (vs.last && Date.now() - vs.last > 7 * 86400e3) { vs.sent = {}; }          // a new conversation a week later: they may hear a version they haven't heard
+    if (!test && (Object.keys(vs.sent).length >= 2 || vs.sent[clip])) return; if (vs.q) return;
     // (that they replied is checked at send time: the DM handler saves last_in after this runs)
     const th = await kv(env, `t:${uid}`, []); if (th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
     const due = Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
@@ -1015,9 +1015,15 @@ async function voiceSend(env) {   // every minute
     const test = VOICE_TEST.has(meta.username);
     const ok = hm >= 8 * 60 && hm <= 22 * 60 && (test || (!sent[x.clip] && Object.keys(sent).length < 2)) && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
     if (ok) {
-      const lang = meta.lang === "ml" ? "ml" : "en", url = `${BASE}/voice/${x.clip}_${lang}_final.m4a`;
+      const lang = meta.lang === "ml" ? "ml" : "en", heard = vs.heard || {};
+      // versions A/B/C of this clip (owner can record extra wording); never one this person has heard before
+      const names = (await env.STATE.list({ prefix: `voice:${x.clip}_${lang}` })).keys.map(k => k.name.slice(6));
+      const vers = {}; for (const n of names) { const m = n.match(/_(ml|en)(?:_([bc]))?(_final)?$/); if (!m) continue; const v = m[2] || "a"; if (!vers[v] || m[3]) vers[v] = n; }
+      const fresh = Object.keys(vers).filter(v => !heard[`${x.clip}:${v}`] || test);
+      if (!fresh.length) { await log(env, `voice ${x.clip} skipped for @${meta.username || x.uid} (heard every version)`); await kvPut(env, `vs:${x.uid}`, vs); continue; }
+      const v = fresh[Math.floor(Math.random() * fresh.length)], nm = vers[v], url = `${BASE}/voice/${nm}${nm.endsWith("_final") ? ".m4a" : ".wav"}`;
       try { await igMsg(env, { recipient: JSON.stringify({ id: x.uid }), message: JSON.stringify({ attachment: { type: "audio", payload: { url } } }) });
-        vs.sent = { ...sent, [x.clip]: now }; await log(env, `voice ${x.clip}_${lang} sent to @${meta.username || x.uid}`);
+        vs.sent = { ...sent, [x.clip]: now }; vs.heard = { ...heard, [`${x.clip}:${v}`]: now }; vs.last = now; await log(env, `voice ${nm} sent to @${meta.username || x.uid}`);
         const th = await kv(env, `t:${x.uid}`, []); th.push({ role: "assistant", content: `[voice note from the owner: ${x.clip}]` }); await kvPut(env, `t:${x.uid}`, th.slice(-60));
       } catch (e) { await log(env, `ERROR voice send ${x.clip}: ${String(e.message).slice(0, 90)}`); }
     } else await log(env, `voice ${x.clip} skipped for @${meta.username || x.uid} (night, window or limit)`);
@@ -2060,7 +2066,7 @@ export default {
       const vk = req.headers.get("x-ops-key") || "", vh = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(vk)))].map(b => b.toString(16).padStart(2, "0")).join("");
       if ((await opsOk(env, vk)) !== "owner" && !(env.VOICE_KEY_SHA256 && vh === env.VOICE_KEY_SHA256)) return new Response("no", { status: 403, headers: cors });   // owner key, or the voice-only key
       if (req.method === "GET") { const r = await env.STATE.list({ prefix: "voice:" }); return new Response(JSON.stringify(r.keys.map(k => ({ name: k.name.slice(6), ...(k.metadata || {}) }))), { headers: { ...cors, "content-type": "application/json" } }); }
-      if (!/^v[1-7]_[a-z]+_(ml|en)(_final)?$/.test(name)) return new Response("bad name", { status: 400, headers: cors });
+      if (!/^v[1-7]_[a-z]+_(ml|en)(_[bc])?(_final)?$/.test(name)) return new Response("bad name", { status: 400, headers: cors });
       if (req.method === "DELETE") { await env.STATE.delete(`voice:${name}`); return new Response(JSON.stringify({ ok: true }), { headers: cors }); }
       if (req.method === "PUT") {
         const buf = await req.arrayBuffer(); if (buf.byteLength < 2000 || buf.byteLength > 8e6) return new Response("bad size", { status: 400, headers: cors });
