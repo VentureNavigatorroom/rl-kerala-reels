@@ -12,3 +12,4 @@
 {"date": "2026-12-02", "posts": 93, "leads_1d": 1, "keyword_comments_1d": 3, "median_reach": 134, "watch_s": 5.99, "followers": null, "backfill": true}
 {"date": "2026-12-03", "posts": 93, "leads_1d": 1, "keyword_comments_1d": 0, "median_reach": 0, "watch_s": 0, "followers": null, "backfill": true}
 {"date": "2026-12-04", "posts": 95, "leads_1d": 1, "keyword_comments_1d": 0, "median_reach": 0, "watch_s": 0, "followers": null, "backfill": true}
+{"date": "2026-12-05", "posts": 123, "leads_1d": 1, "leads_7d": 8, "leads_30d": 13, "keyword_comments_1d": 0, "median_reach": 157, "watch_s": 6.05, "followers": 726, "built": 306, "scripts": 1040, "goal_pct": 8}
