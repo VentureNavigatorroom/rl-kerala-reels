@@ -65,7 +65,7 @@ def runway():
         m = json.load(urllib.request.urlopen("https://venturenavigatorroom.github.io/rl-kerala-reels/manifest.json", timeout=60))
         left = {t: (v.get("reel_scripts", 0) if isinstance(v, dict) else v) for t, v in m.get("bank_left_by_topic", {}).items()}
     except Exception: left = {}
-    per_day = 85
+    per_day = 126   # actual posts/day (4 Dec daily check)
     return sorted(((left.get(t, 0) / max(0.5, topics.SHARE.get(t, 0.02) * per_day), t) for t in topics.DIRS if t != "co" and t in PREFIX))
 
 def lessons():
@@ -203,7 +203,7 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
     ap.add_argument("--topics", default=""); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
-    order = [t for t in a.topics.split(",") if t] or [t for _, t in runway()]
+    order = [t for t in a.topics.split(",") if t] or [t for d, t in runway() if d < 45]   # topics with 45+ days of scripts are skipped (saves the free quota)
     if not a.topics:   # topics behind the monthly lead target (bank/PRIORITY.json, weekly) are written first
         try: pr = [t for t in json.load(open(f"{ROOT}/bank/PRIORITY.json")).get("behind", []) if t in order]; order = pr + [t for t in order if t not in pr]
         except Exception: pass

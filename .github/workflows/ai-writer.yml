@@ -1,9 +1,9 @@
 name: ai-writer
-# 4 Dec: free-AI script writer (replaces the Claude refill runs). 6 runs a day (00:17, 04:17, 08:17, 12:17, 16:17, 19:17 IST),
+# 4 Dec: free-AI script writer (replaces the Claude refill runs). 5 Dec: every hour (a run takes ~1 h, so it writes nearly non-stop),
 # ~60 scripts each, topics with the fewest days of scripts first. Every script must pass check_bank or it is dropped.
 on:
   schedule:
-    - cron: "47 18,22,2,6,10,13 * * *"
+    - cron: "17 * * * *"
   workflow_dispatch:
     inputs:
       target: { description: "scripts this run", default: "60" }
