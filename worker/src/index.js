@@ -2059,6 +2059,9 @@ export default {
       const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Methods": "GET,PUT,DELETE,OPTIONS", "Access-Control-Allow-Headers": "x-ops-key,content-type" };
       if (req.method === "OPTIONS") return new Response(null, { headers: cors });
       const name = decodeURIComponent(u.pathname.split("/")[2] || "").replace(/\.(m4a|wav)$/, "");
+      if (req.method === "GET" && !name) {   // public progress list (clip names and save times only), so the studio shows saved clips even before the key is entered
+        const r = await env.STATE.list({ prefix: "voice:" }); return new Response(JSON.stringify(r.keys.map(k => ({ name: k.name.slice(6), t: (k.metadata || {}).t || 1 }))), { headers: { ...cors, "content-type": "application/json", "cache-control": "no-store" } });
+      }
       if (req.method === "GET" && name) {
         const { value, metadata } = await env.STATE.getWithMetadata(`voice:${name}`, "arrayBuffer");
         return value ? new Response(value, { headers: { ...cors, "content-type": (metadata && metadata.type) || "audio/wav", "cache-control": "public, max-age=300" } }) : new Response("not found", { status: 404, headers: cors });

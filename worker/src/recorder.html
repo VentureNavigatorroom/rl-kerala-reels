@@ -117,7 +117,7 @@ function draw(){try{vstat()}catch(e){}const c=L[i];$("when").textContent=(i+1)+"
 function go(k){if(mr)return;stopPlay();i=k;cur=(takes[L[k].n]||[]).length-1;sel=null;undo=[];msg("");draw();if(!(takes[L[i].n]||[]).length&&saved[L[i].n])loadSaved();else showEd()}
 function vstat(){const out=["a","b","c","d","e"].map(v=>{let t=0,n=0;C.forEach(c=>{const ok=v==="a"||(ALT[c[0]]||{})[v];if(!ok)return;const sx=v==="a"?"":"_"+v;["_ml","_en"].forEach(l=>{t++;if(saved[c[0]+l+sx])n++})});return v.toUpperCase()+" "+n+"/"+t});$("vstat").textContent="Saved: "+out.join(" · ")}
 function vsel(){try{vstat()}catch(e){}[...$("vers").querySelectorAll("button")].forEach(b=>b.className="b"+(b.dataset.v===V?" go":""))}vsel();
-$("vers").onclick=e=>{const b=e.target.closest("button");if(!b||mr)return;V=b.dataset.v;try{localStorage.setItem("rlk_ver",V)}catch(x){}build();vsel();go(0)};
+$("vers").onclick=e=>{const b=e.target.closest("button");if(!b||mr)return;V=b.dataset.v;try{localStorage.setItem("rlk_ver",V)}catch(x){}build();vsel();const k=L.findIndex(x=>!saved[x.n]);go(k<0?0:k)};
 $("chips").onclick=e=>{const b=e.target.closest(".chip");if(b)go(+b.dataset.k)};$("next").onclick=()=>go((i+1)%L.length);
 $("bigger").onclick=()=>fs(2);$("smaller").onclick=()=>fs(-2);
 function fs(d){const v=Math.max(16,Math.min(44,(parseInt(getComputedStyle(document.documentElement).getPropertyValue("--fs"))||26)+d))+"px";document.documentElement.style.setProperty("--fs",v);try{localStorage.setItem("rlk_fs",v)}catch(e){}}
@@ -127,10 +127,13 @@ $("tts").onclick=()=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUt
 
 /* ---------- bot storage ---------- */
 async function api(p,o={}){const r=await fetch(p,{...o,headers:{"x-ops-key":key,...(o.headers||{})}});if(r.status===403)throw new Error("key");if(!r.ok)throw new Error(await r.text());return r}
-async function load(){if(!key){$("keybox").style.display="block";return}
- try{const r=await api("/voice");saved={};(await r.json()).forEach(x=>saved[x.name]=x.t||1);$("keybox").style.display="none";draw();if(saved[L[i].n])loadSaved()}
- catch(e){$("keybox").style.display="block";$("keymsg").textContent=e.message==="key"?"That key didn't work. Use your voice studio key or the main ops key.":"Couldn't reach the bot: "+e.message;$("keymsg").className="msg err"}}
-$("savekey").onclick=()=>{key=$("key").value.trim();try{localStorage.setItem("rlk_ops",key)}catch(e){}load()};
+async function load(){   // saved clips come from the bot (not this browser), so progress survives closing the page, a new phone or a cleared browser
+ try{const r=await fetch("/voice",{cache:"no-store"});saved={};(await r.json()).forEach(x=>saved[x.name]=x.t||1)}catch(e){live("Couldn't load saved clips: "+e.message,"err")}
+ const k=L.findIndex(x=>!saved[x.n]),n=L.filter(x=>saved[x.n]).length;
+ if(n&&k>=0){i=k;live("Welcome back: "+n+" of "+L.length+" already saved in this version. Continue with "+L[k].lab+".","good")}else if(n&&k<0)live("This version is complete ✓ Pick another version above, or re-record any clip.","good");
+ draw();if(saved[L[i].n])loadSaved();
+ if(!key){$("keybox").style.display="block";$("keymsg").textContent="Your saved clips are safe. Paste the key again only to save new ones.";$("keymsg").className="msg"}else $("keybox").style.display="none"}
+$("savekey").onclick=async()=>{key=$("key").value.trim();try{localStorage.setItem("rlk_ops",key)}catch(e){}try{await api("/voice/v1_welcome_ml",{method:"OPTIONS"})}catch(e){}$("keybox").style.display="none";load()};
 async function loadSaved(){const n=L[i].n;try{const r=await fetch("/voice/"+n+"?t="+saved[n]);const b=await actx().decodeAudioData(await r.arrayBuffer());
  if(L[i].n!==n)return;const d=resample(b);(takes[n]=takes[n]||[]).unshift({raw:d,oops:[],pre:true,label:"Saved"});cur=0;process();msg("This is the clip saved on the bot. Record a new take to compare.")}catch(e){}}
 
