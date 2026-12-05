@@ -1,8 +1,8 @@
 name: reel-factory
-# Builds new reels four times a day (~3 min per reel, 170 min per run => ~55 reels a run, ~220 a day; reel-max mode posts up to 90 a day). Built stock is capped at 220 reels because GitHub Pages
+# Builds new reels eight times a day (5 Dec; was four) (~3 min per reel, 170 min per run => ~55 reels a run, ~220 a day; reel-max mode posts up to 90 a day). Built stock is capped at 220 reels because GitHub Pages
 # sites are limited to about 1 GB (~2.5 MB per reel); the rest of the two-week backup waits as scripts in bank/.
 on:
-  schedule: [{ cron: "30 19 * * *" }, { cron: "30 1 * * *" }, { cron: "30 7 * * *" }, { cron: "30 13 * * *" }]   # 01:00, 07:00, 13:00, 19:00 IST
+  schedule: [{ cron: "30 19,22 * * *" }, { cron: "30 1,4,7,10,13,16 * * *" }]   # 5 Dec: every 3 h (01:00, 04:00 ... 22:00 IST); each run builds ~170 min, so the builder now works almost round the clock
   workflow_dispatch:
     inputs:
       stock_target: { description: "reels to keep ready", default: "220" }
