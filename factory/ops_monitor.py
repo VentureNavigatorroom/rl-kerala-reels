@@ -55,7 +55,7 @@ def performance(posts, ts, now, notes, issues):
         q = ("Daily check of a faceless Instagram lead engine (Malayalam reels for business registration, Kerala + Gulf). Goal: 10 leads per topic per 30 days. "
              "Numbers today:\n" + "\n".join(notes + out) + f"\n\nLeads per day in earlier checks:\n{hist}\n\nTopic leads (30 d): {json.dumps(pr.get('leads', {}))}\n\nCurrent writing lessons:\n{les}\n\n"
              'Return JSON {"verdict": "on track" | "behind" | "off track", "why": one line, "focus_topics": [up to 3 topic codes from the topic list that deserve extra scripts today], "today": one short line on what the system should focus on, "owner": one short line only if the owner must do something, else ""}. No prices, fees or promises.')
-        o, prov, _ = ai_router.chat([{"role": "user", "content": q}], json_mode=True, max_tokens=800, temperature=0.2); o = json.loads(o)
+        o, prov, _ = ai_router.chat([{"role": "user", "content": q}], json_mode=True, max_tokens=800, temperature=0.2); o = o if isinstance(o, dict) else json.loads(o)
         ft = [t for t in o.get("focus_topics", []) if t in pr.get("leads", {})][:3]
         if ft:
             pr["behind"] = ft + [t for t in pr.get("behind", []) if t not in ft]; pr["focus_today"] = ft

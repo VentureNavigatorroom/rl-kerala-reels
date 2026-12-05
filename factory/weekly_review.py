@@ -43,7 +43,7 @@ def learn(posts, age):
         data = "BEST:\n" + "\n".join(row(p) for p in L[::-1][:20]) + "\n\nWORST:\n" + "\n".join(row(p) for p in L[:20])
         import ai_router
         out, prov, _ = ai_router.chat([{"role": "user", "content": "These are Malayalam Instagram reels for a business-registration service (Kerala + Gulf Malayalis). Compare BEST with WORST. Return JSON {\"do\": [max 6 short concrete rules for writing hooks and scripts], \"avoid\": [max 5], \"why\": \"one line on what most separates best from worst\"}. Rules must be about writing (hook wording, angle, segment, scene, format), never about prices or promises.\n\n" + data}], json_mode=True, max_tokens=1500, temperature=0.3)
-        o = json.loads(out); do = [str(x) for x in o.get("do", [])][:6]; av = [str(x) for x in o.get("avoid", [])][:5]
+        o = out if isinstance(out, dict) else json.loads(out); do = [str(x) for x in o.get("do", [])][:6]; av = [str(x) for x in o.get("avoid", [])][:5]
         if not do: return ["Lessons: AI gave nothing usable, kept last week's"]
         open(f"{ROOT}/bank/LESSONS.md", "w").write(f"# Lessons {datetime.date.today()} (weekly_review, {prov})\nDO:\n" + "\n".join("- " + x for x in do) + "\nAVOID:\n" + "\n".join("- " + x for x in av) + "\n")
         return ["Why best beat worst: " + str(o.get("why", ""))[:300], "New writing rules: " + "; ".join(do[:3])]
@@ -74,7 +74,7 @@ def dm_insights():
             '"number_givers": "one line: what the conversations that ended with a phone number have in common", "content_ideas": [max 8 reel ideas that answer the real questions, each one line], '
             '"bot_suggestions": [max 5 concrete improvements to the bot\'s replies]}. Never include names, numbers or anything identifying. Never suggest prices, fees or promises.\n\n' + txt}],
             json_mode=True, max_tokens=2500, temperature=0.3)
-        o = json.loads(out)
+        o = out if isinstance(out, dict) else json.loads(out)
         L = lambda k: [str(x) for x in (o.get(k) or [])]
         md = (f"# DM insights {datetime.date.today()} ({len(items)} conversations, {prov})\n\nREAL QUESTIONS (answer these in reels, in these words):\n" + "\n".join("- " + x for x in L("questions")) +
               "\n\nDOUBTS:\n" + "\n".join("- " + x for x in L("doubts")) + f"\n\nWHERE PEOPLE GO QUIET: {o.get('dropoff', '')}\nWHAT NUMBER-GIVERS HAVE IN COMMON: {o.get('number_givers', '')}\n\nCONTENT IDEAS:\n" + "\n".join("- " + x for x in L("content_ideas")) +
