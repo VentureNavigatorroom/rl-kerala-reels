@@ -1772,6 +1772,48 @@ async function postKind(env, what, topic = "co") {
   return what === "reel" || what === "tip" || what === "news" ? postReel(env, topic, what) : what === "story" ? postStory(env, topic) : what === "poster" ? postPoster(env, topic) : postCarousel(env, topic);
 }
 
+// 5 Dec: one-off TEST STORY (owner asked): a reply-bait story ("reply START"), posted once at the hour most followers are online.
+// Replies arrive as DMs and go through the normal keyword bot (START = company-type guide). After ~23 h its numbers go to Discord.
+const TEST_STORY = { id: "test_start_1205", day: "2026-12-05", url: "https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/ops/stories/test_start_2026-12.jpg" };
+async function testStory(env) {
+  const ts = TEST_STORY, k = "teststory:" + ts.id, now = Date.now(), ist = IST(), day = ist.toISOString().slice(0, 10);
+  let st = await kv(env, k, null);
+  if (!st) {
+    if (day < ts.day) return;
+    // online_followers: followers online per hour over the last 30 days (Meta reports the hours in Pacific time; IST = PT + 13.5 h in December)
+    const byIst = {}; let src = "Instagram follower activity";
+    try { const r = await graph(env, `${env.IG_USER_ID}/insights`, { metric: "online_followers", period: "lifetime" }, "GET");
+      for (const v of r.data?.[0]?.values || []) for (const [h, n] of Object.entries(v.value || {})) { const x = Math.floor((+h * 60 + 13.5 * 60) / 60) % 24; byIst[x] = (byIst[x] || 0) + (+n || 0); } } catch (e) {}
+    const nowMin = ist.getUTCHours() * 60 + ist.getUTCMinutes();
+    let hours = Object.keys(byIst).map(Number).filter(h => h >= 8 && h <= 22 && h * 60 + 30 >= nowMin + 15).sort((a, b) => byIst[b] - byIst[a]);
+    if (!hours.length) { src = "default evening peak (Kerala 8:30 pm = Gulf 7 pm)"; hours = [20].filter(h => h * 60 + 30 >= nowMin + 15); }
+    if (!hours.length) hours = [Math.min(22, Math.floor((nowMin + 20) / 60))];
+    const h = hours[0], at = Date.parse(day + "T00:00:00Z") - 5.5 * 3600e3 + (h * 60 + 30) * 60e3;
+    st = { at, ist: `${h}:30`, src, top: Object.entries(byIst).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([x]) => `${x}:00`) };
+    await kvPut(env, k, st); await log(env, `test story scheduled ${st.ist} IST (${src})`);
+    await discord(env, `🧪 Test story scheduled for **${st.ist} IST** today (${src}${st.top.length ? `; busiest hours: ${st.top.join(", ")}` : ""}). It asks people to reply START; replies get the company-type guide by DM. Results in ~23 h.`);
+    return;
+  }
+  if (!st.media && now >= st.at) {
+    if (st.tries >= 3) return; st.tries = (st.tries || 0) + 1; await kvPut(env, k, st);
+    let f0 = null; try { f0 = (await graph(env, env.IG_USER_ID, { fields: "followers_count" }, "GET")).followers_count; } catch (e) {}
+    const c = await graph(env, `${env.IG_USER_ID}/media`, { media_type: "STORIES", image_url: ts.url });
+    await waitReady(env, c.id); const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
+    st.media = pub.id; st.posted = now; st.f0 = f0; await kvPut(env, k, st);
+    const posted = await kv(env, "posted", {}); posted[ts.id] = { media: pub.id, t: now, topic: "co", kind: "story", segment: null, story_kind: "test" }; await kvPut(env, "posted", posted);
+    await log(env, `test story posted ${pub.id}`); await discord(env, `🧪 Test story is live (reply-START story). Results in ~23 h.`); return;
+  }
+  if (st.media && !st.done && now >= st.posted + 23 * 3600e3) {
+    st.done = 1; await kvPut(env, k, st);
+    let m = {}; try { const r = await graph(env, `${st.media}/insights`, { metric: "reach,views,replies,shares,total_interactions,follows,profile_visits" }, "GET"); for (const x of r.data || []) m[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? 0; } catch (e) { m.error = e.message.slice(0, 80); }
+    let f1 = null; try { f1 = (await graph(env, env.IG_USER_ID, { fields: "followers_count" }, "GET")).followers_count; } catch (e) {}
+    st.result = { ...m, followers_before: st.f0, followers_after: f1 }; await kvPut(env, k, st);
+    const n = x => (x === undefined || x === null ? "?" : x);
+    await discord(env, `🧪 **Test story results (23 h)**\nReach (people who saw it): ${n(m.reach)}\nViews: ${n(m.views)}\nReplies (DMs): ${n(m.replies)}\nShares: ${n(m.shares)}\nProfile visits from it: ${n(m.profile_visits)}\nNew follows from it: ${n(m.follows)}\nFollowers ${n(st.f0)} → ${n(f1)} (all sources, same 23 h)${m.error ? "\n(insights error: " + m.error + ")" : ""}\nAny lead from a reply shows up in the normal lead alerts.`);
+    await log(env, `test story results ${JSON.stringify(st.result)}`);
+  }
+}
+
 // ---------------- entry points ----------------
 async function repairByHand(env) {   // one-time (30 Nov): undo "guide already sent by hand" marks that came from another person's chat
   if (await env.STATE.get("fix_byhand_1130")) return; await env.STATE.put("fix_byhand_1130", "running");
@@ -1827,6 +1869,7 @@ export default {
     // the 03:xx snapshot chunks use most of the 50-subrequest budget, so skip the backup inbox poll while they run
     const snapRun = h === 3 && mi >= 1 && !(await env.STATE.get(`snapdone:${day}`));
     if (IST().getUTCDay() === 0 && h === 9 && mi === 41 && !(await env.STATE.get(`shoutplan:${day}`))) { await env.STATE.put(`shoutplan:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPlan(env).catch(e => log(env, `shout plan: ${e.message}`))); }
+    ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
