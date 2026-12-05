@@ -118,6 +118,10 @@ def main():
     lines.append("Weakest: " + ", ".join(ranked[:3]))
     lines.append("Best reels: " + ", ".join(f"{p['id']} {p.get('reach')}" for p in best))
     lines.append("Share changes: " + (", ".join(changes) if changes else "none (not enough data)"))
+    try:   # 5 Dec: the week day by day from the daily checks (ops/logs/daily.jsonl)
+        rows = [json.loads(x) for x in open(f"{ROOT}/ops/logs/daily.jsonl")][-14:]
+        if rows: lines.append("Day by day (date: leads / keyword comments / median reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r.get('keyword_comments_1d', 0)}/{r['median_reach']}/{r['watch_s']}/{r.get('followers')}" for r in rows[-7:]))
+    except Exception: pass
     lines += target_check(posts, now)
     lines += learn(posts, age)
     lines += story_report(stories)

@@ -38,6 +38,25 @@ def performance(posts, ts, now, notes, issues):
     out.append(f"Median reach {r_now} (a week earlier {r_prev}), watch {w_now:.1f}s (was {w_prev:.1f}s)")
     fol = past_values("Followers"); fnow = next((int(n.split(": ")[1]) for n in notes if n.startswith("Followers: ") and n.split(": ")[1].isdigit()), None)
     if fnow and fol: out.append(f"Followers {fnow}: {fnow - fol[-1][1]:+d} since the last check, {fnow - fol[0][1]:+d} over {len(fol)} checks")
+    # 5 Dec: one row per day in ops/logs/daily.jsonl, compared with yesterday and the last 7 days (also read by the weekly review and Claude's Thursday check)
+    try:
+        num = lambda pre: next((n for n in notes if n.startswith(pre)), "")
+        import re as _re
+        st = _re.search(r"(\d+) built \+ (\d+) scripts", num("Stock")); kc = sum(p.get("keyword_comments") or 0 for p in L(0, 1))
+        row = {"date": (datetime.datetime.utcnow() + datetime.timedelta(hours=5.5)).strftime("%Y-%m-%d"), "posts": len([p for p in posts if now - ts(p) < day]),
+               "leads_1d": l1, "leads_7d": l7, "leads_30d": l30, "keyword_comments_1d": kc, "median_reach": r_now, "watch_s": round(w_now, 2),
+               "followers": fnow, "built": int(st.group(1)) if st else None, "scripts": int(st.group(2)) if st else None, "goal_pct": proj * 100 // max(1, goal)}
+        fp = os.path.join(ROOT, "ops/logs/daily.jsonl")
+        rows = [json.loads(x) for x in open(fp)] if os.path.exists(fp) else []
+        rows = [r for r in rows if r["date"] != row["date"]] + [row]; open(fp, "w").write("".join(json.dumps(r) + "\n" for r in rows[-400:]))
+        prev = rows[-2] if len(rows) > 1 else None
+        def dlt(k, fmt="{:+d}"):
+            if not prev or prev.get(k) is None or row.get(k) is None: return ""
+            v = row[k] - prev[k]; return f" ({fmt.format(round(v, 1) if isinstance(v, float) else v)} vs {prev['date'][5:]})"
+        out.insert(0, f"Today vs yesterday: posts {row['posts']}{dlt('posts')}, leads {l1}{dlt('leads_1d')}, keyword comments {kc}{dlt('keyword_comments_1d')}, median reach {r_now}{dlt('median_reach')}, watch {row['watch_s']}s{dlt('watch_s', '{:+.1f}')}, followers {fnow}{dlt('followers')}")
+        wk = rows[-7:]
+        if len(wk) >= 2: out.insert(1, "Last days (date: leads / reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r['median_reach']}/{r['watch_s']}/{r.get('followers')}" for r in wk))
+    except Exception as e: out.append(f"(daily history failed: {str(e)[:100]})")
     acts = []
     try: out += W.target_check(posts, now); acts.append("behind-target topics set to be written first (bank/PRIORITY.json)")
     except Exception as e: out.append(f"(target check failed: {e})")
@@ -48,13 +67,14 @@ def performance(posts, ts, now, notes, issues):
     # free-AI diagnosis with a small, safe action: up to 3 focus topics moved to the front of the writing queue
     try:
         import ai_router
-        hist = "\n".join(f"{d}: {v}" for d, v in past_values("Leads credited to posts of the last 24 h", 14))
+        try: hist = "".join(open(os.path.join(ROOT, "ops/logs/daily.jsonl")).readlines()[-14:])
+        except Exception: hist = ""
         pr = json.load(open(os.path.join(ROOT, "bank/PRIORITY.json")))
         try: les = open(os.path.join(ROOT, "bank/LESSONS.md")).read()[:800]
         except Exception: les = ""
         q = ("Daily check of a faceless Instagram lead engine (Malayalam reels for business registration, Kerala + Gulf). Goal: 10 leads per topic per 30 days. "
-             "Numbers today:\n" + "\n".join(notes + out) + f"\n\nLeads per day in earlier checks:\n{hist}\n\nTopic leads (30 d): {json.dumps(pr.get('leads', {}))}\n\nCurrent writing lessons:\n{les}\n\n"
-             'Return JSON {"verdict": "on track" | "behind" | "off track", "why": one line, "focus_topics": [up to 3 topic codes from the topic list that deserve extra scripts today], "today": one short line on what the system should focus on, "owner": one short line only if the owner must do something, else ""}. No prices, fees or promises.')
+             "Numbers today:\n" + "\n".join(notes + out) + f"\n\nDaily history (one JSON row per day, oldest first; compare today with yesterday and the trend):\n{hist}\n\nTopic leads (30 d): {json.dumps(pr.get('leads', {}))}\n\nCurrent writing lessons:\n{les}\n\n"
+             'Return JSON {"verdict": "on track" | "behind" | "off track", "why": one line that compares today with yesterday and the last days, "focus_topics": [up to 3 topic codes from the topic list that deserve extra scripts today], "today": one short line on what the system should focus on, "owner": one short line only if the owner must do something, else ""}. No prices, fees or promises.')
         o, prov, _ = ai_router.chat([{"role": "user", "content": q}], json_mode=True, max_tokens=800, temperature=0.2); o = o if isinstance(o, dict) else json.loads(o)
         ft = [t for t in o.get("focus_topics", []) if t in pr.get("leads", {})][:3]
         if ft:
