@@ -1160,7 +1160,7 @@ const NUDGE_PUBLIC = [
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
 // 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
-const isNotNow = t => NOT_NOW.test(t) && String(t).trim().split(/\s+/).length <= 12;
+const isNotNow = t => NOT_NOW.test(t) && String(t).trim().split(/\s+/).length <= 16;
 // 3 Dec: "End chat", "bye", "thanks, that's all" end the chat: a goodbye, then no check-ins until they write again with something real
 const FOLLOWED = /^(i\s*['’]?\s*ve|i have|done,?)?\s*followed\b|^follow ചെയ്തു/i;
 const tapKey = t => { const x = String(t || "").trim(); return FOLLOWED.test(x) || BTN.test(x) || /^yes,?\s*send it/i.test(x) || /^send it again$|^വീണ്ടും അയക്കൂ$/i.test(x) ? x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") : null; };   // button taps
