@@ -37,6 +37,24 @@ def search(q):
     except Exception as e:
         print("search failed", e); return []
 
+def openalex(q):
+    """free scholarly search (OpenAlex, no key): well-cited (100+ citations) peer-reviewed papers with abstracts -> (url, text, source name)"""
+    try:
+        u = "https://api.openalex.org/works?per-page=5&filter=has_abstract:true,type:article,cited_by_count:>100&search=" + urllib.parse.quote(q[:180])
+        d = json.loads(urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (mailto:actions@users.noreply.github.com)"}), timeout=30).read())
+        out = []
+        for w in d.get("results", []):
+            inv = w.get("abstract_inverted_index") or {}
+            pos = sorted((i, word) for word, idx in inv.items() for i in idx)
+            abstract = " ".join(word for _, word in pos)
+            if len(abstract) < 300: continue
+            venue = ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or "journal"
+            url = w.get("doi") or w.get("id")
+            out.append((url, f"{w.get('title', '')}. {abstract}", f"{w.get('title', '')} ({venue}, {w.get('publication_year', '')})"))
+        return out[:3]
+    except Exception as e:
+        print("openalex failed", e); return []
+
 def main():
     have = json.load(open(OUT)) if os.path.exists(OUT) else []
     known = topics.FACTS_HACKS + "\n" + "\n".join(x["tip"] for x in have)
@@ -56,7 +74,10 @@ def main():
             try: pg = fetch(u)
             except Exception: continue
             if pg and len(pg) >= 500: page, url = pg, u; break
-        if not page: why = "no trusted page that opens was found for it"
+        if not page:   # no web page: try peer-reviewed papers (abstract must state the claim)
+            for u, txt, srcname in openalex(f"{c.get('tip', '')} {claim}"):
+                page, url = txt, u; c["source"] = c.get("source") + " / paper: " + srcname if c.get("source") else srcname; break
+        if not page: why = "no trusted page or paper was found for it"
         if not why:
             q = ("You verify facts. Below is the text of a web page and a claim. Answer only from the page text. "
                  'Return JSON {"supported": true|false, "quote": "<the sentence from the page that states it, max 40 words>"}. '
