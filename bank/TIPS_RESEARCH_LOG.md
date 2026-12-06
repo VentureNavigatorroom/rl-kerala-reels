@@ -14,3 +14,11 @@
 - REJECTED: Leverage video content on social media to boost consumer product interest (no trusted page that opens was found for it) https://www.wyzowl.com/video-marketing-statistics/
 - REJECTED: Execute formal written employment contracts for every staff member from day one (no trusted page that opens was found for it) https://lc.kerala.gov.in/acts-and-rules/
 - REJECTED: Formally register your business trademark early to protect your legal rights (no trusted page that opens was found for it) https://ipindia.gov.in/acts-rules-tm.htm
+
+## 2026-12-06 (gemini)
+- REJECTED: Display clear, mandatory seller details on your e-commerce website or platform before selling to customers in India. (the page does not clearly state it) https://doi.org/10.1111/1468-2230.12462
+- REJECTED: Protect your brand identity early by filing for trademark registration in India before launching nationwide marketing. (no trusted page or paper was found for it) https://ipindia.gov.in/act-1999.htm
+- REJECTED: Incorporate online reviews into your marketing as a key trust factor for new prospective buyers. (no trusted page or paper was found for it) https://www.brightlocal.com/research/local-consumer-review-survey/
+- REJECTED: Consider co-founding or assembling a multi-person team rather than launching entirely solo. (no trusted page or paper was found for it) https://startupgenome.com/reports
+- REJECTED: Ensure your online checkout and mobile app require minimal effort and clean steps to complete a purchase. (no trusted page or paper was found for it) https://baymard.com/cart-abandonment-rate
+- REJECTED: Provide written employment contracts to staff setting out key terms of service from their first day of work. (the page does not clearly state it) https://openalex.org/W2097808805
