@@ -1,5 +1,6 @@
 import RECORDER from "./recorder.html";
-import GUIDES_ML from "./guides_ml.json";   // Malayalam guides, translated by the free AIs (translate-guides workflow)
+import GUIDES_ML from "./guides_ml.json";
+import COLLAB_TARGETS from "./collab_targets.json";   // creators the owner DMs for collab posts (6 Dec)   // Malayalam guides, translated by the free AIs (translate-guides workflow)
 // rl-kerala-autopilot: runs 24/7 on Cloudflare, independent of Claude.
 //  - cron: posts reels (with cover, trial reels when allowed) and Stories at IST slots from the GitHub Pages library
 //  - cron: pulls insights daily and rewrites content-mix weights (optimiser)
@@ -506,6 +507,8 @@ async function postReel(env, topic = "co", want = "reel") {
 }
 async function publishReel(env, it, topic, m, posted) {
   const p = { media_type: "REELS", video_url: `${env.LIB_BASE}/${it.video}`, cover_url: `${env.LIB_BASE}/${it.cover}`, caption: fixCaption(it.caption), share_to_feed: "true" };
+  const cq = !it.collab?.length && (await collabForReel(env, topic));   // 6 Dec: a creator who agreed in DMs gets this reel's collab invite
+  if (cq) it = { ...it, collab: [cq.cr.u] };
   if (it.collab?.length) p.collaborators = JSON.stringify(it.collab.slice(0, 3));   // collab invite: shows on their profile too if they accept
   let trialOff = await kv(env, "trial_unavailable", false);
   if (trialOff && typeof trialOff === "number" && Date.now() - trialOff > 864e5) trialOff = false;   // 6 Dec: retry trial reels daily (eligibility can switch on as followers grow; one refused try a day costs nothing)
@@ -523,6 +526,12 @@ async function publishReel(env, it, topic, m, posted) {
   await waitReady(env, c.id);
   const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
   posted[it.id] = { media: pub.id, t: Date.now(), topic, theme: it.theme || null, kind: it.kind, segment: it.segment, scene: it.scene || null, trial: asTrial && !trialOff && !(await kv(env, "trial_unavailable", false)) };
+  if (cq) {   // 6 Dec: tell the creator and the owner
+    const ok = !!p.collaborators; cq.cr.tries = (cq.cr.tries || 0) + (ok ? 0 : 1); cq.cr.status = ok ? "posted" : cq.cr.tries >= 2 ? "refused" : "agreed"; cq.cr.posted = ok ? pub.id : null; await kvPut(env, `collab:${cq.id}`, cq.cr);
+    if (ok) { try { await sendDM(env, cq.id, "Done! 🎉 The reel is live and Instagram has sent you a collab invite. Please accept it from your notifications (or the reel's post) so it shows on your profile too. Thank you! 🙏"); } catch (e) {}
+      await discord(env, `🎬 Collab reel posted with **@${cq.cr.u}** (${TOPICS[topic].label}). They've been asked to accept the invite.`); }
+    else await discord(env, `⚠️ Instagram refused the collab invite for **@${cq.cr.u}** (their account may not allow invites). The reel went out without it; I'll try with the next reel.`);
+  }
   await kvPut(env, "posted", posted); await log(env, `${topic} reel ${it.id} posted (${pub.id})${posted[it.id].trial ? " as trial" : ""}`);
 }
 async function postStory(env, topic = "co") {
@@ -974,6 +983,64 @@ async function sendMsg(env, recipient, text, buttons = []) {
 }
 async function sendDM(env, to, text, buttons = []) { return sendMsg(env, { id: to }, text, buttons); }
 
+
+// ---- Collab outreach (6 Dec, owner). The owner sends the first DM by hand from @rejectionlist.kerala (Instagram doesn't let a bot cold-message).
+// Echo of that DM (contains "collab") -> collab:<uid> record -> Discord follow-up reminders on day 3 and 7 (copy-paste text + DM link).
+// Their reply -> the bot talks (free AI, short, no money, no promises) -> when they agree, the next reel on the agreed topic is posted
+// with them as collaborator (they accept the invite) and they get a DM. Anything about payment, contracts or things the bot can't answer -> owner on Discord.
+const COLLAB_U = new Set(COLLAB_TARGETS.map(t => t.u.toLowerCase()));
+const COLLAB_SYS = `You reply in Instagram DMs for @rejectionlist.kerala, a faceless Malayalam page that explains company registration, GST, startup and compliance basics for Kerala and Gulf Malayalis.
+The owner messaged this creator asking for a free collab post: we make a short Malayalam reel useful for THEIR audience on a topic they pick from our list, post it from our account and send them a collab invite; they only accept it in Instagram. The reel then shows on both profiles.
+Rules: be warm, short (max 3 sentences), match their language (Malayalam, Manglish or English). Free both ways: never offer or ask money, never promise followers, views or results. Never mention or share any client details.
+If they ask for payment, a contract, numbers, a call, their own branding or anything you cannot answer, set needs_owner true and reply that the owner will get back to them personally.
+Topic codes you may agree on: ${Object.entries(TOPICS).map(([k, v]) => k + "=" + v.label).join(", ")}.
+They agree when they clearly say yes to the collab. Return JSON only: {"reply": "...", "agreed": true|false, "topic": "<code or null>", "needs_owner": true|false, "note": "<one line for the owner>"}`;
+async function collabSent(env, rid, text) {
+  const k = `collab:${rid}`; if (await kv(env, k, null)) return;
+  const p = await igProfile(env, rid); const u = (p.username || "").toLowerCase();
+  const tgt = COLLAB_TARGETS.find(t => t.u.toLowerCase() === u);
+  await kvPut(env, k, { u: p.username || rid, sent: Date.now(), status: "sent", topic: tgt?.topic || null, thread: [{ role: "assistant", content: text }] });
+  const ix = await kv(env, "collab_ix", []); ix.push(rid); await kvPut(env, "collab_ix", [...new Set(ix)]);
+  await log(env, `collab DM sent to @${p.username || rid}`); await discord(env, `📨 Collab message sent to **@${p.username || rid}**. If they don't reply, I'll remind you on day 3 and day 7 with a ready follow-up.`);
+}
+async function collabReply(env, uid, cr, text) {
+  cr.thread = [...(cr.thread || []), { role: "user", content: text }].slice(-20); cr.last_in = Date.now(); if (cr.status === "sent") cr.status = "talking";
+  let o = null;
+  try {
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: COLLAB_SYS }, ...cr.thread.map(m => ({ role: m.role, content: m.content }))], max_tokens: 400 });
+    const m = String(r.response || "").match(/\{[\s\S]*\}/); o = m ? JSON.parse(m[0]) : null;
+  } catch (e) { await log(env, `collab AI failed: ${String(e.message).slice(0, 80)}`); }
+  if (!o || !o.reply) o = { reply: "Thanks for the reply! 🙏 The owner will get back to you personally soon.", needs_owner: true, note: "AI could not answer" };
+  if (o.topic && !TOPICS[o.topic]) o.topic = null;
+  await sendDM(env, uid, String(o.reply).slice(0, 900)); cr.thread.push({ role: "assistant", content: String(o.reply) });
+  if (o.agreed && cr.status !== "agreed" && cr.status !== "posted") {
+    cr.status = "agreed"; cr.agreed = Date.now(); cr.topic = o.topic || cr.topic || "co";
+    await discord(env, `🤝 **@${cr.u} agreed to a collab** on ${TOPICS[cr.topic].label}. The next ${TOPICS[cr.topic].label} reel goes out with them as collaborator; they just accept the invite.`);
+  } else if (o.needs_owner) await discord(env, `🙋 **@${cr.u}** needs you personally in the collab chat: ${String(o.note || text).slice(0, 200)}\nOpen: https://ig.me/m/${cr.u}`);
+  await kvPut(env, `collab:${uid}`, cr); await log(env, `collab chat with @${cr.u}: ${cr.status}`);
+}
+async function collabFollowups(env) {   // daily
+  const ix = await kv(env, "collab_ix", []), now = Date.now();
+  for (const id of ix) {
+    const cr = await kv(env, `collab:${id}`, null); if (!cr || cr.status !== "sent") continue;
+    const d = Math.floor((now - cr.sent) / 864e5);
+    const nudge = d >= 3 && !cr.r3 ? (cr.r3 = 1, "follow-up 1") : d >= 7 && !cr.r7 ? (cr.r7 = 1, "follow-up 2 (last)") : null;
+    if (d >= 14) { cr.status = "cold"; await kvPut(env, `collab:${id}`, cr); continue; }
+    if (!nudge) continue;
+    const txt = nudge.startsWith("follow-up 1") ? "Hi 🙂 just checking if you saw my message about a free collab reel. We make it, you just accept the invite, and it's made for your audience. Happy to send a sample topic list!"
+      : "Hi! Last nudge from me 🙏 If a collab doesn't fit right now, no worries at all. If it does, just reply 'yes' with a topic and we'll take care of the rest.";
+    await discord(env, `⏰ **@${cr.u}** hasn't replied (${d} days). Send ${nudge} by hand (Instagram doesn't let the bot message first):\nhttps://ig.me/m/${cr.u}\n\`\`\`${txt}\`\`\``);
+    await kvPut(env, `collab:${id}`, cr);
+  }
+}
+async function collabForReel(env, topic) {   // called when a reel is about to be published: returns the username to invite, if one agreed on this topic (or any topic after 24 h)
+  const ix = await kv(env, "collab_ix", []);
+  for (const id of ix) {
+    const cr = await kv(env, `collab:${id}`, null);
+    if (cr && cr.status === "agreed" && (cr.topic === topic || Date.now() - cr.agreed > 864e5)) return { id, cr };
+  }
+  return null;
+}
 // ---- Owner's voice notes in DMs (5 Dec). Clips: KV voice:<clip>_<ml|en>_final (m4a), served at /voice/<name>.m4a.
 // Rules (owner: nobody should feel it is a recording): each clip at most once per person; at most 2 clips per person;
 // only in their first conversation (first contact < 3 days ago); only after they replied; 1-3 min after the bot's text;
@@ -1384,7 +1451,9 @@ async function handleWebhook(env, body) {
           await log(env, `voice message from @${m0.username || uid} not transcribed: asked to type`); continue;
         }
       }
+      if (ev.message?.is_echo && ev.message.text && /collab/i.test(ev.message.text) && ev.recipient?.id) { await collabSent(env, ev.recipient.id, ev.message.text); continue; }
       if (!ev.message || ev.message.is_echo || !ev.message.text) continue;
+      { const cr = await kv(env, `collab:${ev.sender.id}`, null); if (cr && ["sent", "talking", "agreed", "posted"].includes(cr.status)) { await collabReply(env, ev.sender.id, cr, ev.message.text); continue; } }
       const uid = ev.sender.id; const key = `t:${uid}`;
       if (/^\s*delete\s*$/i.test(ev.message.text)) {                  // data deletion request (see /privacy)
         await env.STATE.delete(key); await env.STATE.delete(`m:${uid}`);
@@ -2019,6 +2088,7 @@ export default {
     let slot = null;   // slots can sit 4 min apart now: take the first due one not yet done (KV is read only for slots due now)
     for (const x of slotsFor(plan)) { const xm = x[0] * 60 + x[1], nm = h * 60 + mi; if (nm >= xm && nm - xm < 5 && !(await env.STATE.get(`slot:${day}:${x[0]}:${x[1]}`))) { slot = x; break; } }
     // the 03:xx snapshot chunks use most of the 50-subrequest budget, so skip the backup inbox poll while they run
+    if (h === 10 && mi === 7) ctx.waitUntil(collabFollowups(env).catch(e => log(env, `ERROR collab follow-ups: ${String(e.message).slice(0, 80)}`)));   // 6 Dec
     const snapRun = h === 3 && mi >= 1 && !(await env.STATE.get(`snapdone:${day}`));
     if (IST().getUTCDay() === 0 && h === 9 && mi === 41 && !(await env.STATE.get(`shoutplan:${day}`))) { await env.STATE.put(`shoutplan:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPlan(env).catch(e => log(env, `shout plan: ${e.message}`))); }
     ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
