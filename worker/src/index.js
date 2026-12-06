@@ -983,22 +983,25 @@ const VOICE_MOMENTS = [
   ["v4_thanks", /call you shortly|team will call you|ഉടനെ നിങ്ങളെ വിളിക്കും/i],
   ["v7_checkin", /^Hi 🙂 no rush|^ഹായ് 🙂 ഒരു ചെറിയ reply/],
 ];
-const BOT_Q = /\b(bot|robot|automated|auto ?reply|recorded|recording|ai)\b|ബോട്ട്|റെക്കോർഡ്/i;
+const BOT_Q = /\b(are you|r u|is (this|it)|am i (talking|chatting) (to|with))\b[^?]{0,25}\b(a )?(bot|robot|ai|automated|auto ?reply|recorded|recording|real (person|human))\b|^\s*(bot|ai)\s*\?|ബോട്ട്|റെക്കോർഡ് ആണോ/i;   // only real "is this a bot/recording?" questions
 const VOICE_TEST = new Set(["shaazamaan.shaji"]);   // owner's test account: skips the once-only / first-conversation limits (night rule still applies)
 async function voiceQueue(env, uid, clip, why = "", uname = "") {
+  let test = false; const skip = async r => { if (test) await log(env, `voice ${clip} not queued for test account: ${r}`); };
   try {
-    const meta = await kv(env, `m:${uid}`, null); if (!meta || meta.no_nudge) return;
+    const meta = await kv(env, `m:${uid}`, null); test = VOICE_TEST.has(uname || (meta && meta.username));
+    if (!meta) return skip("no meta"); if (meta.no_nudge) return skip("opted out of follow-ups");
     const vs = await kv(env, `vs:${uid}`, { sent: {} });   // own key: the DM handler's later meta write can't erase it
-    if (clip === "guide") clip = parseInt(uid.slice(-2), 10) % 2 ? "v1_welcome" : "v2_guide";   // both fit the guide moment: variety across people
-    const test = VOICE_TEST.has(uname || meta.username);
+    if (clip === "guide") clip = parseInt(String(uid).slice(-2), 10) % 2 ? "v1_welcome" : "v2_guide";   // both fit the guide moment: variety across people
     if (vs.last && Date.now() - vs.last > 7 * 86400e3) { vs.sent = {}; }          // a new conversation a week later: they may hear a version they haven't heard
-    if (!test && (Object.keys(vs.sent).length >= 2 || vs.sent[clip])) return; if (vs.q) return;
+    if (!test && (Object.keys(vs.sent).length >= 2 || vs.sent[clip])) return;
+    if (vs.q && !test) return; 
     // (that they replied is checked at send time: the DM handler saves last_in after this runs)
-    const th = await kv(env, `t:${uid}`, []); if (th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
+    const th = await kv(env, `t:${uid}`, []); if (!test && th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
     const due = Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
-    const q = await kv(env, "voice_q", []); if (q.some(x => x.uid === uid)) return;
+    let q = await kv(env, "voice_q", []); if (q.some(x => x.uid === uid)) { if (!test) return; q = q.filter(x => x.uid !== uid); }
     q.push({ uid, clip, due, why }); await kvPut(env, "voice_q", q.slice(-200));
     vs.q = clip; await kvPut(env, `vs:${uid}`, vs);
+    if (test) await log(env, `voice ${clip} queued for test account (due in ~${Math.round((due - Date.now()) / 60e3)} min)`);
   } catch (e) { await log(env, `ERROR voice queue: ${String(e.message).slice(0, 80)}`); }
 }
 async function voiceHook(env, uid, text) {
