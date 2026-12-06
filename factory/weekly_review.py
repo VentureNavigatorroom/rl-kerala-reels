@@ -129,7 +129,7 @@ def main():
     summary = "\n".join(lines)
     try:
         import ai_router
-        out, _, _ = ai_router.chat([{"role": "user", "content": "Write a short, plain-English weekly summary (max 6 lines) for a busy business owner from these numbers. Be honest about drops. End with one suggested action for him (e.g. boost a named best reel, share on WhatsApp). Numbers:\n" + summary}], json_mode=False, max_tokens=600, temperature=0.4)
+        out, _, _ = ai_router.chat([{"role": "user", "content": "Write a short, plain-English weekly summary (max 6 lines) for a busy business owner from these numbers. Be honest about drops. End with one suggested action for him that costs nothing (e.g. share a named best reel on WhatsApp, reply to a waiting lead, send a collab DM). Never suggest paid boosts, ads or anything that costs money. Numbers:\n" + summary}], json_mode=False, max_tokens=600, temperature=0.4)
         summary_ai = out.strip()
     except Exception: summary_ai = ""
     with open(f"{ROOT}/bank/INSIGHTS.md", "a") as f:
