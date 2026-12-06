@@ -4,11 +4,11 @@
  "behind": [
   "gst",
   "inv",
-  "fssai",
   "sui",
   "sk",
   "tm",
   "roc",
+  "fssai",
   "nda",
   "cfa",
   "fp",
@@ -34,6 +34,7 @@
   "hire",
   "intern",
   "team",
+  "jobsafe",
   "ud",
   "pay",
   "esop",
@@ -83,11 +84,7 @@
   "b2b": 0,
   "hire": 0,
   "intern": 0,
-  "team": 0
- },
- "focus_today": [
-  "gst",
-  "inv",
-  "fssai"
- ]
+  "team": 0,
+  "jobsafe": 0
+ }
 }

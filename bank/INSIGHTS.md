@@ -408,3 +408,18 @@ Clients per 1,000 reach: 0 for every topic (no outcomes recorded).
 
 Tested: check_bank (bank OK), node --check on the worker as an ES module, REEL_SHARE identical to SHARE, sum 1.0.
 Owner asks: none of boosts / collabs / WhatsApp / profile / lead updates (owner's 27 Nov constraint).
+
+## Weekly review 2026-12-06 (free-AI, factory/weekly_review.py)
+Week reach 269,396 vs 161,022 before; reels 611 vs 585; leads 8 vs 2; keyword comments 35 vs 24
+Top topics: gst (724/reel, 0 leads), fssai (646/reel, 0 leads), iec (569/reel, 2 leads), acc (551/reel, 0 leads), tm (544/reel, 0 leads)
+Weakest: fp, kl, sk
+Best reels: ndd029 1431, pyd010 1372, sad018 1342, yx01 1275, pyx07 1273
+Share changes: fp → gst, kl → fssai
+Day by day (date: leads / keyword comments / median reach / watch / followers): 11-30: 1/5/158/6.05/None  12-01: 2/7/155/5.96/None  12-02: 1/3/134/5.99/None  12-03: 1/0/None/None/None  12-04: 1/0/None/None/None  12-05: 1/0/157/6.05/726  12-06: 0/0/171/5.97/786
+Target 10 leads/topic in 30 days. Met: none yet. Behind (41): gst 0, inv 0, sui 0, sk 0, tm 0, roc 0, fssai 0, nda 0, cfa 0, fp 0, pg 0, web 0
+Why best beat worst: Best reels start inside a specific human incident with a concrete stake; worst reels start with an abstract topic, checklist, or vague chat tease.
+New writing rules: Open with a concrete human scene and conflict, not a topic label: “cousin took 15% share”, “20-year partner exiting”, “passenger was the developer”.; Put a specific number, object, or document in the hook: 15% share, 12 sewing machines, ESI slip, container at port.; Use short, spoken Malayalam lines with a turn or withheld detail: “Two friends. One company. Didn’t write.”
+Stories: none posted this week
+DM insights from 24 conversations. Top questions: Check my case | Documents needed | Which type suits me?
+Where people go quiet: Most stop after receiving the guide and being asked for a qualifying detail or phone number; they got the information and do not want to commit to a call yet.
+Bot suggestions: Replace repeated 'still open' nudges with one useful follow-up question or a clear opt-out | When someone says 'Check my case', ask one case-specific question before requesting a phone number | Do not block the guide behind follow verification; send the guide first and ask for a follow later
