@@ -508,7 +508,7 @@ async function publishReel(env, it, topic, m, posted) {
   const p = { media_type: "REELS", video_url: `${env.LIB_BASE}/${it.video}`, cover_url: `${env.LIB_BASE}/${it.cover}`, caption: fixCaption(it.caption), share_to_feed: "true" };
   if (it.collab?.length) p.collaborators = JSON.stringify(it.collab.slice(0, 3));   // collab invite: shows on their profile too if they accept
   let trialOff = await kv(env, "trial_unavailable", false);
-  if (trialOff && typeof trialOff === "number" && Date.now() - trialOff > 7 * 864e5) trialOff = false;   // 4 Dec: retry trial reels every 7 days (eligibility can change as followers grow)
+  if (trialOff && typeof trialOff === "number" && Date.now() - trialOff > 864e5) trialOff = false;   // 6 Dec: retry trial reels daily (eligibility can switch on as followers grow; one refused try a day costs nothing)
   if (trialOff === true) { await kvPut(env, "trial_unavailable", Date.now()); }
   const asTrial = !trialOff && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && Math.random() < TRIAL_SHARE;   // news goes to followers too
   let c;
@@ -517,7 +517,7 @@ async function publishReel(env, it, topic, m, posted) {
     if (!asTrial && p.collaborators) { await log(env, `collab invite refused (${String(e.message).slice(0, 80)}); posting without it`); delete p.collaborators; c = await graph(env, `${env.IG_USER_ID}/media`, p); }
     else if (!asTrial) throw e;
     else {
-    await kvPut(env, "trial_unavailable", Date.now()); await log(env, `trial reels not available yet (${e.message}); posting normally, retry in 7 days`);
+    await kvPut(env, "trial_unavailable", Date.now()); await kvPut(env, "trial_last_error", { t: Date.now(), e: String(e.message).slice(0, 160) }); await log(env, `trial reels not available yet (${e.message}); posting normally, retry tomorrow`);
     c = await graph(env, `${env.IG_USER_ID}/media`, p); }
   }
   await waitReady(env, c.id);
@@ -2145,7 +2145,7 @@ export default {
         const r = await graph(env, `${media}/comments`, { message: String(text) }); await log(env, `correction comment on ${media}`); return json({ ok: true, comment: r.id });
       }
       if (u.pathname === "/ops/extra" && req.method === "POST") { const { carousels } = await req.json(); await kvPut(env, "extra_carousels", carousels || []); return json({ ok: true, n: (carousels || []).length }); }
-      if (u.pathname === "/ops/status") return json({ now_ist: IST().toISOString(), posted: await kv(env, "posted", {}), log: (await kv(env, "log", [])).slice(0, 80) });
+      if (u.pathname === "/ops/status") return json({ now_ist: IST().toISOString(), posted: await kv(env, "posted", {}), log: (await kv(env, "log", [])).slice(0, 80), trial: { off_since: await kv(env, "trial_unavailable", false), last_error: await kv(env, "trial_last_error", null) } });
     }
     if (u.pathname === "/talk" && req.method === "GET") return new Response(talkPage(u.searchParams.get("k"), u.searchParams.get("i"), u.searchParams.get("done")), { headers: { "content-type": "text/html; charset=utf-8" } });
     if (u.pathname === "/talk" && req.method === "POST") { try { await talkSubmit(env, await req.formData()); } catch (e) { await log(env, `ERROR form ${e.message}`); } return Response.redirect(`${u.origin}/talk?done=1`, 303); }

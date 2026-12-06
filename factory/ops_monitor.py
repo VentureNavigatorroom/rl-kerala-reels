@@ -136,6 +136,9 @@ def main():
     if key:
         try:
             st = get(B + "/ops/status", {"x-ops-key": key}); lg = [str(x) for x in st.get("log", [])]
+            tr = st.get("trial") or {}   # 6 Dec: trial reels (shown only to non-followers) are retried daily
+            if tr.get("off_since"): notes.append("Trial reels: not available to this account yet" + (f" (Instagram said: {tr['last_error']['e'][:90]})" if tr.get("last_error") else "") + "; retried daily")
+            else: notes.append("Trial reels: available, in use")
             # 5 Dec: only real error lines in the last 24 h. Message excerpts ("inbox poll sees ...: So you have an LLP (Limited Li...") are not errors.
             cut = (datetime.datetime.utcnow() + datetime.timedelta(hours=5.5) - datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M")
             import re as _re
