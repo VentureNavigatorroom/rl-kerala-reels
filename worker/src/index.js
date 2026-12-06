@@ -1077,11 +1077,12 @@ async function voiceQueue(env, uid, clip, why = "", uname = "") {
     if (vs.q && !test) return; 
     // (that they replied is checked at send time: the DM handler saves last_in after this runs)
     const th = await kv(env, `t:${uid}`, []); if (!test && th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
-    const due = Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
+    const due = clip === "v1_welcome" ? 0 : Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
     let q = await kv(env, "voice_q", []); if (q.some(x => x.uid === uid)) { if (!test) return; q = q.filter(x => x.uid !== uid); }
     q.push({ uid, clip, due, why }); await kvPut(env, "voice_q", q.slice(-200));
     vs.q = clip; await kvPut(env, `vs:${uid}`, vs);
-    if (test) await log(env, `voice ${clip} queued for test account (due in ~${Math.round((due - Date.now()) / 60e3)} min)`);
+    if (test) await log(env, `voice ${clip} queued for test account`);
+    return clip;
   } catch (e) { await log(env, `ERROR voice queue: ${String(e.message).slice(0, 80)}`); }
 }
 async function voiceHook(env, uid, text) {
@@ -1490,7 +1491,7 @@ async function handleWebhook(env, body) {
         await log(env, `duplicate DM ignored from ${uid}`); continue; } meta.last_txt = tx0; }
       const prevIn = meta.last_in || 0;
       meta.last_in = Date.now();                                     // 24h window starts from their last message
-      let leadNote = null;
+      let leadNote = null, vNow = false;
       try { const rn = leadNote = await leadReplied(env, uid, ev.message.text); if (rn) thread.push({ role: "assistant", content: rn }); } catch (eR) { await log(env, `lead reply check: ${String(eR.message).slice(0, 60)}`); }
       if (OPT_OUT.test(ev.message.text.replace(/^🎤\s*/u, ""))) {                           // asked us to stop: no check-ins for this person, and no further questions now
         meta.no_nudge = true; await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null });
@@ -1642,13 +1643,14 @@ async function handleWebhook(env, body) {
           delete meta.pending_more;
           buttons = NEXT[topic];
           await log(env, `sent ${meta.pending_kw} resource to @${meta.username || uid} (follows: ${prof.follows})`);
-          await voiceQueue(env, uid, "guide", "guide " + meta.pending_kw, meta.username);
+          vNow = (await voiceQueue(env, uid, "guide", "guide " + meta.pending_kw, meta.username)) === "v1_welcome";   // welcome ("guide coming, a couple of questions") plays BEFORE the guide; v2 ("guide is in") 1-3 min after
           if (FOLLOWED.test(ev.message.text.trim())) meta.guide_on_follow = Date.now(); else delete meta.guide_on_follow;   // a copy of this tap must not get "already delivered"
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
         }
         await kvPut(env, `m:${uid}`, meta);
       } else { await kvPut(env, `m:${uid}`, meta); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
       thread.push({ role: "assistant", content: reply });
+      if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
       let flowDone = false;
       const uMsgs = thread.filter(m => m.role === "user"); const pIdx = uMsgs.findIndex(m => /\d{10}/.test(m.content.replace(/\D/g, "")));
