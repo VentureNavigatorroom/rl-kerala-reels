@@ -1,4 +1,5 @@
 import RECORDER from "./recorder.html";
+import GUIDES_ML from "./guides_ml.json";   // Malayalam guides, translated by the free AIs (translate-guides workflow)
 // rl-kerala-autopilot: runs 24/7 on Cloudflare, independent of Claude.
 //  - cron: posts reels (with cover, trial reels when allowed) and Stories at IST slots from the GitHub Pages library
 //  - cron: pulls insights daily and rewrites content-mix weights (optimiser)
@@ -857,7 +858,7 @@ async function botReply(env, thread, topic = "co", lang = "en") {   // topic "le
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
 }
-const BTN = /^(safe jobs \/ offer check|is this bond valid\?|check my pf\?|hiring staff|interns \/ apprentices|hr, posh \/ exits|what goes in an offer\?|fixed-term hiring\?|do i pay interns\?|apprentice support\?|posh at 10 staff\?|final settlement\?|pricing|b2b deals \/ mou|margin vs markup\?|how to raise prices\?|is an mou binding\?|payment terms\?|go-to-market \/ first sales|lean validation \/ mvp|which channel first\?|pricing and margins\?|which mvp fits\?|should i pivot\?|send it again|how much should i raise\?|which instrument\?|loan or investor\?|working capital options\?|which incubator fits\?|check my agreement|investor terms\?|co-founder or vendor\?|what to sign first\?|is non-compete valid\?|what goes in a dpr\?|which loan scheme\?|which deck do i need\?|what slides go in\?|what's a cap table\?|do i need demat\?|how do esops work\?|how are they taxed\?|what should it include\?|is whatsapp enough\?|idea validation|how do i test it\?|register now or later\?|website \/ app|data room|what goes in it\?|not registered yet\?|app or website\?|gst returns \/ itr|shop licence|pravasi loans|pf \/ esi|missed returns\?|freelancer itr\?|shop with no staff\?|professional tax\?|nri investing\?|when is esic needed\?|hiring incentive\?|documents needed\?|proprietor or company\?|monthly payment\?|what should it have\?|website|payment gateway|company registration|gst|trademark|fssai \/ food|funding \/ investors|something else|yes, send it|i've followed|talk to our team|check my case|which type suits me\?|documents needed|do i need gst\?|gst documents|i'm raising funds|i'm investing|am i eligible\?|what do i get\?|which grants\?|micro, small or medium\?|late payments\?|yes,? tag me|no thanks|can i use tm now\?|name vs trademark\?|no business, still file\?|what's the late fee\?|home bakers too\?|registration or licence\?|do i need iec\?|yearly update\?|one-way or mutual\?|will investors sign\?|what is vesting\?|if one leaves\?|what do investors check\?|for a bank loan\?|which method fits me\?|who must sign it\?)/i;
+const BTN = /^(english|മലയാളം|safe jobs \/ offer check|is this bond valid\?|check my pf\?|hiring staff|interns \/ apprentices|hr, posh \/ exits|what goes in an offer\?|fixed-term hiring\?|do i pay interns\?|apprentice support\?|posh at 10 staff\?|final settlement\?|pricing|b2b deals \/ mou|margin vs markup\?|how to raise prices\?|is an mou binding\?|payment terms\?|go-to-market \/ first sales|lean validation \/ mvp|which channel first\?|pricing and margins\?|which mvp fits\?|should i pivot\?|send it again|how much should i raise\?|which instrument\?|loan or investor\?|working capital options\?|which incubator fits\?|check my agreement|investor terms\?|co-founder or vendor\?|what to sign first\?|is non-compete valid\?|what goes in a dpr\?|which loan scheme\?|which deck do i need\?|what slides go in\?|what's a cap table\?|do i need demat\?|how do esops work\?|how are they taxed\?|what should it include\?|is whatsapp enough\?|idea validation|how do i test it\?|register now or later\?|website \/ app|data room|what goes in it\?|not registered yet\?|app or website\?|gst returns \/ itr|shop licence|pravasi loans|pf \/ esi|missed returns\?|freelancer itr\?|shop with no staff\?|professional tax\?|nri investing\?|when is esic needed\?|hiring incentive\?|documents needed\?|proprietor or company\?|monthly payment\?|what should it have\?|website|payment gateway|company registration|gst|trademark|fssai \/ food|funding \/ investors|something else|yes, send it|i've followed|talk to our team|check my case|which type suits me\?|documents needed|do i need gst\?|gst documents|i'm raising funds|i'm investing|am i eligible\?|what do i get\?|which grants\?|micro, small or medium\?|late payments\?|yes,? tag me|no thanks|can i use tm now\?|name vs trademark\?|no business, still file\?|what's the late fee\?|home bakers too\?|registration or licence\?|do i need iec\?|yearly update\?|one-way or mutual\?|will investors sign\?|what is vesting\?|if one leaves\?|what do investors check\?|for a bank loan\?|which method fits me\?|who must sign it\?)/i;
 function regexLead(thread, topic = "co") {   // no AI: read each answer that follows our question
   const users = thread.filter(m => m.role === "user" && !BTN.test(m.content.trim()));
   const all = users.map(m => m.content).join(" \n ");
@@ -1018,7 +1019,7 @@ async function voiceSend(env) {   // every minute
     const test = VOICE_TEST.has(meta.username);
     const ok = hm >= 8 * 60 && hm <= 22 * 60 && (test || (!sent[x.clip] && Object.keys(sent).length < 2)) && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
     if (ok) {
-      const lang = meta.lang === "ml" ? "ml" : "en", heard = Object.fromEntries(Object.entries(vs.heard || {}).filter(([, t]) => now - t < 90 * 86400e3));   // after 90 days a version may be heard again
+      const lang = meta.lang === "ml" || meta.lang === "mg" ? "ml" : "en", heard = Object.fromEntries(Object.entries(vs.heard || {}).filter(([, t]) => now - t < 90 * 86400e3));   // after 90 days a version may be heard again
       // versions A/B/C of this clip (owner can record extra wording); never one this person has heard before
       const names = (await env.STATE.list({ prefix: `voice:${x.clip}_${lang}` })).keys.map(k => k.name.slice(6));
       const vers = {}; for (const n of names) { const m = n.match(/_(ml|en)(?:_([b-z]))?(_final)?$/); if (!m) continue; const v = m[2] || "a"; if (!vers[v] || m[3]) vers[v] = n; }
@@ -1444,7 +1445,15 @@ async function handleWebhook(env, body) {
       await kvPut(env, `m:${uid}`, meta);
       const src = meta.sources[0]; if (src.media) await bumpPost(env, await mediaToItem(env, src.media), "dms");
       thread.push({ role: "user", content: ev.message.text });
-      const lang = meta.lang = langOf(thread, meta.lang);                         // reply in the language / script they write in (saved with meta below)
+      const pick = LANG_PICK(ev.message.text), sw = !pick && LANG_SWITCH(ev.message.text);
+      if (pick || sw) meta.lang_pref = pick || sw;                                  // their explicit choice wins over guessing from their writing
+      const lang = meta.lang = meta.lang_pref || langOf(thread, meta.lang);       // reply in the chosen language, else the one they write in (saved with meta below)
+      if (sw && !meta.pending_kw) {   // mid-chat "in English please": switch and resend the last guide in that language
+        const lk = Object.entries(meta.served_kw || {}).sort((a, b) => b[1] - a[1])[0]?.[0];
+        const out = (sw === "ml" ? "ശരി, ഇനി മലയാളത്തിൽ 🙂" : "Sure, switching to English 🙂") + (lk ? "\n\n" + guideFor(lk, sw) : "");
+        thread.push({ role: "assistant", content: out }); await kvPut(env, `m:${uid}`, meta); await kvPut(env, key, thread);
+        await sendDM(env, uid, out, lk ? (NEXT[KW_TOPIC[lk]] || []) : []); await log(env, `language switched to ${sw} for @${meta.username || uid}${lk ? ", guide " + lk + " resent" : ""}`); continue;
+      }
       const prof = await igProfile(env, uid);                         // username + whether they follow us (null if Instagram won't say)
       if (prof.username && !meta.username) meta.username = prof.username;
       if (!meta.pending_kw && meta.username) {                        // keyword comment whose private reply Instagram refused: they DM'd us instead
@@ -1453,7 +1462,7 @@ async function handleWebhook(env, body) {
       }
       if (/^send it again$|^വീണ്ടും അയക്കൂ$/i.test(ev.message.text.trim()) && (meta.resend_kw || Object.keys(meta.served_kw || {}).length)) {   // they couldn't find the guide: resend it once
         const rk = meta.resend_kw || Object.entries(meta.served_kw).sort((a, b) => b[1] - a[1])[0][0]; delete meta.resend_kw;
-        const g = KEYWORD_REPLY[rk]; if (KW_TOPIC[rk] && TOPICS[KW_TOPIC[rk]]) meta.topic = KW_TOPIC[rk]; if (g) { const out = g.replace(/^Here you go!/, "Here it is again!"); thread.push({ role: "assistant", content: out }); await kvPut(env, `m:${uid}`, meta); await kvPut(env, key, thread); await sendDM(env, uid, out, NEXT[KW_TOPIC[rk]] || NEXT_BUTTONS); await log(env, `guide ${rk} resent on request to @${meta.username || uid}`); continue; }
+        const g = meta.lang === "ml" && GUIDES_ML[rk] ? GUIDES_ML[rk].replace(/^ഇതാ!?/, "ഇതാ വീണ്ടും!") : KEYWORD_REPLY[rk]; if (KW_TOPIC[rk] && TOPICS[KW_TOPIC[rk]]) meta.topic = KW_TOPIC[rk]; if (g) { const out = g.replace(/^Here you go!/, "Here it is again!"); thread.push({ role: "assistant", content: out }); await kvPut(env, `m:${uid}`, meta); await kvPut(env, key, thread); await sendDM(env, uid, out, NEXT[KW_TOPIC[rk]] || NEXT_BUTTONS); await log(env, `guide ${rk} resent on request to @${meta.username || uid}`); continue; }
       }
       if (!meta.pending_kw) {   // keyword typed straight into DMs or as a story reply (contact stories ask for this)
         const short = realWords(ev.message.text).length <= 2;   // answers like "home food business" must not trigger the FOOD guide mid-chat
@@ -1536,8 +1545,10 @@ async function handleWebhook(env, body) {
           await log(env, `follow check @${meta.username || uid}: not following (ask ${meta.follow_asks})`);
         } else {
           const pre = prof.follows === false ? "No worries, here it is anyway! 😊" : prof.follows && meta.follow_asks ? "Thanks for following! 🙌 Here you go!" : "";
-          reply = pre ? KEYWORD_REPLY[meta.pending_kw].replace(/^Here you go!/, pre) : KEYWORD_REPLY[meta.pending_kw];
-          for (const k2 of meta.pending_more || []) if (KEYWORD_REPLY[k2]) reply += "\n\n———\n\nYou also asked on another post:\n\n" + KEYWORD_REPLY[k2].replace(/^Here you go!\s*/, "");
+          const gml = lang === "ml" && GUIDES_ML[meta.pending_kw];
+          if (gml) reply = (prof.follows === false ? "കുഴപ്പമില്ല, ഇതാ! 😊\n\n" : prof.follows && meta.follow_asks ? "Follow ചെയ്തതിന് നന്ദി! 🙌\n\n" : "") + gml;
+          else reply = pre ? KEYWORD_REPLY[meta.pending_kw].replace(/^Here you go!/, pre) : KEYWORD_REPLY[meta.pending_kw];
+          for (const k2 of meta.pending_more || []) if (KEYWORD_REPLY[k2]) reply += (gml ? "\n\n———\n\nമറ്റൊരു post-ൽ നിങ്ങൾ ചോദിച്ചത്:\n\n" + guideFor(k2, "ml") : "\n\n———\n\nYou also asked on another post:\n\n" + KEYWORD_REPLY[k2].replace(/^Here you go!\s*/, ""));
           delete meta.pending_more;
           buttons = NEXT[topic];
           await log(env, `sent ${meta.pending_kw} resource to @${meta.username || uid} (follows: ${prof.follows})`);
@@ -1616,7 +1627,7 @@ async function handleWebhook(env, body) {
         const inbound = await env.STATE.get("dm_inbound");
         let hook = "", point = ""; try { const mf = await manifest(env); const it = [...(mf.items || []), ...(mf.carousels || []), ...(mf.posters || [])].find(i => i.id === item); hook = (it?.caption || "").split("\n")[0].replace(/["“”]/g, "").trim(); point = it?.point || ""; } catch (e0) {}
         const mlc = /[\u0D00-\u0D7F]/.test(ch.value.text);   // comment written in Malayalam script: Malayalam opener (the guide itself is English)
-        const r = inbound ? await sendMsg(env, { comment_id: ch.value.id }, mlc ? KEYWORD_OPENER_ML : KEYWORD_OPENER[kw], ["Yes, send it 👍"])
+        const r = inbound ? await sendMsg(env, { comment_id: ch.value.id }, (mlc ? KEYWORD_OPENER_ML : KEYWORD_OPENER[kw]) + "\n\nEnglish or Malayalam? 👇\nഇംഗ്ലീഷ് വേണോ മലയാളം വേണോ?", LANG_BTNS)
           : await sendMsg(env, { comment_id: ch.value.id }, directReply(env, kw, item, hook, point, mlc));
         if (!inbound && r.recipient_id) { const tk = `t:${r.recipient_id}`; const th = await kv(env, tk, []); th.push({ role: "assistant", content: directReply(env, kw, item, hook, point, mlc) }); await kvPut(env, tk, th); }   // so the AI knows what was already sent
         if (r.recipient_id) { const mk = `m:${r.recipient_id}`; const meta = await kv(env, mk, { first: Date.now(), sources: [] });
@@ -1788,6 +1799,13 @@ async function talkSubmit(env, f) {
   await discord(env, `🔔 **New ${intent.toUpperCase()}-intent lead** (budget fit: ${fit})\n👤 ${lead.name}\n📞 ${phone}  ·  🗣 ${lead.language}\n🏢 ${lead.business}\n📈 ${lead.traction}\n👥 ${lead.founders} · ${lead.where}\n⏱ ${lead.timeline}\n📍 Came from: ${item}${kw ? " (" + kw + ")" : ""}\nLead ID: ${id}\n✅ After your call, tap to record what happened: ${await leadUrl(env, id)}`, true);
 }
 const KEYWORD_OPENER_ML = "ഹായ്! 👋 കമന്റിന് നന്ദി. നിങ്ങൾ ചോദിച്ച free guide ഇവിടെ അയച്ചു തരട്ടെ? താഴെയുള്ള button tap ചെയ്യൂ.";
+
+// ---- Language choice (6 Dec, owner): the first DM asks English or Malayalam; they can switch any time ("in English please" / "മലയാളത്തിൽ")
+const LANG_BTNS = ["English", "മലയാളം"];
+const LANG_PICK = t => /^\s*english\s*$/i.test(t) ? "en" : /^\s*(മലയാളം|malayalam)\s*$/i.test(t) ? "ml" : null;   // the two buttons (exact)
+const LANG_SWITCH = t => /\b(in|to|use|speak|reply in|send in)\s+english\b|\benglish\s+(please|pls|plz|mathi|venam)\b|ഇംഗ്ലീഷിൽ|ഇംഗ്ലീഷ് മതി/i.test(t) ? "en"
+  : /\b(in|to|use|speak|reply in|send in)\s+malayalam\b|\bmalayalam\s+(please|pls|plz|mathi|venam)\b|മലയാളത്തിൽ|മലയാളം മതി/i.test(t) ? "ml" : null;
+function guideFor(kw, lang) { return (lang === "ml" && GUIDES_ML[kw]) || KEYWORD_REPLY[kw]; }
 const KEYWORD_OPENER = {
   START: "Hi! 👋 Thanks for your comment. Want a quick guide on which company type suits you: OPC, Private Limited or LLP? Tap the button below.",
   NAME: "Hi! 👋 Thanks for your comment. Want our tips to keep your company name from getting rejected? Tap the button below.",
