@@ -511,6 +511,7 @@ async function publishReel(env, it, topic, m, posted) {
   if (cq) it = { ...it, collab: [cq.cr.u] };
   if (it.collab?.length) p.collaborators = JSON.stringify(it.collab.slice(0, 3));   // collab invite: shows on their profile too if they accept
   let trialOff = await kv(env, "trial_unavailable", false);
+  if (typeof trialOff === "number" && trialOff < Date.parse("2026-12-06T04:00:00Z")) trialOff = false;   // owner saw Trial in the app on 6 Dec: old refusals don't count
   if (trialOff && typeof trialOff === "number" && Date.now() - trialOff > 864e5) trialOff = false;   // 6 Dec: retry trial reels daily (eligibility can switch on as followers grow; one refused try a day costs nothing)
   if (trialOff === true) { await kvPut(env, "trial_unavailable", Date.now()); }
   const asTrial = !trialOff && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && Math.random() < TRIAL_SHARE;   // news goes to followers too
@@ -520,12 +521,15 @@ async function publishReel(env, it, topic, m, posted) {
     if (!asTrial && p.collaborators) { await log(env, `collab invite refused (${String(e.message).slice(0, 80)}); posting without it`); delete p.collaborators; c = await graph(env, `${env.IG_USER_ID}/media`, p); }
     else if (!asTrial) throw e;
     else {
-    await kvPut(env, "trial_unavailable", Date.now()); await kvPut(env, "trial_last_error", { t: Date.now(), e: String(e.message).slice(0, 160) }); await log(env, `trial reels not available yet (${e.message}); posting normally, retry tomorrow`);
+    await env.STATE.put("trial_last_fail_now", "1", { expirationTtl: 600 }); await kvPut(env, "trial_unavailable", Date.now()); await kvPut(env, "trial_last_error", { t: Date.now(), e: String(e.message).slice(0, 160) }); await log(env, `trial reels not available yet (${e.message}); posting normally, retry tomorrow`);
     c = await graph(env, `${env.IG_USER_ID}/media`, p); }
   }
   await waitReady(env, c.id);
   const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
-  posted[it.id] = { media: pub.id, t: Date.now(), topic, theme: it.theme || null, kind: it.kind, segment: it.segment, scene: it.scene || null, trial: asTrial && !trialOff && !(await kv(env, "trial_unavailable", false)) };
+  const wasTrial = asTrial && !!c?.id && !(await kv(env, "trial_last_fail_now", false));
+  if (asTrial && wasTrial) { await env.STATE.delete("trial_unavailable"); await env.STATE.delete("trial_last_error"); await log(env, `trial reel posted ${it.id} (shown to non-followers first)`); }
+  await env.STATE.delete("trial_last_fail_now");
+  posted[it.id] = { media: pub.id, t: Date.now(), topic, theme: it.theme || null, kind: it.kind, segment: it.segment, scene: it.scene || null, trial: wasTrial };
   if (cq) {   // 6 Dec: tell the creator and the owner
     const ok = !!p.collaborators; cq.cr.tries = (cq.cr.tries || 0) + (ok ? 0 : 1); cq.cr.status = ok ? "posted" : cq.cr.tries >= 2 ? "refused" : "agreed"; cq.cr.posted = ok ? pub.id : null; await kvPut(env, `collab:${cq.id}`, cq.cr);
     if (ok) { try { await sendDM(env, cq.id, "Done! 🎉 The reel is live and Instagram has sent you a collab invite. Please accept it from your notifications (or the reel's post) so it shows on your profile too. Thank you! 🙏"); } catch (e) {}
