@@ -3,11 +3,11 @@
  "pace": 10,
  "behind": [
   "gst",
-  "fssai",
-  "tm",
   "inv",
+  "fssai",
   "sui",
   "sk",
+  "tm",
   "roc",
   "nda",
   "cfa",
@@ -87,7 +87,7 @@
  },
  "focus_today": [
   "gst",
-  "fssai",
-  "tm"
+  "inv",
+  "fssai"
  ]
 }
