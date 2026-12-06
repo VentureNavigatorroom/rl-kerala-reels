@@ -142,7 +142,7 @@ def main():
     except Exception as e: print("log save failed", e)
     hook = os.environ.get("DISCORD_WEBHOOK")
     if hook:
-        try: urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"content": msg[:1900]}).encode(), headers={"Content-Type": "application/json", **UA}), timeout=20)
+        try: import discord_send; discord_send.send(msg, hook)
         except Exception as e: print("discord failed", e)
 
 if __name__ == "__main__": main()

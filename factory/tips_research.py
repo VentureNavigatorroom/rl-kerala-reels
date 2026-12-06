@@ -70,7 +70,7 @@ def main():
     hook = os.environ.get("DISCORD_WEBHOOK")
     if hook and cands:
         msg = f"🔎 Founder tips research: {len(added)} new proven tip(s) added, {len(cands) - len(added)} rejected (no solid proof)." + ("".join(f"\n✅ {a['tip']} ({a['source']})" for a in added))
-        try: urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"content": msg[:1900]}).encode(), headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}), timeout=20)
+        try: import discord_send; discord_send.send(msg, hook)
         except Exception: pass
 
 if __name__ == "__main__":

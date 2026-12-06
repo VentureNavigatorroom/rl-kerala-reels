@@ -81,7 +81,7 @@ def main():
     print(f"[news] done: {written} news reels; " + "; ".join(log))
     if written and os.environ.get("DISCORD_WEBHOOK"):
         try:
-            urllib.request.urlopen(urllib.request.Request(os.environ["DISCORD_WEBHOOK"], data=json.dumps({"content": "📰 News watch: " + "; ".join(l for l in log if "wrote" in l)[:1800]}).encode(), headers={"Content-Type": "application/json", **UA}), timeout=20)
+            import discord_send; discord_send.send("📰 News watch: " + "; ".join(l for l in log if "wrote" in l))
         except Exception: pass
 
 if __name__ == "__main__": main()

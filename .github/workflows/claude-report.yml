@@ -23,9 +23,6 @@ jobs:
           m = re.search(r"(## (?:Weekly|Monthly) Claude check.*)", added, re.S)
           if not m: print("no Claude check in this push"); raise SystemExit
           msg = "**🛠️ Weekly Claude check**\n" + m.group(1).split("\n", 1)[-1].strip()
-          hook = os.environ.get("DISCORD_WEBHOOK")
-          for i in range(0, min(len(msg), 5700), 1900):
-              urllib.request.urlopen(urllib.request.Request(hook, data=json.dumps({"content": msg[i:i+1900]}).encode(),
-                  headers={"Content-Type": "application/json", "User-Agent": "Mozilla/5.0"}), timeout=20)
+          import sys; sys.path.insert(0, "factory"); import discord_send; discord_send.send(msg)
           print("posted")
           PY

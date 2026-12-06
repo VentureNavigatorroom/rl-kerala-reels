@@ -470,8 +470,17 @@ async function log(env, msg) {
 }
 async function discord(env, content, ping = false) {   // ping = @everyone, so the phone shows a notification
   if (!env.DISCORD_WEBHOOK) return;
-  const body = ping ? { content: ("@everyone " + content).slice(0, 1900), allowed_mentions: { parse: ["everyone"] } } : { content: content.slice(0, 1900) };
-  try { await fetch(env.DISCORD_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch {}
+  // 6 Dec (owner): long messages go as numbered parts split at line breaks, never cut off
+  const text = (ping ? "@everyone " : "") + String(content), P = []; let cur = "";
+  for (let line of text.split("\n")) {
+    while (line.length > 1900) { const c = line.lastIndexOf(" ", 1900) > 950 ? line.lastIndexOf(" ", 1900) : 1900; if (cur) { P.push(cur); cur = ""; } P.push(line.slice(0, c)); line = line.slice(c).trimStart(); }
+    if (cur.length + line.length + 1 > 1900) { P.push(cur); cur = line; } else cur = cur ? cur + "\n" + line : line;
+  }
+  if (cur) P.push(cur);
+  for (let i = 0; i < P.length; i++) {
+    const body = { content: (P.length > 1 ? `(${i + 1}/${P.length}) ` : "") + P[i], ...(ping && i === 0 ? { allowed_mentions: { parse: ["everyone"] } } : { allowed_mentions: { parse: [] } }) };
+    try { await fetch(env.DISCORD_WEBHOOK, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) }); } catch {}
+  }
 }
 async function alertOnce(env, tag, content) {   // at most one Discord alert per tag per IST day
   const k = `alert:${tag}:${IST().toISOString().slice(0, 10)}`;
