@@ -34,6 +34,7 @@ HARD RULES (a script that breaks any of them is thrown away):
   Exactly 4 dialogue lines, each under 90 characters. Line 1: person A states the problem. Line 2: person B asks or reacts. Line 3: A or B gives the key fact or fix. Line 4: a short memorable takeaway.
   Do NOT put any names or greetings in the lines (names are added automatically).
 - "end": a 2-line quotable takeaway (max 6 words, use \\n). Never repeat a hook or situation from the AVOID list.
+- WATCH TIME (6 Dec growth sprint; people now leave after ~6 seconds): the hook opens a loop that only line 3 or 4 closes: a surprising fact from FACTS, a costly mistake, or a "most people get this wrong" claim. Never give the answer in the hook. No greetings, no setup: line 1 is already the problem. Line 4 lands the payoff.
 - Captions: cap_ml (Malayalam), cap_en (English), cap_mg (Manglish: Malayalam in English letters). Each 2-3 specific sentences, the last one a short question to the viewer. No hashtags, no emojis, no prices.
 - theme: "crm" (a real-life situation), "faq" (a common question or myth) or "new" (something people don't know yet). For a tip script use theme "tip" and a hook that starts with a number list like "3 കാര്യം:".
 Return JSON only: {"scripts": [{"segment": <one of SEGMENTS>, "scene": <one of SCENES>, "theme": "...", "hook": "...", "lines": ["...","...","...","..."], "end": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
@@ -84,6 +85,8 @@ def ask(t, n, start):
     segs = topics.SEGMENTS.get(t, ["general"])
     ctas = topics.CTAS.get(t, [])
     user = (f"TOPIC: {t}\nWrite {n} scripts: {n - 1} reels (theme crm/faq/new, mixed) and 1 tip (theme tip).\n"
+            "SHARE REEL: make one of the reels a 'send this to someone' reel: its end line names the person who needs it (a friend starting a shop, a brother in the Gulf, ...) "
+            "and all three captions end with a short line asking to send it to that person (instead of the question).\n"
             f"SEGMENTS: {segs}\nSCENES: {list(SC)}\nCTA 0 = {ctas[0][0] if ctas else ''} ; CTA 1 = {ctas[1][0] if len(ctas) > 1 else ''}\n"
             f"FACTS:\n{facts(t)}\n\nCOVERAGE MAP (pick angles not yet covered, beginner basics first):\n{curriculum(t)}\n\n"
             f"GLOSSARY:\n{glossary()}\n\nAVOID (hooks already used):\n" + "\n".join(avoid[-40:]) + lessons())
@@ -140,7 +143,7 @@ continues naturally from the previous episode's "next" teaser, and ends with a t
 - lines: 3 or 4 dialogue lines as [speaker, text], speakers only from CAST keys; each under 110 characters; the mentor B gives the key fact; a speaker may address another by the cast name in Malayalam vocative (e.g. "അനഘേ", "അമ്മൂമ്മേ").
 - card: {"title": short, "rows": [[label, value], [label, value], [label, value]], "total": [label, value]} summarising the lesson in words (NO numbers of money, no amounts).
 - rules: exactly 2 short lessons the mentor states. end: 2-line takeaway (\\n). next: one-line teaser for the next episode.
-- cap_ml / cap_en / cap_mg start with "<series name>, എപ്പിസോഡ് <n>:" / "<series in English>, episode <n>:" / Manglish, then 2-3 specific sentences, last a short question.
+- cap_ml / cap_en / cap_mg start with "<series name>, എപ്പിസോഡ് <n>:" / "<series in English>, episode <n>:" / Manglish, then 2-3 specific sentences, then a short question, then one line asking to follow so they don't miss the next episode (in that caption's language).
 - theme: crm, faq or new.
 Return JSON only: {"episodes": [{"segment": <one of SEGMENTS>, "theme": "...", "hook": "...", "lines": [["A","..."],["B","..."],["A","..."],["B","..."]], "card": {...}, "rules": ["...","..."], "end": "...", "next": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
 
