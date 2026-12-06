@@ -1552,6 +1552,21 @@ async function handleWebhook(env, body) {
       await kvPut(env, `m:${uid}`, meta);
       const src = meta.sources[0]; if (src.media) await bumpPost(env, await mediaToItem(env, src.media), "dms");
       thread.push({ role: "user", content: ev.message.text });
+      // 6 Dec (owner): people asking how our reels/voices/automation are made are FREELANCE enquiries (setting up the same system for them),
+      // not registration leads: short qualifying questions, owner alerted on Discord, the owner replies personally after that.
+      const SVC = /\b(audio|voice|sound|dubbing|reels?|video|animation|cartoon|edit(ing)?|automat\w*|ai voice|same (system|setup|page)|ithu pole|ithupole|ingane|engane(ya)?|enganeya|cheyyunne|cheyyunnath|set ?up)\b/i;
+      const svcAsk = SVC.test(ev.message.text) && /\b(how|engane|enganeya|cheyyunne|cheyyunnath|ingane|make|making|create|set ?up|tool|app|software|which|ethu|venam|venel|need|want|cost|rate)\b/i.test(ev.message.text) && !BOT_Q.test(ev.message.text)
+        && !/\b(regist\w*|gst|llp|opc|pvt|company|udyam|msme|trademark|fssai|licen[cs]e|iec|startup india|dpiit|ksum|tax|roc|compliance)\b/i.test(ev.message.text);   // registration questions stay with the normal bot
+      if (meta.svc || (svcAsk && !meta.pending_kw && !meta.lead)) {
+        const first = !meta.svc; meta.svc = meta.svc || Date.now(); meta.no_nudge = true; await kvPut(env, `m:${uid}`, meta);
+        const ml = /[\u0D00-\u0D7F]/.test(ev.message.text) || /\b(enganeya|engane|cheyyunne|venel|venam|ithu)\b/i.test(ev.message.text);
+        const r = first ? (ml ? "Hi 🙂 njangalude reels-um voice-um DM bot-um ellam automatic system aanu. Ithupole onnu ningalkkum set cheythu tharam!\n\nOnnu parayamo:\n1. Ningalude page / business enthanu?\n2. Reels mathram venel, atho full setup (daily posting + DM replies + lead alerts)?\n3. Malayalam, English, randum?\n\nOwner nerittu reply cheyyum 🙏"
+                                 : "Hi 🙂 our reels, voices and DM replies all run on an automated system, and we can set one up for you too!\n\nCould you tell me:\n1. What's your page or business about?\n2. Only reels, or the full setup (daily posting + DM replies + lead alerts)?\n3. Malayalam, English or both?\n\nThe owner will reply to you personally 🙏") : null;
+        thread.push(...(r ? [{ role: "assistant", content: r }] : [])); await kvPut(env, key, thread);
+        if (r) await sendDM(env, uid, r);
+        await discord(env, `${first ? "🎛️ **Freelance enquiry** (automation/reels setup)" : "💬 Freelance enquiry reply"} from **@${meta.username || uid}**: ${ev.message.text.slice(0, 600)}\nReply personally: https://ig.me/m/${meta.username || ""}`);
+        await log(env, `freelance enquiry from @${meta.username || uid}`); continue;
+      }
       const pick = LANG_PICK(ev.message.text), sw = !pick && LANG_SWITCH(ev.message.text);
       if (pick || sw) meta.lang_pref = pick || sw;                                  // their explicit choice wins over guessing from their writing
       const lang = meta.lang = meta.lang_pref || langOf(thread, meta.lang);       // reply in the chosen language, else the one they write in (saved with meta below)
