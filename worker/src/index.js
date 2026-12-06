@@ -517,7 +517,7 @@ async function publishReel(env, it, topic, m, posted) {
   if (trialOff === true) { await kvPut(env, "trial_unavailable", Date.now()); }
   // 6 Dec: Instagram caps trial reels from the API (stricter than normal reels, number not published; going over blocks them for 24 h+): max TRIAL_DAY a day
   const tday = `trialn:${IST().toISOString().slice(0, 10)}`, tn = +(await env.STATE.get(tday) || 0);
-  const asTrial = !trialOff && tn < TRIAL_DAY && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && Math.random() < TRIAL_SHARE;   // news goes to followers too
+  const asTrial = !trialOff && tn < TRIAL_DAY && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && (tn === 0 || Math.random() < TRIAL_SHARE);   // the day's first reel always tries trial; news goes to followers too
   let c;
   try { c = await graph(env, `${env.IG_USER_ID}/media`, asTrial ? { ...p, trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : p); }
   catch (e) {
