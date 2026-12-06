@@ -1555,7 +1555,7 @@ async function handleWebhook(env, body) {
       // 6 Dec (owner): people asking how our reels/voices/automation are made are FREELANCE enquiries (setting up the same system for them),
       // not registration leads: short qualifying questions, owner alerted on Discord, the owner replies personally after that.
       const SVC = /\b(audio|voice|sound|dubbing|reels?|video|animation|cartoon|edit(ing)?|automat\w*|ai voice|same (system|setup|page)|ithu pole|ithupole|ingane|engane(ya)?|enganeya|cheyyunne|cheyyunnath|set ?up)\b/i;
-      const svcAsk = SVC.test(ev.message.text) && /\b(how|engane|enganeya|cheyyunne|cheyyunnath|ingane|make|making|create|set ?up|tool|app|software|which|ethu|venam|venel|need|want|cost|rate)\b/i.test(ev.message.text) && !BOT_Q.test(ev.message.text)
+      const svcAsk = SVC.test(ev.message.text) && /\b(how|engane|enganeya|cheyyunne|cheyyunnath|ingane|make|making|create|set ?up|tool|app|software|which|ethu|venam|venel|need|want|cost|rate|add|adding|put|give|kodukk\w*|kodikk\w*|undakk\w*|aakk\w*|cheyy\w*|edukk\w*|pattumo|patto|claude|chatgpt|gemini|ai)\b/i.test(ev.message.text) && !BOT_Q.test(ev.message.text)
         && !/\b(regist\w*|gst|llp|opc|pvt|company|udyam|msme|trademark|fssai|licen[cs]e|iec|startup india|dpiit|ksum|tax|roc|compliance)\b/i.test(ev.message.text);   // registration questions stay with the normal bot
       if (meta.svc || (svcAsk && !meta.pending_kw && !meta.lead)) {
         const first = !meta.svc; meta.svc = meta.svc || Date.now(); meta.no_nudge = true; await kvPut(env, `m:${uid}`, meta);
