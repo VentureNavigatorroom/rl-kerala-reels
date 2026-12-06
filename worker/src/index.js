@@ -1158,6 +1158,9 @@ const NUDGE_PUBLIC = [
   "your guide is in DM 🙂 check message requests.",
 ];
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
+// 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
+const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
+const isNotNow = t => NOT_NOW.test(t) && String(t).trim().split(/\s+/).length <= 12;
 // 3 Dec: "End chat", "bye", "thanks, that's all" end the chat: a goodbye, then no check-ins until they write again with something real
 const FOLLOWED = /^(i\s*['’]?\s*ve|i have|done,?)?\s*followed\b|^follow ചെയ്തു/i;
 const tapKey = t => { const x = String(t || "").trim(); return FOLLOWED.test(x) || BTN.test(x) || /^yes,?\s*send it/i.test(x) || /^send it again$|^വീണ്ടും അയക്കൂ$/i.test(x) ? x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") : null; };   // button taps
@@ -1502,6 +1505,12 @@ async function handleWebhook(env, body) {
           thread.push({ role: "user", content: ev.message.text }, ...(ack ? [{ role: "assistant", content: ack }] : [])); await kvPut(env, key, thread);
           if (ack) { meta.closed_ack = Date.now(); await sendDM(env, uid, ack); }
           await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null }); await log(env, `closing words from @${meta.username || uid} after the chat ended: check-ins stay off`); continue;
+        }
+        if (isNotNow(said) && !meta.no_nudge) {   // they want to stop for now: one warm line, no question, no check-ins, no voice
+          meta.no_nudge = true; meta.ended = Date.now(); await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null });
+          const bye = mlz ? "തീർച്ചയായും, ഒരു പ്രശ്നവുമില്ല 🙂 എപ്പോൾ വേണമെങ്കിലും ഇവിടെ ഒരു 'hi' അയച്ചാൽ മതി, അവിടെ നിന്ന് തുടരാം." : "Of course, no problem at all 🙂 Whenever you're ready, just send a 'hi' here and we'll pick up from where we left.";
+          thread.push({ role: "user", content: ev.message.text }, { role: "assistant", content: bye }); await kvPut(env, key, thread);
+          await sendDM(env, uid, bye); await log(env, `"not now" from @${meta.username || uid}: follow-ups paused`); continue;
         }
         if (isEndChat(said)) {
           meta.no_nudge = true; meta.ended = Date.now(); await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null });
