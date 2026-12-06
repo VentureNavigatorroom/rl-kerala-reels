@@ -40,7 +40,11 @@ HARD RULES (a script that breaks any of them is thrown away):
 Return JSON only: {"scripts": [{"segment": <one of SEGMENTS>, "scene": <one of SCENES>, "theme": "...", "hook": "...", "lines": ["...","...","...","..."], "end": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
 
 def facts(t):
-    return getattr(topics, "FACTS_" + t.upper(), "")
+    f = getattr(topics, "FACTS_" + t.upper(), "")
+    if t == "hacks":   # 6 Dec: plus tips proven each week by tips_research.py (source fetched and checked)
+        try: f += "\nMORE PROVEN TIPS (same rules):\n" + "\n".join(f"- {x['tip']}: {x['claim']} ({x['source']})" for x in json.load(open(f"{ROOT}/bank/TIPS_VERIFIED.json")))
+        except Exception: pass
+    return f
 
 def curriculum(t):
     try: s = open(ROOT + "/bank/CURRICULUM.md").read()

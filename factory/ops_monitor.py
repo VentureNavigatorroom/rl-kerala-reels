@@ -136,7 +136,7 @@ def main():
             if not writer: issues.append("ai-writer did not succeed in the last 24 h")
         except Exception as e: notes.append(f"(GitHub API: {e})")
         # 6 Dec: GitHub sometimes skips scheduled runs (the first Sunday review never fired). Re-start anything overdue.
-        DUE = {"weekly-review.yml": 7.3, "translate-guides.yml": 7.5, "ai-news.yml": 1.3, "factory.yml": 0.5, "ai-writer.yml": 0.25}
+        DUE = {"weekly-review.yml": 7.3, "translate-guides.yml": 7.5, "tips-research.yml": 7.5, "ai-news.yml": 1.3, "factory.yml": 0.5, "ai-writer.yml": 0.25}
         H = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}; kicked = []
         for wf, lim in DUE.items():
             try:
