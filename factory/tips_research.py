@@ -6,7 +6,7 @@
 4. Only confirmed tips (claim + source name + URL + quote) are added to bank/TIPS_VERIFIED.json. The script writer may use them;
    the reviewer still rejects anything not in the facts. Rejected ideas are logged, never used.
 Run by .github/workflows/tips-research.yml. Never adds prices, fees, promises or legal advice beyond what the source says."""
-import json, os, re, sys, urllib.request, html, datetime
+import json, os, re, sys, urllib.request, urllib.parse, html, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai_router, topics
 
@@ -27,6 +27,16 @@ def fetch(url):
     t = html.unescape(re.sub(r"(?s)<[^>]+>", " ", t))
     return re.sub(r"\s+", " ", t)
 
+def search(q):
+    """free web search (DuckDuckGo HTML, no key): trusted result URLs for a claim"""
+    try:
+        req = urllib.request.Request("https://html.duckduckgo.com/html/?q=" + urllib.parse.quote(q), headers={"User-Agent": "Mozilla/5.0"})
+        t = urllib.request.urlopen(req, timeout=30).read().decode("utf-8", "ignore")
+        urls = [urllib.parse.unquote(u) for u in re.findall(r'uddg=([^&"]+)', t)]
+        return [u for u in dict.fromkeys(urls) if TRUSTED.search(u.split("?")[0])][:4]
+    except Exception as e:
+        print("search failed", e); return []
+
 def main():
     have = json.load(open(OUT)) if os.path.exists(OUT) else []
     known = topics.FACTS_HACKS + "\n" + "\n".join(x["tip"] for x in have)
@@ -40,13 +50,13 @@ def main():
     added, log = [], []
     for c in cands:
         url, claim = str(c.get("url", "")), str(c.get("claim", ""))
-        why = None
-        if not TRUSTED.search(url.split("?")[0]): why = "source not on the trusted list"
-        else:
-            try: page = fetch(url)
-            except Exception as e: page, why = None, f"page did not open ({str(e)[:60]})"
-            if page is None and not why: why = "PDF or empty page (can't verify)"
-            if page and len(page) < 500: why = "page too short to verify"
+        why, page = None, None
+        # the AI's own link first; if it is untrusted or broken, search the web for a trusted page stating the claim
+        for u in ([url] if TRUSTED.search(url.split("?")[0]) else []) + search(f"{c.get('source', '')} {claim}"[:200]):
+            try: pg = fetch(u)
+            except Exception: continue
+            if pg and len(pg) >= 500: page, url = pg, u; break
+        if not page: why = "no trusted page that opens was found for it"
         if not why:
             q = ("You verify facts. Below is the text of a web page and a claim. Answer only from the page text. "
                  'Return JSON {"supported": true|false, "quote": "<the sentence from the page that states it, max 40 words>"}. '

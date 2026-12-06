@@ -660,7 +660,7 @@ async function snapshot(env) {
     const age = (Date.now() - p.t) / 86400e3;
     let v = {};
     try {
-      const metrics = p.kind === "story" ? "reach,views,replies,shares,total_interactions,follows,profile_visits"   // stories have no saved/likes/comments
+      const metrics = p.kind === "story" ? "reach,views,replies,shares,total_interactions"   // 6 Dec: follows/profile_visits refused for stories (#10); stories have no saved/likes/comments
         : p.kind === "carousel" || p.kind === "poster" ? "reach,shares,saved,total_interactions,likes,comments" : "reach,views,shares,saved,total_interactions,likes,comments,ig_reels_avg_watch_time";
       const r = await insightsGet(env, p.media, metrics, tok, budget);
       v = Object.fromEntries(r.data.map(d => [d.name, d.values?.[0]?.value ?? d.total_value?.value ?? 0]));
@@ -1547,7 +1547,7 @@ async function handleWebhook(env, body) {
         else if (/^welcome[.!🙏 ]*$/i.test(tx)) { const r0 = (await kv(env, "shout", {}))[(un || "").toLowerCase()]; sr = r0?.yes ? "You're already on our welcome list 🙌" : SHOUT_Q; if (!r0?.yes) await shoutNote(env, un, uid, { asked: true }); }
         if (sr) { await kvPut(env, `m:${uid}`, meta); thread.push({ role: "user", content: tx }, { role: "assistant", content: sr }); await kvPut(env, key, thread); await sendDM(env, uid, sr, sr === SHOUT_Q ? SHOUT_BTN : []); continue; }
       }
-      if (ev.message.reply_to?.story?.id) { meta.sources.push({ via: "story_reply", media: ev.message.reply_to.story.id, t: Date.now() }); if (!meta.topic) meta.topic = await itemTopic(env, await mediaToItem(env, ev.message.reply_to.story.id)); }
+      if (ev.message.reply_to?.story?.id) { const sk = `srep:${ev.message.reply_to.story.id}`; await env.STATE.put(sk, String(+(await env.STATE.get(sk) || 0) + 1), { expirationTtl: 30 * 86400 }); meta.sources.push({ via: "story_reply", media: ev.message.reply_to.story.id, t: Date.now() }); if (!meta.topic) meta.topic = await itemTopic(env, await mediaToItem(env, ev.message.reply_to.story.id)); }
       if (!meta.sources.length) meta.sources.push({ via: "dm", t: Date.now() });
       await kvPut(env, `m:${uid}`, meta);
       const src = meta.sources[0]; if (src.media) await bumpPost(env, await mediaToItem(env, src.media), "dms");
@@ -2011,7 +2011,7 @@ async function testStory(env) {
   }
   if (st.media && !st.done && now >= st.posted + 23 * 3600e3) {
     st.done = 1; await kvPut(env, k, st);
-    let m = {}; try { const r = await graph(env, `${st.media}/insights`, { metric: "reach,views,replies,shares,total_interactions,follows,profile_visits" }, "GET"); for (const x of r.data || []) m[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? 0; } catch (e) { m.error = e.message.slice(0, 80); }
+    let m = {}; try { m = await storyInsights(env, st.media); } catch (e) { m.error = e.message.slice(0, 80); }
     let f1 = null; try { f1 = (await graph(env, env.IG_USER_ID, { fields: "followers_count" }, "GET")).followers_count; } catch (e) {}
     st.result = { ...m, followers_before: st.f0, followers_after: f1 }; await kvPut(env, k, st);
     const n = x => (x === undefined || x === null ? "?" : x);
@@ -2028,14 +2028,20 @@ const RS_BASE = "https://raw.githubusercontent.com/VentureNavigatorroom/rl-keral
 const RS = ["start", "name", "gst", "checklist", "udyam", "dpiit", "ksum"];
 const rsStrong = m => (+m.replies || 0) >= 5 || (+m.follows || 0) >= 3;
 async function storyDecision(env, which, m) {
+  if (m.error && !(+m.replies)) { await discord(env, `ℹ️ Story ${which}: Instagram didn't give its numbers (${m.error}). Using the DM replies the bot counted instead (${+m.replies || 0}).`); }
   const strong = rsStrong(m);
   if (strong) { await env.STATE.put("reply_stories", "on"); await discord(env, `✅ Story ${which === "test" ? "test" : "retest"} worked (${m.replies ?? 0} replies, ${m.follows ?? 0} follows). From tomorrow one reply story posts daily at 8:30 pm IST, rotating 7 designs (START, NAME, GST, CHECKLIST, UDYAM, DPIIT, KSUM); the best ones get more days. One reel a day gives its slot.`); return; }
   if (which === "test") { await kvPut(env, "rs_retest", { at: Date.parse(IST(new Date(Date.now() + 86400e3)).toISOString().slice(0, 10) + "T00:00:00Z") - 5.5 * 3600e3 + (21 * 60 + 15) * 60e3 }); await discord(env, `🔁 Story test was weak (${m.replies ?? 0} replies, ${m.follows ?? 0} follows). Retesting tomorrow at 9:15 pm IST with a different hook ("company name rejected? reply NAME").`); return; }
   await env.STATE.put("reply_stories", "off"); await discord(env, `⏸️ Story retest was also weak (${m.replies ?? 0} replies, ${m.follows ?? 0} follows). Reply stories stay off; all slots stay with reels. Claude's Thursday check will look at it.`);
 }
-async function storyInsights(env, media) {
-  const m = {}; const r = await graph(env, `${media}/insights`, { metric: "reach,views,replies,shares,total_interactions,follows,profile_visits" }, "GET");
-  for (const x of r.data || []) m[x.name] = x.values?.[0]?.value ?? x.total_value?.value ?? 0; return m;
+async function storyInsights(env, media) {   // 6 Dec: one metric at a time (a single refused metric made the whole call fail with #10), plus our own DM count
+  const m = {};
+  for (const k of ["reach", "views", "replies", "shares", "total_interactions", "follows", "profile_visits", "navigation"]) {
+    try { const r = await graph(env, `${media}/insights`, { metric: k }, "GET"); const x = (r.data || [])[0]; if (x) m[k] = x.values?.[0]?.value ?? x.total_value?.value ?? 0; } catch (e) { m._refused = [...(m._refused || []), k]; }
+  }
+  const own = +(await env.STATE.get(`srep:${media}`) || 0); m.replies = Math.max(+m.replies || 0, own); m.dm_replies_counted = own;
+  if (!("reach" in m) && !own) m.error = "Instagram gave no story numbers (" + (m._refused || []).join(", ") + ")";
+  return m;
 }
 async function postReplyStory(env, design) {
   const c = await graph(env, `${env.IG_USER_ID}/media`, { media_type: "STORIES", image_url: `${RS_BASE}/rs_${design}.jpg` });
