@@ -26,7 +26,7 @@ for k in todo:
             out, prov, _ = ai_router.chat([{"role": "user", "content": RULE + en}], json_mode=True, max_tokens=3000, temperature=0.2)
             o = out if isinstance(out, dict) else json.loads(out); ml = str(o.get("ml", "")).strip()
             mlc = len(re.findall(r"[ഀ-ൿ]", ml))
-            if mlc < 20 or ml.count("\n") < en.count("\n") * 0.6 or (bad.search(ml) and not bad.search(en)): raise ValueError("check failed")
+            if mlc < 20 or ml.count("\n") < en.count("\n") * 0.6 or (bad.search(ml) and not re.search(r"fee|₹|\brs\b|charge|cost|price|guarantee|free|paid|pay", en, re.I)): raise ValueError("check failed")
             have[k] = ml; done += 1; print("ok", k, prov); break
         except Exception as e: print("retry", k, str(e)[:80])
     json.dump(have, open(OUT, "w"), ensure_ascii=False, indent=0, sort_keys=True)
