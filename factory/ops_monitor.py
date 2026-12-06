@@ -135,6 +135,18 @@ def main():
             if fails: issues.append("failed workflows in 24 h: " + ", ".join(f"{k} ×{v}" for k, v in fails.items()))
             if not writer: issues.append("ai-writer did not succeed in the last 24 h")
         except Exception as e: notes.append(f"(GitHub API: {e})")
+        # 6 Dec: GitHub sometimes skips scheduled runs (the first Sunday review never fired). Re-start anything overdue.
+        DUE = {"weekly-review.yml": 7.3, "translate-guides.yml": 7.5, "ai-news.yml": 1.3, "factory.yml": 0.5, "ai-writer.yml": 0.25}
+        H = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}; kicked = []
+        for wf, lim in DUE.items():
+            try:
+                rs = get(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/runs?per_page=1", H)["workflow_runs"]
+                last = datetime.datetime.fromisoformat(rs[0]["created_at"].replace("Z", "+00:00")).timestamp() if rs else 0
+                if now - last > lim * day:
+                    req = urllib.request.Request(f"https://api.github.com/repos/{repo}/actions/workflows/{wf}/dispatches", data=b'{"ref":"main"}', method="POST", headers={**H, "Content-Type": "application/json"})
+                    urllib.request.urlopen(req, timeout=30); kicked.append(wf.replace(".yml", ""))
+            except Exception as e: notes.append(f"(schedule check {wf}: {str(e)[:60]})")
+        if kicked: notes.append("Missed schedules re-started automatically: " + ", ".join(kicked))
     # worker log and followers (needs the ops key)
     key = os.environ.get("OPS_KEY")
     if key:

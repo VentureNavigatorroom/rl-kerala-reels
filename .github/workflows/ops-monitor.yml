@@ -4,7 +4,7 @@ name: ops-monitor
 on:
   schedule: [{ cron: "53 23 * * *" }]
   workflow_dispatch: {}
-permissions: { contents: write, actions: read }
+permissions: { contents: write, actions: write }
 jobs:
   check:
     runs-on: ubuntu-latest
