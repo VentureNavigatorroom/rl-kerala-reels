@@ -503,15 +503,13 @@ months and needs updating as the business progresses (depends on purpose). NEVER
 
 # 6 Dec (owner): a tips-and-tricks CATEGORY for business and startup people (practical founder advice, not a registration service),
 # so people who like such content follow too. Value only: no selling, no prices, no promises.
-FACTS_HACKS = """practical founder tips, all general good practice (say "usually" / "a good habit", never "the law says" unless a fact from another topic):
-buy services (accounting, marketing, tech) from founder-led firms where you can talk to the founder; keep a separate business bank account from day one;
-put every deal in writing, even with friends and family (scope, money, dates, exit); send invoices the same day the work is done and follow up after 7 days;
-check cash in the bank every week, not only at year end; win your first 10 customers yourself before spending on ads; reply to every enquiry fast, within the hour if you can;
-do not compete only on the lowest price, compete on trust, speed or a clear specialty; keep 3 to 6 months of fixed expenses aside before big risks;
-ask a vendor for 2 references before paying an advance; pay small advances in parts linked to delivery; write down what was agreed after every meeting and send it the same day;
-test one sales channel properly before adding the next; talk to 10 real customers before building a product; price from value and margin, not only from cost;
-negotiate supplier payment terms (for example 30 days) and give customers short terms; register the brand name early (trademark) before it becomes popular;
-keep GST invoices and bills organised monthly, not at filing time; hire for the work that repeats every week, not for one-off tasks; document how each task is done so others can do it;
-use a simple CRM or even a sheet to follow up leads; ask happy customers for a review or referral the same week; keep personal and business expenses separate for loans later;
-family businesses need written roles and a written exit plan; before quitting a job for a startup, test the idea with weekend sales; one clear offer beats ten services.
-NEVER mention prices, fees or our services, and never promise results."""
+FACTS_HACKS = """ONLY these evidence-backed tips may be used (owner, 6 Dec: every tip must have proof; nothing else, no invented tips).
+Name the source in the reel or caption when you use its number.
+1. Reply to every enquiry fast, within the hour if possible: a Harvard Business Review study (2011) of 1.25 million sales leads found firms that responded within an hour were nearly 7 times as likely to qualify the lead as firms that waited even an hour longer, and over 60 times as likely as firms that waited 24 hours or more.
+2. Talk to real customers before you build or stock up: in CB Insights' study of failed startups, "no market need" was the most cited reason (42% of post-mortems in the 2014 study).
+3. Watch cash every week and build a cash buffer: running out of cash was the second most cited reason in the same CB Insights study (29%); the JPMorgan Chase Institute (2016, 600,000 small businesses) found the median small business holds only about 27 days of cash buffer, restaurants about 16 days.
+4. Keep the customers you have: Bain & Company research (Frederick Reichheld, cited in Harvard Business Review) found a 5% increase in customer retention increases profits by 25% to 95%.
+5. Get paid on time as a micro or small supplier: under section 15 of the MSMED Act, 2006, buyers must pay Udyam-registered micro and small suppliers within the period agreed in writing, never more than 45 days from acceptance, and within 15 days if nothing is agreed in writing; late payment carries compound interest at three times the RBI bank rate (section 16); new delayed-payment claims go to the Ministry of MSME's online portal (MSME ODR, which replaced Samadhaan for new cases in Oct 2025).
+6. Put payment terms in writing: it sets the payment period (see 5) and is your proof if a dispute comes.
+7. Keep a separate business bank account: widely recommended by banks and business bodies because it keeps records clean for tax time and loans, and for a company or LLP keeps business money apart from personal money.
+RULES: no other tips; no invented success stories presented as real (examples must be clearly hypothetical: "say a home baker in Kochi..."); say "a study found", never "guaranteed"; no prices, fees or promises."""

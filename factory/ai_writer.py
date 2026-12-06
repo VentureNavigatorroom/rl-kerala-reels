@@ -86,8 +86,8 @@ def ask(t, n, start):
     ctas = topics.CTAS.get(t, [])
     user = (f"TOPIC: {t}\nWrite {n} scripts: {n - 1} reels (theme crm/faq/new, mixed) and 1 tip (theme tip).\n"
             + ("FOUNDER TIPS CATEGORY: every script is ONE practical tip, said like a mentor's advice to a friend starting out "
-               "(for example: 'starting a business? the best advice I can give you: buy services from a founder-led firm, because...'). "
-               "Give the tip, the reason, and one concrete Kerala or Gulf example. Use the theme 'new' or 'faq', not 'crm'. No selling, no prices.\n" if t == "hacks" else "") +
+               "(for example: 'starting a business? one habit a Harvard Business Review study backs: reply to every enquiry within the hour...'). "
+               "Use ONLY a tip from FACTS, name its source (the study or the law) in a line or the caption, and give one clearly hypothetical Kerala or Gulf example ('say a home baker in Kochi...'), never a real-sounding success story. Use the theme 'new' or 'faq', not 'crm'. No selling, no prices.\n" if t == "hacks" else "") +
             "SHARE REEL: make one of the reels a 'send this to someone' reel: its end line names the person who needs it (a friend starting a shop, a brother in the Gulf, ...) "
             "and all three captions end with a short line asking to send it to that person (instead of the question).\n"
             f"SEGMENTS: {segs}\nSCENES: {list(SC)}\nCTA 0 = {ctas[0][0] if ctas else ''} ; CTA 1 = {ctas[1][0] if len(ctas) > 1 else ''}\n"
@@ -103,7 +103,7 @@ def ask(t, n, start):
     return out["scripts"], prov, model
 
 REVIEW = """You are a strict fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
-Reject a script if it: states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
+Reject a script if it: gives a tip or advice that is not in FACTS, presents an invented case as a real success story, states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
 promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services, sells ("our team will do it", offer, package),
 mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM) inside the Malayalam hook, lines or end,
 or has a hook longer than 8 words. Be strict: when unsure, reject.
