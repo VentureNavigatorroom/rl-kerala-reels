@@ -57,6 +57,10 @@ def performance(posts, ts, now, notes, issues):
         wk = rows[-7:]
         if len(wk) >= 2: out.insert(1, "Last days (date: leads / reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r['median_reach'] or '–'}/{r['watch_s'] or '–'}/{r.get('followers') or '–'}" for r in wk) + "  (– = not measured yet)")
     except Exception as e: out.append(f"(daily history failed: {str(e)[:100]})")
+    try:   # 6 Dec: trial reels (non-followers first) vs normal reels, same age window
+        J = L(2.5, 5.5); tr = sorted(p.get("reach") or 0 for p in J if p.get("trial")); nr = sorted(p.get("reach") or 0 for p in J if not p.get("trial"))
+        if tr: out.append(f"Trial reels: {len(tr)} judged, median reach {tr[len(tr)//2]} vs normal {nr[len(nr)//2] if nr else 0}")
+    except Exception: pass
     acts = []
     try: out += W.target_check(posts, now); acts.append("behind-target topics set to be written first (bank/PRIORITY.json)")
     except Exception as e: out.append(f"(target check failed: {e})")

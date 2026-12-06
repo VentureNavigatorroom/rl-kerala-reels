@@ -517,7 +517,10 @@ async function publishReel(env, it, topic, m, posted) {
   if (trialOff === true) { await kvPut(env, "trial_unavailable", Date.now()); }
   // 6 Dec: Instagram caps trial reels from the API (stricter than normal reels, number not published; going over blocks them for 24 h+): max TRIAL_DAY a day
   const tday = `trialn:${IST().toISOString().slice(0, 10)}`, tn = +(await env.STATE.get(tday) || 0);
-  const asTrial = !trialOff && tn < TRIAL_DAY && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && (tn === 0 || Math.random() < TRIAL_SHARE);   // the day's first reel always tries trial; news goes to followers too
+  // adaptive daily cap: starts at TRIAL_DAY, +1 every 2 clean days (max 8); a cap error cuts it by 2 (min 2)
+  const tcap = await kv(env, "trial_cap", { n: TRIAL_DAY, t: Date.now() });
+  if (Date.now() - tcap.t > 2 * 864e5) { tcap.n = Math.min(8, tcap.n + 1); tcap.t = Date.now(); await kvPut(env, "trial_cap", tcap); }
+  const asTrial = !trialOff && tn < tcap.n && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && (tn === 0 || Math.random() < TRIAL_SHARE);   // the day's first reel always tries trial; news goes to followers too
   let c;
   try { c = await graph(env, `${env.IG_USER_ID}/media`, asTrial ? { ...p, trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : p); }
   catch (e) {
@@ -525,6 +528,7 @@ async function publishReel(env, it, topic, m, posted) {
     else if (!asTrial) throw e;
     else {
     const capHit = /maximum number of trial reels/i.test(String(e.message));   // allowance used up: wait 2 days, not 1
+    if (capHit) { const tc = await kv(env, "trial_cap", { n: TRIAL_DAY }); await kvPut(env, "trial_cap", { n: Math.max(2, tc.n - 2), t: Date.now() }); }
     await env.STATE.put("trial_last_fail_now", "1", { expirationTtl: 600 }); await kvPut(env, "trial_unavailable", Date.now() + (capHit ? 864e5 : 0)); await kvPut(env, "trial_last_error", { t: Date.now(), e: String(e.message).slice(0, 160) }); await log(env, `trial reels not available yet (${e.message}); posting normally, retry tomorrow`);
     c = await graph(env, `${env.IG_USER_ID}/media`, p); }
   }
