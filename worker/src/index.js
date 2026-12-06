@@ -433,6 +433,7 @@ async function quotaLeft(env) {   // posts left in Instagram's rolling 24 h wind
   try { const r = await graph(env, `${env.IG_USER_ID}/content_publishing_limit`, { fields: "config,quota_usage" }, "GET"); const d = r.data?.[0]; return (d?.config?.quota_total ?? 100) - (d?.quota_usage ?? 0); }
   catch (e) { return null; }
 }
+const TRIAL_DAY = 3;      // trial reels per day at most (API cap, 6 Dec)
 const TRIAL_SHARE = 0.4; // share of reels posted as trial reels (non-followers first) while the feature is available
 
 const IST = (d = new Date()) => new Date(d.getTime() + 5.5 * 3600e3);
@@ -514,20 +515,23 @@ async function publishReel(env, it, topic, m, posted) {
   if (typeof trialOff === "number" && trialOff < Date.parse("2026-12-06T04:00:00Z")) trialOff = false;   // owner saw Trial in the app on 6 Dec: old refusals don't count
   if (trialOff && typeof trialOff === "number" && Date.now() - trialOff > 864e5) trialOff = false;   // 6 Dec: retry trial reels daily (eligibility can switch on as followers grow; one refused try a day costs nothing)
   if (trialOff === true) { await kvPut(env, "trial_unavailable", Date.now()); }
-  const asTrial = !trialOff && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && Math.random() < TRIAL_SHARE;   // news goes to followers too
+  // 6 Dec: Instagram caps trial reels from the API (stricter than normal reels, number not published; going over blocks them for 24 h+): max TRIAL_DAY a day
+  const tday = `trialn:${IST().toISOString().slice(0, 10)}`, tn = +(await env.STATE.get(tday) || 0);
+  const asTrial = !trialOff && tn < TRIAL_DAY && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && Math.random() < TRIAL_SHARE;   // news goes to followers too
   let c;
   try { c = await graph(env, `${env.IG_USER_ID}/media`, asTrial ? { ...p, trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : p); }
   catch (e) {
     if (!asTrial && p.collaborators) { await log(env, `collab invite refused (${String(e.message).slice(0, 80)}); posting without it`); delete p.collaborators; c = await graph(env, `${env.IG_USER_ID}/media`, p); }
     else if (!asTrial) throw e;
     else {
-    await env.STATE.put("trial_last_fail_now", "1", { expirationTtl: 600 }); await kvPut(env, "trial_unavailable", Date.now()); await kvPut(env, "trial_last_error", { t: Date.now(), e: String(e.message).slice(0, 160) }); await log(env, `trial reels not available yet (${e.message}); posting normally, retry tomorrow`);
+    const capHit = /maximum number of trial reels/i.test(String(e.message));   // allowance used up: wait 2 days, not 1
+    await env.STATE.put("trial_last_fail_now", "1", { expirationTtl: 600 }); await kvPut(env, "trial_unavailable", Date.now() + (capHit ? 864e5 : 0)); await kvPut(env, "trial_last_error", { t: Date.now(), e: String(e.message).slice(0, 160) }); await log(env, `trial reels not available yet (${e.message}); posting normally, retry tomorrow`);
     c = await graph(env, `${env.IG_USER_ID}/media`, p); }
   }
   await waitReady(env, c.id);
   const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
   const wasTrial = asTrial && !!c?.id && !(await kv(env, "trial_last_fail_now", false));
-  if (asTrial && wasTrial) { await env.STATE.delete("trial_unavailable"); await env.STATE.delete("trial_last_error"); await log(env, `trial reel posted ${it.id} (shown to non-followers first)`); }
+  if (asTrial && wasTrial) { await env.STATE.put(tday, String(tn + 1), { expirationTtl: 172800 }); await env.STATE.delete("trial_unavailable"); await env.STATE.delete("trial_last_error"); await log(env, `trial reel posted ${it.id} (shown to non-followers first)`); }
   await env.STATE.delete("trial_last_fail_now");
   posted[it.id] = { media: pub.id, t: Date.now(), topic, theme: it.theme || null, kind: it.kind, segment: it.segment, scene: it.scene || null, trial: wasTrial };
   if (cq) {   // 6 Dec: tell the creator and the owner
