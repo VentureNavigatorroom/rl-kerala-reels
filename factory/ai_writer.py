@@ -85,6 +85,9 @@ def ask(t, n, start):
     segs = topics.SEGMENTS.get(t, ["general"])
     ctas = topics.CTAS.get(t, [])
     user = (f"TOPIC: {t}\nWrite {n} scripts: {n - 1} reels (theme crm/faq/new, mixed) and 1 tip (theme tip).\n"
+            + ("FOUNDER TIPS CATEGORY: every script is ONE practical tip, said like a mentor's advice to a friend starting out "
+               "(for example: 'starting a business? the best advice I can give you: buy services from a founder-led firm, because...'). "
+               "Give the tip, the reason, and one concrete Kerala or Gulf example. Use the theme 'new' or 'faq', not 'crm'. No selling, no prices.\n" if t == "hacks" else "") +
             "SHARE REEL: make one of the reels a 'send this to someone' reel: its end line names the person who needs it (a friend starting a shop, a brother in the Gulf, ...) "
             "and all three captions end with a short line asking to send it to that person (instead of the question).\n"
             f"SEGMENTS: {segs}\nSCENES: {list(SC)}\nCTA 0 = {ctas[0][0] if ctas else ''} ; CTA 1 = {ctas[1][0] if len(ctas) > 1 else ''}\n"
