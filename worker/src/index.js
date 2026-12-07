@@ -899,7 +899,7 @@ function fallbackReply(thread, topic = "co", lang = "en") {
 }
 async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
   try {
-    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + "\n" + FACT_RULES }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
     const t = wholeSentences((r.response || "").trim()); if (t) return t;   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
@@ -1185,6 +1185,8 @@ const NUDGE_PUBLIC = [
 ];
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
 // 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
+const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
+const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
 const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
 const isNotNow = t => (NOT_NOW.test(t) || NO_NEED.test(t)) && String(t).trim().split(/\s+/).length <= 16;
@@ -1511,7 +1513,7 @@ async function handleWebhook(env, body) {
         await nudgeApply(env, { [uid]: null });
         await sendDM(env, uid, "Done. We have deleted your conversation and details from our system."); await log(env, `data deleted for ${uid}`); continue;
       }
-      const thread = await kv(env, key, []);
+      const thread = (await kv(env, key, [])).filter(m => !(m.role === "user" && AUTO_REPLY.test(m.content || "")));   // drop saved business auto-replies (their page's "we'll get back to you" text)
       const meta = await kv(env, `m:${uid}`, { first: Date.now(), sources: [] });
       {   // 3 Dec (@666_tom_yo_ox got the guide, an AI question and "guide already delivered" for ONE "I've followed" tap): Instagram can send
           // one tap as a message AND a postback (different ids) and redeliver it; button taps skip the dtx: same-text claim. One tap = one reply:
@@ -1535,6 +1537,7 @@ async function handleWebhook(env, body) {
       }
       if (!leadNote) {   // 3 Dec (@abhinav____cv: "End chat", "Thankyou", then a check-in 2 h later): an ended chat gets no check-ins
         const said = ev.message.text.replace(/^🎤\s*/u, ""), mlz = meta.lang === "ml";
+        if (AUTO_REPLY.test(said)) { meta.biz_auto = Date.now(); await kvPut(env, `m:${uid}`, meta); await log(env, `ignored business auto-reply from @${meta.username || uid}`); continue; }   // their page's automatic "we'll get back to you" message: not a real reply, never a phone number to use
         if (meta.no_nudge && isClosing(said)) {   // "Thankyou" / "ok" / 👍 after ending or opting out: one short reply, check-ins stay off
           const ack = (meta.closed_ack && Date.now() - meta.closed_ack < 30 * 60e3) || !(isThanks(said) || isEndChat(said)) ? null : mlz ? CHAT_WELCOME.ml : CHAT_WELCOME.en;   // a plain "ok" / 👍 needs no answer
           thread.push({ role: "user", content: ev.message.text }, ...(ack ? [{ role: "assistant", content: ack }] : [])); await kvPut(env, key, thread);
