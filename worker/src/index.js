@@ -488,10 +488,19 @@ async function alertOnce(env, tag, content) {   // at most one Discord alert per
   await env.STATE.put(k, "1", { expirationTtl: 172800 }); await discord(env, content);
 }
 async function graph(env, path, params = {}, method = "POST") {
-  const u = new URL(`${env.GRAPH}/${path}`);
-  const body = new URLSearchParams({ ...params, access_token: env.IG_TOKEN });
-  const r = method === "GET" ? await fetch(`${u}?${body}`) : await fetch(u, { method, body });
-  const j = await r.json(); if (j.error) throw new Error(`${path}: ${j.error.message}`); return j;
+  // 7 Dec (owner): every post we publish is AI-made (AI scripts, AI voices), so every media container carries Instagram's
+  // "AI info" label (is_ai_generated; carousels: on the carousel container only, not the children). If Instagram ever
+  // refuses the parameter for some media type, that one post goes out without it and the log says so.
+  const ai = method === "POST" && /\/media$/.test(path) && !params.is_carousel_item && params.is_ai_generated === undefined;
+  const send = async ps => {
+    const u = new URL(`${env.GRAPH}/${path}`);
+    const body = new URLSearchParams({ ...ps, access_token: env.IG_TOKEN });
+    const r = method === "GET" ? await fetch(`${u}?${body}`) : await fetch(u, { method, body });
+    return r.json();
+  };
+  let j = await send(ai ? { ...params, is_ai_generated: "true" } : params);
+  if (j.error && ai && /is_ai_generated/i.test(j.error.message || "")) { await log(env, `AI label refused for ${params.media_type || "post"}: ${String(j.error.message).slice(0, 80)}`); j = await send(params); }
+  if (j.error) throw new Error(`${path}: ${j.error.message}`); return j;
 }
 
 // ---------------- posting ----------------
