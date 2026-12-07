@@ -1185,8 +1185,9 @@ const NUDGE_PUBLIC = [
 ];
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
 // 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
+const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
-const isNotNow = t => NOT_NOW.test(t) && String(t).trim().split(/\s+/).length <= 16;
+const isNotNow = t => (NOT_NOW.test(t) || NO_NEED.test(t)) && String(t).trim().split(/\s+/).length <= 16;
 // 7 Dec (owner): "I just enquired, thanks for your cooperation" is a polite goodbye: thank them warmly, no call request, no more check-ins
 const JUST_ASKED = /\b(just (enquired|inquired|asking|asked|checking|wanted to (know|check|ask)|curious|for info)|only (asked|enquired|inquired)|thanks? (a lot )?for (your|the) (cooperation|co-operation|help|info|information|time|reply|replies|support|details))\b|ചുമ്മാ ചോദിച്ചതാ|വെറുതെ ചോദിച്ചതാ|\b(chumma|veruthe) chodichatha\b/i;
 // 3 Dec: "End chat", "bye", "thanks, that's all" end the chat: a goodbye, then no check-ins until they write again with something real
@@ -1274,6 +1275,8 @@ async function processNudges(env, force = null) {
       const L = (await getLeads())[id];
       if (L?.phone && (L?.language || L?.kind === "legal")) { ops[id] = null; continue; }   // flow complete (legal help: the number is enough)
       const thread = await kv(env, `t:${id}`, []);
+      const lastU = [...thread].reverse().find(t => t.role === "user")?.content || "";
+      if (NO_NEED.test(lastU) || isNotNow(lastU)) { meta.no_nudge = true; meta.ended = meta.ended || now; await kvPut(env, `m:${id}`, meta); ops[id] = null; continue; }   // they said no need / not now: stop until they write again
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {                  // guide pasted by hand by the team? then check in on THAT, not "your guide is ready"
         const byHand = await sentByHand(env, id, KEYWORD_REPLY[meta.pending_kw], meta.served_kw || {});
         if (byHand) { thread.push({ role: "assistant", content: byHand.text }); await kvPut(env, `t:${id}`, thread); if (KW_TOPIC[byHand.kw]) meta.topic = KW_TOPIC[byHand.kw];
