@@ -1178,6 +1178,8 @@ const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don
 // 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
 const isNotNow = t => NOT_NOW.test(t) && String(t).trim().split(/\s+/).length <= 16;
+// 7 Dec (owner): "I just enquired, thanks for your cooperation" is a polite goodbye: thank them warmly, no call request, no more check-ins
+const JUST_ASKED = /\b(just (enquired|inquired|asking|asked|checking|wanted to (know|check|ask)|curious|for info)|only (asked|enquired|inquired)|thanks? (a lot )?for (your|the) (cooperation|co-operation|help|info|information|time|reply|replies|support|details))\b|ചുമ്മാ ചോദിച്ചതാ|വെറുതെ ചോദിച്ചതാ|\b(chumma|veruthe) chodichatha\b/i;
 // 3 Dec: "End chat", "bye", "thanks, that's all" end the chat: a goodbye, then no check-ins until they write again with something real
 const FOLLOWED = /^(i\s*['’]?\s*ve|i have|done,?)?\s*followed\b|^follow ചെയ്തു/i;
 const tapKey = t => { const x = String(t || "").trim(); return FOLLOWED.test(x) || BTN.test(x) || /^yes,?\s*send it/i.test(x) || /^send it again$|^വീണ്ടും അയക്കൂ$/i.test(x) ? x.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "") : null; };   // button taps
@@ -1214,6 +1216,10 @@ function nudgeText(thread, meta, n) {   // check-in line + the exact step they s
   if (!q && /name you have in mind/i.test(lastA)) q = "Which company name do you have in mind?";
   if (!q) q = ml ? "തുടരട്ടെ?" : "Shall we continue?";
   const buttons = /malayalam or english|മലയാളത്തിലാണോ/i.test(q) ? ["Malayalam", "English"] : Object.values(KEYWORD_REPLY).some(r => lastA.endsWith(r.slice(-60))) ? NEXT[topic] : [];
+  // 7 Dec (owner): never ask the same question three times. Only the first check-in repeats it; later ones are a light, different line.
+  if (n >= 1) { const later = ml ? ["ഹായ് 🙂 തിരക്കില്ല. സമയം കിട്ടുമ്പോൾ ഇവിടെ ഒരു reply ഇട്ടാൽ മതി.", "അവസാനമായി ഒന്ന് 🙏 പിന്നീട് സഹായം വേണമെങ്കിൽ ഇവിടെ ഒരു 'hi' അയച്ചാൽ മതി."]
+                                : ["Hi 🙂 no rush at all. Whenever you have a minute, just reply here.", "Last note from me 🙏 If you need help later, just send a 'hi' here."];
+    return { text: later[Math.min(n, 2) - 1], buttons: [] }; }
   return { text: `${open}\n${q}`, buttons };
 }
 function nudgeStat(nx, field) { const day = IST().toISOString().slice(0, 10); if (nx._s?.day !== day) nx._s = { day }; nx._s[field] = (nx._s[field] || 0) + 1; }
@@ -1522,6 +1528,12 @@ async function handleWebhook(env, body) {
           thread.push({ role: "user", content: ev.message.text }, ...(ack ? [{ role: "assistant", content: ack }] : [])); await kvPut(env, key, thread);
           if (ack) { meta.closed_ack = Date.now(); await sendDM(env, uid, ack); }
           await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null }); await log(env, `closing words from @${meta.username || uid} after the chat ended: check-ins stay off`); continue;
+        }
+        if (JUST_ASKED.test(said) && !meta.lead && String(said).trim().split(/\s+/).length <= 20) {
+          meta.no_nudge = true; meta.ended = Date.now(); await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null });
+          const bye = mlz ? "സന്തോഷം 🙂 എപ്പോൾ എന്ത് സംശയം ഉണ്ടെങ്കിലും ഇവിടെ ചോദിക്കാം. നല്ലൊരു ദിവസം ആശംസിക്കുന്നു! 👋" : "Happy to help 🙂 If anything comes up later, just message here. Have a great day! 👋";
+          thread.push({ role: "user", content: ev.message.text }, { role: "assistant", content: bye }); await kvPut(env, key, thread);
+          await sendDM(env, uid, bye); await log(env, `"just asked" goodbye for @${meta.username || uid}`); continue;
         }
         if (isNotNow(said) && !meta.no_nudge) {   // they want to stop for now: one warm line, no question, no check-ins, no voice
           meta.no_nudge = true; meta.ended = Date.now(); await kvPut(env, `m:${uid}`, meta); await nudgeApply(env, { [uid]: null });
