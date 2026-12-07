@@ -22,3 +22,11 @@
 - REJECTED: Consider co-founding or assembling a multi-person team rather than launching entirely solo. (no trusted page or paper was found for it) https://startupgenome.com/reports
 - REJECTED: Ensure your online checkout and mobile app require minimal effort and clean steps to complete a purchase. (no trusted page or paper was found for it) https://baymard.com/cart-abandonment-rate
 - REJECTED: Provide written employment contracts to staff setting out key terms of service from their first day of work. (the page does not clearly state it) https://openalex.org/W2097808805
+
+## 2026-12-07 (openrouter)
+- REJECTED: If you employ 10 or more people, set up an Internal Committee under the POSH Act before you scale employee complaints (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/2104?view_type=browse
+- REJECTED: Register with EPFO and start PF compliance once your establishment reaches 20 employees. (no trusted page or paper was found for it) https://www.epfindia.gov.in/site_en/For_Employers.php
+- REJECTED: File GST returns on time even when you have no sales, rather than letting a nil month pass. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/15690?view_type=browse
+- REJECTED: Keep GST and business records for the statutory retention period instead of discarding old files. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/15690?view_type=browse
+- REJECTED: For a private limited company, file the annual return and financial statements within the Companies Act timelines. (the page does not clearly state it) https://doi.org/10.1177/1050651915620233
+- REJECTED: Put a written dispute-resolution clause in commercial contracts before a disagreement arises. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/1978?view_type=browse
