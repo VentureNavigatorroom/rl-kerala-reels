@@ -1121,11 +1121,11 @@ async function voiceQueue(env, uid, clip, why = "", uname = "") {
     const vs = await kv(env, `vs:${uid}`, { sent: {} });   // own key: the DM handler's later meta write can't erase it
     if (clip === "guide") clip = parseInt(String(uid).slice(-2), 10) % 2 ? "v1_welcome" : "v2_guide";   // both fit the guide moment: variety across people
     if (vs.last && Date.now() - vs.last > 7 * 86400e3) { vs.sent = {}; }          // a new conversation a week later: they may hear a version they haven't heard
-    if (!test && (Object.keys(vs.sent).length >= 2 || vs.sent[clip])) return;
+    if (!test && (Object.keys(vs.sent).length >= (clip === "v7_checkin" ? 3 : 2) || vs.sent[clip])) return;   // 8 Dec: one extra slot kept for the check-in voice
     if (vs.q && !test) return; 
     // (that they replied is checked at send time: the DM handler saves last_in after this runs)
     const th = await kv(env, `t:${uid}`, []); if (!test && th.some(m => m.role === "user" && BOT_Q.test(m.content || ""))) return;
-    const due = clip === "v1_welcome" ? 0 : Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
+    const due = clip === "v1_welcome" || why === "lead" ? 0 : Date.now() + (60 + Math.floor(Math.random() * 120)) * 1000;
     let q = await kv(env, "voice_q", []); if (q.some(x => x.uid === uid)) { if (!test) return; q = q.filter(x => x.uid !== uid); }
     q.push({ uid, clip, due, why }); await kvPut(env, "voice_q", q.slice(-200));
     vs.q = clip; await kvPut(env, `vs:${uid}`, vs);
@@ -1145,7 +1145,7 @@ async function voiceSend(env) {   // every minute
     const meta = await kv(env, `m:${x.uid}`, {}), vs = await kv(env, `vs:${x.uid}`, { sent: {} }); delete vs.q;
     const sent = vs.sent;
     const test = VOICE_TEST.has(meta.username);
-    const ok = hm >= 8 * 60 && hm <= 22 * 60 && (test || (!sent[x.clip] && Object.keys(sent).length < 2)) && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
+    const ok = hm >= 8 * 60 && hm <= 22 * 60 && (test || (!sent[x.clip] && Object.keys(sent).length < (x.clip === "v7_checkin" ? 3 : 2))) && meta.last_in && now - meta.last_in < 23.5 * 3600e3 && !meta.no_nudge;
     if (ok) {
       const lang = meta.lang === "ml" || meta.lang === "mg" ? "ml" : "en", heard = Object.fromEntries(Object.entries(vs.heard || {}).filter(([, t]) => now - t < 90 * 86400e3));   // after 90 days a version may be heard again
       // versions A/B/C of this clip (owner can record extra wording); never one this person has heard before
@@ -1309,6 +1309,8 @@ async function processNudges(env, force = null) {
       }
       if (!thread.length || thread[thread.length - 1].role !== "assistant") continue;
       const nt = nudgeText(thread, meta, e.n); if (!nt) { ops[id] = null; continue; }
+      let vFirst = false;   // 8 Dec: the owner's voice leads the check-in (people were seeing the text and skipping the voice that came 1-3 min later)
+      try { vFirst = (await voiceQueue(env, id, "v7_checkin", "lead", meta.username)) === "v7_checkin"; if (vFirst) { await voiceSend(env); await new Promise(r => setTimeout(r, 5000)); } } catch (ev) { await log(env, `check-in voice skipped: ${String(ev.message).slice(0, 60)}`); }
       try { await sendDM(env, id, nt.text, nt.buttons); }
       catch (e1) { ops[id] = null; await log(env, `check-in to ${id} not delivered: ${String(e1.message).slice(0, 90)}`); continue; }
       thread.push({ role: "assistant", content: nt.text }); await kvPut(env, `t:${id}`, thread);
