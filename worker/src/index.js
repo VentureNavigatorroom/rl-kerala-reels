@@ -904,21 +904,26 @@ const ML_STYLE = `Malayalam style (very important): write like a friendly Kerala
 - Good examples: "Partnership ആണല്ലേ 👍 ഇതിനുമുമ്പ് import/export ചെയ്തിട്ടുണ്ടോ?" / "കുഴപ്പമില്ല 🙂 ഏത് product ആണ് import ചെയ്യാൻ നോക്കുന്നത്?" / "ഒരു call-ൽ ഇത് പെട്ടെന്ന് clear ആക്കാം. Phone number ഒന്ന് തരാമോ?"
 - One question at a time. At most 3 short lines.`;
 async function geminiMl(env, sys, thread) {   // Malayalam reads far more natural from Gemini (free tier) than from Llama
-  if (!env.GEMINI_API_KEY) return "";
-  for (const model of ["gemini-2.5-flash", "gemini-flash-latest"]) {
+  if (!env.GEMINI_API_KEY) { await log(env, "gemini: no key"); return ""; }
+  const msgs = [{ role: "system", content: sys }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))];
+  for (const model of ["gemini-flash-latest", "gemini-3-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"]) {
     try {
-      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: thread.slice(-12).map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: 1200, temperature: 0.6, thinkingConfig: { thinkingBudget: 0 } } }) });
-      if (!r.ok) continue; const j = await r.json(); const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
-      if (t && /[\u0D00-\u0D7F]/.test(t) && j.candidates[0].finishReason !== "MAX_TOKENS") return t;
-    } catch (e) {}
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${env.GEMINI_API_KEY}` }, body: JSON.stringify({ model, messages: msgs, max_tokens: 4000, reasoning_effort: "low", temperature: 0.6 }) });
+      if (!r.ok) { await log(env, `gemini ${model} ${r.status}: ${(await r.text()).slice(0, 90)}`); continue; }
+      const j = await r.json(); const t = (j.choices?.[0]?.message?.content || "").trim();
+      if (t && /[\u0D00-\u0D7F]/.test(t) && j.choices[0].finish_reason !== "length") return t;
+      await log(env, `gemini ${model}: unusable reply (${j.choices?.[0]?.finish_reason})`);
+    } catch (e) { await log(env, `gemini ${model} error: ${String(e.message).slice(0, 80)}`); }
   }
   return "";
 }
+const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
+const cleanReply = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
 async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
-  if (lang === "ml") { const g = await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES, thread); if (g) return g; }
+  if (lang === "ml") { const g = cleanReply(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES, thread)); if (g) return g; }
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + FACT_RULES }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
-    const t = wholeSentences((r.response || "").trim()); if (t) return t;   // 29 Nov: never send a cut-off reply
+    const t = cleanReply(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
 }
@@ -1203,7 +1208,7 @@ const NUDGE_PUBLIC = [
 ];
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
 // 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
-const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
+const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
 const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
 const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
