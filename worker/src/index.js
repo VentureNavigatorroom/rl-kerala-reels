@@ -918,12 +918,12 @@ async function geminiMl(env, sys, thread) {   // Malayalam reads far more natura
   return "";
 }
 const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
-const cleanReply = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
+const noNumber = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
 async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
-  if (lang === "ml") { const g = cleanReply(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES, thread)); if (g) return g; }
+  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES, thread)); if (g) return g; }
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + FACT_RULES }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
-    const t = cleanReply(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
+    const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
 }
