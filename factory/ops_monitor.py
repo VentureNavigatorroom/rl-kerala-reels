@@ -162,6 +162,18 @@ def main():
             if len(bad) >= 5: issues.append(f"{len(bad)} error lines in the worker log, e.g. {bad[0][:160]}")
             f = get(B + "/ops/graph", {"x-ops-key": key, "Content-Type": "application/json"}, json.dumps({"ig": True, "path": "me", "params": {"fields": "followers_count"}}).encode())
             notes.append(f"Followers: {f.get('followers_count')}")
+            # 7 Dec: daily DM quality check, so the RR Fitness problems can't quietly repeat for anyone
+            dd = get(B + "/ops/dmdigest?days=1", {"x-ops-key": key}); probs = []
+            BOOKISH = r"അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ"
+            for c in dd.get("items", []):
+                kw = "/".join(c.get("kw") or []) or "chat"
+                for t in c.get("turns", []):
+                    x = t.get("c", "")
+                    if t.get("r") == "bot" and _re.search(BOOKISH, x): probs.append(f"{kw}: stiff Malayalam '{x[:70]}'")
+                    if t.get("r") == "bot" and _re.search(r"(number|നമ്പർ)[^?]{0,40}(\[number\]|\d{5})", x): probs.append(f"{kw}: bot read out a phone number")
+                    if t.get("r") == "user" and _re.search(r"thanks? for (messaging|contacting) us|we'll get back to you", x, _re.I): probs.append(f"{kw}: a business auto-reply was saved as a message")
+            if probs: issues.append(f"DM quality ({len(probs)}): " + "; ".join(sorted(set(probs))[:4]) + " (fix at the Thursday check)")
+            else: notes.append("DM quality: no stiff Malayalam, read-out numbers or auto-replies in the last day")
         except Exception as e: issues.append(f"worker status unreadable: {e}")
     else: notes.append("(add the OPS_KEY secret for worker log and follower checks)")
     try: perf = performance(posts, ts, now, notes, issues)

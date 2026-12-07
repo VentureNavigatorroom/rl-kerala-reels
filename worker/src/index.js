@@ -897,9 +897,27 @@ function fallbackReply(thread, topic = "co", lang = "en") {
   const q = FALLBACK_Q[Math.min(asked, FALLBACK_Q.length - 1)];
   return pre + (lang === "ml" && FQ_ML[q] ? FQ_ML[q] : q);
 }
+const ML_STYLE = `Malayalam style (very important): write like a friendly Kerala person typing on WhatsApp, NOT like a translation or a textbook.
+- Short sentences. Everyday spoken words: ഉണ്ടോ, ആണോ, ചെയ്യാം, നോക്കാം, പറയാമോ, കുഴപ്പമില്ല, ശരി.
+- Keep business and tech words in English letters: import, export, IEC, GST, company, LLP, partnership, registration, PAN, Aadhaar, phone number, call, team, documents, business.
+- Never use bookish or rare words (avoid: അയച്ചുകയറ്റുന്ന, ആഗ്രഹിക്കുന്നു, അതിനാൽ, പരിശോധിക്കാൻ, ശരിയായിരിക്കുന്നുവെങ്കിൽ, താങ്കൾ, ഇഷ്ടമുള്ളതെത്രയും).
+- Good examples: "Partnership ആണല്ലേ 👍 ഇതിനുമുമ്പ് import/export ചെയ്തിട്ടുണ്ടോ?" / "കുഴപ്പമില്ല 🙂 ഏത് product ആണ് import ചെയ്യാൻ നോക്കുന്നത്?" / "ഒരു call-ൽ ഇത് പെട്ടെന്ന് clear ആക്കാം. Phone number ഒന്ന് തരാമോ?"
+- One question at a time. At most 3 short lines.`;
+async function geminiMl(env, sys, thread) {   // Malayalam reads far more natural from Gemini (free tier) than from Llama
+  if (!env.GEMINI_API_KEY) return "";
+  for (const model of ["gemini-2.5-flash", "gemini-flash-latest"]) {
+    try {
+      const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${env.GEMINI_API_KEY}`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: thread.slice(-12).map(m => ({ role: m.role === "assistant" ? "model" : "user", parts: [{ text: m.content }] })), generationConfig: { maxOutputTokens: 1200, temperature: 0.6, thinkingConfig: { thinkingBudget: 0 } } }) });
+      if (!r.ok) continue; const j = await r.json(); const t = (j.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("").trim();
+      if (t && /[\u0D00-\u0D7F]/.test(t) && j.candidates[0].finishReason !== "MAX_TOKENS") return t;
+    } catch (e) {}
+  }
+  return "";
+}
 async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
+  if (lang === "ml") { const g = await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES, thread); if (g) return g; }
   try {
-    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + "\n" + FACT_RULES }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + FACT_RULES }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
     const t = wholeSentences((r.response || "").trim()); if (t) return t;   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
