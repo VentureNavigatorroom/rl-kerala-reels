@@ -1276,7 +1276,7 @@ async function processNudges(env, force = null) {
       if (L?.phone && (L?.language || L?.kind === "legal")) { ops[id] = null; continue; }   // flow complete (legal help: the number is enough)
       const thread = await kv(env, `t:${id}`, []);
       const lastU = [...thread].reverse().find(t => t.role === "user")?.content || "";
-      if (NO_NEED.test(lastU) || isNotNow(lastU)) { meta.no_nudge = true; meta.ended = meta.ended || now; await kvPut(env, `m:${id}`, meta); ops[id] = null; continue; }   // they said no need / not now: stop until they write again
+      if (NO_NEED.test(lastU) || isNotNow(lastU) || JUST_ASKED.test(lastU)) { meta.no_nudge = true; meta.ended = meta.ended || now; await kvPut(env, `m:${id}`, meta); ops[id] = null; continue; }   // they said no need / not now: stop until they write again
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {                  // guide pasted by hand by the team? then check in on THAT, not "your guide is ready"
         const byHand = await sentByHand(env, id, KEYWORD_REPLY[meta.pending_kw], meta.served_kw || {});
         if (byHand) { thread.push({ role: "assistant", content: byHand.text }); await kvPut(env, `t:${id}`, thread); if (KW_TOPIC[byHand.kw]) meta.topic = KW_TOPIC[byHand.kw];
