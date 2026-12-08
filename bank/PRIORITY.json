@@ -3,12 +3,12 @@
  "pace": 10,
  "behind": [
   "gst",
-  "roc",
   "fssai",
+  "tm",
   "inv",
   "sui",
   "sk",
-  "tm",
+  "roc",
   "nda",
   "cfa",
   "fp",
@@ -33,15 +33,15 @@
   "b2b",
   "hire",
   "intern",
-  "team",
   "jobsafe",
   "ud",
-  "pay",
   "esop",
   "inc",
   "gtm",
-  "iec",
+  "team",
   "val",
+  "pay",
+  "iec",
   "co"
  ],
  "leads": {
@@ -54,7 +54,7 @@
   "tm": 0,
   "roc": 0,
   "fssai": 0,
-  "iec": 2,
+  "iec": 3,
   "nda": 0,
   "cfa": 0,
   "fp": 0,
@@ -64,7 +64,7 @@
   "acc": 0,
   "kl": 0,
   "nri": 0,
-  "pay": 1,
+  "pay": 2,
   "dr": 0,
   "idea": 0,
   "dpr": 0,
@@ -84,12 +84,12 @@
   "b2b": 0,
   "hire": 0,
   "intern": 0,
-  "team": 0,
+  "team": 1,
   "jobsafe": 0
  },
  "focus_today": [
   "gst",
-  "roc",
-  "fssai"
+  "fssai",
+  "tm"
  ]
 }
