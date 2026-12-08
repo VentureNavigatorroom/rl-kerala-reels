@@ -57,7 +57,7 @@ def numbers(text):
     return text
 
 # English words people write in Latin letters, as a Malayali says them. Keys are matched case-insensitively.
-SAY = {"foscos": "ഫോസ്കോസ്", "mou": "എം ഓ യു", 
+SAY = {"systematic": "സിസ്റ്റമാറ്റിക്", "appointment": "അപ്പോയിന്റ്മെന്റ്", "letter": "ലെറ്റർ", "file": "ഫയൽ", "leave": "ലീവ്", "attendance": "അറ്റൻഡൻസ്", "calendar": "കലണ്ടർ", "fixed": "ഫിക്സഡ്", "series": "സീരീസ്", "foscos": "ഫോസ്കോസ്", "mou": "എം ഓ യു", 
     "pvt": "പ്രൈവറ്റ്", "ltd": "ലിമിറ്റഡ്", "private": "പ്രൈവറ്റ്", "limited": "ലിമിറ്റഡ്", "bank": "ബാങ്ക്", "insurance": "ഇൻഷുറൻസ്",
     "pan": "പാൻ", "start": "സ്റ്റാർട്ട്", "name": "നെയിം", "after": "ആഫ്റ്റർ", "checklist": "ചെക്ക്‌ലിസ്റ്റ്", "done": "ഡൺ", "stop": "സ്റ്റോപ്പ്",
     "company": "കമ്പനി", "director": "ഡയറക്ടർ", "startup": "സ്റ്റാർട്ടപ്പ്", "client": "ക്ലയന്റ്", "freelancer": "ഫ്രീലാൻസർ",

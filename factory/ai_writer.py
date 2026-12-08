@@ -82,6 +82,9 @@ def lessons():
         dm = open(f"{ROOT}/bank/DM_INSIGHTS.md").read().split("BOT SUGGESTIONS")[0]
         out += "\n\nWHAT REAL PEOPLE ASK US IN DMs (use these questions and words for hooks when they fit this topic; rules above still win):\n" + dm[:1800]
     except Exception: pass
+    try:   # 8 Dec: topics followers asked for in DMs (bank/FOLLOWER_REQUESTS.md, kept by the owner / weekly check)
+        out += "\n\nTOPICS FOLLOWERS ASKED FOR (if one matches this topic, make at least one script on that angle; rules above still win):\n" + open(f"{ROOT}/bank/FOLLOWER_REQUESTS.md").read()[:1500]
+    except Exception: pass
     return out
 
 def ask(t, n, start):

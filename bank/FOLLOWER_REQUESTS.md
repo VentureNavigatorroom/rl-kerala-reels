@@ -1,0 +1,2 @@
+# Topics followers asked for (the writer uses these as angles for the matching topics)
+- 8 Dec 2026 (team, hire, staff, pay): "Make the HR process systematic" for a growing business. Angles: one simple HR system instead of ad-hoc steps; a written appointment letter for everyone; one employee file per person; leave and attendance rules in writing; a fixed monthly payroll day with PF / ESIC dates on a calendar; onboarding and exit checklists; POSH committee and its yearly report; who in the team owns HR. Practical checklists, no sales.
