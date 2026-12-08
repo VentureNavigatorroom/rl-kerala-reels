@@ -209,15 +209,7 @@ def place(s, man):
     s = dict(s); home = s.get("scene") or "teashop"
     if s.get("scene_lock") or home not in duo3d.GROUPS:
         return pick_look(dict(s, scene=home), man)
-    if not s.get("names"):
-        s["names"] = duo3d.SCENES[home]["names"]       # dialogue mentions these names
-        try:   # 8 Dec: about half the reels give one character a follower's first name (same gender, so the drawn person still fits)
-            import hashlib; from voice import is_female
-            cm = json.load(open(f"{ROOT}/bank/COMMUNITY_NAMES.json")); h = int(hashlib.md5(s["id"].encode()).hexdigest(), 16)
-            if cm and h % 2 == 0:
-                k = (h >> 3) % 2; g = "f" if is_female(s["names"][k]) else "m"; pool = [x["ml"] for x in cm if x["g"] == g and x["ml"] not in s["names"]]
-                if pool: nm = list(s["names"]); nm[k] = pool[(h >> 5) % len(pool)]; s["names"] = tuple(nm)
-        except Exception: pass
+    if not s.get("names"): s["names"] = duo3d.SCENES[home]["names"]       # dialogue mentions these names
     # only places whose drawn people match the script's names (a woman's name never lands on a man with a moustache)
     opts = [x for x in duo3d.GROUPS[home] if x in duo3d.SCENES and duo3d.available(x) and duo3d.fits(x, s["names"])] or [home]
     hist = [i.get("scene") for i in sorted(man["items"], key=lambda i: i.get("built", 0))]
