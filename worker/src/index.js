@@ -1527,7 +1527,7 @@ const VOICE_FAIL = { ml: "ക്ഷമിക്കണം 🙏 ഈ voice message 
 // on our recent posts and feed any we haven't handled through the normal comment path (dup keys stop double replies).
 async function pollComments(env) {
   const posted = await kv(env, "posted", {}), since = Date.now() - 3 * 864e5;
-  const mids = Object.entries(posted).filter(([k, p]) => p.media && p.t > since && p.kind !== "story" && !k.startsWith("s_")).sort((a, b) => b[1].t - a[1].t).slice(0, 40).map(([, p]) => p.media);
+  const mids = Object.entries(posted).filter(([k, p]) => p.media && p.t > since && p.kind !== "story" && !k.startsWith("s_")).sort((a, b) => b[1].t - a[1].t).slice(...(new Date().getUTCMinutes() % 10 < 5 ? [0, 40] : [40, 80])).map(([, p]) => p.media);   // ~100 posts a day: alternate newest 40 / next 40
   let found = 0, seen = 0, errs = 0;
   for (const mid of mids) {
     let r; try { r = await graph(env, `${mid}/comments`, { fields: "id,text,timestamp,from,username,parent_id", limit: 25 }, "GET"); } catch (e) { if (!errs++) await log(env, `comment poll: ${String(e.message).slice(0, 90)}`); continue; }
@@ -1537,6 +1537,10 @@ async function pollComments(env) {
       if (await env.STATE.get(`dup:c:comments:${c.id}`)) continue;
       found++; await handleWebhook(env, { object: "instagram", poll: true, entry: [{ id: env.IG_USER_ID, changes: [{ field: "comments", value: { id: c.id, text: c.text, from: c.from || { username: c.username }, media: { id: mid }, ...(c.parent_id ? { parent_id: c.parent_id } : {}) } }] }] });
     }
+  }
+  const lw0 = +(await env.STATE.get("last_wh")) || 0;
+  if (Date.now() - lw0 > 90 * 6e4 && await claimOnce(env, "resub", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
+    try { const rs = await graph(env, "me/subscribed_apps", { subscribed_fields: "comments,messages" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
   }
   if (new Date().getUTCMinutes() < 5) await log(env, `comment poll: ${mids.length} posts, ${seen} comments read, ${found} new, ${errs} errors`);
   if (found) { const lw = +(await env.STATE.get("last_wh")) || 0; await log(env, `comment poll caught ${found} comment(s) the webhook missed`);
