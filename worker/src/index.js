@@ -920,9 +920,12 @@ async function geminiMl(env, sys, thread) {   // Malayalam reads far more natura
 const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
 const noNumber = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
 async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
-  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES, thread)); if (g) return g; }
+  const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
+  const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
+  thread = thread.map(({ owner, ...m }) => m);
+  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES + OWN, thread)); if (g) return g; }
   try {
-    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + FACT_RULES }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + FACT_RULES + OWN }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
     const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
@@ -1531,7 +1534,7 @@ async function handleWebhook(env, body) {
       if (ev.message?.is_echo && ev.message.text && /collab/i.test(ev.message.text) && ev.recipient?.id) { await collabSent(env, ev.recipient.id, ev.message.text); continue; }
       if (ev.message?.is_echo && ev.message.text && ev.recipient?.id) {   // 8 Dec: the owner typed in the chat from the app: remember it so the bot knows what the person is answering
         const tk = `t:${ev.recipient.id}`, th = await kv(env, tk, []), tx = ev.message.text.trim();
-        if (!th.slice(-8).some(m => m.role === "assistant" && (m.content || "").trim() === tx)) { th.push({ role: "assistant", content: tx }); await kvPut(env, tk, th.slice(-60)); }
+        if (!th.slice(-8).some(m => m.role === "assistant" && (m.content || "").trim() === tx)) { th.push({ role: "assistant", content: tx, owner: true }); await kvPut(env, tk, th.slice(-60)); }
         continue;
       }
       if (!ev.message?.is_echo && (ev.message?.attachments || []).some(x => x.type === "story_mention") && ev.sender?.id) {   // 8 Dec (owner asked): someone shared our reel on their story: thank them once
