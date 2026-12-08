@@ -1525,24 +1525,32 @@ async function transcribe(env, url, lang) {   // "" when it can't be heard; thro
 const VOICE_FAIL = { ml: "ക്ഷമിക്കണം 🙏 ഈ voice message ഞങ്ങൾക്ക് വ്യക്തമായി കേൾക്കാൻ പറ്റിയില്ല. ഒന്ന് type ചെയ്ത് അയക്കാമോ, അല്ലെങ്കിൽ വീണ്ടും അയക്കാമോ?", en: "Sorry 🙏 we couldn't hear this voice message clearly. Could you type it here, or send it again?" };
 // 9 Dec: Instagram stopped delivering webhooks for 2+ hours (comments were lost). Backup: every 5 min read the newest comments
 // on our recent posts and feed any we haven't handled through the normal comment path (dup keys stop double replies).
-async function pollComments(env) {
-  const posted = await kv(env, "posted", {}), since = Date.now() - 3 * 864e5;
-  const mids = Object.entries(posted).filter(([k, p]) => p.media && p.t > since && p.kind !== "story" && !k.startsWith("s_")).sort((a, b) => b[1].t - a[1].t).slice(...(new Date().getUTCMinutes() % 10 < 5 ? [0, 40] : [40, 80])).map(([, p]) => p.media);   // ~100 posts a day: alternate newest 40 / next 40
+async function pollComments(env) {   // 9 Dec: covers EVERY post: compare comment counts (100 posts per call) and read only posts whose count went up
+  const cc = await kv(env, "ccount", {}), first = !Object.keys(cc).length, mids = []; let url = null, pages = 0;
+  try {
+    do {
+      const r = url ? await (await fetch(url)).json() : await graph(env, `${env.IG_USER_ID}/media`, { fields: "id,comments_count", limit: 100 }, "GET");
+      for (const m of r.data || []) { const n = m.comments_count || 0; if (first) cc[m.id] = n; else if (n > (cc[m.id] || 0)) mids.push([m.id, n]); else cc[m.id] = n; }
+      url = r.paging?.next || null;
+    } while (url && ++pages < 10);
+  } catch (e) { await log(env, `comment poll (counts) failed: ${String(e.message).slice(0, 90)}`); }
+  mids.splice(25);   // the rest keep their old count, so they are picked up next run
   let found = 0, seen = 0, errs = 0;
-  for (const mid of mids) {
-    let r; try { r = await graph(env, `${mid}/comments`, { fields: "id,text,timestamp,from,username,parent_id", limit: 25 }, "GET"); } catch (e) { if (!errs++) await log(env, `comment poll: ${String(e.message).slice(0, 90)}`); continue; }
-    seen += (r.data || []).length;
+  for (const [mid, n] of mids) {
+    let r; try { r = await graph(env, `${mid}/comments`, { fields: "id,text,timestamp,from,username,replies{id,text,timestamp,from,username}", limit: 50 }, "GET"); r.data = (r.data || []).flatMap(c => [c, ...(c.replies?.data || []).map(x => ({ ...x, parent_id: c.id }))]); } catch (e) { if (!errs++) await log(env, `comment poll: ${String(e.message).slice(0, 90)}`); continue; }
+    seen += (r.data || []).length; cc[mid] = n;
     for (const c of r.data || []) {
-      if (!c.text || Date.parse(c.timestamp) < Date.now() - 6 * 36e5) continue;
+      if (!c.text || Date.parse(c.timestamp) < Date.now() - 48 * 36e5) continue;
       if (await env.STATE.get(`dup:c:comments:${c.id}`)) continue;
       found++; await handleWebhook(env, { object: "instagram", poll: true, entry: [{ id: env.IG_USER_ID, changes: [{ field: "comments", value: { id: c.id, text: c.text, from: c.from || { username: c.username }, media: { id: mid }, ...(c.parent_id ? { parent_id: c.parent_id } : {}) } }] }] });
     }
   }
+  await kvPut(env, "ccount", cc);
   const lw0 = +(await env.STATE.get("last_wh")) || 0;
   if (Date.now() - lw0 > 90 * 6e4 && await claimOnce(env, "resub2", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
     try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: "comments,messages" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
   }
-  if (new Date().getUTCMinutes() < 5) await log(env, `comment poll: ${mids.length} posts, ${seen} comments read, ${found} new, ${errs} errors`);
+  if (new Date().getUTCMinutes() < 5) await log(env, `comment poll: ${Object.keys(cc).length} posts watched, ${mids.length} with new comments, ${seen} comments read, ${found} new, ${errs} errors`);
   if (found) { const lw = +(await env.STATE.get("last_wh")) || 0; await log(env, `comment poll caught ${found} comment(s) the webhook missed`);
     if (Date.now() - lw > 30 * 6e4) await alertOnce(env, "whdown", `⚠️ Instagram stopped sending live notifications (last one ${lw ? Math.round((Date.now() - lw) / 6e4) + " min ago" : "unknown"}). The backup check is answering comments every 5 min, so nothing is lost. If this lasts a day, open the Meta app dashboard → Webhooks and check the Instagram subscription is still active.`); }
 }
