@@ -1534,6 +1534,16 @@ async function handleWebhook(env, body) {
         if (!th.slice(-8).some(m => m.role === "assistant" && (m.content || "").trim() === tx)) { th.push({ role: "assistant", content: tx }); await kvPut(env, tk, th.slice(-60)); }
         continue;
       }
+      if (!ev.message?.is_echo && (ev.message?.attachments || []).some(x => x.type === "story_mention") && ev.sender?.id) {   // 8 Dec (owner asked): someone shared our reel on their story: thank them once
+        const sid = ev.sender.id, mk = `m:${sid}`, mm = await kv(env, mk, {});
+        if (!mm.mention_thanked) {
+          const pf = await igProfile(env, sid); if (pf.username) mm.username = pf.username;
+          mm.mention_thanked = Date.now(); await kvPut(env, mk, mm);
+          if (mm.username !== "krishnain27") await sendDM(env, sid, mm.lang === "ml" ? "Story-യിൽ ഞങ്ങളുടെ reel share ചെയ്തതിന് ഒരുപാട് നന്ദി 🙏 ഏതെങ്കിലും business doubt ഉണ്ടെങ്കിൽ ഇവിടെ ചോദിച്ചോളൂ 🙂" : "Thanks a lot for sharing our reel on your story 🙏 Really means a lot. If you ever have any business doubt, feel free to ask here 🙂");
+          await discord(env, `📣 @${mm.username || sid} shared our reel on their story. ${mm.username === "krishnain27" ? "(you're thanking him yourself)" : "Thanked them in DM."} Tip: add it to our story too.`);
+        }
+        continue;
+      }
       if (!ev.message || ev.message.is_echo || !ev.message.text) continue;
       { const cr = await kv(env, `collab:${ev.sender.id}`, null); if (cr && ["sent", "talking", "agreed", "posted"].includes(cr.status)) { await collabReply(env, ev.sender.id, cr, ev.message.text); continue; } }
       const uid = ev.sender.id; const key = `t:${uid}`;
