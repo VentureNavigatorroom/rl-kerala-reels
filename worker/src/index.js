@@ -1529,6 +1529,11 @@ async function handleWebhook(env, body) {
         }
       }
       if (ev.message?.is_echo && ev.message.text && /collab/i.test(ev.message.text) && ev.recipient?.id) { await collabSent(env, ev.recipient.id, ev.message.text); continue; }
+      if (ev.message?.is_echo && ev.message.text && ev.recipient?.id) {   // 8 Dec: the owner typed in the chat from the app: remember it so the bot knows what the person is answering
+        const tk = `t:${ev.recipient.id}`, th = await kv(env, tk, []), tx = ev.message.text.trim();
+        if (!th.slice(-8).some(m => m.role === "assistant" && (m.content || "").trim() === tx)) { th.push({ role: "assistant", content: tx }); await kvPut(env, tk, th.slice(-60)); }
+        continue;
+      }
       if (!ev.message || ev.message.is_echo || !ev.message.text) continue;
       { const cr = await kv(env, `collab:${ev.sender.id}`, null); if (cr && ["sent", "talking", "agreed", "posted"].includes(cr.status)) { await collabReply(env, ev.sender.id, cr, ev.message.text); continue; } }
       const uid = ev.sender.id; const key = `t:${uid}`;
