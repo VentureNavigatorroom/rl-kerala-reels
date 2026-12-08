@@ -1539,8 +1539,11 @@ async function handleWebhook(env, body) {
         if (!mm.mention_thanked) {
           const pf = await igProfile(env, sid); if (pf.username) mm.username = pf.username;
           mm.mention_thanked = Date.now(); await kvPut(env, mk, mm);
-          if (mm.username !== "krishnain27") await sendDM(env, sid, mm.lang === "ml" ? "Story-യിൽ ഞങ്ങളുടെ reel share ചെയ്തതിന് ഒരുപാട് നന്ദി 🙏 ഏതെങ്കിലും business doubt ഉണ്ടെങ്കിൽ ഇവിടെ ചോദിച്ചോളൂ 🙂" : "Thanks a lot for sharing our reel on your story 🙏 Really means a lot. If you ever have any business doubt, feel free to ask here 🙂");
-          await discord(env, `📣 @${mm.username || sid} shared our reel on their story. ${mm.username === "krishnain27" ? "(you're thanking him yourself)" : "Thanked them in DM."} Tip: add it to our story too.`);
+          const back = (await kv(env, `t:${sid}`, [])).length > 0, ml = mm.lang === "ml";   // they've chatted with us before: greet them as someone we know, and keep it in their chat history
+          const tx = back ? (ml ? "വീണ്ടും കണ്ടതിൽ സന്തോഷം 😊 Story-യിൽ ഞങ്ങളുടെ reel share ചെയ്തതിന് ഒരുപാട് നന്ദി 🙏 നമ്മൾ സംസാരിച്ച കാര്യത്തിൽ എന്തെങ്കിലും help വേണമെങ്കിൽ ഇവിടെ പറഞ്ഞോളൂ." : "Good to see you again 😊 Thanks a lot for sharing our reel on your story 🙏 If you need any help with what we talked about, just message here.")
+                         : (ml ? "Story-യിൽ ഞങ്ങളുടെ reel share ചെയ്തതിന് ഒരുപാട് നന്ദി 🙏 ഏതെങ്കിലും business doubt ഉണ്ടെങ്കിൽ ഇവിടെ ചോദിച്ചോളൂ 🙂" : "Thanks a lot for sharing our reel on your story 🙏 Really means a lot. If you ever have any business doubt, feel free to ask here 🙂");
+          if (mm.username !== "krishnain27") { await sendDM(env, sid, tx); if (back) { const th = await kv(env, `t:${sid}`, []); th.push({ role: "assistant", content: tx }); await kvPut(env, `t:${sid}`, th.slice(-60)); } }
+          await discord(env, `📣 @${mm.username || sid} shared our reel on their story${back ? " (has chatted with us before)" : " (new person)"}. ${mm.username === "krishnain27" ? "You're thanking him yourself." : "Thanked them in DM."} If the mention shows "Add to story", reshare it.`);
         }
         continue;
       }
