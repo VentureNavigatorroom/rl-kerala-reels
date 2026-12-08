@@ -1539,8 +1539,8 @@ async function pollComments(env) {
     }
   }
   const lw0 = +(await env.STATE.get("last_wh")) || 0;
-  if (Date.now() - lw0 > 90 * 6e4 && await claimOnce(env, "resub", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
-    try { const rs = await graph(env, "me/subscribed_apps", { subscribed_fields: "comments,messages" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
+  if (Date.now() - lw0 > 90 * 6e4 && await claimOnce(env, "resub2", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
+    try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: "comments,messages" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
   }
   if (new Date().getUTCMinutes() < 5) await log(env, `comment poll: ${mids.length} posts, ${seen} comments read, ${found} new, ${errs} errors`);
   if (found) { const lw = +(await env.STATE.get("last_wh")) || 0; await log(env, `comment poll caught ${found} comment(s) the webhook missed`);
