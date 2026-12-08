@@ -1523,8 +1523,26 @@ async function transcribe(env, url, lang) {   // "" when it can't be heard; thro
   return String(t || "").replace(/\s+/g, " ").trim();
 }
 const VOICE_FAIL = { ml: "ക്ഷമിക്കണം 🙏 ഈ voice message ഞങ്ങൾക്ക് വ്യക്തമായി കേൾക്കാൻ പറ്റിയില്ല. ഒന്ന് type ചെയ്ത് അയക്കാമോ, അല്ലെങ്കിൽ വീണ്ടും അയക്കാമോ?", en: "Sorry 🙏 we couldn't hear this voice message clearly. Could you type it here, or send it again?" };
+// 9 Dec: Instagram stopped delivering webhooks for 2+ hours (comments were lost). Backup: every 5 min read the newest comments
+// on our recent posts and feed any we haven't handled through the normal comment path (dup keys stop double replies).
+async function pollComments(env) {
+  const posted = await kv(env, "posted", {}), since = Date.now() - 3 * 864e5;
+  const mids = Object.entries(posted).filter(([k, p]) => p.media && p.t > since && p.kind !== "story" && !k.startsWith("s_")).sort((a, b) => b[1].t - a[1].t).slice(0, 15).map(([, p]) => p.media);
+  let found = 0;
+  for (const mid of mids) {
+    let r; try { r = await graph(env, `${mid}/comments`, { fields: "id,text,timestamp,from,username,parent_id", limit: 25 }, "GET"); } catch (e) { continue; }
+    for (const c of r.data || []) {
+      if (!c.text || Date.parse(c.timestamp) < Date.now() - 6 * 36e5) continue;
+      if (await env.STATE.get(`dup:c:comments:${c.id}`)) continue;
+      found++; await handleWebhook(env, { object: "instagram", poll: true, entry: [{ id: env.IG_USER_ID, changes: [{ field: "comments", value: { id: c.id, text: c.text, from: c.from || { username: c.username }, media: { id: mid }, ...(c.parent_id ? { parent_id: c.parent_id } : {}) } }] }] });
+    }
+  }
+  if (found) { const lw = +(await env.STATE.get("last_wh")) || 0; await log(env, `comment poll caught ${found} comment(s) the webhook missed`);
+    if (Date.now() - lw > 30 * 6e4) await alertOnce(env, "whdown", `⚠️ Instagram stopped sending live notifications (last one ${lw ? Math.round((Date.now() - lw) / 6e4) + " min ago" : "unknown"}). The backup check is answering comments every 5 min, so nothing is lost. If this lasts a day, open the Meta app dashboard → Webhooks and check the Instagram subscription is still active.`); }
+}
 async function handleWebhook(env, body) {
   const n = (body.entry || []).reduce((t, e) => [t[0] + (e.messaging || []).length, t[1] + (e.changes || []).length], [0, 0]);
+  if (!body.poll) await env.STATE.put("last_wh", String(Date.now()));
   await log(env, `webhook in: ${body.object || "?"} ${n[0]} message(s), ${n[1]} change(s) ${(body.entry || []).flatMap(e => (e.changes || []).map(c => c.field)).join(",")}`);
   for (const entry of body.entry || []) {
     for (const ev of entry.messaging || []) {
@@ -2253,6 +2271,7 @@ export default {
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
     if (!snapRun && await env.STATE.get("poll_inbox")) ctx.waitUntil((async () => {   // backup route, off while Meta delivers DMs by webhook                                    // check the inbox every 10 s so replies feel instant
+      try { await pollComments(env); } catch (e) { await log(env, `comment poll failed: ${String(e.message).slice(0, 80)}`); }
       const t0 = Date.now();
       for (let k = 0; k < 6; k++) {
         try { await pollInbox(env); } catch (e) { await alertOnce(env, "pollerr", `⚠️ Inbox check failing: ${e.message}`); }
