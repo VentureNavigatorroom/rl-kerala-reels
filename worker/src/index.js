@@ -1658,7 +1658,8 @@ async function handleWebhook(env, body) {
         const lastFb = (meta.feedback || []).slice(-1)[0];
         if (lastFb && Date.now() - lastFb.t < 15 * 60e3 && realWords(ev.message.text).length <= 3) { thread.push({ role: "user", content: ev.message.text }); await kvPut(env, key, thread); await kvPut(env, `m:${uid}`, meta); continue; }   // "Voiceover**" right after their suggestion: a typo fix, no second reply
         const lastA = [...thread].reverse().find(m => m.role === "assistant")?.content || "";
-        const fk = await feedbackKind(env, ev.message.text, lastA);
+        const answering = /\?\s*$/.test(lastA.trim()) && realWords(ev.message.text).length <= 8 && !/mistake|wrong|incorrect|not correct|outdated|തെറ്റ്|ശരിയല്ല|thett/i.test(ev.message.text);   // 8 Dec: "About 50" answered "How many people work with you?" and was taken as a correction
+        const fk = answering ? null : await feedbackKind(env, ev.message.text, lastA);
         if (fk) {   // a suggestion / correction / complaint: thank them for exactly that, tell the owner, no sales questions
           const fr = await feedbackReply(env, ev.message.text, fk);
           meta.feedback = [...(meta.feedback || []), { kind: fk, t: Date.now() }].slice(-5); await kvPut(env, `m:${uid}`, meta);
