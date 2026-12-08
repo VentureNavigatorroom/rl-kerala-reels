@@ -919,6 +919,26 @@ async function geminiMl(env, sys, thread) {   // Malayalam reads far more natura
 }
 const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
 const noNumber = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
+// 8 Dec: Instagram doesn't send us the owner's hand-typed DMs (no message_echoes webhook), so before each AI reply read the
+// chat's last messages from Instagram and add any of ours that the bot didn't send (= the owner's) into the thread, marked owner.
+async function syncOwner(env, uid, thread) {
+  try {
+    const r = await graph(env, "me/conversations", { platform: "instagram", user_id: uid, fields: "messages.limit(12){message,from}" }, "GET");
+    const msgs = r.data?.[0]?.messages?.data || []; if (!msgs.length) return;
+    const ours = new Set(thread.filter(m => m.role === "assistant").map(m => (m.content || "").trim()));
+    const theirs = new Set(thread.filter(m => m.role === "user").map(m => (m.content || "").trim()));
+    const add = [];
+    for (const m of msgs) {   // newest first: collect our unknown messages until we reach something already in the thread
+      const tx = (m.message || "").trim(); if (!tx) continue; const fromUs = m.from?.id && m.from.id !== uid;
+      if (fromUs) { if (ours.has(tx) || [...ours].some(o => o.startsWith(tx.slice(0, 60)))) break; add.unshift(tx); }
+      else if (theirs.has(tx) && add.length) break;
+    }
+    if (!add.length) return;
+    let at = thread.length; while (at > 0 && thread[at - 1].role === "user") at--;   // before the person's newest message(s)
+    thread.splice(at, 0, ...add.map(t => ({ role: "assistant", content: t, owner: true })));
+    await kvPut(env, `t:${uid}`, thread.slice(-60)); await log(env, `owner's typed message(s) picked up for ${uid}: ${add.length}`);
+  } catch (e) { await log(env, `owner sync skipped: ${String(e.message).slice(0, 80)}`); }
+}
 async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
   const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
   const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
@@ -1754,7 +1774,7 @@ async function handleWebhook(env, body) {
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
         }
         await kvPut(env, `m:${uid}`, meta);
-      } else { await kvPut(env, `m:${uid}`, meta); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
+      } else { await kvPut(env, `m:${uid}`, meta); await syncOwner(env, uid, thread); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
