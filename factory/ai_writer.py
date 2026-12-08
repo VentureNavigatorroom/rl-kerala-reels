@@ -80,7 +80,8 @@ def lessons():
     except Exception: pass
     try:   # weekly DM insights: real questions people ask in our DMs (anonymised); bot suggestions are left out
         dm = open(f"{ROOT}/bank/DM_INSIGHTS.md").read().split("BOT SUGGESTIONS")[0]
-        out += "\n\nWHAT REAL PEOPLE ASK US IN DMs (use these questions and words for hooks when they fit this topic; rules above still win):\n" + dm[:1800]
+        out += "\n\nCOMMUNITY STORIES: in about 1 script in 4, build the story around one STORY SEED below (a real situation from our DMs, details already changed). Never add a real name, username, phone, exact city+business combination or anything that could point to one person. Tell it as an ordinary story, never as 'a follower told us'."
+        out += "\n\nWHAT REAL PEOPLE ASK US IN DMs (use these questions and words for hooks when they fit this topic; rules above still win):\n" + dm[:2800]
     except Exception: pass
     try:   # 8 Dec: topics followers asked for in DMs (bank/FOLLOWER_REQUESTS.md, kept by the owner / weekly check)
         out += "\n\nTOPICS FOLLOWERS ASKED FOR (if one matches this topic, make at least one script on that angle; rules above still win):\n" + open(f"{ROOT}/bank/FOLLOWER_REQUESTS.md").read()[:1500]

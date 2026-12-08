@@ -71,13 +71,13 @@ def dm_insights():
         import ai_router
         out, prov, _ = ai_router.chat([{"role": "user", "content": "These are anonymised Instagram DM conversations between people (Kerala and Gulf Malayalis) and our bot for a business-registration service. Study them and return JSON: "
             '{"questions": [max 10 real questions people ask, in their words, most common first], "doubts": [max 6 worries or objections], "dropoff": "one line: where people stop replying and why", '
-            '"number_givers": "one line: what the conversations that ended with a phone number have in common", "content_ideas": [max 8 reel ideas that answer the real questions, each one line], '
+            '"number_givers": "one line: what the conversations that ended with a phone number have in common", "content_ideas": [max 8 reel ideas that answer the real questions, each one line], "stories": [max 6 short story seeds based on real situations in these chats, CHANGED so no one can be recognised: swap the city or country, the exact business and any numbers; one line each, e.g. "a bakery owner in Thrissur wants to start exporting but has never done import/export"], '
             '"bot_suggestions": [max 5 concrete improvements to the bot\'s replies]}. Never include names, numbers or anything identifying. Never suggest prices, fees or promises.\n\n' + txt}],
             json_mode=True, max_tokens=2500, temperature=0.3)
         o = out if isinstance(out, dict) else json.loads(out)
         L = lambda k: [str(x) for x in (o.get(k) or [])]
         md = (f"# DM insights {datetime.date.today()} ({len(items)} conversations, {prov})\n\nREAL QUESTIONS (answer these in reels, in these words):\n" + "\n".join("- " + x for x in L("questions")) +
-              "\n\nDOUBTS:\n" + "\n".join("- " + x for x in L("doubts")) + f"\n\nWHERE PEOPLE GO QUIET: {o.get('dropoff', '')}\nWHAT NUMBER-GIVERS HAVE IN COMMON: {o.get('number_givers', '')}\n\nCONTENT IDEAS:\n" + "\n".join("- " + x for x in L("content_ideas")) +
+              "\n\nDOUBTS:\n" + "\n".join("- " + x for x in L("doubts")) + f"\n\nWHERE PEOPLE GO QUIET: {o.get('dropoff', '')}\nWHAT NUMBER-GIVERS HAVE IN COMMON: {o.get('number_givers', '')}\n\nSTORY SEEDS (real situations, details changed):\n" + "\n".join("- " + x for x in L("stories")) + "\n\nCONTENT IDEAS:\n" + "\n".join("- " + x for x in L("content_ideas")) +
               "\n\nBOT SUGGESTIONS (for the Thursday Claude check; never applied automatically):\n" + "\n".join("- " + x for x in L("bot_suggestions")) + "\n")
         open(f"{ROOT}/bank/DM_INSIGHTS.md", "w").write(md)
         return [f"DM insights from {len(items)} conversations. Top questions: " + " | ".join(L("questions")[:3]), "Where people go quiet: " + str(o.get("dropoff", ""))[:200], "Bot suggestions: " + " | ".join(L("bot_suggestions")[:3])]
