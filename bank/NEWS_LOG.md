@@ -56,3 +56,5 @@ One line per watcher run: date, what was checked, tier, what was written or why 
 - 2026-12-05 (free-AI news watch): 35 official items checked; nothing relevant
 
 - 2026-12-07 (free-AI news watch): 20 official items checked; nothing relevant
+
+- 2026-12-08 (free-AI news watch): 31 official items checked; nothing relevant
