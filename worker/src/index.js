@@ -919,6 +919,17 @@ async function geminiMl(env, sys, thread) {   // Malayalam reads far more natura
   }
   return "";
 }
+async function geminiAsk(env, sys, user) {   // short one-off answer (comment questions); "" if Gemini is down
+  if (!env.GEMINI_API_KEY) return ""; const t0 = Date.now();
+  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest"]) {
+    if (Date.now() - t0 > 12000) break;
+    try { const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", signal: AbortSignal.timeout(6000), headers: { "content-type": "application/json", authorization: `Bearer ${env.GEMINI_API_KEY}` }, body: JSON.stringify({ model, messages: [{ role: "system", content: sys }, { role: "user", content: user }], max_tokens: 2000, reasoning_effort: "low", temperature: 0.4 }) });
+      if (!r.ok) continue; const j = await r.json(); const t = (j.choices?.[0]?.message?.content || "").trim(); if (t && j.choices[0].finish_reason !== "length") return t; } catch (e) {}
+  }
+  return "";
+}
+const QWORDS = /\?|ഉണ്ടോ|ആണോ|എങ്ങനെ|എന്ത്|എത്ര|ഏത്|എപ്പോൾ|പറ്റുമോ|വേണോ|\b(how|what|when|which|why|is it|can i|do i|should|undo|aano|engane|enthu|ethra|eppo|pattumo|veno)\b/i;
+const CQ_SYS = "You run @rejectionlist.kerala (Kerala business registration, GST, HR and labour basics). Answer the Instagram comment's question in 2-3 short lines, in the same language and style as the comment (Malayalam script / Manglish / English). Give the general rule plainly; if it depends on the case or you are not certain of the exact law, say so in a few words. Never invent section numbers, fees or deadlines. End with one short line inviting them to DM us for their exact case. No keywords, no prices, no hashtags.";
 const BOOKISH_ML = /അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ|ആയതിനാൽ/;
 const noNumber = t => t && !/(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}/.test(t) ? t : "";   // a reply that reads out a phone number is never sent
 // 8 Dec: Instagram doesn't send us the owner's hand-typed DMs (no message_echoes webhook), so before each AI reply read the
@@ -1983,6 +1994,12 @@ async function commentReply(env, c, item) {   // c = webhook comment value; neve
   const thx = kind === "emoji" ? /[🙏🙌❤♥👏👍💯🔥😍🥰🤩💐💖💕]/u.test(c.text) : kind === "text" && isThanks(c.text);
   let it = null; if (kind === "text" || thx) { try { const mf = await manifest(env); it = [...(mf.items || []), ...(mf.carousels || []), ...(mf.posters || [])].find(i => i.id === item) || null; } catch (e0) {} }
   let msg = pickCommentReply(c.text, kind, it, u, thx);
+  const realQ = kind === "text" && !thx && QWORDS.test(c.text) && realWords(c.text).length >= 4;
+  if (realQ) {   // 9 Dec: a real doubt ("Experience letter ... 1 year ...?") got "നന്ദി! 🙌". Answer it, and save it as a reel idea
+    msg = noNumber(await geminiAsk(env, CQ_SYS + (ml ? "\n" + ML_STYLE : ""), `Post: ${(it?.caption || "").split("\n")[0].slice(0, 120)}\nComment: ${c.text.slice(0, 300)}`)) || (ml ? "നല്ല ചോദ്യം! 🙏 ഓരോ case അനുസരിച്ച് മാറാം. DM ചെയ്താൽ നിങ്ങളുടെ കാര്യം നോക്കി കൃത്യമായി പറഞ്ഞുതരാം 🙂 ഇതിനെ കുറിച്ച് ഒരു reel-ഉം ഉടൻ വരും." : "Great question! 🙏 It depends a bit on the case. DM us and we'll check yours properly 🙂 A reel on this is coming soon too.");
+    try { const cr = await kv(env, "content_requests", []); cr.push({ u: u || "", text: c.text.slice(0, 300), t: IST().toISOString().slice(0, 10), from: "comment" }); await kvPut(env, "content_requests", cr.slice(-100)); } catch (e) {}
+    await discord(env, `❓ Question in comments from @${u || "?"}: "${c.text.slice(0, 200)}"\nAnswered in the comment and added to reel ideas.`);
+  }
   if (!msg) {   // a real comment that isn't plain thanks: AI reply about what they said and the post
     const hook = (it?.caption || "").split("\n")[0].replace(/["“”]/g, "").trim(), point = it?.point || "", kwBase = postKw(it);
     try { const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: CREPLY_SYS },
