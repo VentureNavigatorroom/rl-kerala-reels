@@ -114,7 +114,6 @@ def main():
         for c in [c for c in changes if c.get("old_fact")]:
             kw = [k for k in c.get("keywords", []) if len(k) >= 3][:4]
             if not kw or c["new_rule"].startswith("TEMPORARY"): continue
-            if len(scripts(c["topic"])) and 0: pass
             sus = [s for s in scripts(c["topic"]) if s["id"] not in out["ids"] and any(k.lower() in json.dumps(s, ensure_ascii=False).lower() for k in kw)][:25]
             for s in sus:
                 q = ("NEW RULE: " + c["new_rule"] + " (" + c["official_ref"] + ")\nOLD RULE: " + c["old_fact"] + "\n\nSCRIPT:\n" + json.dumps({k: s.get(k) for k in ("hook", "lines", "card", "rules", "cap_en")}, ensure_ascii=False)[:5000] +
