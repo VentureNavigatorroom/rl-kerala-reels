@@ -3,12 +3,12 @@
  "pace": 10,
  "behind": [
   "gst",
-  "fssai",
-  "tm",
   "inv",
   "sui",
   "sk",
+  "tm",
   "roc",
+  "fssai",
   "nda",
   "cfa",
   "fp",
@@ -37,10 +37,10 @@
   "ud",
   "esop",
   "inc",
-  "gtm",
   "team",
   "val",
   "pay",
+  "gtm",
   "iec",
   "co"
  ],
@@ -78,7 +78,7 @@
   "staff": 0,
   "raise": 0,
   "fundfit": 0,
-  "gtm": 1,
+  "gtm": 2,
   "lean": 0,
   "price": 0,
   "b2b": 0,
@@ -89,7 +89,7 @@
  },
  "focus_today": [
   "gst",
-  "fssai",
-  "tm"
+  "inv",
+  "sui"
  ]
 }
