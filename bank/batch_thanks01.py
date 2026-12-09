@@ -69,7 +69,7 @@ toon("thx06", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ�
 
 # 9 Dec: @joppnh_2255 pointed out CBIC Circular 257/03/2026-GST (26.10.2026) under our owner-NOC reel. Correction + thanks.
 toon("thx07", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ്പൻ"}, "തിരുത്ത്:\nGST-ക്ക് ഉടമയുടെ\nNOC വേണ്ട!", [
- ("A", "അപ്പൂപ്പാ, നമ്മൾ പറഞ്ഞത് തെറ്റി. ജോപ്പൻ ഒരു പുതിയ circular ചൂണ്ടിക്കാട്ടി."),
+ ("A", "ആദ്യം ഒരു ക്ഷമ. ഒരു വീഡിയോയിൽ നമ്മൾ പറഞ്ഞത് തെറ്റി. ജോപ്പൻ ഒരു പുതിയ circular ചൂണ്ടിക്കാട്ടി."),
  ("B", "ശരിയാണ്. ഒക്ടോബർ ഇരുപത്തിയാറിലെ GST circular. നന്ദി ജോപ്പൻ!"),
  ("A", "അപ്പോൾ വാടക സ്ഥലത്തിന് ഉടമയുടെ NOC വേണ്ടേ?"),
  ("B", "Register ചെയ്ത rent agreement ഉണ്ടെങ്കിൽ അത് മാത്രം മതി. NOC വേണ്ട."),
@@ -78,6 +78,6 @@ toon("thx07", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ�
  dict(title="വാടക സ്ഥലം: GST", rows=[("Registered agreement", "അത് മാത്രം മതി"), ("ഉടമയുടെ NOC", "വേണ്ട"), ("List-ന് പുറത്തുള്ള രേഖ", "ചോദിക്കില്ല")], total=("Circular 257", "26 ഒക്ടോബർ")),
  ["Rent agreement register ചെയ്ത് വെക്കൂ. അത് മതി.", "തെറ്റ് കണ്ടാൽ comment-ൽ പറയൂ, ഞങ്ങൾ തിരുത്തും."],
  "തിരുത്തിയതിന്\nനന്ദി!", CTA_START, mentor="B", series="വിഷ്ണുവിന്റെ കട", scene="office", theme="correction", corrects="gd047", as_of="2026-10-26", source="https://taxinformation.cbic.gov.in/",
- cap_en="Correction, and thank you @joppnh_2255! Under CBIC Circular 257/03/2026-GST (26 Oct 2026), a registered rent agreement alone is enough proof for a rented business place. No owner's NOC. Officers can't ask for documents outside the list, and queries come only through REG-03. Spot a mistake? Tell us in the comments.",
- cap_ml="തിരുത്ത്, നന്ദി @joppnh_2255! CBIC Circular 257/03/2026-GST (26 ഒക്ടോബർ 2026) പ്രകാരം വാടക സ്ഥലത്തിന് register ചെയ്ത rent agreement മാത്രം മതി. ഉടമയുടെ NOC വേണ്ട. List-ൽ ഇല്ലാത്ത രേഖ officers ചോദിക്കാൻ പാടില്ല, ചോദ്യം REG-03 വഴി മാത്രം. തെറ്റ് കണ്ടാൽ comment-ൽ പറയൂ.",
- cap_mg="Thiruthu, nanni @joppnh_2255! CBIC Circular 257/03/2026-GST (26 October 2026) prakaaram vaadaka sthalathinu register cheytha rent agreement maathram mathi. Udamayude NOC venda. List-il illaatha rekha officers chodikkaan paadilla, chodyam REG-03 vazhi maathram. Thettu kandaal comment-il parayoo.")
+ cap_en="Sorry, we got this wrong in an earlier reel. Thank you @joppnh_2255 for correcting us! Here is the update: under CBIC Circular 257/03/2026-GST (26 Oct 2026), a registered rent agreement alone is enough proof for a rented business place. No owner's NOC. Officers can't ask for documents outside the list, and queries come only through REG-03. Spot a mistake? Tell us in the comments.",
+ cap_ml="ക്ഷമിക്കണം, മുമ്പത്തെ ഒരു reel-ൽ ഞങ്ങൾ പറഞ്ഞത് തെറ്റായിരുന്നു. തിരുത്തിയതിന് നന്ദി @joppnh_2255! പുതിയ update: CBIC Circular 257/03/2026-GST (26 ഒക്ടോബർ 2026) പ്രകാരം വാടക സ്ഥലത്തിന് register ചെയ്ത rent agreement മാത്രം മതി. ഉടമയുടെ NOC വേണ്ട. List-ൽ ഇല്ലാത്ത രേഖ officers ചോദിക്കാൻ പാടില്ല, ചോദ്യം REG-03 വഴി മാത്രം. തെറ്റ് കണ്ടാൽ comment-ൽ പറയൂ.",
+ cap_mg="Kshamikkanam, munpathe oru reel-il njangal paranjathu thettaayirunnu. Thiruthiyathinu nanni @joppnh_2255! Puthiya update: CBIC Circular 257/03/2026-GST (26 October 2026) prakaaram vaadaka sthalathinu register cheytha rent agreement maathram mathi. Udamayude NOC venda. List-il illaatha rekha officers chodikkaan paadilla, chodyam REG-03 vazhi maathram. Thettu kandaal comment-il parayoo.")
