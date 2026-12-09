@@ -906,9 +906,11 @@ const ML_STYLE = `Malayalam style (very important): write like a friendly Kerala
 async function geminiMl(env, sys, thread) {   // Malayalam reads far more natural from Gemini (free tier) than from Llama
   if (!env.GEMINI_API_KEY) { await log(env, "gemini: no key"); return ""; }
   const msgs = [{ role: "system", content: sys }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))];
-  for (const model of ["gemini-flash-latest", "gemini-3-flash", "gemini-2.5-flash", "gemini-flash-lite-latest"]) {
+  const t0 = Date.now();
+  for (const model of ["gemini-flash-latest", "gemini-flash-lite-latest", "gemini-3-flash-preview"]) {   // 9 Dec: 2.5-flash retired; every try capped at 7s and 14s overall so the reply always gets sent
+    if (Date.now() - t0 > 14000) break;
     try {
-      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${env.GEMINI_API_KEY}` }, body: JSON.stringify({ model, messages: msgs, max_tokens: 4000, reasoning_effort: "low", temperature: 0.6 }) });
+      const r = await fetch("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", { method: "POST", headers: { "content-type": "application/json", authorization: `Bearer ${env.GEMINI_API_KEY}` }, signal: AbortSignal.timeout(7000), body: JSON.stringify({ model, messages: msgs, max_tokens: 4000, reasoning_effort: "low", temperature: 0.6 }) });
       if (!r.ok) { await log(env, `gemini ${model} ${r.status}: ${(await r.text()).slice(0, 90)}`); continue; }
       const j = await r.json(); const t = (j.choices?.[0]?.message?.content || "").trim();
       if (t && /[\u0D00-\u0D7F]/.test(t) && j.choices[0].finish_reason !== "length") return t;
@@ -1547,8 +1549,8 @@ async function pollComments(env) {   // 9 Dec: covers EVERY post: compare commen
   }
   await kvPut(env, "ccount", cc);
   const lw0 = +(await env.STATE.get("last_wh")) || 0;
-  if (Date.now() - lw0 > 90 * 6e4 && await claimOnce(env, "resub2", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
-    try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: "comments,messages" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
+  if ((Date.now() - lw0 > 90 * 6e4 || !(await env.STATE.get("resub3"))) && await claimOnce(env, "resub3", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
+    try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: "comments,messages,messaging_postbacks,messaging_referral,messaging_seen,message_reactions,mentions" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
   }
   if (new Date().getUTCMinutes() < 5) await log(env, `comment poll: ${Object.keys(cc).length} posts watched, ${mids.length} with new comments, ${seen} comments read, ${found} new, ${errs} errors`);
   if (found) { const lw = +(await env.STATE.get("last_wh")) || 0; await log(env, `comment poll caught ${found} comment(s) the webhook missed`);
@@ -1806,7 +1808,7 @@ async function handleWebhook(env, body) {
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
         }
         await kvPut(env, `m:${uid}`, meta);
-      } else { await kvPut(env, `m:${uid}`, meta); await syncOwner(env, uid, thread); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
+      } else { await kvPut(env, `m:${uid}`, meta); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
