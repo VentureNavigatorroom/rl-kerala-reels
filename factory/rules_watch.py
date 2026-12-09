@@ -24,6 +24,29 @@ WATCH = {
   "tm":    ["trade marks registry public notice"],
 }
 UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels rules watch)"}
+# RSS feeds that publish every circular / notification within a day (search engines block GitHub's servers)
+FEEDS = [("gst", "https://taxguru.in/goods-and-service-tax/feed/"), ("co", "https://taxguru.in/company-law/feed/"),
+         ("pay", "https://taxguru.in/corporate-law/feed/"), ("iec", "https://taxguru.in/custom-duty/feed/"),
+         ("gst", "https://www.taxscan.in/feed"), ("gst", "https://www.caclubindia.com/rss/news.xml"),
+         ("co", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3")]
+RULEY = re.compile(r"circular|notification|notifies|amend|clarif|new rule|guidelines|order no|trade notice|public notice|due date|extend|exemption", re.I)
+TOPIC_OF = [("iec", r"DGFT|IEC|import|export|foreign trade"), ("fssai", r"FSSAI|food safety"), ("ud", r"Udyam|MSME"),
+            ("pay", r"EPF|EPFO|ESIC|provident|payroll|gratuity"), ("staff", r"labour code|wage|employee|POSH"),
+            ("tm", r"trade ?mark"), ("roc", r"ROC|AOC|MGT|annual return|due date"), ("co", r"MCA|compan|LLP|incorporat"), ("gst", r"GST|CGST|IGST|CBIC")]
+
+def feed_items():
+    out = []
+    for t0, url in FEEDS:
+        try: x = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=40).read().decode("utf-8", "ignore")
+        except Exception as e: print("feed failed", url, e); continue
+        for it in re.findall(r"<item>(.*?)</item>", x, re.S)[:40]:
+            ti = re.search(r"<title>(.*?)</title>", it, re.S); li = re.search(r"<link>(.*?)</link>", it, re.S)
+            if not (ti and li): continue
+            title = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>", "", ti.group(1))).strip()
+            if not RULEY.search(title): continue
+            t = next((k for k, rx in TOPIC_OF if re.search(rx, title, re.I)), t0)
+            out.append((t, html.unescape(li.group(1).strip()), title))
+    return out
 
 def search(q):
     try:
@@ -50,13 +73,15 @@ def main():
     now = datetime.date.today(); months = [now.strftime("%B %Y"), (now.replace(day=1) - datetime.timedelta(days=1)).strftime("%B %Y")]
     seen = set(load(SEEN, [])); log = []; changes = []
     cands = []
-    for t, qs in WATCH.items():
-        for q in qs:
-            for m in months:
-                for u in search(f"{q} {m}"):
+    for t, u, title in feed_items():
+        if u not in seen: cands.append((t, u)); seen.add(u)
+    if not cands:   # fallback: web search (may be blocked on GitHub's servers)
+        for t, qs in WATCH.items():
+            for q in qs:
+                for u in search(f"{q} {months[0]}"):
                     if u not in seen: cands.append((t, u)); seen.add(u)
     print(f"[rules] {len(cands)} new pages to read")
-    for t, u in cands[:14]:
+    for t, u in cands[:20]:
         try: txt = page(u)
         except Exception as e: log.append(f"- {u}: fetch failed"); continue
         if not txt or len(txt) < 400: continue
@@ -97,7 +122,7 @@ def main():
         json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
     json.dump(sorted(seen)[-3000:], open(SEEN, "w"))
     with open(LOG, "a") as fh:
-        fh.write(f"\n## {now}\n- read {min(len(cands), 14)} new pages; confirmed changes: {len(changes)}; scripts retired: {len(retired)}\n" + "\n".join(log[:20]) + "\n"
+        fh.write(f"\n## {now}\n- read {min(len(cands), 20)} new pages; confirmed changes: {len(changes)}; scripts retired: {len(retired)}\n" + "\n".join(log[:20]) + "\n"
                  + "".join(f"- CHANGE [{c['topic']}] {c['new_rule']} ({c['official_ref']}) {c['url']}\n" for c in changes))
     if changes:
         from discord_send import send
