@@ -89,17 +89,6 @@ duo("gd041", "new_company", "A", "metro", "\"പ്രൈവറ്റ് ലി�
  cap_en="Does a new private limited company need GST straight away? Not by itself. GST depends on turnover: in Kerala 40 lakh for goods and 20 lakh for services, or from the first sale when goods go to another state. You may still register voluntarily. Does your company have GST?",
  cap_mg="Private limited company thudangiyaal GST nirbandhamaano? Alla. GST nokkunnathu turnover: Kerala-il saadhanangalkku 40 lakh, service-nu 20 lakh; mattu samsthaanangalilekku saadhanam vittaal aadya vilpana muthal. Venamenkil swamedhayaa edukkaam. Ningalude company-kku GST undo?")
 
-duo("gd042", "online_seller", "B", "balcony", "\"വീട്ടിലെ അഡ്രസ്സിൽ\nGST കിട്ടില്ല\"\nഅങ്ങനെ കേട്ടു", [
- ("A","wide","വിവേകേ, കേക്ക് ടോപ്പർ ബിസിനസിന് GST എടുക്കണം. പക്ഷേ വീട്ടിലെ അഡ്രസ്സിൽ കിട്ടില്ലെന്ന് കേട്ടു."),
- ("V","V","അമ്മൂ, വീട് നമ്മുടെ സ്വന്തം അല്ലേ? അതിന്റെ കരം അടച്ച രസീത് അലമാരയിൽ ഉണ്ട്."),
- ("A","A","അതുകൊണ്ട് പറ്റുമോ? ഞാൻ കട വാടകയ്ക്ക് എടുക്കണം എന്ന് കരുതി."),
- ("V","wide","സ്വന്തം സ്ഥലമാണെങ്കിൽ ബില്ലോ കരം രസീതോ മതി. വാടകയ്ക്കാണെങ്കിൽ വാടക കരാർ, ഉടമയുടെ NOC, ബില്ല്."),
- ("A","A","അപ്പോ കടമുറി അന്വേഷണം നിർത്താം."),
- ("V","V","കട തുടങ്ങാൻ ഷട്ടർ വേണ്ട, രസീത് മതി.")],
- "കട തുടങ്ങാൻ ഷട്ടർ വേണ്ട,\nരസീത് മതി", CTA_GST, theme="faq",
- cap_ml="വീട്ടിലെ അഡ്രസ്സിൽ GST രജിസ്ട്രേഷൻ കിട്ടില്ലേ? സ്വന്തം സ്ഥലമാണെങ്കിൽ ബില്ലോ കരം രസീതോ അഡ്രസ്സ് പ്രൂഫ് ആയി മതി; വാടകയ്ക്കാണെങ്കിൽ വാടക കരാർ, ഉടമയുടെ NOC, ബില്ല്. നിങ്ങളുടെ ബിസിനസ് വീട്ടിൽ നിന്നാണോ?",
- cap_en="Can you get GST registration at your home address? If the place is your own, a utility bill or property-tax receipt is the address proof; if it is rented, the rent agreement, the owner's NOC and a bill. Do you run your business from home?",
- cap_mg="Veettile address-il GST registration kittille? Swantham sthalamaanenkil bill-o karam receipt-o address proof aayi mathi; vaadakaykkaanenkil rent agreement, udamayude NOC, bill. Ningalude business veettil ninnaano?")
 
 duo("gd043", "trader", "A", "thattukada", "തട്ടുകടയിലെ മസാല\nകോയമ്പത്തൂരിലേക്ക്.\n\"ചെറിയ കച്ചവടം അല്ലേ?\"", [
  ("A","wide","ബിജൂ, എന്റെ ഓംലെറ്റ് മസാല ഒരു ലോറി ഡ്രൈവർ കോയമ്പത്തൂരിലെ കടകളിൽ കൊടുക്കാമെന്ന് പറഞ്ഞു. മാസം 100 പാക്കറ്റ്."),

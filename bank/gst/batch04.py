@@ -17,17 +17,6 @@ duo("gd018", "online_seller", "A", "tailor", "\"ഇൻസ്റ്റഗ്ര�
  cap_en="Do you need GST if you only sell on Instagram? If the goods go to another state, GST registration is needed from the first sale, whatever your turnover. Do your Instagram orders ever leave Kerala: yes or no?",
  cap_mg="Instagram-il maathram vilkkunnavarkku GST veno? Saadhanam vere state-ilekku pokunnenkil turnover ethrayaayaalum aadya vilppana muthal GST venam. Ningalude orders Kerala-kku purathu pokaarundo?")
 
-duo("gd019", "trader", "B", "kitchen", "സൂപ്പർമാർക്കറ്റ് ഓർഡർ.\nGST അപേക്ഷ നിന്നു:\nവാടക അടുക്കള", [
- ("A","wide","രാജേഷേ, അച്ചാറിന് സൂപ്പർമാർക്കറ്റ് ഓർഡർ കിട്ടി. GST ബില്ല് വേണമെന്ന്. പക്ഷേ ഈ അടുക്കള വാടകയ്ക്കാ."),
- ("V","V","ബിന്ദു ചേച്ചീ, ലിമിറ്റിന് താഴെയാണെങ്കിലും സ്വമേധയാ GST എടുക്കാം. വാടക സ്ഥലമാണെങ്കിൽ മൂന്ന് പേപ്പർ."),
- ("A","A","ഏതൊക്കെ?"),
- ("V","wide","വാടക എഗ്രിമെന്റ്, ഉടമയുടെ NOC, ഒരു ബില്ല്. കൂടെ PAN, ആധാർ, ഫോട്ടോ, ബാങ്ക് പ്രൂഫ്."),
- ("A","A","വീട്ടുടമയെ ഇന്നുതന്നെ വിളിക്കാം."),
- ("V","wide","അച്ചാറിന് ഉപ്പ് പോലെ, അപേക്ഷയ്ക്ക് NOC.")],
- "അച്ചാറിന് ഉപ്പ് പോലെ,\nഅപേക്ഷയ്ക്ക് NOC", CTA_GST, theme="crm",
- cap_ml="വാടക അടുക്കളയിൽ നിന്ന് അച്ചാർ വിൽക്കുന്നയാൾക്ക് സൂപ്പർമാർക്കറ്റ് GST ബില്ല് ചോദിച്ചു. വാടക സ്ഥലത്തിന് വാടക എഗ്രിമെന്റ്, ഉടമയുടെ NOC, ബില്ല് എന്നിവ വേണം; കൂടെ PAN, ആധാർ, ഫോട്ടോ, ബാങ്ക് പ്രൂഫ്. നിങ്ങളുടെ ബിസിനസ് സ്ഥലം: സ്വന്തമോ വാടകയോ?",
- cap_en="A home pickle maker in a rented kitchen gets a supermarket order that needs a GST bill. For a rented address you need the rent agreement, the owner's NOC and a utility bill, plus PAN, Aadhaar, a photo and bank proof. Your business address: owned or rented?",
- cap_mg="Vaadaka adukkalayil ninnu achaar vilkkunnayaalkku supermarket GST bill chodichu. Vaadaka sthalathinu rent agreement, udamayude NOC, bill venam; koode PAN, Aadhaar, photo, bank proof. Ningalude business sthalam: swanthamo vaadakayo?")
 
 duo("gd020", "service_pro", "A", "homestay", "റിസോർട്ട് ഷൂട്ട് കഴിഞ്ഞു.\n\"GSTIN ഇല്ലേ?\nപേമെന്റ് പിന്നെ\"", [
  ("A","wide","ജോമോനേ, ഡ്രോൺ വീഡിയോ സൂപ്പർ. പക്ഷേ ഞങ്ങളുടെ റിസോർട്ട് ഗ്രൂപ്പിന് GSTIN ഉള്ള ഇൻവോയ്സ് വേണം."),
@@ -113,11 +102,3 @@ chat("gc002", "trader", "A", "HR ചോദിച്ചു:\n\"ദീപാവല
  cap_en="A home chocolatier gets a 300-hamper Diwali order from an IT company that wants a GST bill. Below the limit you can still register voluntarily with PAN, Aadhaar, a photo, address proof and bank proof; low-risk applications are auto-approved within 3 working days. Ever had a corporate order: yes or no?",
  cap_mg="Veettil chocolate undaakkunnayaalodu IT company GST bill chodichu. Limit-inu thaazheyaanenkilum swamedhaya edukkaam: PAN, Aadhaar, photo, address proof, bank proof. Ningalkku corporate order kittiyittundo?")
 
-lst("gl002", "new_company", "B", "GST അപേക്ഷ\nകുടുങ്ങുന്ന\n3 ഇടങ്ങൾ", [
- ("ആധാർ മൊബൈൽ", "OTP ആധാറുമായി ബന്ധിപ്പിച്ച നമ്പറിൽ. ആ സിം ഇപ്പോഴും ഉണ്ടോ എന്ന് നോക്കൂ."),
- ("വാടക സ്ഥലം", "വാടക എഗ്രിമെന്റ്, ഉടമയുടെ NOC, ഒരു ബില്ല്: മൂന്നും വേണം."),
- ("ഫിസിക്കൽ വെരിഫിക്കേഷൻ", "ഓഫീസർ സ്ഥലം നോക്കാൻ വന്നാൽ അപ്രൂവൽ 30 ദിവസം വരെ നീളാം.")],
- "പേപ്പർ റെഡി,\nഅപേക്ഷ റെഡി", CTA_GST, theme="faq",
- cap_ml="GST അപേക്ഷ വൈകുന്ന 3 ഇടങ്ങൾ: ആധാറുമായി ബന്ധിപ്പിച്ച മൊബൈൽ, വാടക സ്ഥലത്തിന്റെ NOC, ഫിസിക്കൽ വെരിഫിക്കേഷൻ (30 ദിവസം വരെ). ഇതിൽ ഏതിലാണ് നിങ്ങൾ കുടുങ്ങിയത്?",
- cap_en="Three places a GST application gets stuck: the mobile linked to Aadhaar (the OTP goes there), the owner's NOC for a rented address, and physical verification, which can stretch approval to 30 days. Which one held you up?",
- cap_mg="GST apeksha vaikunna 3 idangal: Aadhaar-umaayi link cheytha mobile, vaadaka sthalathinte NOC, physical verification (30 divasam vare). Ithil ethilaanu ningal kudungiyathu?")

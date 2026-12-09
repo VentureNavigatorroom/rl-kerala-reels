@@ -124,6 +124,9 @@ def main():
                 if len(retired) >= 12: break   # safety: a big sweep waits for the Thursday check instead
         out["_why"] = (out.get("_why", "") + f" | {now}: rules watch retired {len(retired)}").strip(" |")
         json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
+        if retired:
+            try: import prune_outdated; prune_outdated.prune()   # owner: scripts that will never be posted are deleted
+            except Exception as e: print("prune failed", e)
     json.dump(sorted(seen)[-3000:], open(SEEN, "w"))
     with open(LOG, "a") as fh:
         fh.write(f"\n## {now}\n- read {min(len(cands), 20)} new pages; confirmed changes: {len(changes)}; scripts retired: {len(retired)}\n" + "\n".join(log[:20]) + "\n"
@@ -132,7 +135,7 @@ def main():
         from discord_send import send
         send("📜 Rules watch: " + str(len(changes)) + " official rule change(s) found and confirmed by two AIs:\n" +
              "\n".join(f"• [{c['topic']}] {c['new_rule']} ({c['official_ref']})" for c in changes) +
-             (f"\nRetired {len(retired)} unposted reel script(s) that said the old rule: {', '.join(retired[:15])}." if retired else "") +
+             (f"\nDeleted {len(retired)} unposted reel script(s) that said the old rule: {', '.join(retired[:15])}." if retired else "") +
              "\nNew scripts now use the new rule. A correction reel may be worth it: the Thursday check will look.")
     print(f"[rules] changes {len(changes)}, retired {len(retired)}")
 

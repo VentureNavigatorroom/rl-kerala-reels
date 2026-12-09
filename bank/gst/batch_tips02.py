@@ -10,11 +10,6 @@ lst('gt004', 'trader', "B", 'വിൽപ്പന ഇല്ലാത്ത\nമ
  cap_en='With a GST registration you must file a nil return even in a month with no sales. Filing late costs 20 rupees a day, up to 500 rupees for a nil return. Have you ever skipped one?',
  cap_mg='GST registration undenkil vilppana illaatha maasavum nil return file cheyyanam. Vaikiyaal divasam 20 rupees late fee, maximum 500. Ningal nil return mudakkiyittundo?')
 
-lst('gt005', 'nri_business', "B", 'GST അപേക്ഷയ്ക്ക്\nമുമ്പ് ഈ രേഖകൾ\nഒരുക്കൂ', [('നിങ്ങളുടേത്', 'PAN, ആധാർ, ഫോട്ടോ. ആധാറിലെ മൊബൈലിൽ OTP വരും.'), ('കടയുടേത്', 'വാടകയെങ്കിൽ കരാർ, ഉടമയുടെ NOC, കറന്റ് ബിൽ.'), ('ബാങ്ക്', 'ക്യാൻസൽ ചെയ്ത ചെക്ക്, പാസ്ബുക്ക് അല്ലെങ്കിൽ സ്റ്റേറ്റ്മെന്റ്.')],
- 'ഗൾഫിലാണെങ്കിൽ\nOTP ഫോൺ കൈയിൽ വേണം', CTA_GST, theme="tip",
- cap_ml='പ്രൊപ്രൈറ്റർ GST രജിസ്ട്രേഷന്: PAN, ആധാർ, ഫോട്ടോ, കടയുടെ അഡ്രസ്സ് പ്രൂഫ്, ബാങ്ക് പ്രൂഫ്. ആധാറുമായി ബന്ധിപ്പിച്ച മൊബൈലിൽ OTP വരും, ഗൾഫിലാണെങ്കിൽ ആ നമ്പർ കൈയിലുണ്ടോ എന്ന് നോക്കൂ. ഏത് രേഖയാണ് ബാക്കി?',
- cap_en="Documents for a proprietor's GST registration: PAN, Aadhaar, photo, shop address proof and bank proof. The OTP goes to the mobile linked to Aadhaar, so check you can receive it if you live in the Gulf. Which document is missing?",
- cap_mg='Proprietor GST registration-nu: PAN, Aadhaar, photo, kadayude address proof, bank proof. Aadhaar linked mobile-il OTP varum. Gulf-il aanel aa number kaiyil undo? Ethu rekha baakki?')
 
 lst('gt006', 'trader', "B", 'ലിമിറ്റ് കടന്നിട്ടും\nരജിസ്റ്റർ ചെയ്തില്ലെങ്കിൽ?', [('ടാക്സ്', 'അടയ്ക്കേണ്ട നികുതി മുഴുവൻ അടയ്ക്കണം.'), ('പലിശ', 'അതിന് പതിനെട്ട് ശതമാനം പലിശ.'), ('പിഴ', 'പതിനായിരം രൂപ, അല്ലെങ്കിൽ നികുതിയുടെ പത്ത് ശതമാനം. ഏതാണോ കൂടുതൽ.')],
  'വൈകിയാൽ മൂന്ന് ബിൽ\nഒരുമിച്ച്', CTA_PENALTY, theme="tip",

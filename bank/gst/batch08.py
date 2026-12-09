@@ -8,17 +8,6 @@ duo, S, C, T, topics = _h.duo, _h.S, _h.C, _h.T, _h.topics
 CTA_GST, CTA_LIMIT, CTA_PENALTY = topics.CTA_GST, topics.CTA_LIMIT, topics.CTA_PENALTY
 
 # crm (STORY 8) + fix-it: a bakery's GST query asks for the building owner's NOC; the owner lives in Qatar
-duo("gd047", "trader", "B", "airport", "GST ഓഫീസറുടെ ചോദ്യം:\n\"ഉടമയുടെ NOC?\"\nഉടമ ഖത്തറിൽ", [
- ("A","wide","റഫീഖ്ക്കാ, ഹോട്ടൽ ഓർഡറിന് വേണ്ടി ബേക്കറിക്ക് GST അപേക്ഷിച്ചു. REG-03 വന്നു: കെട്ടിട ഉടമയുടെ NOC ഇല്ലെന്ന്. ഉടമ ഖത്തറിലാ!"),
- ("V","V","ഷമീറേ, വാടക സ്ഥലത്തിന് കരാർ മാത്രം പോരാ. ഉടമയുടെ NOC-യും ഒരു ബില്ലും വേണം."),
- ("A","A","എത്ര ദിവസം ഉണ്ട് മറുപടിക്ക്?"),
- ("V","V","REG-04-ൽ, 7 പ്രവൃത്തി ദിവസത്തിനകം. മറുപടി ഇല്ലെങ്കിൽ ഓഫീസർക്ക് REG-05-ൽ റിജക്ട് ചെയ്യാം."),
- ("A","A","എങ്കിൽ ഇന്ന് രാത്രി തന്നെ ഖത്തറിലേക്ക് വിളിക്കാം."),
- ("V","wide","ഉടമ ദൂരെയാകാം. NOC ദൂരെയാകരുത്.")],
- "ഉടമ ദൂരെയാകാം,\nNOC ദൂരെയാകരുത്", CTA_GST, theme="crm",
- cap_ml="വാടക കെട്ടിടത്തിൽ GST അപേക്ഷിച്ചാൽ വാടക കരാർ, ഉടമയുടെ NOC, ഒരു ബില്ല് എന്നിവ വേണം. NOC ഇല്ലെന്ന് REG-03 വന്നാൽ REG-04-ൽ 7 പ്രവൃത്തി ദിവസത്തിനകം മറുപടി കൊടുക്കണം, ഇല്ലെങ്കിൽ REG-05-ൽ റിജക്ട് ആകാം. ഉടമ ഗൾഫിലുള്ള ഒരു കൂട്ടുകാരന് ഇത് അയക്കൂ.",
- cap_en="Applying for GST from a rented building needs the rent agreement, the owner's NOC and a bill. If a REG-03 query says the NOC is missing, reply in REG-04 within 7 working days, or the application may be rejected in REG-05. Send this to a friend whose landlord lives in the Gulf.",
- cap_mg="Vaadaka kettidathil GST apekshichaal rent agreement, udamayude NOC, oru bill ennivaa venam. NOC illennu REG-03 vannaal REG-04-il 7 working days-inakam marupadi kodukkanam, illenkil REG-05-il reject aakaam. Udama Gulf-il ulla oru koottukaaranu ithu ayakku.")
 
 # faq, fix-it: the officer asks for bank proof; the new current account has no cheque book yet
 duo("gd048", "new_company", "B", "bank", "GST ചോദ്യം: \"ബാങ്ക്\nപ്രൂഫ്?\" ചെക്ക് ബുക്ക്\nവന്നിട്ടില്ല", [
@@ -34,17 +23,6 @@ duo("gd048", "new_company", "B", "bank", "GST ചോദ്യം: \"ബാങ്
  cap_mg="GST-kku bank proof aayi cancel cheytha cheque, passbook, allenkil bank statement kodukkaam. REG-03-il bank proof chodichaal cheque book-inu kaathirikkaathe REG-04-il 7 working days-inakam marupadi kodukku. Ningal ethaanu koduthathu?")
 
 # new, fix-it: own building, but the "address proof" uploaded was a photo of the shop board
-duo("gd049", "trader", "B", "home", "\"കടയുടെ ബോർഡിന്റെ\nഫോട്ടോ ഇട്ടു\"\nGST: അഡ്രസ് പ്രൂഫ്?", [
- ("A","wide","അരുണേ, നിന്റെ സ്റ്റേഷനറി കടയുടെ GST അപേക്ഷയ്ക്ക് REG-03. അഡ്രസ് പ്രൂഫ് ശരിയല്ല എന്ന്. എന്താ അപ്‌ലോഡ് ചെയ്തത്?"),
- ("V","V","സ്നേഹേ, കടയുടെ ബോർഡിന്റെ നല്ല ഫോട്ടോ. പേരും സ്ഥലവും വലുതായി ഉണ്ടല്ലോ."),
- ("A","A","ബോർഡ് നമ്മൾ തന്നെ എഴുതിയതല്ലേ? സ്വന്തം കെട്ടിടമാണെങ്കിൽ ഒരു ബില്ലോ കരം അടച്ച രസീതോ ആണ് വേണ്ടത്."),
- ("V","V","കരം രസീത് ഫയലിൽ ഉണ്ട്. അത് മതിയോ?"),
- ("A","A","മതി. അത് ചേർത്ത് REG-04-ൽ 7 പ്രവൃത്തി ദിവസത്തിനകം മറുപടി. ചോദിച്ചതിന് മാത്രം."),
- ("V","wide","ബോർഡ് നമ്മുടേത്. തെളിവ് രസീത്.")],
- "ബോർഡ് നമ്മുടേത്,\nതെളിവ് രസീത്", CTA_GST, theme="new",
- cap_ml="GST-ക്ക് അഡ്രസ് പ്രൂഫ് എന്നാൽ കടയുടെ ബോർഡിന്റെ ഫോട്ടോ അല്ല. സ്വന്തം കെട്ടിടമാണെങ്കിൽ ബില്ലോ കരം അടച്ച രസീതോ, വാടകയാണെങ്കിൽ കരാർ, ഉടമയുടെ NOC, ബില്ല്. REG-03 വന്നാൽ REG-04-ൽ 7 പ്രവൃത്തി ദിവസത്തിനകം മറുപടി. നിങ്ങളുടെ കട സ്വന്തമോ വാടകയോ?",
- cap_en="For GST, address proof is not a photo of your shop board. Own building: a bill or a property tax receipt; rented: the rent agreement, the owner's NOC and a bill. Got a REG-03 query? Reply in REG-04 within 7 working days. Is your shop owned or rented?",
- cap_mg="GST-kku address proof ennaal kadayude board-inte photo alla. Swantham kettidamaanenkil billo karam adacha raseetho, vaadakayaanenkil agreement, udamayude NOC, bill. REG-03 vannaal REG-04-il 7 working days-inakam marupadi. Ningalude kada swanthamo vaadakayo?")
 
 # faq, fix-it: a physio clinic ignored REG-03 and got REG-05; what the rejection says
 duo("gd050", "service_pro", "B", "hospital", "\"REG-05 വന്നു.\nGST റിജക്ട്.\nഇനി ഒരിക്കലും ഇല്ലേ?\"", [

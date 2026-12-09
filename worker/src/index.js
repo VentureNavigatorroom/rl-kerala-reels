@@ -957,9 +957,9 @@ async function botReply(env, thread, topic = "co", lang = "en") {   // topic "le
   const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
   const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
   thread = thread.map(({ owner, ...m }) => m);
-  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + FACT_RULES + OWN, thread)); if (g) return g; }
+  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN, thread)); if (g) return g; }
   try {
-    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + FACT_RULES + OWN }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
     const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
@@ -989,7 +989,7 @@ const LEAD_SCHEMA = {
 async function extractLead(env, thread, topic = "co") {
   let r;
   try { r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [
-    { role: "system", content: `From this conversation, output JSON only: ${LEAD_SCHEMA[topic]}. "nri" is true if the person or an investor lives abroad. "can_afford_30k" judges from traction, funding, urgency and team, never from asking about money.` },
+    { role: "system", content: `From this conversation, output JSON only: ${LEAD_SCHEMA[topic]}. "nri" is true if the person or an investor lives abroad. "can_afford_30k" judges from traction, funding, urgency and team, never from asking about money. Also add "other_needs": a short list of OTHER services this person likely needs from what they said (e.g. "POSH (50 staff)", "PF/ESIC", "trademark", "ROC filings", "FSSAI", "IEC", "LLP conversion"), [] if none.` },
     { role: "user", content: thread.map(m => `${m.role}: ${m.content}`).join("\n") }], max_tokens: 300 }); }
   catch (e) { return regexLead(thread, topic); }
   try { const j = typeof r.response === "object" && r.response ? r.response : JSON.parse(String(r.response || "").match(/\{[\s\S]*\}/)[0]); const rx = regexLead(thread, topic);
@@ -1246,6 +1246,20 @@ const NUDGE_PUBLIC = [
 ];
 const OPT_OUT = /^\s*(stop|unsubscribe|not interested|no thanks|no thank you|don'?t message|leave me)\b/i;
 // 6 Dec (DM review: "No. Not now" -> "Not any soon" -> "Lets quit for now, I will ask later" still got check-ins and a voice note): a short "not now" pauses all follow-ups
+// 9 Dec (owner): the bot should hold a real conversation and spot EVERY service the person may need, not only the one they
+// commented about (e.g. came for GST, but has 50+ staff -> POSH, PF/ESIC, HR systems), then close towards a call.
+const DISCOVERY = `CONVERSATION SKILL (very important):
+- Be a friendly, curious advisor. Keep the chat going naturally: react to what they said, add one useful point, then ask ONE short question.
+- While helping with their topic, quietly learn their situation: what they sell, company type (proprietor / partnership / LLP / Pvt Ltd), team size, where they sell (Kerala only, other states, abroad, online), turnover stage, food, brand, funding plans, NRI founders.
+- Use these signals to spot OTHER needs we help with:
+  * team of 10+ -> POSH committee; 20+ -> PF; 10+ (ESIC areas) -> ESIC; any staff -> offer letters, payroll, HR systems, POSH policy
+  * selling to other states / online marketplaces / B2B clients -> GST; turnover near the limit -> GST
+  * Pvt Ltd or LLP -> yearly ROC filings (AOC-4, MGT-7), accounting; growing partnership -> LLP or Pvt Ltd conversion
+  * food -> FSSAI; import or export -> IEC; own brand or logo -> trademark; small business -> Udyam
+  * raising money -> pitch deck, valuation, cap table, investor agreement, term sheet; contracts with clients -> agreements, NDA
+  * starting out -> company type, go-to-market, pricing
+- When you spot a likely extra need, mention it in ONE light line as a tip (e.g. "With 50 people, POSH and PF also apply, are those set up?"). Never list many services at once, never push.
+- Closing: once you know their situation and at least one real need, say a short call with our team is the quickest way to sort everything (name the 1-2 needs), and ask for their phone number and preferred language.`;
 const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I want to make our HR process systematic', 'I need to register'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
 const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
 const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
@@ -1842,7 +1856,7 @@ async function handleWebhook(env, body) {
           if (ready && (!prev?.alerted || (prev?.phone && lead.phone && prev.phone.replace(/\D/g, '').slice(-10) !== lead.phone.replace(/\D/g, '').slice(-10)))) {   // 8 Dec: a new/corrected number gets a fresh alert                                // every lead with a phone gets one alert; the text shows the intent
             leads[uid].alerted = true; await kvPut(env, "leads", leads);
             if (meta.legal) await discord(env, `⚖️ **[Legal help / partner dispute]** @${meta.username || uid} wants to talk to a lawyer\n📝 ${String(lead.business || "see chat").slice(0, 300)}\n📞 ${lead.phone}  ·  🗣 ${lead.language || (lang === "ml" ? "Malayalam (writes in Malayalam; not asked yet)" : "not answered yet")}\n💬 https://ig.me/m/${meta.username || ""}\nNo fee or outcome was promised. Lead ID: ${uid}\n✅ After your call, tap to record what happened: ${await leadUrl(env, uid)}`, true);
-            else await discord(env, `🔔 **[${TOPICS[topic].label}] New ${lead.intent.toUpperCase()}-intent lead** (budget fit: ${lead.can_afford_30k})\n📞 ${lead.phone}  ·  🗣 ${lead.language || "?"}${lead.location ? "  ·  📍 " + lead.location : ""}${lead.best_time ? "\n🕑 Best time to call: " + lead.best_time : ""}${lead.role ? "\n🧭 " + lead.role : ""}\n🏢 ${lead.business}\n📍 Came from: ${fromItem}${s0.keyword ? " (" + s0.keyword + ")" : ""}\n👥 ${lead.founders || "-"}${lead.nri ? " (NRI)" : ""}\n📈 ${lead.traction}${lead.interstate ? "\n🚚 " + lead.interstate : ""}\n⏱ ${lead.timeline}\nWhy: ${lead.reason}\nLead ID: ${uid}\n✅ After your call, tap to record what happened: ${await leadUrl(env, uid)}`, true);
+            else await discord(env, `🔔 **[${TOPICS[topic].label}] New ${lead.intent.toUpperCase()}-intent lead** (budget fit: ${lead.can_afford_30k})\n📞 ${lead.phone}  ·  🗣 ${lead.language || "?"}${lead.location ? "  ·  📍 " + lead.location : ""}${lead.best_time ? "\n🕑 Best time to call: " + lead.best_time : ""}${lead.role ? "\n🧭 " + lead.role : ""}\n🏢 ${lead.business}${Array.isArray(lead.other_needs) && lead.other_needs.length ? "\n➕ Other needs spotted: " + lead.other_needs.slice(0, 5).join(", ") : ""}\n📍 Came from: ${fromItem}${s0.keyword ? " (" + s0.keyword + ")" : ""}\n👥 ${lead.founders || "-"}${lead.nri ? " (NRI)" : ""}\n📈 ${lead.traction}${lead.interstate ? "\n🚚 " + lead.interstate : ""}\n⏱ ${lead.timeline}\nWhy: ${lead.reason}\nLead ID: ${uid}\n✅ After your call, tap to record what happened: ${await leadUrl(env, uid)}`, true);
           }
         }
       }
