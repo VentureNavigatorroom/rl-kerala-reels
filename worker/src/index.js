@@ -1058,6 +1058,7 @@ async function refreshIgToken(env) {   // Instagram-login tokens last 60 days; r
   else { await log(env, `ERROR token refresh: ${r.error?.message}`); await discord(env, `⚠️ Instagram DM token refresh failed: ${r.error?.message}. Generate a new token in the Rejectionlist app.`); }
 }
 async function sendMsg(env, recipient, text, buttons = []) {
+  try { const rid = arguments[1]?.id; if (rid) await env.STATE.delete(`pend:${rid}`); } catch (e) {}
   const msg = buttons.length ? { text, quick_replies: qr(buttons) } : { text };
   try { const r = await igMsg(env, { recipient: JSON.stringify(recipient), message: JSON.stringify(msg) }); if (recipient.id) await voiceHook(env, recipient.id, text); return r; }
   catch (e) {   // if Instagram rejects the buttons, still deliver the text
@@ -1565,7 +1566,8 @@ async function handleWebhook(env, body) {
       const mid = ev.message?.mid || ev.postback?.mid; if (mid && !(await claimOnce(env, `dup:${mid}`))) continue;
       if (ev.message?.text && ev.sender?.id && !ev.message.quick_reply && !BTN.test(ev.message.text.trim()) && !/^yes,?\s*send it/i.test(ev.message.text.trim())) { let h = 0; for (const ch of ev.message.text.trim().toLowerCase()) h = (h * 31 + ch.codePointAt(0)) | 0; if (!(await claimOnce(env, `dtx:${ev.sender.id}:${h}`, 600))) { await log(env, `same DM from ${ev.sender.id} seen twice: answered once`); continue; } }
       if (ev.postback && !ev.message) ev.message = { text: ev.postback.title || ev.postback.payload || "" };   // button taps of other kinds
-      if (ev.message?.text) ev.message.text = ev.message.text.replace(/[‘’ʼ]/g, "'");   // 3 Dec: a tap can arrive as "I’ve followed" (curly ’), which missed the "I've followed" checks and went to the AI
+      if (ev.message?.text) ev.message.text = ev.message.text.replace(/[‘’ʼ]/g, "'");
+      if (ev.message?.text && ev.sender?.id && !ev.message.is_echo && ev.sender.id !== env.IG_USER_ID) await env.STATE.put(`pend:${ev.sender.id}`, JSON.stringify({ t: Date.now(), x: ev.message.text.slice(0, 200) }), { expirationTtl: 86400 });   // 9 Dec watchdog: cleared when we reply   // 3 Dec: a tap can arrive as "I’ve followed" (curly ’), which missed the "I've followed" checks and went to the AI
       if (ev.message && !ev.message.is_echo && (ev.message.attachments || []).some(a => a?.type === "story_mention")) { await storyMention(env, ev.sender.id); continue; }   // not a lead message
       const audio = ev.message && !ev.message.is_echo && !ev.message.text && ev.sender?.id && (ev.message.attachments || []).find(a => a?.type === "audio" && a.payload?.url);
       if (audio) {   // voice message: its words become their message text ("🎤 " marks it in the thread)
@@ -2287,6 +2289,12 @@ export default {
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
     if (!snapRun && await env.STATE.get("poll_inbox")) ctx.waitUntil((async () => {   // backup route, off while Meta delivers DMs by webhook                                    // check the inbox every 10 s so replies feel instant
+      try {   // 9 Dec watchdog: a person's message got no reply within 3 min (AI timeout, crash, anything): tell the owner
+        const L = await env.STATE.list({ prefix: "pend:" });
+        for (const k of L.keys) { const p = await kv(env, k.name, null); if (!p || Date.now() - p.t < 3 * 6e4) continue; const uid = k.name.slice(5), m = await kv(env, `m:${uid}`, {});
+          await env.STATE.delete(k.name); if (m.no_nudge && m.ended && m.ended > p.t - 6e4) continue;
+          await discord(env, `⚠️ No reply sent to @${m.username || uid} for 3+ min. Their message: "${p.x}". Please reply in the Instagram app (or send me a screenshot).`); await log(env, `watchdog: unanswered DM from ${uid}`); }
+      } catch (e) { await log(env, `watchdog failed: ${String(e.message).slice(0, 80)}`); }
       try { await pollComments(env); } catch (e) { await log(env, `comment poll failed: ${String(e.message).slice(0, 80)}`); }
       const t0 = Date.now();
       for (let k = 0; k < 6; k++) {
