@@ -37,3 +37,32 @@ toon("thx04", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ�
  cap_en="Thank you @me_dushman! He asked us how to make the HR process systematic, so here's where to start: a written appointment letter for everyone, one file per employee, leave and attendance rules in writing, a fixed salary day, and PF / ESIC dates on a calendar. A full HR-systems series is coming. Want a topic too? DM us.",
  cap_ml="നന്ദി @me_dushman! HR എങ്ങനെ systematic ആക്കാം എന്ന് ചോദിച്ചു. തുടങ്ങാൻ: എല്ലാവർക്കും എഴുതിയ appointment letter, ഓരോ ആൾക്കും ഒരു file, leave, attendance നിയമങ്ങൾ എഴുതി, fixed ശമ്പള ദിവസം, PF / ESIC തീയതികൾ calendar-ൽ. HR series ഉടൻ വരുന്നു. നിങ്ങൾക്കും topic വേണോ? DM ചെയ്യൂ.",
  cap_mg="Nanni @me_dushman! HR engane systematic aakkaam ennu chodichu. Thudangaan: ellaavarkkum ezhuthiya appointment letter, oro aalkkum oru file, leave, attendance niyamangal ezhuthi, fixed shampala divasam, PF / ESIC theeyathikal calendar-il. HR series udan varunnu. Ningalkkum topic veno? DM cheyyoo.")
+
+# 9 Dec: two followers' comments turned into reels (thank-you + answer). Nothing personal shared beyond their public comment.
+toon("thx05", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ്പൻ"}, "@a_pluviophile_here\nചോദിച്ചു,\nഇതാ ഉത്തരം!", [
+ ("A", "അപ്പൂപ്പാ, ഒരു follower ചോദിച്ചു. Experience letter കിട്ടാൻ ഒരു വർഷം ജോലി ചെയ്യണോ?"),
+ ("B", "പൊതുവെ അങ്ങനെ ഒരു നിയമം ഇല്ല. അത് കൂടുതലും കമ്പനിയുടെ policy ആണ്."),
+ ("A", "അപ്പോൾ മൂന്ന് മാസമേ ജോലി ചെയ്തുള്ളൂ എങ്കിലോ?"),
+ ("B", "ജോലി ചെയ്ത കാലത്തേക്ക് ഒരു letter ചോദിക്കാം. തുടങ്ങിയ ദിവസം, അവസാന ദിവസം, role. ഇത്രയും മതി."),
+ ("A", "Owner-മാർ എന്ത് ശ്രദ്ധിക്കണം?"),
+ ("B", "ആര് ചോദിച്ചാലും ശരിയായ dates വെച്ച് letter കൊടുക്കുക. നല്ല പേര് അങ്ങനെയാണ് ഉണ്ടാകുന്നത്.")],
+ dict(title="Experience letter", rows=[("ഒരു വർഷം നിയമം", "പൊതുവെ ഇല്ല"), ("Letter-ൽ", "dates + role"), ("ചോദിക്കാം", "ജോലി ചെയ്ത കാലത്തേക്ക്")], total=("നിങ്ങളുടെ കാര്യം", "DM")),
+ ["ജോലി വിടുമ്പോൾ dates, role ഉള്ള ഒരു letter എഴുതി ചോദിക്കൂ.", "സംശയം ഉണ്ടോ? Comment-ൽ ചോദിക്കൂ."],
+ "ചോദിച്ചതിന്\nനന്ദി!", CTA_START, mentor="B", series="വിഷ്ണുവിന്റെ കട", scene="office", theme="thanks",
+ cap_en="Thank you @a_pluviophile_here for asking! Is one year of work needed for an experience letter? Generally there's no such rule in law; it's mostly company policy. You can ask for a letter for the time you worked, with your dates and role. Got a doubt? Ask in the comments.",
+ cap_ml="ചോദിച്ചതിന് നന്ദി @a_pluviophile_here! Experience letter കിട്ടാൻ ഒരു വർഷം ജോലി ചെയ്യണോ? പൊതുവെ അങ്ങനെ ഒരു നിയമം ഇല്ല, അത് കൂടുതലും കമ്പനി policy ആണ്. ജോലി ചെയ്ത കാലത്തേക്ക് dates, role വെച്ച് letter ചോദിക്കാം. സംശയം ഉണ്ടോ? Comment-ൽ ചോദിക്കൂ.",
+ cap_mg="Chodichathinu nanni @a_pluviophile_here! Experience letter kittaan oru varsham joli cheyyano? Pothuve angane oru niyamam illa, athu kooduthalum company policy aanu. Joli cheytha kaalathekku dates, role vechu letter chodikkaam. Samshayam undo? Comment-il chodikkoo.")
+
+toon("thx06", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ്പൻ"}, "@angel_queen__dj\nതന്ന tip!", [
+ ("A", "അപ്പൂപ്പാ, GST-ക്ക് address proof ആയി phone bill മതി എന്ന് ഒരു follower പറഞ്ഞു."),
+ ("B", "നല്ല tip. പലപ്പോഴും accept ആകാറുണ്ട്. പക്ഷേ ചില officers വേറെ proof ചോദിക്കാം."),
+ ("A", "അപ്പോൾ ഏറ്റവും safe ഏതാണ്?"),
+ ("B", "സ്വന്തം സ്ഥലമാണെങ്കിൽ electricity bill, water bill, അല്ലെങ്കിൽ property tax receipt."),
+ ("A", "വാടകയ്ക്കാണെങ്കിലോ?"),
+ ("B", "Rent agreement, owner-ന്റെ consent letter, ഒപ്പം owner-ന്റെ ഒരു proof. Address application-ലേതുമായി ഒത്തുപോകണം.")],
+ dict(title="GST address proof", rows=[("ഏറ്റവും safe", "electricity bill"), ("ഇതും പറ്റും", "water bill, property tax"), ("Phone bill", "പലപ്പോഴും ok"), ("വാടക", "agreement + consent")], total=("Address", "ഒത്തുപോകണം")),
+ ["Upload ചെയ്യും മുമ്പ് bill-ലെ address application-ലേതുമായി ഒത്തുനോക്കൂ.", "നിങ്ങൾക്കും tip ഉണ്ടോ? Comment ചെയ്യൂ."],
+ "Tip-ന്\nനന്ദി!", CTA_START, mentor="B", series="വിഷ്ണുവിന്റെ കട", scene="office", theme="thanks",
+ cap_en="Thank you @angel_queen__dj for the tip! A phone bill is often accepted as GST address proof, but some officers ask for more. Safest: electricity bill, water bill or property tax receipt. Rented? Rent agreement plus the owner's consent letter. The address must match your application. Got a tip? Comment it.",
+ cap_ml="Tip-ന് നന്ദി @angel_queen__dj! GST address proof ആയി phone bill പലപ്പോഴും accept ആകാറുണ്ട്, പക്ഷേ ചില officers വേറെ proof ചോദിക്കാം. ഏറ്റവും safe: electricity bill, water bill, property tax receipt. വാടകയ്ക്കാണെങ്കിൽ rent agreement-ഉം owner-ന്റെ consent letter-ഉം. Address application-ലേതുമായി ഒത്തുപോകണം. നിങ്ങൾക്കും tip ഉണ്ടോ? Comment ചെയ്യൂ.",
+ cap_mg="Tip-nu nanni @angel_queen__dj! GST address proof aayi phone bill palappozhum accept aakaarund, pakshe chila officers vere proof chodikkaam. Ettavum safe: electricity bill, water bill, property tax receipt. Vaadakaykkaanenkil rent agreement-um owner-nte consent letter-um. Address application-ilethumaayi othupokanam. Ningalkkum tip undo? Comment cheyyoo.")
