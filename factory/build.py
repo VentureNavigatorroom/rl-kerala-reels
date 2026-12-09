@@ -32,7 +32,9 @@ def per_topic(target): return {t: int(round(target * sh)) for t, sh in topics.SH
 def load_bank():
     S = _load("batch", "S")
     ids = [s["id"] for s in S]; assert len(ids) == len(set(ids)), "duplicate script ids"
-    return S
+    try: out = set(json.load(open(f"{ROOT}/bank/OUTDATED.json"))["ids"])   # 9 Dec: facts that became wrong are never built again
+    except Exception: out = set()
+    return [s for s in S if s["id"] not in out]
 
 def load_carousels():
     C = _load("carousels", "C")
@@ -242,6 +244,11 @@ def main():
     only = [a for a in sys.argv[1:] if not a.startswith("-")]
     bank, man = load_bank(), manifest()
     sync_posted(man)
+    try:   # drop already-built but unposted reels whose facts became wrong
+        out = set(json.load(open(f"{ROOT}/bank/OUTDATED.json"))["ids"]); n0 = len(man["items"])
+        man["items"] = [i for i in man["items"] if i.get("posted") or i["id"] not in out]
+        if len(man["items"]) < n0: print(f"dropped {n0 - len(man['items'])} outdated unposted reel(s)", flush=True)
+    except Exception as e: print("outdated check:", repr(e), flush=True)
     try: build_shoutouts(man)
     except Exception as e: print("shout-outs failed:", repr(e), flush=True)
     try: recaption(man)

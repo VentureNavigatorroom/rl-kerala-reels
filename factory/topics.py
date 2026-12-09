@@ -158,7 +158,8 @@ FACTS_GST = """
 - approval: since 1 Nov 2025 low-risk applicants are auto-approved within 3 working days; otherwise 7 working days,
   up to 30 days if physical verification is needed
 - proprietor documents: PAN, Aadhaar (OTP to its linked mobile), photo, business address proof (own: bill / tax receipt;
-  rented: rent agreement + owner's NOC + bill), bank proof (cancelled cheque / passbook / statement)
+  rented: a REGISTERED rent agreement alone is enough, NO owner's NOC (CBIC Circular 257/03/2026-GST, 26 Oct 2026); unregistered agreement: agreement + one ownership document of the landlord, e.g. property tax receipt or electricity bill; no agreement: Annexure V undertaking + your own latest electricity/water bill), bank proof (cancelled cheque / passbook / statement)
+- CBIC Circular 257/03/2026-GST (26 Oct 2026): officers may not ask for documents outside the prescribed list, nor photos of the premises or landlord; any query only through REG-03. Never say the owner's NOC is required for GST.
 - not registering when required: pay the tax, 18% interest, and a penalty of Rs 10,000 or 10% of the tax due, whichever higher
 - GSTR-3B late fee: Rs 50 a day, Rs 20 a day for a nil return (capped at Rs 500 for nil, Rs 2,000 for turnover up to Rs 1.5 crore)
 - returns are due even in months with no sales (nil returns)
