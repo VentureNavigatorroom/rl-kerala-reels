@@ -1,3 +1,7 @@
 # Official rule changes (rules_watch.py, two AIs agree; the writer treats these as overriding topics.py)
 
 - 2026-12-09 [gst] A registered rent agreement alone is enough proof for a rented place of business; no owner NOC. Officers may not ask for documents outside the prescribed list, and queries only through REG-03. (CBIC Circular 257/03/2026-GST dated 26.10.2026; pointed out by @joppnh_2255)
+
+- 2026-12-09 [gst] Holding equity shares in a subsidiary company does not constitute a taxable supply under GST and cannot attract liability under the Reverse Charge Mechanism (RCM). (GSTAT Bengaluru in Hitachi Terminal Solutions India Private Limited Vs JCCT (Appeals-06) & Ors., December 2026; https://taxguru.in/goods-and-service-tax/gstat-bengaluru-imposes-exemplary-costs-ignoring-binding-circulars-judgments.html)
+- 2026-12-09 [roc] For FY 2025–26, the MCA has extended the deadline for filing Form AOC-4 and its variants to 31 December 2026 without payment of additional fees. (General Circular No. 05/2026 dated 24 October 2026; https://taxguru.in/company-law/mca-extends-aoc-4-mgt-7-filing-deadlines-fy-2025-26.html) REPLACES: AOC-4 within 30 days of AGM
+- 2026-12-09 [roc] For FY 2025–26, the MCA has extended the filing deadline for Form MGT-7 and Form MGT-7A to 31 January 2027 without payment of additional fees. (General Circular No. 05/2026 dated 24 October 2026; https://taxguru.in/company-law/mca-extends-aoc-4-mgt-7-filing-deadlines-fy-2025-26.html) REPLACES: MGT-7/7A within 60 days of AGM
