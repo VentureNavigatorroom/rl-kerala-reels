@@ -88,13 +88,16 @@ def main():
         f = ai_writer.facts(t)
         ask = ("Our reels about Indian business rules use these FACTS:\n" + f[:6000] + "\n\nPAGE (" + u + "):\n" + txt +
                '\n\nDoes this page announce an official rule change (circular, notification, order, amendment) that makes any FACT above wrong or out of date, '
-               'or adds an important new rule for small businesses on this topic? Only count what the page clearly states, with its date. '
+               'or adds an important new rule for small businesses on this topic? Only count what the page clearly states, with its date. IGNORE court or tribunal rulings (they are not rule changes). '
+               'A one-time deadline extension for one year is TEMPORARY: set "temporary": true and old_fact to "" (the normal rule still stands). '
                'Return JSON {"changes": [{"old_fact": "the exact FACT wording that is now wrong, or \\"\\" if it is only new", "new_rule": "the new rule in one plain sentence", '
-               '"official_ref": "circular/notification number and date", "keywords": ["2-4 words or acronyms a wrong script would contain"]}]} (empty list if nothing).')
+               '"official_ref": "circular/notification number and date", "keywords": ["2-4 words or acronyms a wrong script would contain"], "temporary": false}]} (empty list if nothing).')
         try: o, prov, _ = ai_router.chat([{"role": "user", "content": ask}], max_tokens=2000, temperature=0.1)
         except Exception as e: log.append(f"- {u}: AI failed"); continue
         for c in (o.get("changes") or [])[:3]:
             if not c.get("new_rule") or not c.get("official_ref"): continue
+            if c.get("temporary"): c["old_fact"] = ""; c["new_rule"] = "TEMPORARY: " + c["new_rule"]
+            if re.search(r"tribunal|GSTAT|high court|supreme court|\bvs\.? ", c.get("official_ref", ""), re.I): continue
             others = [p for p in ai_router.available() if p != prov] or None
             v = ("PAGE (" + u + "):\n" + txt + "\n\nCLAIM: " + json.dumps(c, ensure_ascii=False) +
                  '\n\nIs the CLAIM exactly what the page states (same rule, same reference and date)? Return JSON {"confirmed": true|false, "reason": "..."}')
@@ -110,7 +113,8 @@ def main():
                 fh.write(f"\n- {now} [{c['topic']}] {c['new_rule']} ({c['official_ref']}; {c['url']})" + (f" REPLACES: {c['old_fact']}" if c.get("old_fact") else ""))
         for c in [c for c in changes if c.get("old_fact")]:
             kw = [k for k in c.get("keywords", []) if len(k) >= 3][:4]
-            if not kw: continue
+            if not kw or c["new_rule"].startswith("TEMPORARY"): continue
+            if len(scripts(c["topic"])) and 0: pass
             sus = [s for s in scripts(c["topic"]) if s["id"] not in out["ids"] and any(k.lower() in json.dumps(s, ensure_ascii=False).lower() for k in kw)][:25]
             for s in sus:
                 q = ("NEW RULE: " + c["new_rule"] + " (" + c["official_ref"] + ")\nOLD RULE: " + c["old_fact"] + "\n\nSCRIPT:\n" + json.dumps({k: s.get(k) for k in ("hook", "lines", "card", "rules", "cap_en")}, ensure_ascii=False)[:5000] +
@@ -118,6 +122,7 @@ def main():
                 try: a, _, _ = ai_router.chat([{"role": "user", "content": q}], max_tokens=200, temperature=0)
                 except Exception: continue
                 if a.get("wrong") is True: out["ids"].append(s["id"]); retired.append(s["id"])
+                if len(retired) >= 12: break   # safety: a big sweep waits for the Thursday check instead
         out["_why"] = (out.get("_why", "") + f" | {now}: rules watch retired {len(retired)}").strip(" |")
         json.dump(out, open(OUT, "w"), ensure_ascii=False, indent=1)
     json.dump(sorted(seen)[-3000:], open(SEEN, "w"))
