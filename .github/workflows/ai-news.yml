@@ -8,7 +8,7 @@ permissions: { contents: write }
 jobs:
   news:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 70
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
@@ -27,6 +27,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q pillow numpy
       - run: python factory/ai_news.py
+      - run: python factory/rules_watch.py || true   # 9 Dec: official rule changes vs our facts
       - name: commit
         if: always()
         run: |

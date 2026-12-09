@@ -41,6 +41,10 @@ Return JSON only: {"scripts": [{"segment": <one of SEGMENTS>, "scene": <one of S
 
 def facts(t):
     f = getattr(topics, "FACTS_" + t.upper(), "")
+    try:   # 9 Dec: official rule changes found by rules_watch.py (confirmed by two AIs) override the facts above
+        u = [l for l in open(f"{ROOT}/bank/FACT_UPDATES.md").read().splitlines() if f"[{t}]" in l]
+        if u: f += "\nLATEST OFFICIAL CHANGES (these OVERRIDE any fact above that they contradict):\n" + "\n".join(u[-12:])
+    except Exception: pass
     if t == "hacks":   # 6 Dec: plus tips proven each week by tips_research.py (source fetched and checked)
         try: f += "\nMORE PROVEN TIPS (same rules):\n" + "\n".join(f"- {x['tip']}: {x['claim']} ({x['source']})" for x in json.load(open(f"{ROOT}/bank/TIPS_VERIFIED.json")))
         except Exception: pass
