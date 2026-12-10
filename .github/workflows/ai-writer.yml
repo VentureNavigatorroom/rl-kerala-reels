@@ -29,6 +29,12 @@ jobs:
       AI_ORDER: ${{ vars.AI_ORDER }}
       AI_USAGE_FILE: ops/ai_usage.json
     steps:
+      - name: Restart the factory if GitHub skipped it (9 Dec)
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          last=$(gh run list -R ${{ github.repository }} -w factory.yml -L1 --json createdAt -q '.[0].createdAt')
+          age=$(( $(date +%s) - $(date -d "$last" +%s) ))
+          if [ "$age" -gt 14400 ]; then gh workflow run factory.yml -R ${{ github.repository }} && echo "factory restarted (last run $((age/3600))h ago)"; else echo "factory ran $((age/60)) min ago"; fi
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
