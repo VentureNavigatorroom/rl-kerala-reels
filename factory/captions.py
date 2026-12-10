@@ -463,8 +463,6 @@ def caption(s, head):
                 para += ("\n" if own else " ") + g[lang]
             if lang == "ml": para += "\n" + SEND_ML
             parts.append(para + "\n" + CTA[lang].format(base=base, promise_ml=_promise_ml(s), promise_en=PROMISE_EN.get(base, "our free guide"), promise_mg=PROMISE_EN.get(base, "free guide").removeprefix("the ")))
-        src = s.get("source") or OFFICIAL.get(s.get("topic") or "")
-        if src: parts.append("📚 Official source: " + re.sub(r"^https?://(www\.)?", "", src).rstrip("/"))
         return "\n\n".join(parts + [tags])
     out = build(True)
     if len(out) > 2200: out = build(False)   # too long: drop the segment line from custom captions, never the CTA / hashtags
