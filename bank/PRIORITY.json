@@ -3,12 +3,11 @@
  "pace": 10,
  "behind": [
   "gst",
+  "tm",
+  "fssai",
   "inv",
   "sui",
-  "sk",
-  "tm",
   "roc",
-  "fssai",
   "nda",
   "cfa",
   "fp",
@@ -34,6 +33,7 @@
   "hire",
   "intern",
   "jobsafe",
+  "sk",
   "ud",
   "esop",
   "inc",
@@ -49,7 +49,7 @@
   "gst": 0,
   "inv": 0,
   "sui": 0,
-  "sk": 0,
+  "sk": 1,
   "ud": 1,
   "tm": 0,
   "roc": 0,
@@ -89,7 +89,7 @@
  },
  "focus_today": [
   "gst",
-  "inv",
-  "sui"
+  "tm",
+  "fssai"
  ]
 }
