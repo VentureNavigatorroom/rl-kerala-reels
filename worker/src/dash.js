@@ -1,0 +1,142 @@
+// Owner dashboard (10 Dec 2026): private installable PWA at /app/<token>/ — leads CRM, every alert, today's numbers,
+// reports and tests. Works offline: the app shell and last data are cached; actions made offline wait in an outbox and
+// are sent when the network is back (each action carries a client id, so a retry never applies twice).
+
+export const DASH_MANIFEST = (base) => JSON.stringify({
+  name: "RL Kerala CRM", short_name: "RL CRM", start_url: base, scope: base, display: "standalone",
+  background_color: "#f5f5f7", theme_color: "#0f766e",
+  icons: [{ src: base + "icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any maskable" }]
+});
+
+export const DASH_ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0f766e"/><text x="256" y="318" font-family="system-ui,sans-serif" font-size="190" font-weight="700" fill="#fff" text-anchor="middle">RL</text></svg>`;
+
+export const DASH_SW = (base) => `
+const C = "rlcrm-v1", SHELL = ["${base}", "${base}manifest.webmanifest", "${base}icon.svg"];
+self.addEventListener("install", e => { e.waitUntil(caches.open(C).then(c => c.addAll(SHELL))); self.skipWaiting(); });
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== C).map(x => caches.delete(x))))); self.clients.claim(); });
+self.addEventListener("fetch", e => {
+  const u = new URL(e.request.url);
+  if (e.request.method !== "GET" || !u.pathname.startsWith("${base}")) return;
+  if (u.pathname.endsWith("/data")) return;   // data is cached by the page itself (localStorage)
+  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(C).then(c => c.put(e.request, cp)); return r; }).catch(() => caches.match(e.request).then(r => r || caches.match("${base}"))));
+});`;
+
+export const DASH_HTML = (base, target) => `<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0f766e"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="${base}manifest.webmanifest"><link rel="icon" href="${base}icon.svg"><link rel="apple-touch-icon" href="${base}icon.svg">
+<title>RL Kerala CRM</title>
+<style>
+:root{--bg:#f5f5f7;--card:#fff;--ink:#1d1d1f;--mute:#6b7280;--line:#e5e7eb;--acc:#0f766e;--acc2:#ccfbf1;--warn:#b45309;--bad:#b91c1c;--good:#15803d}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0d10;--card:#16191d;--ink:#e8eaed;--mute:#9aa0a6;--line:#2a2f35;--acc:#2dd4bf;--acc2:#123a36}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 8px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+header h1{font-size:18px;margin:0;flex:1}.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);white-space:nowrap}.pill.off{background:#fde68a;color:#78350f}
+main{padding:12px 14px calc(84px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:9px 0 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button b{font-size:20px;line-height:1}nav button.on{color:var(--acc);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.kpi small{color:var(--mute);display:block}.kpi b{font-size:22px}.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;align-items:center;gap:8px}.grow{flex:1;min-width:0}.mute{color:var(--mute);font-size:13px}.tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
+.lead{cursor:pointer}.lead h3{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap}.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+input,textarea,select{width:100%;font:inherit;padding:11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);margin:4px 0 8px}
+.btn{display:block;width:100%;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;padding:12px;border-radius:12px;margin:6px 0;text-align:left}
+.btn.p{background:var(--acc);border-color:var(--acc);color:#fff;text-align:center;font-weight:600}.acts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin:8px 0}
+.acts a{display:block;text-align:center;padding:10px 4px;border-radius:12px;background:var(--acc2);color:var(--acc);text-decoration:none;font-weight:600;font-size:14px}
+.feed{white-space:pre-wrap;word-break:break-word;font-size:14px}.feed time{display:block;color:var(--mute);font-size:12px;margin-bottom:3px}
+.sheet{position:fixed;inset:0;z-index:9;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}.sheet.show{display:flex}
+.sheet>div{background:var(--bg);width:100%;max-width:760px;max-height:92vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px 16px calc(18px + env(safe-area-inset-bottom))}
+.x{float:right;border:0;background:var(--card);border-radius:99px;width:34px;height:34px;font-size:18px;color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 14px;border-radius:12px;font-size:14px;z-index:20;display:none;max-width:90%}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left;vertical-align:top}.scroll{overflow-x:auto}
+.empty{text-align:center;color:var(--mute);padding:30px 10px}
+</style></head><body>
+<header><h1 id="ttl">Today</h1><span id="net" class="pill">Online</span><span id="sync" class="pill" style="display:none"></span></header>
+<main id="main"></main>
+<nav><button data-t="home" class="on"><b>◉</b>Today</button><button data-t="leads"><b>☎</b>Leads</button><button data-t="feed"><b>🔔</b>Alerts</button><button data-t="rep"><b>📊</b>Reports</button></nav>
+<div class="sheet" id="sheet"><div id="sheetBody"></div></div><div class="toast" id="toast"></div>
+<script>
+const BASE=${JSON.stringify(base)}, TARGET=${target};
+const ST={meeting:"📅 Meeting set",noanswer:"📵 No answer",later:"💬 Follow up later",closed:"🤝 Client",lost:"❌ Not interested",replied:"🔁 Replied on IG",talked:"☎️ Talked",new:"🆕 New"};
+let D=JSON.parse(localStorage.getItem("d")||"null"), tab="home", filt="open", q="";
+const out=()=>JSON.parse(localStorage.getItem("outbox")||"[]"), setOut=o=>{localStorage.setItem("outbox",JSON.stringify(o));paint()};
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const rs=n=>"₹"+Number(n||0).toLocaleString("en-IN"), ago=t=>{if(!t)return"";const m=(Date.now()-(typeof t==="number"?t:Date.parse(t)))/6e4;return m<60?Math.max(1,Math.round(m))+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)}
+function leadsArr(){if(!D)return[];const o=out();return Object.entries(D.leads||{}).map(([id,L])=>{const p=o.filter(a=>a.id===id).pop();return{id,...L,...(p?{status:p.a,_pending:1,...(p.a==="closed"?{amount:+p.amount,service:p.service}:{})}:{})}}).sort((a,b)=>String(b.updated||b.t||"").localeCompare(String(a.updated||a.t||"")))}
+function monthRev(){const mon=new Date(Date.now()+19800e3).toISOString().slice(0,7);return leadsArr().filter(L=>L.status==="closed"&&(L.closed_month===mon||L._pending)).reduce((a,L)=>a+(+L.amount||0),0)}
+function paint(){
+  const on=navigator.onLine, n=document.getElementById("net"); n.textContent=on?"Online":"Offline";n.className="pill"+(on?"":" off");
+  const ob=out().length, s=document.getElementById("sync"); s.style.display=ob?"":"none"; s.textContent=ob+" to sync";
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
+  document.getElementById("ttl").textContent={home:"Today",leads:"Leads",feed:"Alerts",rep:"Reports"}[tab];
+  const M=document.getElementById("main");
+  if(!D){M.innerHTML='<div class="empty">Loading… (needs the internet the first time)</div>';return}
+  const upd='<div class="mute" style="text-align:center;margin-top:6px">Updated '+ago(D.at)+(on?"":" · showing saved data")+'</div>';
+  if(tab==="home"){
+    const L=leadsArr(), rev=monthRev(), pct=Math.min(100,Math.round(rev/TARGET*100)), open=L.filter(x=>x.has_phone!==false&&x.phone&&!["closed","lost"].includes(x.status));
+    const fresh=L.filter(x=>x.phone&&(x.status||"new")==="new"), due=(D.fu||[]).filter(f=>f.at&&f.at<Date.now()+864e5).sort((a,b)=>a.at-b.at);
+    M.innerHTML=\`<div class="kpis">
+      <div class="kpi" style="grid-column:1/-1"><small>This month</small><b>\${rs(rev)}</b> <span class="mute">of \${rs(TARGET)} · \${pct}%</span><div class="bar"><i style="width:\${pct}%"></i></div></div>
+      <div class="kpi"><small>New leads to call</small><b>\${fresh.length}</b></div><div class="kpi"><small>Open leads</small><b>\${open.length}</b></div>
+      <div class="kpi"><small>Followers</small><b>\${(D.stats?.followers??"–").toLocaleString?.("en-IN")??D.stats?.followers}</b></div><div class="kpi"><small>Posts today</small><b>\${D.stats?.posts_today??"–"}</b></div></div>
+      \${D.stats?.exp?'<div class="card">🧪 <b>Posting test:</b> '+esc(D.stats.exp)+'</div>':""}
+      <div class="card"><b>Call next</b>\${fresh.slice(0,6).map(leadRow).join("")||'<div class="mute">No new leads waiting 🎉</div>'}</div>
+      \${due.length?'<div class="card"><b>Due in the next 24 h</b>'+due.map(f=>'<div class="row lead" onclick="openLead(\\''+f.id+'\\')"><span class="grow">'+esc(f.kind==="meeting"?"📅 Meeting":f.kind==="later"?"💬 Follow-up":"📵 Follow-up step")+' · '+esc((D.leads[f.id]?.business)||D.leads[f.id]?.topic||"")+'</span><span class="mute">'+new Date(f.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</span></div>').join("")+'</div>':""}
+      <div class="card"><b>Latest alerts</b>\${(D.feed||[]).slice(0,4).map(f=>'<div class="feed" style="margin-top:8px"><time>'+ago(f.t)+'</time>'+esc(f.x.slice(0,220))+'</div>').join("")}<button class="btn" onclick="go('feed')">All alerts →</button></div>\`+upd;
+  } else if(tab==="leads"){
+    const C={open:x=>x.phone&&!["closed","lost"].includes(x.status),new:x=>x.phone&&(x.status||"new")==="new",follow:x=>["noanswer","later","meeting","talked","replied"].includes(x.status),closed:x=>x.status==="closed",lost:x=>x.status==="lost",all:x=>1};
+    let L=leadsArr().filter(C[filt]); if(q) L=L.filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
+    M.innerHTML='<input id="q" placeholder="Search name, business, phone, topic…" value="'+esc(q)+'"><div class="chips">'+[["open","Open"],["new","New"],["follow","Follow-up"],["closed","Clients"],["lost","Lost"],["all","All"]].map(([k,t])=>'<button class="'+(filt===k?"on":"")+'" onclick="filt=\\''+k+'\\';paint()">'+t+'</button>').join("")+'</div>'+(L.map(x=>'<div class="card">'+leadRow(x)+'</div>').join("")||'<div class="empty">No leads here</div>')+upd;
+    const qi=document.getElementById("q"); qi.oninput=e=>{q=e.target.value;clearTimeout(qi.h);qi.h=setTimeout(()=>{paint();const n=document.getElementById("q");n.focus();n.setSelectionRange(q.length,q.length)},250)};
+  } else if(tab==="feed"){
+    M.innerHTML=(D.feed||[]).map(f=>'<div class="card feed"><time>'+new Date(f.t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+' · '+ago(f.t)+'</time>'+esc(f.x)+'</div>').join("")||'<div class="empty">No alerts yet. New Discord alerts show here too.</div>';
+  } else {
+    M.innerHTML='<div class="card"><b>Daily report</b><div class="feed" style="margin-top:6px">'+esc(D.report||"Not available yet")+'</div></div><div class="card"><b>Posting tests</b><div class="scroll">'+md(D.experiments||"Starts 14 Dec.")+'</div></div>'+upd;
+  }
+}
+function md(s){const L=s.split("\\n");let h="",tb=[];const flush=()=>{if(tb.length){h+="<table>"+tb.filter(r=>!/^\\|[-| ]+\\|$/.test(r)).map((r,i)=>"<tr>"+r.split("|").slice(1,-1).map(c=>(i?"<td>":"<th>")+esc(c.trim())+(i?"</td>":"</th>")).join("")+"</tr>").join("")+"</table>";tb=[]}};
+  for(const l of L){if(l.startsWith("|")){tb.push(l);continue}flush();if(l.startsWith("# "))h+="<p><b>"+esc(l.slice(2))+"</b></p>";else if(l.trim())h+="<p class='mute'>"+esc(l)+"</p>"}flush();return h}
+function leadRow(x){return '<div class="row lead" onclick="openLead(\\''+x.id+'\\')"><div class="grow"><h3>'+esc(x.business||x.need||(x.username?"@"+x.username:"Lead"))+'</h3><div class="mute">'+esc([x.topic_label||x.topic,x.language,x.phone].filter(Boolean).join(" · "))+'</div></div><span class="tag">'+(x._pending?"⏳ ":"")+esc(ST[x.status||"new"]||x.status)+'</span></div>'}
+function openLead(id){
+  const L=leadsArr().find(x=>x.id===id); if(!L) return; const ph=String(L.phone||"").replace(/\\D/g,""), wa=ph?(ph.length===10?"91"+ph:ph):"";
+  const today=new Date(Date.now()+19800e3).toISOString().slice(0,10);
+  document.getElementById("sheetBody").innerHTML='<button class="x" onclick="closeSheet()">✕</button><h2 style="margin:4px 0 2px;font-size:19px">'+esc(L.business||L.need||"Lead")+'</h2><div class="mute">'+esc(ST[L.status||"new"])+(L._pending?" · waiting to sync":"")+'</div>'
+   +(()=>{const A=[];if(ph){A.push('<a href="tel:+'+wa+'">📞 Call</a>','<a href="https://wa.me/'+wa+'">💬 WhatsApp</a>')}if(L.username)A.push('<a href="https://ig.me/m/'+esc(L.username)+'">📷 Instagram</a>');return A.length?'<div class="acts" style="grid-template-columns:repeat('+A.length+',1fr)">'+A.join("")+'</div>':''})()
+   +'<div class="card">'+[["Phone",L.phone],["Language",L.language],["Need",L.need],["Business",L.business],["Team",L.team],["Traction",L.traction],["Timeline",L.timeline],["Other needs",(L.other_needs||[]).join(", ")],["Intent",L.intent],["Came from",[L.source_item,L.source_keyword].filter(Boolean).join(" · ")],["Meeting",(L.meeting||"").replace("T"," ")],["Client",L.status==="closed"?rs(L.amount)+" · "+(L.service||""):""]].filter(r=>r[1]).map(r=>'<div class="row" style="padding:3px 0"><span class="mute" style="width:96px">'+r[0]+'</span><span class="grow">'+esc(r[1])+'</span></div>').join("")+'</div>'
+   +'<div class="card"><b>What happened?</b>'
+   +'<button class="btn" onclick="tog(\\'m\\')">📅 Talked, meeting set</button><div id="m" style="display:none"><input type="datetime-local" id="mw"><button class="btn p" onclick="act(\\''+id+'\\',\\'meeting\\',{when:val(\\'mw\\')})">Save meeting</button></div>'
+   +'<button class="btn" onclick="act(\\''+id+'\\',\\'noanswer\\')">📵 No answer / not replying</button>'
+   +'<button class="btn" onclick="tog(\\'l\\')">💬 Talked, follow up later</button><div id="l" style="display:none"><input type="date" id="lw" min="'+today+'"><button class="btn p" onclick="act(\\''+id+'\\',\\'later\\',{when:val(\\'lw\\')})">Save reminder</button></div>'
+   +'<button class="btn" onclick="tog(\\'c\\')">🤝 Closed, became a client</button><div id="c" style="display:none"><input type="number" id="ca" placeholder="Amount agreed (₹)" inputmode="numeric"><input id="cs" placeholder="Service(s), e.g. Pvt Ltd + GST"><button class="btn p" onclick="act(\\''+id+'\\',\\'closed\\',{amount:val(\\'ca\\'),service:val(\\'cs\\')})">Save client</button></div>'
+   +'<button class="btn" onclick="act(\\''+id+'\\',\\'lost\\')">❌ Not interested</button>'
+   +'<textarea id="nt" rows="2" placeholder="Note (optional)"></textarea><button class="btn" onclick="act(\\''+id+'\\',\\'talked\\',{note:val(\\'nt\\')})">☎️ Save note only</button></div>'
+   +((L.notes||[]).length?'<div class="card"><b>History</b>'+L.notes.slice().reverse().map(n=>'<div class="mute" style="margin-top:6px">'+esc(n.t?.replace("T"," "))+'</div><div>'+esc(n.note)+'</div>').join("")+'</div>':"");
+  document.getElementById("sheet").classList.add("show");
+}
+const val=i=>document.getElementById(i).value, tog=i=>{const e=document.getElementById(i);e.style.display=e.style.display==="none"?"block":"none"};
+function closeSheet(){document.getElementById("sheet").classList.remove("show")}
+document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
+function act(id,a,f={}){
+  if(a==="meeting"&&!f.when) return toast("Pick the meeting date and time");
+  if(a==="later"&&!f.when) return toast("Pick a date");
+  if(a==="closed"&&(!f.amount||!f.service)) return toast("Add the amount and the service");
+  const o=out(); o.push({cid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),id,a,...f,at:Date.now()}); setOut(o);
+  closeSheet(); toast(navigator.onLine?"Saving…":"Saved offline. It will sync when you're back online."); flush();
+}
+async function flush(){
+  if(flush.busy||!navigator.onLine) return; flush.busy=1;
+  try{ for(const x of out()){ const r=await fetch(BASE+"act",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(x)}); if(!r.ok&&r.status!==409) throw 0; const j=await r.json().catch(()=>({})); setOut(out().filter(y=>y.cid!==x.cid)); if(j.msg) toast(j.msg) } await load() }
+  catch(e){} finally{flush.busy=0}
+}
+async function load(){ try{ const r=await fetch(BASE+"data",{cache:"no-store"}); if(r.ok){ D=await r.json(); localStorage.setItem("d",JSON.stringify(D)) } }catch(e){} paint() }
+function go(t){tab=t;window.scrollTo(0,0);paint()}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(b.dataset.t));
+addEventListener("online",()=>{paint();flush()}); addEventListener("offline",paint);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){flush();load()}});
+if("serviceWorker" in navigator) navigator.serviceWorker.register(BASE+"sw.js",{scope:BASE});
+paint(); flush(); load(); setInterval(()=>{if(!document.hidden){flush();load()}},60000);
+</script></body></html>`;

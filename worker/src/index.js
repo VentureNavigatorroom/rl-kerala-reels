@@ -1,6 +1,7 @@
 import RECORDER from "./recorder.html";
 import GUIDES_ML from "./guides_ml.json";
-import COLLAB_TARGETS from "./collab_targets.json";   // creators the owner DMs for collab posts (6 Dec)   // Malayalam guides, translated by the free AIs (translate-guides workflow)
+import COLLAB_TARGETS from "./collab_targets.json";
+import { DASH_HTML, DASH_SW, DASH_MANIFEST, DASH_ICON } from "./dash.js";   // 10 Dec: owner CRM dashboard (PWA)   // creators the owner DMs for collab posts (6 Dec)   // Malayalam guides, translated by the free AIs (translate-guides workflow)
 // rl-kerala-autopilot: runs 24/7 on Cloudflare, independent of Claude.
 //  - cron: posts reels (with cover, trial reels when allowed) and Stories at IST slots from the GitHub Pages library
 //  - cron: pulls insights daily and rewrites content-mix weights (optimiser)
@@ -490,6 +491,7 @@ async function log(env, msg) {
 }
 async function discord(env, content, ping = false) {   // ping = @everyone, so the phone shows a notification
   if (!env.DISCORD_WEBHOOK) return;
+  try { const F = await kv(env, "feed", []); F.unshift({ t: Date.now(), x: String(content).slice(0, 3000), ping: !!ping }); await kvPut(env, "feed", F.slice(0, 300)); } catch (e) {}   // 10 Dec: every alert also shows in the dashboard
   // 6 Dec (owner): long messages go as numbered parts split at line breaks, never cut off
   const text = (ping ? "@everyone " : "") + String(content), P = []; let cur = "";
   for (let line of text.split("\n")) {
@@ -2381,6 +2383,7 @@ export default {
           await env.STATE.delete(k.name); if (m.no_nudge && m.ended && m.ended > p.t - 6e4) continue;
           await discord(env, `⚠️ No reply sent to @${m.username || uid} for 3+ min. Their message: "${p.x}". Please reply in the Instagram app (or send me a screenshot).`); await log(env, `watchdog: unanswered DM from ${uid}`); }
       } catch (e) { await log(env, `watchdog failed: ${String(e.message).slice(0, 80)}`); }
+      try { await dashLink(env); } catch (e) {}
       try { await pollComments(env); } catch (e) { await log(env, `comment poll failed: ${String(e.message).slice(0, 80)}`); }
       const t0 = Date.now();
       for (let k = 0; k < 6; k++) {
@@ -2538,6 +2541,23 @@ export default {
       const text = /^\d$/.test(what) ? fuMsg(+what, L) : what === "mtoday" ? meetTxt(L, at, false) : what === "msoon" ? meetTxt(L, at, true) : "";
       const to = waLink(L.phone, text); return to ? Response.redirect(to, 302) : new Response("No WhatsApp number for this lead.", { status: 404 });
     }
+    if (u.pathname.startsWith("/app/")) {   // 10 Dec: owner dashboard; the token in the path is the only key (HMAC of ADMIN_KEY)
+      const [, , tok, ...rest] = u.pathname.split("/"); const sub = rest.join("/");
+      if (!tok || tok !== await leadToken(env, "dash")) return new Response("Not found", { status: 404 });
+      const base = `/app/${tok}/`, H = (b, t) => new Response(b, { headers: { "content-type": t, "cache-control": "no-store", "x-robots-tag": "noindex" } });
+      if (sub === "") return H(DASH_HTML(base, 100000), "text/html; charset=utf-8");
+      if (sub === "sw.js") return H(DASH_SW(base), "text/javascript");
+      if (sub === "manifest.webmanifest") return H(DASH_MANIFEST(base), "application/manifest+json");
+      if (sub === "icon.svg") return H(DASH_ICON, "image/svg+xml");
+      if (sub === "data") return json(await dashData(env));
+      if (sub === "act" && req.method === "POST") {
+        const f = await req.json().catch(() => ({})); if (!f.cid || !f.id || !f.a) return json({ ok: false, msg: "Bad request" }, 400);
+        if (!(await claimOnce(env, "act:" + f.cid, 30 * 86400))) return json({ ok: true, msg: "Already saved" }, 409);
+        const r = await leadAction(env, f.id, { a: f.a, when: f.when || "", note: f.note || "", amount: f.amount || "", service: f.service || "" });
+        return json({ ok: r.ok, msg: String(r.msg || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200) });
+      }
+      return new Response("Not found", { status: 404 });
+    }
     if (u.pathname.startsWith("/lead/") || u.pathname === "/leads/board") {   // owner's private lead links (from Discord alerts)
       const isBoard = u.pathname === "/leads/board"; const id = isBoard ? "board" : decodeURIComponent(u.pathname.slice(6));
       let k = u.searchParams.get("k") || ""; let form = {};
@@ -2579,6 +2599,23 @@ function alreadySent(lang) { return lang === "ml"
 // the owner sends them by hand) and, if the person messaged us in the last 24 h, one Instagram nudge from the bot
 // (owner approved, 27 Nov). A reply from the person on Instagram pauses the sequence and pings the owner.
 const LEADFU_DAYS = [0, 2, 4, 7, 12, 42];
+async function dashData(env) {
+  const leads = await kv(env, "leads", {}), fu = await kv(env, "lead_fu", {}), posted = await kv(env, "posted", {}), day = todayIST();
+  for (const [id, L] of Object.entries(leads)) { if (!L.username) { const m = await kv(env, `m:${id}`, {}); if (m.username) L.username = m.username; } L.topic_label = TOPICS[L.topic]?.label || L.topic; }
+  let followers = +(await env.STATE.get("followers_c") || 0); const fc = +(await env.STATE.get("followers_t") || 0);
+  if (Date.now() - fc > 30 * 6e4) { try { followers = (await graph(env, env.IG_USER_ID, { fields: "followers_count" }, "GET")).followers_count || followers; await env.STATE.put("followers_c", String(followers)); await env.STATE.put("followers_t", String(Date.now())); } catch (e) {} }
+  const ex = expFor(day), raw = async p => { try { const r = await fetch("https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/" + p, { signal: AbortSignal.timeout(5000) }); return r.ok ? await r.text() : ""; } catch (e) { return ""; } };
+  const rep = await raw(`ops/logs/${day.slice(0, 7)}.md`), parts = rep.split(/\n(?=## )/);
+  return { at: Date.now(), leads, fu: Object.entries(fu).map(([id, e]) => ({ id, kind: e.kind, at: e.at || null })),
+    feed: await kv(env, "feed", []), report: (parts[parts.length - 1] || "").slice(0, 6000), experiments: (await raw("bank/EXPERIMENTS.md")).slice(0, 8000),
+    stats: { followers, posts_today: Object.values(posted).filter(p => IST(new Date(p.t)).toISOString().slice(0, 10) === day).length,
+      exp: ex ? `${ex.id === "alt-days" ? "1 reel on alternate days (14-20 Dec)" : "1 reel a day (28 Dec-3 Jan)"}: ${ex.post ? "reel at 9:10 PM today" : "no reel today"}` : "" } };
+}
+async function dashLink(env) {   // once: send the owner the private dashboard link on Discord
+  if (!(await claimOnce(env, "dashlink1", 400 * 86400))) return;
+  const k = await leadToken(env, "dash");
+  await discord(env, `📱 Your private CRM dashboard (leads, every alert, reports, tests; works offline): https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev/app/${k}/\nOpen it in Chrome → menu → "Add to Home screen" / "Install app". Don't share this link: anyone with it can update your leads.`, true);
+}
 async function leadToken(env, id) {
   const k = await crypto.subtle.importKey("raw", new TextEncoder().encode(String(env.ADMIN_KEY || env.VERIFY_TOKEN || "rl")), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
   const s = await crypto.subtle.sign("HMAC", k, new TextEncoder().encode("lead:" + id));
