@@ -357,10 +357,15 @@ def main():
     ap.add_argument("--budget", type=float, default=float(os.environ.get("WRITER_BUDGET_MIN") or 65)); a = ap.parse_args()
     t0 = time.time()   # 10 Dec: stop starting new topics after --budget minutes, so the gate always runs before the job's 90-min timeout
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
-    order = [t for t in a.topics.split(",") if t] or [t for d, t in runway() if d < 45]   # topics with 45+ days of scripts are skipped (saves the free quota)
+    rw = runway()
+    order = [t for t in a.topics.split(",") if t] or [t for d, t in rw if d < 45]   # topics with 45+ days of scripts are skipped (saves the free quota)
     if not a.topics:   # topics behind the monthly lead target (bank/PRIORITY.json, weekly) are written first
         try: pr = [t for t in json.load(open(f"{ROOT}/bank/PRIORITY.json")).get("behind", []) if t in order]; order = pr + [t for t in order if t not in pr]
         except Exception: pass
+        # 10 Dec: ...but a topic about to run dry (under 3 days of scripts) comes before everything: with ~8 topics per run and
+        # 40 'behind' topics, cap / esop / hacks reached 0 scripts while gst / tm / fssai were written every run
+        dry = [t for d, t in rw if d < 3 and t in order]
+        order = dry + [t for t in order if t not in dry]
     written, files, log = 0, [], []
     for t in order:
         if written >= a.target: break

@@ -42,7 +42,7 @@ def performance(posts, ts, now, notes, issues):
     try:
         num = lambda pre: next((n for n in notes if n.startswith(pre)), "")
         import re as _re
-        st = _re.search(r"(\d+) built \+ (\d+) scripts", num("Stock")); kc = sum(p.get("keyword_comments") or 0 for p in L(0, 1))
+        st = _re.search(r"(\d+) built \+ (\d+) scripts", num("Stock")); kc = sum(p.get("keyword_comments") or 0 for p in L(2.5, 3.5))   # 10 Dec: a post's keyword comments are only counted when it is judged (~2.5 days), so count one judged day (last-24 h posts always showed 0)
         row = {"date": (datetime.datetime.utcnow() + datetime.timedelta(hours=5.5)).strftime("%Y-%m-%d"), "posts": len([p for p in posts if now - ts(p) < day]),
                "leads_1d": l1, "leads_7d": l7, "leads_30d": l30, "keyword_comments_1d": kc, "median_reach": r_now, "watch_s": round(w_now, 2),
                "followers": fnow, "built": int(st.group(1)) if st else None, "scripts": int(st.group(2)) if st else None, "goal_pct": proj * 100 // max(1, goal)}
@@ -53,7 +53,7 @@ def performance(posts, ts, now, notes, issues):
         def dlt(k, fmt="{:+d}"):
             if not prev or prev.get(k) is None or row.get(k) is None: return ""
             v = row[k] - prev[k]; return f" ({fmt.format(round(v, 1) if isinstance(v, float) else v)} vs {prev['date'][5:]})"
-        out.insert(0, f"Today vs yesterday: posts {row['posts']}{dlt('posts')}, leads {l1}{dlt('leads_1d')}, keyword comments {kc}{dlt('keyword_comments_1d')}, median reach {r_now}{dlt('median_reach')}, watch {row['watch_s']}s{dlt('watch_s', '{:+.1f}')}, followers {fnow}{dlt('followers')}")
+        out.insert(0, f"Today vs yesterday: posts {row['posts']}{dlt('posts')}, leads {l1}{dlt('leads_1d')}, keyword comments {kc} (on reels from 3 days ago){dlt('keyword_comments_1d')}, median reach {r_now}{dlt('median_reach')}, watch {row['watch_s']}s{dlt('watch_s', '{:+.1f}')}, followers {fnow}{dlt('followers')}")
         wk = rows[-7:]
         if len(wk) >= 2: out.insert(1, "Last days (date: leads / reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r['median_reach'] or '–'}/{r['watch_s'] or '–'}/{r.get('followers') or '–'}" for r in wk) + "  (– = not measured yet)")
     except Exception as e: out.append(f"(daily history failed: {str(e)[:100]})")
