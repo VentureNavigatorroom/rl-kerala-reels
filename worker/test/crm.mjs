@@ -11,7 +11,7 @@ let src = fs.readFileSync(new URL("index.js", dir), "utf8")
   .replace(/^export default/m, "const __d =") + "\nexport { __d, leadAction, leadReminders, dashData, leadToken, IST, teamCalledCheck, notYetReminders };\n";
 fs.writeFileSync("/tmp/_crmtest.mjs", src);
 let NOW = Date.parse("2026-12-11T03:30:00Z");   // 09:00 IST
-const realNow = Date.now; Date.now = () => NOW;
+const RealDate = Date; globalThis.Date = class extends RealDate { constructor(...a) { a.length ? super(...a) : super(NOW); } static now() { return NOW; } };   // the whole worker sees the fake clock
 const discordMsgs = [];
 globalThis.fetch = async (url, opt = {}) => {
   const u = String(url);
@@ -87,6 +87,6 @@ ok(/Meeting done/.test(await (await W.fetch(new Request(`https://w.test/lead/L2?
 // data reflects everything, feed captured the alerts
 const d2 = await (await call("data")).json();
 ok(d2.leads.L1.status === "closed" && d2.feed.length >= 3, "data + alerts feed updated");
-Date.now = realNow;
+globalThis.Date = RealDate;
 if (fails.length) { console.log("CRM test FAILED:\n- " + fails.join("\n- ")); process.exit(1); }
 console.log("CRM test OK: pages, auth, data, 7 actions, offline retry, meeting reminders (morning, 1 h before, after), meeting report, Discord link");
