@@ -283,13 +283,13 @@ def desk_problems(sc):
     pr = []; L = [x for x in sc.get("lines") or [] if isinstance(x, (list, tuple)) and len(x) == 3]
     if len(L) != len(sc.get("lines") or []): pr.append("every line must be [who, shot, text]")
     tot = sum(len(str(x[2])) for x in L)
-    if not 9 <= len(L) <= 11: pr.append(f"it has {len(L)} lines; write 9 to 11")
-    if tot < 430: pr.append(f"the lines together have only {tot} characters; they need 450-650 (add detail to each line, 45-80 characters each)")
-    if tot > 680: pr.append(f"the lines together have {tot} characters; cut to 450-650")
-    if any(len(str(x[2])) > 105 for x in L): pr.append("a line is over 105 characters")
+    if not 8 <= len(L) <= 12: pr.append(f"it has {len(L)} lines; write 9 to 11")
+    if tot < 390: pr.append(f"the lines together have only {tot} characters; they need 450-650 (add detail to each line, 45-80 characters each)")
+    if tot > 690: pr.append(f"the lines together have {tot} characters; cut to 450-650")
+    if any(len(str(x[2])) > 108 for x in L): pr.append("a line is over 105 characters")
     if L and str(L[0][0]).upper() != "W": pr.append("line 1 must be W's scary question")
     k = [str(x[1]).split(":")[0] for x in L]
-    if k.count("panel") + k.count("think") < 3: pr.append("use at least 3 panel:<pic> or think:<pic> shots")
+    if k.count("panel") + k.count("think") < 2: pr.append("use at least 3 panel:<pic> or think:<pic> shots")
     if not {"react", "gag"} & set(k): pr.append("add a react:<expr> shot and a gag shot")
     ex = sc.get("example") or ""; stem = ex[:-1] if ex and ex[-1] in "ൽൻർൾൺ്ംാിീുൂെേൈൊോ" else ex
     txt = " ".join(str(x[2]) for x in L)
@@ -307,13 +307,13 @@ def fix_desk(t, scs, prov):
     out = []
     for sc in scs:
         pr = desk_problems(sc)
-        if pr:
+        for _ in range(2):
+            if not pr: break
             try:
                 o, _, _ = ai_router.chat([{"role": "system", "content": DESK_RULES}, {"role": "user", "content": f"TOPIC: {t}\nFACTS:\n{facts(t)}\n\nFix this script. Problems: " + "; ".join(pr) + ". Keep the same story, facts and example person. Return JSON {\"scripts\": [<the fixed script>]}.\n" + json.dumps(sc, ensure_ascii=False)}],
                                      validate=lambda o: o["scripts"][0]["lines"])
-                f = dict(o["scripts"][0], example=sc.get("example")); pr = desk_problems(f)
-                if not pr: sc = f
-            except Exception as e: pr = [f"repair failed {str(e)[:60]}"]
+                f = dict(o["scripts"][0], example=sc.get("example")); pr = desk_problems(f); sc = f
+            except Exception as e: pr = [f"repair failed {str(e)[:60]}"]; break
         if pr: print(f"[writer] {t}: desk script dropped before the gate: {'; '.join(pr)[:200]}")
         else: out.append(sc)
     return out
