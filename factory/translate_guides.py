@@ -6,7 +6,7 @@ import ai_router
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = f"{ROOT}/worker/src/guides_ml.json"
 dump = subprocess.run(["node", "-e", r'''
-const fs=require("fs");let s=fs.readFileSync(process.argv[1],"utf8").replace(/^export default/m,"const __d =").replace(/^import .*$/mg,"");
+const fs=require("fs");let s=fs.readFileSync(process.argv[1],"utf8").replace(/^export default/m,"const __d =").replace(/^import \{([^}]*)\} from .*$/mg,(m,n)=>"const "+n.split(",").map(x=>x.trim()+"=\"\"").join(",")+";").replace(/^import (\w+) from .*$/mg,"const $1 = [];");   // 10 Dec: imports become stubs (COLLAB_TARGETS is used at load time)
 s+="\nprocess.stdout.write(JSON.stringify(KEYWORD_REPLY));"; fs.writeFileSync("/tmp/_kr.cjs",s);''', f"{ROOT}/worker/src/index.js"], check=True)
 src = json.loads(subprocess.run(["node", "/tmp/_kr.cjs"], capture_output=True, text=True, check=True).stdout)
 have = json.load(open(OUT)) if os.path.exists(OUT) else {}
