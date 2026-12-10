@@ -16,7 +16,7 @@ least-recently-used first (ai_writer.next_examples).
 Script line = (who, shot, text): who "W" (worried) or "K" (knows); shot one of
   "wide" | "close" | "react:<expr>" (listener's face) | "panel:<pic>" | "think:<pic>" | "gag:papers" | "gag:shake"
 """
-import math, os, hashlib
+import math, os, hashlib, re
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 from common import *
@@ -60,6 +60,87 @@ _C = [
 CAST = {k: dict(key=k, name=n, f=bool(f), age=a, skin=sk, hair=h, hair_c=hc, face=fa, specs=sp, top=t, top_c=tc, **ex)
         for k, n, f, a, sk, h, hc, fa, sp, t, tc, ex in _C}
 
+
+# ------------------------------------------------------------------ the big cast (owner, 10 Dec: "build as many characters and names as possible
+# so people won't feel the characters repeat"). ~200 more people generated from fixed name lists with a fixed seed, so each
+# key (g001...) always has the same face; every look is different (skin, hair, hair colour, beard, specs, outfit, colour).
+# Community tags only steer markers like hijab / bindi so a look always fits its name.
+# community tags only steer clothing markers (hijab / bindi) so a look always fits its name
+NF_H = "ശാലിനി സരിത പ്രിയ രശ്മി സൗമ്യ ശിൽപ ഇന്ദു ഉമ കീർത്തന ഗീത ചിത്ര ജ്യോതി നന്ദന പാർവതി പൂജ മാളവിക മീനാക്ഷി രാധിക ലത വിദ്യ ശ്രീജ ശ്രീലക്ഷ്മി സംഗീത സന്ധ്യ സുനിത സ്വപ്ന ഹരിത അമല അപർണ അർച്ചന അശ്വിനി ധന്യ നവ്യ നിഷ പ്രീതി മഞ്ജു രജനി രമ ലേഖ വീണ ശോഭ സിന്ധു സുജ ഹേമ അഭിരാമി അനുപമ".split()
+NF_M = "നൂർജഹാൻ ഹസീന സജ്ന ഷാഹിന ഫസീല റുബീന നസീമ ആയിഷ മുംതാസ് സുലേഖ ജമീല ഷമീന റിൻഷ ഹിബ നിദ ഫിദ സഫിയ റഹ്മത്ത് ഷബാന സുഹറ".split()
+NF_C = "ലിജി ജിൻസി റീന സിമി ബീന ഷൈല ലിയ അന്ന മെറിൻ ജിസ്ന ടെസ്സ ഷീല ലിസി മോളി ജെസ്സി ബെറ്റി ബിൻസി സോഫിയ എൽസ റോസ്മേരി".split()
+NM_H = "അജയ് അനിൽ സുനിൽ ബൈജു ദിലീപ് ഗിരീഷ് ജയൻ മുരളി രവി രാജീവ് ശശി സതീശൻ സുധീർ വിനോദ് പ്രദീപ് പ്രശാന്ത് സന്ദീപ് അഭിജിത് അശ്വിൻ ആകാശ് ഗൗതം നവീൻ പ്രണവ് രോഹിത് സൂരജ് വൈശാഖ് കണ്ണൻ ഉദയൻ ബാബു രഘു മധു ഗോവിന്ദൻ നാരായണൻ വേണു ശിവൻ".split()
+NM_M = "അൻവർ അബ്ബാസ് അഷ്റഫ് ഇസ്മായിൽ കബീർ ഖാലിദ് നജീബ് നിസാർ ബഷീർ മജീദ് മുസ്തഫ യൂസഫ് റഹീം ലത്തീഫ് ഷരീഫ് സക്കീർ ഹംസ ഹനീഫ ജലീൽ സിദ്ദിഖ് ആബിദ് റിയാസ് ഷിഹാബ് നൗഫൽ സുഹൈൽ ഫാസിൽ".split()
+NM_C = "ജോസ് മാത്യു പോൾ ഫിലിപ്പ് ജേക്കബ് സാജൻ ഷാജൻ ജോൺസൺ വർഗീസ് ചാക്കോ ബെന്നി റോയ് സണ്ണി ജിജോ ലിന്റോ ജെറിൻ എബിൻ ആൽഫിൻ ക്രിസ്റ്റി മെൽവിൻ അലക്സ് കെവിൻ".split()
+
+REGULAR_NAMES = {c["name"] for c in CAST.values()}
+_EX0 = ["രാഹുൽ", "അനു", "നിഖിൽ", "നേഹ", "ശരത്", "ദിവ്യ", "വിഷ്ണു", "രേഷ്മ", "ജിതിൻ", "അഞ്ജന", "ഫൈസൽ", "ആതിര", "ഷമീർ", "നിമ്മി",
+        "ടോണി", "കാവ്യ", "കിരൺ", "ടീന", "അഖിൽ", "ഷബ്ന", "ജോബി", "റിയ", "ആഷിക്", "അശ്വതി", "സുജിത്", "നീതു", "ഇർഫാൻ", "ആരതി", "അനൂപ്", "ഹന്ന"]
+# story people ("Rahul who did it right"): the first 30 plus every 4th new name; never a cast name
+_EX_NEW = [x for L_ in (NF_H, NF_M, NF_C, NM_H, NM_M, NM_C) for i_, x in enumerate(L_) if i_ % 4 == 3]
+EXAMPLES = _EX0 + _EX_NEW
+SKINS = [(242, 200, 166), (236, 188, 150), (226, 176, 136), (214, 160, 120), (204, 150, 110), (190, 135, 95), (178, 124, 86), (164, 110, 74), (150, 100, 66), (132, 86, 58)]
+TOPC = [(56, 110, 200), (214, 64, 72), (246, 190, 52), (70, 160, 110), (136, 90, 168), (232, 130, 80), (40, 44, 56), (120, 196, 230), (250, 160, 180), (30, 90, 80),
+        (150, 40, 60), (200, 210, 90), (90, 70, 140), (245, 225, 190), (110, 150, 200), (220, 100, 140), (60, 140, 160), (180, 120, 70), (96, 110, 60), (248, 248, 242), (200, 80, 40), (70, 80, 110)]
+HAIRC = {"black": (26, 22, 22), "brown": (64, 40, 28), "salt": (120, 116, 112), "grey": (196, 196, 192), "white": (232, 232, 228), "henna": (130, 50, 30)}
+ROLE = {"tax": (["CA", "ടാക്സ് കൺസൾട്ടന്റ്", "അക്കൗണ്ടന്റ്"], None), "legal": (["വക്കീൽ", "കമ്പനി സെക്രട്ടറി"], None), "hr": (["HR മാനേജർ", "HR കൺസൾട്ടന്റ്"], None),
+        "startup": (["മെന്റർ", "സ്റ്റാർട്ടപ്പ് ഫൗണ്ടർ", "ടെക് ഫൗണ്ടർ", "ഇൻവെസ്റ്റർ മെന്റർ"], None),
+        "trade": (["കടയുടമ", "ബിസിനസുകാരൻ", "ഹോൾസെയിൽ വ്യാപാരി", "ഹോട്ടൽ ഉടമ", "ഫാക്ടറി ഉടമ"], ["ബിസിനസുകാരി", "ബേക്കറി ഉടമ", "ബുട്ടീക്ക് ഉടമ", "കടയുടമ", "കാറ്ററിങ് ബിസിനസ്"]),
+        "gulf": (["ദുബായിൽ ബിസിനസ്", "ഖത്തറിൽ ബിസിനസ്", "ഗൾഫ് റിട്ടേൺഡ്"], None)}
+
+def _generate():
+    rng = np.random.default_rng(20261210); out = {}; seen = set(); n = 0
+    pick = lambda a: a[int(rng.integers(len(a)))]
+    ex = set(EXAMPLES)
+    pool = [(nm, f, com) for L_, f, com in ((NF_H, 1, "h"), (NF_M, 1, "m"), (NF_C, 1, "c"), (NM_H, 0, "h"), (NM_M, 0, "m"), (NM_C, 0, "c")) for nm in L_ if nm not in ex and nm not in REGULAR_NAMES]
+    import voice as _v   # older known names too (no community markers for them)
+    rel = {"അമ്മ", "ഉമ്മ", "ചേച്ചി", "മകൾ", "ഭാര്യ", "അനിയത്തി", "അമ്മായി", "ഇത്ത", "ഉമ്മൂമ്മ", "അമ്മൂമ്മ", "അച്ഛൻ", "അനിയൻ", "അപ്പ", "അപ്പൂപ്പൻ", "അമ്മാവൻ", "ഇക്ക", "ഉപ്പ", "ഏട്ടൻ", "ചേട്ടൻ", "ഭർത്താവ്", "മകൻ", "മാമൻ"}
+    newn = {x[0] for x in pool}
+    pool += [(nm, 1 if nm in _v.FEMALE else 0, "") for nm in sorted(_v.FEMALE | _v.MALE) if nm not in rel and nm not in ex and nm not in REGULAR_NAMES and nm not in newn and len(nm) > 2]
+    for nm, f, com in pool:
+        for _ in range(40):
+            age = int(rng.integers(20, 69))
+            hc = "white" if age > 62 and rng.random() < 0.6 else "grey" if age > 54 else "salt" if age > 44 and rng.random() < 0.5 else ("henna" if f and age > 45 and rng.random() < 0.3 else pick(["black", "black", "brown"]))
+            L = dict(f=bool(f), age=age, skin=pick(SKINS), hair_c=HAIRC[hc], specs=pick(["", "", "", "", "", "round", "rect"]) if age < 40 else pick(["", "", "", "round", "rect", "rect"]), face="", extra={})
+            if f:
+                hijab = com == "m" and rng.random() < 0.65
+                L["hair"] = "hijab" if hijab else pick(["long", "ponytail", "braid", "bun", "bob", "pixie", "curly", "longwavy"] if age < 40 else ["bun", "bun", "long", "braid", "bob", "curly"])
+                if hijab: L["hair_c"] = pick(TOPC)
+                tops = ["churidar", "saree", "printed", "blazer", "kurta"] + (["tshirt", "hoodie", "denim"] if age < 35 else []) + (["saree", "saree"] if age > 45 else [])
+                if hijab: tops += ["abaya"]
+                L["top"] = pick(tops)
+                L["extra"] = dict(bindi=com == "h" and rng.random() < 0.6, earrings=L["hair"] in ("pixie", "bob") or rng.random() < 0.6, nosestud=rng.random() < 0.2,
+                                  jasmine=com == "h" and L["hair"] in ("braid", "bun", "long") and rng.random() < 0.3)
+                if L["top"] in ("churidar", "printed") and rng.random() < 0.7: L["extra"]["dupatta"] = pick(TOPC)
+            else:
+                L["hair"] = pick(["puff", "short", "side", "spiky", "wavy"] if age < 40 else ["short", "side", "wavy", "receding", "bald"] if age < 55 else ["receding", "bald", "short", "side"])
+                L["face"] = pick(["", "", "stubble", "beard", "must", "goatee"] if age < 40 else ["", "must", "must", "beard", "goatee", "stubble"])
+                tops = ["shirt", "check", "stripe", "polo", "kurta"] + (["tshirt", "hoodie", "denim", "sweater"] if age < 38 else ["mundu", "sweater", "blazer"])
+                L["top"] = pick(tops)
+                L["extra"] = dict(pen=L["top"] in ("shirt", "stripe") and rng.random() < 0.4)
+            L["top_c"] = (248, 248, 242) if L["top"] == "mundu" else (30, 30, 36) if L["top"] in ("advocate",) else pick(TOPC)
+            if L["top"] == "abaya": L["top_c"] = pick([(40, 46, 80), (30, 30, 36), (90, 60, 70), (60, 70, 60)])
+            # some people explain things (knowers): their subject decides their role chip, lawyers mostly wear the coat
+            cats = []
+            if age >= 27 and rng.random() < 0.55:
+                cats = [pick(list(ROLE))]
+                if rng.random() < 0.35: cats.append(pick(list(ROLE)))
+                cats = sorted(set(cats))
+            role = ""
+            if cats:
+                m_, f_ = ROLE[cats[0]]; role = pick(f_ if (f and f_) else m_)
+                if cats[0] == "legal" and rng.random() < 0.7: L["top"] = "advocate"; L["top_c"] = (30, 30, 36)
+            if L["extra"].get("pen") is False: L["extra"].pop("pen")
+            sig = (L["f"], L["hair"], L["hair_c"], L["skin"], L["top"], L["top_c"], L["face"], L["specs"])
+            if sig in seen: continue
+            seen.add(sig); n += 1
+            k = f"g{n:03d}"
+            out[k] = dict(key=k, name=nm, f=L["f"], age=age, skin=L["skin"], hair=L["hair"], hair_c=L["hair_c"], face=L["face"], specs=L["specs"], top=L["top"], top_c=L["top_c"],
+                          cats=cats, role=role, **{a: b for a, b in L["extra"].items() if b})
+            break
+    return out
+CAST.update(_generate())
+
 # which subjects a topic needs from the knower (topics.py DIRS keys); a topic with none listed takes trade / startup people
 _TC = {
     "tax": "gst acc roc pay fp val cap esop price ud co",
@@ -74,10 +155,6 @@ def topic_cats(t):
     return c or {"trade", "startup"}
 def knowers(t): return [k for k, c in CAST.items() if set(c["cats"]) & topic_cats(t)]
 def worriers(t): return [k for k, c in CAST.items() if not set(c["cats"]) & topic_cats(t)]
-
-# the "named example person" in the story (never a cast name); the writer takes the least-recently-used one
-EXAMPLES = ["രാഹുൽ", "അനു", "നിഖിൽ", "നേഹ", "ശരത്", "ദിവ്യ", "വിഷ്ണു", "രേഷ്മ", "ജിതിൻ", "അഞ്ജന", "ഫൈസൽ", "ആതിര", "ഷമീർ", "നിമ്മി",
-            "ടോണി", "കാവ്യ", "കിരൺ", "ടീന", "അഖിൽ", "ഷബ്ന", "ജോബി", "റിയ", "ആഷിക്", "അശ്വതി", "സുജിത്", "നീതു", "ഇർഫാൻ", "ആരതി", "അനൂപ്", "ഹന്ന"]
 
 EXPRS = ["shock", "hands", "mouth", "eyeroll", "laugh", "think", "smile", "worried"]
 GAGS = ["papers", "shake"]
@@ -141,7 +218,10 @@ def person(L, expr="neutral", mouth=0, blink=False):
     sk, hc, tc = L["skin"], L["hair_c"], L["top_c"]
     hijab = L["hair"] == "hijab"
     # hair / scarf / hood behind the head
-    if L["hair"] in ("long",): p.rect([cx - 118, hy - 80, cx + 118, hy + 230], hc, r=70)
+    if L["hair"] in ("long", "longwavy"): p.rect([cx - 118, hy - 80, cx + 118, hy + 230], hc, r=70)
+    if L["hair"] == "longwavy":
+        for k in range(5):
+            for sd in (-1, 1): p.ell([cx + sd * 118 - 26, hy - 30 + k * 56, cx + sd * 118 + 26, hy + 30 + k * 56], hc, ol=False)
     if L["hair"] == "braid": p.rect([cx + 70, hy + 40, cx + 120, hy + 300], hc, r=24)
     if L["hair"] == "ponytail": p.ell([cx + 70, hy - 110, cx + 150, hy + 60], hc)
     if L["hair"] == "curly":
@@ -161,6 +241,25 @@ def person(L, expr="neutral", mouth=0, blink=False):
         for y in (480, 540, 600): p.ell([cx - 6, y, cx + 6, y + 12], dk(tc, 0.6), ol=False)
         if L.get("pen"): p.rect([cx + 60, 470, cx + 70, 520], (40, 90, 200), w=2)
         if t == "mundu": p.poly([cx - 152, 400, cx - 90, 382, cx - 20, 800, cx - 110, 800], (250, 250, 245)); p.line([cx - 140, 420, cx - 80, 800], (214, 170, 60), 6)
+    elif t in ("polo", "stripe"):
+        if t == "stripe":
+            for k in range(1, 9): p.line([cx - 150 + k * 33, 392, cx - 150 + k * 33, 790], lt(tc, 0.55), 7)
+            p.rect([cx - 150, 380, cx + 150, 800], None, r=80)
+            p.poly([cx - 70, 385, cx, 450, cx - 30, 470, cx - 86, 410], lt(tc, 0.2)); p.poly([cx + 70, 385, cx, 450, cx + 30, 470, cx + 86, 410], lt(tc, 0.2))
+            for y in (480, 540, 600): p.ell([cx - 6, y, cx + 6, y + 12], dk(tc, 0.6), ol=False)
+        else:
+            p.poly([cx - 62, 384, cx - 4, 420, cx - 24, 446, cx - 78, 404], dk(tc, 0.85)); p.poly([cx + 62, 384, cx + 4, 420, cx + 24, 446, cx + 78, 404], dk(tc, 0.85))
+            p.rect([cx - 9, 420, cx + 9, 500], lt(tc, 0.15), w=2)
+            for y in (440, 475): p.ell([cx - 5, y, cx + 5, y + 10], (240, 240, 240), ol=False)
+    elif t == "sweater":
+        p.poly([cx - 64, 384, cx, 500, cx + 64, 384], (246, 246, 240)); p.poly([cx - 40, 384, cx - 4, 420, cx - 22, 436, cx - 52, 396], (250, 250, 250)); p.poly([cx + 40, 384, cx + 4, 420, cx + 22, 436, cx + 52, 396], (250, 250, 250))
+        p.line([cx - 64, 384, cx, 500, cx + 64, 384], dk(tc, 0.75), 8)
+        for k in range(8): p.line([cx - 120 + k * 34, 700, cx - 120 + k * 34, 790], dk(tc, 0.85), 4)
+    elif t == "printed":
+        p.chord([cx - 50, 350, cx + 50, 430], 0, 180, dk(tc, 0.75))
+        pc = L.get("print_c") or lt(tc, 0.6)
+        for k in range(26): x = cx - 130 + (k * 61) % 260; y = 450 + (k * 37) % 330; p.ell([x - 9, y - 9, x + 9, y + 9], pc, ol=False)
+        if L.get("dupatta"): p.poly([cx - 152, 400, cx - 100, 384, cx - 70, 800, cx - 130, 800], L["dupatta"]); p.poly([cx + 152, 400, cx + 100, 384, cx + 70, 800, cx + 130, 800], L["dupatta"])
     elif t == "hoodie":
         p.poly([cx - 70, 385, cx, 470, cx + 70, 385], dk(tc, 0.8)); p.line([cx - 30, 440, cx - 34, 540], (240, 240, 240), 4); p.line([cx + 30, 440, cx + 34, 540], (240, 240, 240), 4)
         p.rect([cx - 90, 600, cx + 90, 700], dk(tc, 0.88), r=20)
@@ -210,20 +309,30 @@ def person(L, expr="neutral", mouth=0, blink=False):
     elif h in ("short", "side"):
         p.chord([cx - 106, hy - 134, cx + 106, hy + 26], 180, 360, hc); p.rect([cx - 104, hy - 62, cx - 86, hy + 8], hc, ol=False); p.rect([cx + 86, hy - 62, cx + 104, hy + 8], hc, ol=False)
         if h == "side": p.poly([cx - 100, hy - 60, cx + 20, hy - 128, cx + 106, hy - 70, cx + 104, hy - 40, cx - 40, hy - 70], hc, ol=False); p.line([cx - 30, hy - 122, cx - 50, hy - 70], dk(hc, 1.6) if sum(hc) < 120 else dk(hc), 3)
+    elif h == "spiky":
+        p.chord([cx - 106, hy - 134, cx + 106, hy + 26], 180, 360, hc); p.rect([cx - 104, hy - 62, cx - 86, hy + 8], hc, ol=False); p.rect([cx + 86, hy - 62, cx + 104, hy + 8], hc, ol=False)
+        for k in range(6): x = cx - 80 + k * 32; p.poly([x - 22, hy - 110, x + 4, hy - 168 + (k % 2) * 14, x + 26, hy - 110], hc, ol=False)
+    elif h == "wavy":
+        p.chord([cx - 108, hy - 136, cx + 108, hy + 26], 180, 360, hc); p.rect([cx - 104, hy - 62, cx - 86, hy + 8], hc, ol=False); p.rect([cx + 86, hy - 62, cx + 104, hy + 8], hc, ol=False)
+        for k in range(5): x = cx - 84 + k * 42; p.ell([x - 30, hy - 150, x + 30, hy - 100], hc, ol=False)
+        p.arc([cx - 60, hy - 140, cx + 10, hy - 90], 200, 330, lt(hc, 0.3), 3)
     elif h == "receding":
         for s in (-1, 1): p.chord([cx + s * 72 - 40, hy - 90, cx + s * 72 + 40, hy + 20], 90 if s > 0 else 270, 270 if s > 0 else 90, hc, ol=False)
         p.arc([cx - 104, hy - 116, cx + 104, hy + 100], 200, 250, hc, 18); p.arc([cx - 104, hy - 116, cx + 104, hy + 100], 290, 340, hc, 18)
     elif h == "bald":
         for s in (-1, 1): p.chord([cx + s * 78 - 34, hy - 50, cx + s * 78 + 34, hy + 34], 90 if s > 0 else 270, 270 if s > 0 else 90, hc, ol=False)
     elif h in ("bun",):
-        p.chord([cx - 106, hy - 126, cx + 106, hy + 40], 180, 360, hc); p.ell([cx - 52, hy - 188, cx + 52, hy - 100], hc)
-        p.line([cx, hy - 122, cx, hy - 66], lt(hc, 0.3), 4)
+        p.ell([cx - 52, hy - 188, cx + 52, hy - 100], hc); p.chord([cx - 106, hy - 126, cx + 106, hy + 6], 180, 360, hc)
+        for sd in (-1, 1): p.rect([cx + sd * 95 - 12, hy - 62, cx + sd * 95 + 12, hy + 10], hc, ol=False)
+        p.line([cx, hy - 122, cx, hy - 66], lt(hc, 0.3) if sum(hc) < 400 else dk(hc, 0.7), 4)
+        for k in (-1, 1): p.arc([cx + k * 30 - 70, hy - 120, cx + k * 30 + 70, hy - 30], 200 if k < 0 else 270, 270 if k < 0 else 340, lt(hc, 0.3) if sum(hc) < 400 else dk(hc, 0.75), 3)
     elif h == "bob":
         p.chord([cx - 116, hy - 132, cx + 116, hy + 130], 180, 360, hc); p.rect([cx - 116, hy - 10, cx - 82, hy + 80], hc, r=14); p.rect([cx + 82, hy - 10, cx + 116, hy + 80], hc, r=14)
         p.poly([cx - 100, hy - 50, cx + 60, hy - 110, cx + 110, hy - 40, cx - 20, hy - 70], hc, ol=False)
     elif h == "pixie":
         p.chord([cx - 108, hy - 132, cx + 108, hy + 30], 180, 360, hc); p.poly([cx - 104, hy - 40, cx + 40, hy - 120, cx + 108, hy - 30, cx + 30, hy - 60], hc, ol=False)
-    elif h in ("long", "ponytail", "braid", "curly"):
+        for sd in (-1, 1): p.rect([cx + sd * 100 - 16, hy - 70, cx + sd * 100 + 16, hy + 46], hc, r=14)   # side locks (reads as a woman's short cut)
+    elif h in ("long", "ponytail", "braid", "curly", "longwavy"):
         p.chord([cx - 108, hy - 130, cx + 108, hy + 40], 180, 360, hc)
         if h == "curly":
             for x in range(-90, 100, 40): p.ell([cx + x - 26, hy - 140, cx + x + 26, hy - 88], hc, ol=False)
@@ -273,7 +382,10 @@ def person(L, expr="neutral", mouth=0, blink=False):
     elif expr == "eyeroll": p.line([cx - 22, my + 10, cx + 22, my + 4], (110, 40, 40), 5)
     elif expr == "think": p.ell([cx + 6, my + 2, cx + 22, my + 18], (110, 40, 40), ol=False)
     else: p.arc([cx - 26, my - 16, cx + 26, my + 12], 20, 160, (110, 40, 40), 5)
-    if L["face"] in ("must", "beard"): p.chord([cx - 44, my - 24, cx + 44, my + 8], 180, 360, L["hair_c"], w=2)
+    if L["face"] in ("must", "beard", "goatee"): p.chord([cx - 44, my - 24, cx + 44, my + 8], 180, 360, L["hair_c"], w=2)
+    if L["face"] == "goatee": p.chord([cx - 24, my + 30, cx + 24, my + 68], 0, 180, L["hair_c"], w=2)
+    if L.get("jasmine"):
+        for k in range(7): a_ = math.radians(200 + k * 14); p.ell([cx + 112 * math.cos(a_) - 10, hy - 30 + 112 * math.sin(a_) - 10, cx + 112 * math.cos(a_) + 10, hy - 30 + 112 * math.sin(a_) + 10], (252, 252, 246), w=2)
     if L["specs"]:
         for s in (-1, 1):
             b = [cx + s * 40 - 32, ey - 28, cx + s * 40 + 32, ey + 26]
@@ -284,7 +396,7 @@ def person(L, expr="neutral", mouth=0, blink=False):
     # arms
     arm, hand = (tc if t not in ("saree",) else sk), sk
     if t in ("advocate",): arm = (54, 54, 62)
-    if t in ("blazer", "denim"): arm = dk(tc, 0.9)
+    if t in ("blazer", "denim", "sweater"): arm = dk(tc, 0.9)
     def hand_at(x, y, r=30, open_=False):
         if open_:
             for k in range(-2, 3): p.limb([x, y, x + k * 13, y - 46 + abs(k) * 6], hand, 12)
@@ -447,6 +559,17 @@ ROOMS = {   # key: (label, wall colours, lights, ambience)
     "cowork": ("co-working space", [(236, 236, 232), (210, 226, 236), (232, 222, 210)], ["morning", "evening"], "busy"),
     "bakery": ("bakery kitchen", [(250, 236, 214), (236, 222, 240), (226, 242, 236)], ["morning", "evening"], "room"),
     "veranda": ("Kerala veranda", [(244, 228, 196), (226, 214, 190), (236, 220, 200)], ["morning", "evening", "night"], "nature"),
+    # 10 Dec (owner: backgrounds must not repeat either): 10 more places
+    "library": ("college library", [(226, 214, 196), (206, 222, 214), (232, 226, 238)], ["morning", "evening"], "room"),
+    "clinic": ("clinic reception", [(220, 238, 240), (236, 240, 226), (240, 230, 236)], ["morning", "evening"], "ac"),
+    "restaurant": ("small restaurant", [(150, 60, 50), (40, 80, 70), (230, 200, 150)], ["evening", "night"], "busy"),
+    "studio": ("podcast studio", [(40, 44, 60), (70, 40, 60), (30, 60, 70)], ["night", "evening"], "ac"),
+    "tailor": ("tailoring shop", [(246, 226, 210), (220, 232, 246), (240, 240, 214)], ["morning", "evening"], "street"),
+    "travel": ("travel agency", [(214, 236, 250), (250, 236, 214), (226, 246, 230)], ["morning", "evening"], "ac"),
+    "rooftop": ("rooftop terrace", [(40, 50, 90), (70, 60, 110), (250, 170, 120)], ["night", "evening"], "night"),
+    "kitchen": ("home dining table", [(246, 240, 226), (226, 240, 236), (250, 230, 220)], ["morning", "evening", "night"], "room"),
+    "garden": ("garden table", [(150, 210, 240), (250, 200, 160), (170, 220, 246)], ["morning", "evening"], "nature"),
+    "textile": ("textile shop", [(250, 236, 220), (240, 220, 230), (230, 236, 250)], ["morning", "evening"], "busy"),
 }
 WOOD = [(176, 120, 76), (150, 100, 66), (196, 146, 96), (128, 86, 60)]
 LAMPS = [(40, 150, 150), (230, 120, 60), (240, 196, 60), (90, 110, 200), (200, 70, 80)]
@@ -559,6 +682,54 @@ def room_bg(room, wall, light, rng):
         for k in range(14): p.line([k * 80, 0, k * 80, 150], dk((176, 80, 60)), 4)
         for x in (60, 1020): p.rect([x - 30, 150, x + 30, BACK], (250, 246, 236), w=3)
         p.rect([0, 820, W, BACK], (200, 70, 60) if rng.random() < 0.5 else (150, 150, 156), w=0)
+    elif room == "library":
+        for x0 in (30, 560):
+            p.rect([x0, 200, x0 + 490, BACK], (150, 104, 70), w=3)
+            for r_ in range(5):
+                y = 230 + r_ * 150; p.rect([x0 + 10, y + 120, x0 + 480, y + 134], (120, 84, 56), w=0)
+                for k in range(14): p.rect([x0 + 18 + k * 33, y + 40 + (k * 7) % 30, x0 + 44 + k * 33, y + 120], pick([(214, 64, 72), (60, 110, 200), (246, 190, 52), (70, 160, 110), (150, 90, 170), (240, 240, 230)]), w=2)
+    elif room == "clinic":
+        p.rect([0, 640, W, BACK], lt(wall, 0.4), w=0); p.rect([0, 630, W, 650], dk(wall, 0.85), w=0)
+        p.rect([120, 260, 400, 520], (255, 255, 255), w=4, r=14); p.rect([150, 290, 370, 330], (120, 196, 220), w=0, r=8)
+        for k in range(3): p.line([160, 370 + k * 40, 360 - k * 30, 370 + k * 40], (180, 186, 196), 8)
+        p.rect([760, 300, 860, 620], (220, 236, 246), w=3, r=12); p.rect([770, 250, 850, 310], (150, 210, 240), w=3, r=10); _plant(p, 980, BACK, 1.1)
+    elif room == "restaurant":
+        p.rect([0, 560, W, BACK], dk(wall, 0.8), w=0)
+        for x in (180, 540, 900): p.line([x, 0, x, 200], OUT, 3); p.ell([x - 50, 200, x + 50, 270], (255, 214, 120) if light != "morning" else (240, 220, 160))
+        p.rect([300, 300, 780, 520], (40, 46, 44), w=6, r=10)
+        for k in range(4): p.line([340, 350 + k * 40, 600 + (k % 2) * 120, 350 + k * 40], (240, 240, 230), 6); p.ell([700, 340 + k * 40, 730, 362 + k * 40], (240, 240, 230), ol=False)
+    elif room == "studio":
+        for r_ in range(4):
+            for c_ in range(6): p.rect([60 + c_ * 165, 180 + r_ * 170, 210 + c_ * 165, 330 + r_ * 170], dk(wall, 0.85) if (r_ + c_) % 2 else lt(wall, 0.12), w=3, r=10)
+        p.rect([380, 130, 700, 190], (214, 56, 56), w=3, r=30); p.ell([400, 146, 428, 174], (255, 255, 255), ol=False)
+    elif room == "tailor":
+        for k in range(9): p.rect([60 + k * 110, 220, 150 + k * 110, 620], pick(TOPC), w=3, r=10); p.line([60 + k * 110, 260, 150 + k * 110, 260], (240, 240, 240), 4)
+        p.rect([40, 200, 1040, 220], (150, 104, 70)); p.line([840, 640, 840, BACK], OUT, 8); p.ell([780, 640, 900, 760], (230, 200, 170)); p.rect([790, 700, 890, BACK], (230, 200, 170), w=3, r=30)
+    elif room == "travel":
+        for k, (x, nm) in enumerate(((90, "gulf"), (420, "home"), (750, "delivery"))):
+            p.rect([x, 260, x + 260, 560], (255, 255, 255), w=4, r=10); p.im.alpha_composite(pic(nm).resize((480, 344), Image.LANCZOS), ((x + 10) * SS, 290 * SS))
+        p.ell([440, 640, 640, 840], (90, 160, 220), w=4); p.ell([480, 690, 560, 760], (90, 170, 90), ol=False)
+    elif room == "rooftop":
+        _sky(p, [0, 0, W, BACK], light)
+        for k in range(10):
+            hh = 200 + (k * 83) % 260; x = k * 110; p.rect([x, 700 - hh, x + 100, 760], (50, 60, 90) if light == "night" else (120, 110, 140), w=0)
+            for j in range(int(hh / 50)): p.rect([x + 20 + (j % 2) * 40, 720 - hh + j * 50, x + 36 + (j % 2) * 40, 736 - hh + j * 50], (255, 220, 120), w=0)
+        p.rect([0, 760, W, BACK], (160, 150, 150), w=0); p.rect([0, 740, W, 770], (200, 190, 186), w=3)
+        for k in range(14): x = 40 + k * 76; p.line([x, 140 + 18 * math.sin(k), x + 76, 140 + 18 * math.sin(k + 1)], (80, 70, 60), 2); p.ell([x - 8, 136 + 18 * math.sin(k), x + 8, 156 + 18 * math.sin(k)], (255, 220, 120), ol=False)
+    elif room == "kitchen":
+        p.rect([0, 520, W, BACK], (226, 226, 220), w=0); p.rect([0, 500, W, 530], (120, 120, 128), w=0)
+        for k in range(5): p.rect([60 + k * 200, 200, 220 + k * 200, 440], lt(wall, 0.3) if k % 2 else dk(wall, 0.92), w=3, r=8); p.ell([130 + k * 200, 310, 150 + k * 200, 330], OUT, ol=False)
+        for k in range(3): p.ell([300 + k * 180, 560, 400 + k * 180, 620], pick([(180, 60, 40), (60, 60, 70), (200, 160, 60)]))
+    elif room == "garden":
+        _sky(p, [0, 0, W, BACK], light)
+        p.ell([-200, 520, 700, 900], (110, 170, 100), ol=False); p.ell([400, 480, 1300, 900], (90, 150, 90), ol=False); p.rect([0, 700, W, BACK], (120, 180, 100), w=0)
+        for x in (120, 960):
+            p.rect([x - 22, 300, x + 22, BACK], (120, 84, 56)); p.ell([x - 170, 120, x + 170, 420], (70, 140, 80))
+        for k in range(12): x = 60 + k * 85; p.ell([x - 12, 820 + (k % 3) * 20, x + 12, 844 + (k % 3) * 20], pick([(240, 90, 110), (250, 210, 70), (250, 250, 250)]), ol=False)
+    elif room == "textile":
+        for r_ in range(4):
+            p.rect([40, 250 + r_ * 160, 1040, 266 + r_ * 160], (150, 104, 70))
+            for k in range(12): p.rect([60 + k * 82, 180 + r_ * 160, 130 + k * 82, 250 + r_ * 160], pick(TOPC), w=2, r=4); p.line([60 + k * 82, 230 + r_ * 160, 130 + k * 82, 230 + r_ * 160], (230, 180, 60), 4)
     # desk top surface (behind the people's forearms)
     wood = pick(WOOD)
     if room == "chaistall": wood = (150, 156, 168)
@@ -624,21 +795,51 @@ def desk_front(room, wood, light, items, rng):
             p.rect([x - 46, top - 20, x + 46, top + 6], (60, 64, 76), w=3, r=6)
         elif it == "clock":
             p.ell([x - 44, top - 92, x + 44, top - 4], (250, 250, 250), w=4); p.line([x, top - 48, x, top - 76], OUT, 4); p.line([x, top - 48, x + 20, top - 40], OUT, 4)
+        elif it == "fan":
+            p.rect([x - 40, top - 10, x + 40, top + 4], (200, 204, 210)); p.line([x, top - 10, x, top - 90], (120, 124, 132), 10); p.ell([x - 80, top - 200, x + 80, top - 40], (220, 230, 240), w=4)
+            for a_ in (0, 120, 240): r_ = math.radians(a_); p.line([x, top - 120, x + 60 * math.cos(r_), top - 120 + 60 * math.sin(r_)], (140, 170, 200), 14)
+            p.ell([x - 14, top - 134, x + 14, top - 106], (120, 124, 132))
+        elif it == "flowers":
+            p.rect([x - 26, top - 80, x + 26, top + 4], pick([(90, 150, 220), (230, 230, 240), (200, 110, 80)]), r=10)
+            for k in range(6): a_ = math.radians(200 + k * 28); fx, fy = x + 50 * math.cos(a_), top - 100 + 40 * math.sin(a_); p.line([x, top - 80, fx, fy], (70, 140, 70), 4); p.ell([fx - 14, fy - 14, fx + 14, fy + 14], pick([(240, 90, 110), (250, 210, 70), (250, 250, 250), (240, 140, 60)]))
+        elif it == "tiffin":
+            for k in range(3): p.rect([x - 40, top - 30 - k * 30, x + 40, top - k * 30], (200, 204, 210), r=8)
+            p.line([x - 30, top - 90, x - 30, top - 120, x + 30, top - 120, x + 30, top - 90], (150, 154, 160), 6)
+        elif it == "newspaper":
+            p.poly([x - 80, top - 6, x + 70, top - 14, x + 90, top + 6, x - 60, top + 10], (240, 236, 226))
+            for k in range(3): p.line([x - 50 + k * 40, top - 4, x - 20 + k * 40, top - 6], (150, 150, 156), 3)
+        elif it == "bottle":
+            p.rect([x - 18, top - 110, x + 18, top + 4], pick([(120, 190, 230), (90, 160, 110), (230, 230, 236)]), r=10); p.rect([x - 10, top - 130, x + 10, top - 108], (60, 64, 76), r=4)
+        elif it == "radio":
+            p.rect([x - 70, top - 80, x + 70, top + 4], pick([(160, 60, 50), (60, 90, 120), (200, 170, 110)]), r=12); p.ell([x - 56, top - 66, x - 6, top - 16], (60, 60, 66)); p.rect([x + 10, top - 60, x + 56, top - 40], (240, 220, 160), w=2)
+            p.line([x + 40, top - 80, x + 80, top - 170], (150, 150, 156), 4)
+        elif it == "mic":
+            p.rect([x - 40, top - 10, x + 40, top + 4], (60, 60, 66)); p.limb([x, top - 10, x + 20, top - 120, x - 10, top - 180], (90, 90, 96), 8); p.rect([x - 34, top - 260, x + 14, top - 170], (40, 40, 46), r=22)
         elif it == "globe":
             p.rect([x - 40, top - 10, x + 40, top + 4], (150, 104, 70)); p.line([x, top - 10, x, top - 40], OUT, 6); p.ell([x - 60, top - 160, x + 60, top - 40], (90, 160, 220)); p.ell([x - 30, top - 130, x + 10, top - 90], (90, 170, 90), ol=False)
     return p.done()
 
 ITEMS = {   # (left zone, centre, right zone) choices per room
-    "homeoffice": (["books", "plant", "globe"], ["mug", "phone", "penholder"], ["lamp"]),
-    "shop": (["jars", "calculator"], ["phone", "files", "calculator"], ["jars", "clock"]),
-    "gulfflat": (["plant", "books"], ["mug", "phone"], ["lamp", "clock"]),
-    "hostel": (["books", "laptop"], ["mug", "phone"], ["lamp", "books"]),
-    "chaistall": (["kettle", "jars"], ["teaglass", "phone"], ["jars", "kettle"]),
-    "cabin": (["files", "books"], ["penholder", "calculator", "phone"], ["lamp", "plant"]),
-    "sitting": (["plant", "clock"], ["teaglass", "mug"], ["books", "plant"]),
-    "cowork": (["laptop", "plant"], ["mug", "phone"], ["lamp", "books"]),
-    "bakery": (["cake", "jars"], ["teaglass", "phone"], ["cake", "clock"]),
-    "veranda": (["plant", "books"], ["teaglass", "mug"], ["lamp", "clock"]),
+    "homeoffice": (["books", "plant", "globe", "radio"], ["mug", "phone", "penholder", "bottle"], ["lamp", "fan"]),
+    "shop": (["jars", "calculator", "radio"], ["phone", "files", "calculator", "newspaper"], ["jars", "clock", "fan"]),
+    "gulfflat": (["plant", "books", "flowers"], ["mug", "phone", "bottle"], ["lamp", "clock", "radio"]),
+    "hostel": (["books", "laptop", "bottle"], ["mug", "phone", "tiffin"], ["lamp", "books", "fan"]),
+    "chaistall": (["kettle", "jars", "radio"], ["teaglass", "phone", "newspaper"], ["jars", "kettle", "fan"]),
+    "cabin": (["files", "books", "flowers"], ["penholder", "calculator", "phone", "bottle"], ["lamp", "plant", "fan"]),
+    "sitting": (["plant", "clock", "radio"], ["teaglass", "mug", "newspaper"], ["books", "plant", "flowers"]),
+    "cowork": (["laptop", "plant", "bottle"], ["mug", "phone", "tiffin"], ["lamp", "books", "plant"]),
+    "bakery": (["cake", "jars", "flowers"], ["teaglass", "phone", "phone"], ["cake", "clock", "fan"]),
+    "veranda": (["plant", "books", "flowers"], ["teaglass", "mug", "newspaper"], ["lamp", "clock", "radio"]),
+    "library": (["books", "laptop"], ["bottle", "newspaper"], ["lamp", "books"]),
+    "clinic": (["files", "flowers"], ["penholder", "phone"], ["plant", "clock"]),
+    "restaurant": (["flowers", "bottle"], ["teaglass", "tiffin"], ["jars", "clock"]),
+    "studio": (["mic", "laptop"], ["mug", "phone"], ["mic", "lamp"]),
+    "tailor": (["files", "radio"], ["teaglass", "phone"], ["fan", "clock"]),
+    "travel": (["globe", "files"], ["phone", "penholder"], ["laptop", "plant"]),
+    "rooftop": (["bottle", "plant"], ["teaglass", "mug"], ["lamp", "radio"]),
+    "kitchen": (["tiffin", "flowers"], ["teaglass", "mug"], ["fan", "bottle"]),
+    "garden": (["flowers", "newspaper"], ["teaglass", "mug"], ["plant", "radio"]),
+    "textile": (["files", "calculator"], ["phone", "teaglass"], ["fan", "clock"]),
 }
 
 # ------------------------------------------------------------------ rotation (pair + room), from the manifest history
@@ -646,36 +847,57 @@ def _h(s): return int(hashlib.md5(s.encode()).hexdigest()[:8], 16)
 
 def assign(s, hist):
     """hist: earlier desk reels, oldest first, as dicts with 'pair' [worried, knower] and 'room'.
-    Returns (pair, room). Same pair never within the last 8 reels; people from the previous reel avoided;
-    each person's role alternates where possible; least-recently-used room, never the previous one."""
+    Returns (pair, room). With ~250 people: the two people seen least recently (never seen first), never a pair from the
+    last 8 reels, nobody from the previous reel, roles alternating; least-recently-used room, never the previous one."""
     t = s.get("topic") or "co"; sid = s["id"]
+    hp = [tuple(h.get("pair") or ()) for h in hist if h.get("pair") and len(h.get("pair")) == 2]
     if s.get("pair"): pair = tuple(s["pair"])
     else:
-        K = knowers(t); Wk = worriers(t)
-        hp = [tuple(h.get("pair") or ()) for h in hist if h.get("pair")]
-        def last_pair(a, b): return max([i for i, x in enumerate(hp) if set(x) == {a, b}], default=-1)
-        def last_person(a): return max([i for i, x in enumerate(hp) if a in x], default=-1)
-        def last_role(a):
-            for x in reversed(hp):
-                if a in x: return "W" if x[0] == a else "K"
-            return None
+        lastp, lastpair, lastrole = {}, {}, {}
+        for i, (w, k) in enumerate(hp): lastp[w] = lastp[k] = i; lastpair[frozenset((w, k))] = i; lastrole[w] = "W"; lastrole[k] = "K"
         n = len(hp); prev = set(hp[-1]) if hp else set()
-        cands = [(w, k) for k in K for w in Wk if w != k]
-        if not cands: cands = [(w, k) for k in K for w in CAST if w != k]
-        def key(c):
-            w, k = c; lp = last_pair(w, k)
-            return (lp >= n - 8 and lp >= 0,                          # pair used within the last 8: only if nothing else
-                    len(prev & {w, k}),                                # avoid people from the previous reel
-                    (last_role(w) == "W") + (last_role(k) == "K"),     # rotate roles
-                    lp, max(last_person(w), last_person(k)),           # oldest pair, then people least recently seen
-                    _h(sid + w + k) % 997)
-        pair = min(cands, key=key)
+        K = knowers(t); Wk = worriers(t) or list(CAST)
+        # least recently seen first; ties broken per reel so the order isn't fixed
+        rk = lambda a: (a in prev, lastp.get(a, -1), lastrole.get(a) == "K", _h(sid + a) % 9973)
+        rw = lambda a: (a in prev, lastp.get(a, -1), lastrole.get(a) == "W", _h(sid + "w" + a) % 9973)
+        best = None
+        for k in sorted(K, key=rk)[:12]:
+            for w in sorted(Wk, key=rw)[:40]:
+                if w == k: continue
+                lp = lastpair.get(frozenset((w, k)), -1)
+                key = (lp >= n - 8 and lp >= 0, len(prev & {w, k}), max(lastp.get(w, -1), lastp.get(k, -1)), lp, rw(w)[2] + rk(k)[2], _h(sid + w + k) % 997)
+                if best is None or key < best[0]: best = (key, (w, k))
+        pair = best[1]
     if s.get("room"): room = s["room"]
     else:
         hr = [h.get("room") for h in hist if h.get("room")]
-        def lr(r): return max([i for i, x in enumerate(hr) if x == r], default=-1)
-        room = min(ROOMS, key=lambda r: (r == (hr[-1] if hr else None), lr(r), _h(sid + r) % 97))
+        lr = {r: i for i, r in enumerate(hr)}
+        room = min(ROOMS, key=lambda r: (r == (hr[-1] if hr else None), lr.get(r, -1), _h(sid + r) % 97))
     return list(pair), room
+
+def named_cast(text, allow=()):
+    """cast names used as words in the text (the name itself, or its vocative: മീരേ, രാഹുലേ)"""
+    words = set(re.findall(r"[\u0d00-\u0d7f\u200c\u200d]+", text)); out = []
+    for c in CAST.values():
+        nm = c["name"]
+        if nm in allow: continue
+        stem = nm[:-1] if nm[-1] in "ൽൻർൾൺ" else nm
+        if nm in words or (stem + "േ") in words or (nm + "േ") in words or (stem != nm and (stem + "ലേ") in words) or (nm[-1:] in "ാി" and (nm + "യേ") in words):
+            out.append(nm)
+    return out
+
+def outfit(L, rng):
+    """the same person (face, hair, specs) in different clothes on different days, so nobody looks repeated"""
+    L = dict(L)
+    if L["top"] in ("advocate", "abaya", "mundu") or rng.random() < 0.25: return L
+    same = {"shirt": ["shirt", "check", "stripe", "polo"], "check": ["check", "shirt", "stripe", "polo"], "stripe": ["stripe", "shirt", "check", "polo"],
+            "polo": ["polo", "tshirt", "shirt", "check"], "tshirt": ["tshirt", "polo", "hoodie"], "hoodie": ["hoodie", "tshirt", "sweater"],
+            "sweater": ["sweater", "shirt", "check"], "denim": ["denim", "tshirt", "check"], "blazer": ["blazer", "shirt" if not L["f"] else "printed"],
+            "kurta": ["kurta", "shirt"] if not L["f"] else ["kurta", "churidar", "printed"], "churidar": ["churidar", "printed", "kurta"],
+            "printed": ["printed", "churidar"], "saree": ["saree"]}.get(L["top"], [L["top"]])
+    L["top"] = same[int(rng.integers(len(same)))]; L["top_c"] = TOPC[int(rng.integers(len(TOPC)))]
+    if L["top"] in ("churidar", "printed") and not L.get("dupatta") and rng.random() < 0.5: L["dupatta"] = TOPC[int(rng.integers(len(TOPC)))]
+    return L
 
 # ------------------------------------------------------------------ reel
 def mouth_track(wav, t0):
@@ -727,13 +949,13 @@ def build(s, out, seed=0):
     rng = np.random.default_rng(_h(s["id"]) + seed)
     pair, room = (s.get("pair"), s.get("room")) if s.get("pair") and s.get("room") else assign(s, [])
     who_key = {"W": pair[0], "K": pair[1]}
-    people = {r: CAST[k] for r, k in who_key.items()}
+    people = {r: outfit(CAST[k], np.random.default_rng(_h(s["id"] + k))) for r, k in who_key.items()}
     voice = {r: voice_for(people[r]["name"], i) for i, r in enumerate(("W", "K"))}
     if voice["W"] == voice["K"]: voice["K"] = voice["K"][0] + ("2" if voice["K"][-1] == "1" else "1")
     # W sits left or right (varies per reel); everyone faces the partner
     left = "W" if rng.random() < 0.5 else "K"; side = {left: "L", ("K" if left == "W" else "W"): "R"}
     X = {r: (XL if side[r] == "L" else XR) for r in ("W", "K")}
-    wall = ROOMS[room][1][int(rng.integers(len(ROOMS[room][1])))]; light = s.get("light") or ROOMS[room][2][int(rng.integers(len(ROOMS[room][2])))]
+    wall = tuple(int(min(255, max(0, v + rng.integers(-16, 17)))) for v in ROOMS[room][1][int(rng.integers(len(ROOMS[room][1])))]); light = s.get("light") or ROOMS[room][2][int(rng.integers(len(ROOMS[room][2])))]
     BG, wood = room_bg(room, wall, light, rng)
     zl, zc, zr = ITEMS[room]
     items = [(zl[int(rng.integers(len(zl)))], 110), (zc[int(rng.integers(len(zc)))], 540 + int(rng.integers(-30, 30))), (zr[int(rng.integers(len(zr)))], 990)]

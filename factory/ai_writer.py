@@ -296,8 +296,7 @@ def desk_problems(sc):
     ex = sc.get("example") or ""; stem = ex[:-1] if ex and ex[-1] in "ൽൻർൾൺ്ംാിീുൂെേൈൊോ" else ex
     txt = " ".join(str(x[2]) for x in L)
     if stem and stem not in txt: pr.append(f"K must name the example person {ex} in line 4 or 5")
-    for c in desk.CAST.values():
-        if c["name"] in txt and c["name"] != ex: pr.append(f"do not use the name {c['name']}")
+    for nm in desk.named_cast(txt, allow=(ex,)): pr.append(f"do not use the name {nm}")
     for w in ADDR:
         if re.search(r"(^|[\s,.!?])" + re.escape(w) + r"($|[\s,.!?])", txt): pr.append(f"remove the address word {w}")
     if any(len(w) > 15 for w in str(sc.get("hook", "")).split()): pr.append("the hook has a word over 15 characters; use shorter words")

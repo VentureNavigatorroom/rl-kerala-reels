@@ -84,8 +84,8 @@ for s in banks["reels"]:
             stem = ex[:-1] if ex[-1] in "ൽൻർൾൺ്ംാിീുൂെേൈൊോ" else ex
             if not any(stem in x[2] for x in L if len(x) == 3): err(f"{sid}: the example person {ex} is never named in the dialogue")
         alltxt = " ".join(str(x[2]) for x in L if len(x) == 3)
-        for c in _desk.CAST.values():   # the pair is chosen at build time, so the dialogue must not name it
-            if re.search(r"(^|[\s,.!?])" + re.escape(c["name"]), alltxt): err(f"{sid}: desk dialogue names cast member {c['name']} (cast names are added by the factory)")
+        for nm in _desk.named_cast(alltxt):   # the pair is chosen at build time, so the dialogue must not name it
+            err(f"{sid}: desk dialogue names cast member {nm} (cast names are added by the factory)")
         if s.get("pair"):
             pr = s["pair"]
             if len(pr) != 2 or any(k not in _desk.CAST for k in pr) or pr[0] == pr[1]: err(f"{sid}: pair {pr} must be two different desk.CAST keys")
