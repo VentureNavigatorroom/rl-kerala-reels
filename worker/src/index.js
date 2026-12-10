@@ -1261,6 +1261,7 @@ const DISCOVERY_BASE = `CONVERSATION SKILL (very important):
   * Money: needs a bank loan -> PROJECT REPORT (DPR), FINANCIAL PROJECTIONS, LOAN OR INVESTOR; raising from investors -> PITCH DECK, VALUATION, CAP TABLE, DATA ROOM, FUNDRAISING ROUNDS, INVESTOR AGREEMENT, term sheet
   * Deals: sharing ideas with others -> NDA; any client or vendor work -> BUSINESS CONTRACTS, AGREEMENT CLAUSES
   * Pravasi / NRI founder or investor -> PRAVASI FOUNDER rules
+- Most of these will NOT apply to a given person. Only raise a need when what they said clearly points to it (no guessing, no long lists); if nothing fits, just help with their topic.
 - Ask open, natural questions that bring these out (team size, what they sell, to whom, online or shop, brand, funding, partners), never a checklist.
 - When you spot a likely extra need, mention it in ONE light line as a tip (e.g. "With 50 people, POSH and PF also apply, are those set up?"). Never list many services at once, never push.
 - Closing: once you know their situation and at least one real need, say a short call with our team is the quickest way to sort everything (name the 1-2 needs), and ask for their phone number and preferred language.`;
