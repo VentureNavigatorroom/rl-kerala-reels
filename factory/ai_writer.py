@@ -384,9 +384,13 @@ def main():
             try:
                 dsc, dprov, dmodel = ask_desk(t, a.desk)
                 dsc = fix_desk(t, dsc, dprov)
-                rv = review(t, [{"hook": d["hook"], "lines": [x[2] for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 3], "end": d["end"], "cap_ml": d["cap_ml"], "cap_en": d["cap_en"], "cap_mg": d["cap_mg"], "_i": i} for i, d in enumerate(dsc)], dprov)
+                # 10 Dec: desk scripts are long, so two different AIs must back every claim with a real FACTS quote (factory/desk_check.py)
+                import desk_check
+                res = desk_check.check(facts(t), [{"hook": d["hook"], "lines": [x[2] for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 3], "end": d["end"], "cap_ml": d["cap_ml"], "cap_en": d["cap_en"], "cap_mg": d["cap_mg"]} for d in dsc], avoid=dprov)
+                for d, (ok_, why, by) in zip(dsc, res):
+                    if not ok_: print(f"[writer] {t}: desk script rejected by the strict check: {why[:250]}")
                 dp, dn = desk_num(t)
-                for d in [dsc[r["_i"]] for r in rv]:
+                for d in [d for d, r in zip(dsc, res) if r[0]]:
                     try: sid = f"{dp}k{dn + 1:03d}"; body.append(render_desk(t, d, sid)); ids.append(sid); dn += 1
                     except Exception as e: print(f"[writer] {t}: desk script dropped ({e})")
             except Exception as e: print(f"[writer] {t}: desk failed ({str(e)[:120]})")
