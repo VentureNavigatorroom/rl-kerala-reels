@@ -22,6 +22,8 @@ FEM_ADDR = ("ചേച്ചി", "ചേച്ചീ", "മോളേ", "ഇത�
 MAL_ADDR = ("ചേട്ടാ", "ഏട്ടാ", "ഇക്കാ", "മോനേ", "അളിയാ", "സാറേ", "ചേട്ടായി", "മച്ചാനേ", "അണ്ണാ", "ഡാ")
 def has_word(t, w): return re.search(r"(^|[\s\"'(,!?.]|[ഀ-ൿ])" + re.escape(w) + r"($|[\s\"'),!?.])", t) is not None
 
+DESK_SELL = re.compile(r"ടീമിനോട്|ഞങ്ങളുടെ|ഞങ്ങളോട്|നമ്മുടെ ടീം|ഉറപ്പ്|ഉറപ്പാക്ക|ഗ്യാരന്റി|ബന്ധപ്പെടൂ|ഡിഎം ചെയ്യൂ")   # 10 Dec: no selling, no guarantees in desk dialogue
+
 # 2. locations exist, have stills, and their drawn people match the names
 def stills(scene):
     d = f"{ROOT}/assets/stills" + ("/" + duo3d.SCENES[scene]["dir"] if duo3d.SCENES[scene]["dir"] else "")
@@ -89,6 +91,8 @@ for s in banks["reels"]:
             if len(pr) != 2 or any(k not in _desk.CAST for k in pr) or pr[0] == pr[1]: err(f"{sid}: pair {pr} must be two different desk.CAST keys")
             elif pr[1] not in _desk.knowers(s.get("topic") or "co"): err(f"{sid}: {pr[1]} cannot be the knower for topic {s.get('topic')} (desk.knowers)")
         if s.get("room") and s["room"] not in _desk.ROOMS: err(f"{sid}: room {s['room']} is not in desk.ROOMS")
+        m_ = DESK_SELL.search(alltxt + " " + s["hook"] + " " + s["end"])
+        if m_: err(f"{sid}: desk text has '{m_.group(0)}' (no selling, no guarantees)")
         if s.get("opener") and s["opener"] not in _desk.PICS: err(f"{sid}: opener {s['opener']} is not in desk.PICS")
         if not s.get("pair"):   # the people are chosen at build time: no gendered address words
             for w in FEM_ADDR + MAL_ADDR:

@@ -23,10 +23,3 @@ toon('lcx16', 'town_business', 'B', {'A': 'ബിനു', 'B': 'അപ്പൂ�
  cap_ml='ബിനുവിന്റെ പുതിയ കട, എപ്പിസോഡ് 16: കട മറ്റൊരു സ്ഥലത്തേക്ക് മാറ്റുമ്പോൾ ലൈസൻസ് മാറ്റേണ്ടതുണ്ടോ? പുതിയ സ്ഥലത്തിനായി അനുമതി വീണ്ടും നേടണം. നിങ്ങളുടെ സ്ഥാപനത്തിന്റെ രേഖകൾ ശരിയാണോ? KSMART എന്ന് കമന്റ് ചെയ്യൂ.',
  cap_en="Binu's New Shop, episode 16: Need to change licence when shifting shop? Get new permission for the new location. Are your business documents correct? Comment KSMART.",
  cap_mg='Binuvinte Puthiya Kada, episode 16: Kada mattoru sthalathekku mattumbol licence marandundo? Puthiya sthalathinaayi anumathi vendam. Business documents sariyano? Comment KSMART.')
-
-desk('lck001', 'new_shop', 'A', '60 ദിവസം കഴിഞ്ഞു,\nരജിസ്ട്രേഷൻ ചെയ്യണോ?', [('W', 'wide', 'സത്യം പറ, ഞാൻ കട തുറന്ന് 60 ദിവസം കഴിഞ്ഞു, രജിസ്ട്രേഷൻ വൈകിയോ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ ആദ്യം ലോക്കൽ ബോഡി ലൈസൻസ് എടുക്കണം.'), ('W', 'close', 'ഇത് നിർബന്ധമാണോ, ഓൺലൈൻ വഴി ചെയ്യാമോ?'), ('K', 'panel:docs', 'ജോബി പഞ്ചായത്ത് ലൈസൻസ് എടുത്തു, അതിന്റെ കോപ്പിയുമെടുത്തു.'), ('K', 'panel:office', 'അവൻ LCAS പോർട്ടലിൽ ഓൺലൈൻ വഴി കൃത്യമായി രജിസ്റ്റർ ചെയ്തു.'), ('W', 'think:calendar', 'രേഖകൾ നഷ്ടമായാൽ പിന്നെയും വൈകുമോ എന്ന് ഞാൻ ഭയപ്പെടുന്നു.'), ('K', 'panel:tick', 'തുടക്കത്തിൽ തന്നെ ലോക്കൽ ബോഡി ലൈസൻസ് കോപ്പി ചേർക്കണം.'), ('K', 'panel:clock', '60 ദിവസത്തിനകം അപേക്ഷിക്കുക, കാലാവധി കഴിയാൻ മുമ്പ് പുതുക്കുക.'), ('W', 'gag:papers', 'പേപ്പറുകൾ ചുറ്റി വീഴുമ്പോൾ ഞാൻ ആകെ പരിഭ്രാന്തനാകുന്നു!'), ('K', 'react:laugh', 'ശാന്തമായി ചെയ്യാം.\nഎല്ലാം കൃത്യമാക്കൂ.')],
- 'കൃത്യമായ രീതിയിൽ,\nമുന്നോട്ട് പോകൂ.', topics.CTAS['kl'][0], example='ജോബി', theme='faq', opener='phone',
- cap_ml='ഷോപ്പ്സ് ആക്ട് രജിസ്ട്രേഷൻ 60 ദിവസത്തിനുള്ളിൽ. ലോക്കൽ ബോഡി ലൈസൻസ് ആദ്യം. LCAS പോർട്ടലിൽ ഓൺലൈൻ പുതുക്കൽ. എന്തെങ്കിലും സംശയമുണ്ടോ?',
- cap_en='Register under Shops Act within 60 days. Get local body licence first. Renew online via LCAS. Any other doubts?',
- cap_mg='ഷോപ്പ്സ് ആക്ട് രജിസ്ട്രേഷൻ 60 ദിവസത്തിൽ. ലൈസൻസ് എടുത്തു. LCAS-ൽ പുതുക്കൽ ചെയ്യൂ. കൂടുതൽ ചോദ്യങ്ങളുണ്ടോ?')
-

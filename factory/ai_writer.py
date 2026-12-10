@@ -241,6 +241,8 @@ STORY PATTERN (follow it):
  7-8. The lesson in 2-3 short lines by K, each with a "panel:<pic>" shot, facts ONLY from FACTS.
  9. W's funny reaction: shot "gag:papers" (paper storm) or "gag:shake".
  10. K's warm, calm ending (shot "react:laugh" or "wide"), optionally 11. W's short happy reply ("close").
+NEVER: "our team", "ask us", "contact us", any offer or service; no ഉറപ്പ് / guarantee words. When W asks "is it too late / will I be fined", K's answer must agree exactly with FACTS (never say "no" if FACTS says yes).
+Every factual line (dates, limits, sections, consequences) must be stated in FACTS; do not add consequences that FACTS doesn't give.
 Shots: "wide", "close", "react:<shock|hands|mouth|eyeroll|laugh|think|smile>", "panel:<pic>", "think:<pic>", "gag:papers", "gag:shake".
 Pictures <pic> (choose ones that illustrate the line): """ + ", ".join(desk.PICS) + """.
 "opener": one <pic> shown on the phone in the first 2 seconds.
@@ -300,6 +302,8 @@ def desk_problems(sc):
         if re.search(r"(^|[\s,.!?])" + re.escape(w) + r"($|[\s,.!?])", txt): pr.append(f"remove the address word {w}")
     if any(len(w) > 15 for w in str(sc.get("hook", "")).split()): pr.append("the hook has a word over 15 characters; use shorter words")
     if any(len(l) > 36 for l in str(sc.get("hook", "")).split("\n")) or any(len(l) > 30 for l in str(sc.get("end", "")).split("\n")): pr.append("hook lines max 36 characters, end lines max 30 characters")
+    m = re.search(r"ടീമിനോട്|ഞങ്ങളുടെ|ഞങ്ങളോട്|നമ്മുടെ ടീം|ഉറപ്പ്|ഉറപ്പാക്ക|ഗ്യാരന്റി|ബന്ധപ്പെടൂ|ഡിഎം ചെയ്യൂ", txt + str(sc.get("hook")) + str(sc.get("end")))
+    if m: pr.append(f"remove '{m.group(0)}': no selling (never 'our team' / 'ask us') and no guarantee words")
     return pr
 
 def fix_desk(t, scs, prov):
