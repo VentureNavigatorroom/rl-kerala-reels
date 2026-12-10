@@ -2,9 +2,11 @@
 
 ---
 
-You are setting up a fully automated, faceless Instagram lead engine for me, the same kind as @rejectionlist.kerala: animated two-character 3D cartoon reels (plus chat, list and "toon" reels, carousels, posters and stories) with a Malayalam-style voice, keyword comments that trigger a DM guide, a DM bot that qualifies leads and books calls, Discord alerts, and daily self-monitoring. Everything must run on free tools (GitHub Actions, GitHub Pages, Cloudflare Worker + KV + Workers AI, free Gemini, Discord webhook). Claude is used only for setup, script writing and a weekly check.
+You are setting up a fully automated, faceless Instagram lead engine for me, the same kind as @rejectionlist.kerala: animated two-character 3D cartoon reels, 2D "desk" reels with a rotating cast of 21 characters and rooms (a new pair and room each reel, never the same pair within 8 desk reels), plus chat, list and "toon" reels, carousels, posters and stories with a Malayalam-style voice, keyword comments that trigger a DM guide, a DM bot that qualifies leads and books calls, Discord alerts, and daily self-monitoring. Everything must run on free tools (GitHub Actions, GitHub Pages, Cloudflare Worker + KV + Workers AI, free Gemini, Discord webhook). Claude is used only for setup, script writing and a weekly check.
 
 ## Where everything is (read these first)
+- This prompt itself: `REPLICA_PROMPT.md` in the root of **https://github.com/VentureNavigatorroom/rl-kerala-reels** (clone: `git clone https://github.com/VentureNavigatorroom/rl-kerala-reels.git`).
+- Live worker of the reference account: https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev (privacy, terms, data-deletion and `/rec` pages are there; ops endpoints need keys I will give you privately, never ask me to paste them in chat history you commit).
 - Skill with the full run order and every known pitfall: **instagram-lead-autopilot** (load it with the Skill tool before anything else; follow its "Run order after start", "Known pitfalls" and "Lessons from production").
 - Working reference implementation (copy its structure, not its business): GitHub repo **VentureNavigatorroom/rl-kerala-reels** (public). Key files:
   - `worker/src/index.js`: the whole autopilot (posting schedule, keyword comments → DM guides, DM bot, discovery skill, check-ins, voice notes, watchdog, backup comment poller, webhook re-subscribe, lead page + revenue tracker, story-share thanks, comment question answers, official sources in DMs).
@@ -12,6 +14,8 @@ You are setting up a fully automated, faceless Instagram lead engine for me, the
   - `worker/src/guides_ml.js`: guides in the local language.
   - `factory/build.py`: builds reels from scripts (correction/thanks first, OUTDATED filter, one-off re-render list).
   - `factory/duo3d.py`, `factory/voice.py`, `factory/speak_ml.py`: 3D scenes, characters/genders, voice and English-word pronunciation (`SAY`).
+  - `factory/desk.py`: 2D desk reels; `desk.CAST` (21 fixed-look characters: ages 22-65, hijab, saree, churidar, kurta, mundu, hoodie, advocate coat, blazer…) and rooms; `desk.assign()` rotates pair + room (least-recently-used, never within the last 8 desk reels); called from `build.py desk_place`. Writer rules: `DESK_RULES` in `factory/ai_writer.py` (worried person asks a scary question, calm friend twists it, a named example did it right, 2-3 line lesson). Script call: `desk(id, segment, bucket, hook, [(W/K, shot, text)], end, cta, …)`, ids like `gk001`. Preview any ids with `.github/workflows/desk-samples.yml`.
+  - `factory/carousel.py`, `factory/poster.py`: carousel and poster designs; `factory/render-scenes` workflow for 3D stills.
   - `factory/captions.py`: captions, keyword CTA, max 5 hashtags.
   - `factory/topics.py`: topics, shares (`SHARE` must equal `REEL_SHARE` in the worker and sum to 1.0), verified `FACTS_<TOPIC>`.
   - `factory/ai_writer.py` + `factory/ai_router.py`: hourly free-AI script writer with reviewer.
@@ -19,7 +23,7 @@ You are setting up a fully automated, faceless Instagram lead engine for me, the
   - `factory/ops_monitor.py` (daily report: goals, DM quality, ₹ target, funnel), `factory/weekly_review.py` (learning, story seeds), `factory/rules_watch.py` (nightly official rule changes), `factory/prune_outdated.py`, `factory/tips_research.py`, `factory/ai_news.py`, `factory/discord_send.py`.
   - `bank/`: scripts (`bank/<topic>/batch*.py`), `bank/batch_thanks01.py` (thank-you / correction reels), `FACT_UPDATES.md`, `OUTDATED.json`, `FOLLOWER_REQUESTS.md`, `LESSONS.md`, `DM_INSIGHTS.md`, `TIPS_VERIFIED.json`.
   - `.github/workflows/`: reel-factory, ai-writer (also restarts a skipped factory), ops-monitor, weekly-review, ai-news (+ rules watch), tips-research, translate-guides, deploy-autopilot.
-  - `HANDOVER_*.md` files: history of decisions and fixes.
+  - `HANDOVER_2026-11-27.md`, `HANDOVER_2026-11-29.md` (incl. the 10 Dec desk format section): history of decisions and fixes; read them fully before building.
 
 ## Step 1: ask me these questions first (one message, then wait)
 1. Is this an **exact replica** of @rejectionlist.kerala (same niche: company registration, GST, compliance, HR, funding… all 42 current topics) or a **new niche**? If new niche: give me **one keyword** for it.
