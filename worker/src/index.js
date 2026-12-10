@@ -1921,7 +1921,10 @@ async function handleWebhook(env, body) {
           const fromItem = s0.media ? await mediaToItem(env, s0.media) : "direct";
           flowDone = !!(lead.phone && (lead.language || meta.legal));
           const ready = lead.phone && (lead.language || meta.legal || uMsgs.length - 1 - pIdx >= 2);   // legal help: alert as soon as the number comes   // wait for the call language (or two more messages) so the alert is complete
-          leads[uid] = { ...lead, topic, alerted: prev?.alerted || false, ig_user: uid, source_item: fromItem, source_keyword: s0.keyword || null, source_via: s0.via || "dm", status: prev?.status || "new", ...(meta.legal ? { kind: "legal" } : prev?.kind ? { kind: prev.kind } : {}), updated: IST().toISOString().slice(0, 16) };
+          const anew = !!(prev && prev.topic && prev.topic !== topic && (prev.status || "new") !== "new");   // 10 Dec: same person, new need (another keyword) after the owner already handled the first one -> a fresh lead
+          if (anew) { delete meta.tc_asked; delete meta.tc_answer; delete meta.owner_contact; }
+          leads[uid] = { ...lead, topic, ...(anew ? { history: [...(prev.history || []), { topic: prev.topic, status: prev.status, amount: prev.amount || null, service: prev.service || null, at: prev.outcome_at || prev.updated }], notes: prev.notes, meetings: prev.meetings } : {}),
+            t: prev?.t || Date.now(), phone_at: (anew ? null : prev?.phone_at) || (lead.phone ? Date.now() : null), alerted: anew ? false : (prev?.alerted || false), ig_user: uid, source_item: fromItem, source_keyword: s0.keyword || null, source_via: s0.via || "dm", status: anew ? "new" : (prev?.status || "new"), ...(meta.legal ? { kind: "legal" } : prev?.kind ? { kind: prev.kind } : {}), updated: IST().toISOString().slice(0, 16) };
           await kvPut(env, "leads", leads); await log(env, `lead ${uid}: ${lead.intent}/${lead.can_afford_30k} from ${fromItem}`);
           if (!prev) await bumpPost(env, fromItem, "leads");
           if (ready && (!prev?.alerted || (prev?.phone && lead.phone && prev.phone.replace(/\D/g, '').slice(-10) !== lead.phone.replace(/\D/g, '').slice(-10)))) {   // 8 Dec: a new/corrected number gets a fresh alert                                // every lead with a phone gets one alert; the text shows the intent
@@ -2389,6 +2392,8 @@ export default {
     ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(voiceSend(env).catch(e => log(env, `ERROR voice send: ${String(e.message).slice(0, 90)}`)));
+    if (mi % 15 === 11) ctx.waitUntil(teamCalledCheck(env).catch(e => log(env, `ERROR team-called check: ${String(e.message).slice(0, 90)}`)));
+    if (mi % 20 === 13) ctx.waitUntil(dmStats(env).catch(e => log(env, `ERROR dm stats: ${String(e.message).slice(0, 90)}`)));   // 10 Dec: every 20 min (was skipped by the snapshot minute)
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
@@ -2400,8 +2405,6 @@ export default {
           await discord(env, `⚠️ No reply sent to @${m.username || uid} for 3+ min. Their message: "${p.x}". Please reply in the Instagram app (or send me a screenshot).`); await log(env, `watchdog: unanswered DM from ${uid}`); }
       } catch (e) { await log(env, `watchdog failed: ${String(e.message).slice(0, 80)}`); }
       try { await dashLink(env); } catch (e) {}
-      if (new Date().getUTCMinutes() % 15 === 11) { try { await teamCalledCheck(env); } catch (e) { await log(env, `team-called check failed: ${String(e.message).slice(0, 60)}`); } }
-      if (new Date().getUTCMinutes() % 60 === 7) { try { await dmStats(env); } catch (e) { await log(env, `dm stats failed: ${String(e.message).slice(0, 60)}`); } }
       try { await pollComments(env); } catch (e) { await log(env, `comment poll failed: ${String(e.message).slice(0, 80)}`); }
       const t0 = Date.now();
       for (let k = 0; k < 6; k++) {
@@ -2480,7 +2483,7 @@ export default {
       if (!role || (role === "monitor" && !(await monitorAllowed(req, u)))) return new Response("no", { status: 403 });
       if (u.pathname === "/ops/dmdigest") return json(await dmDigest(env, +(u.searchParams.get("days") || 8)));
       if (u.pathname === "/ops/leads") { const L = await kv(env, "leads", {}); if (role === "owner") return json(L);
-        return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, source_keyword: l.source_keyword || null, topic: l.topic || null, status: l.status || "new", amount: l.status === "closed" ? (l.amount || 0) : 0, closed_month: l.closed_month || null, t: l.t || null, meetings: (l.meetings || []).map(m => ({ outcome: m.outcome, needs: m.needs, objections: m.objections, next: m.next })) }]))); }   // 10 Dec: outcome fields (no personal data) for the ₹1 lakh tracker
+        return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, source_keyword: l.source_keyword || null, phone_at: l.phone_at || null, topic: l.topic || null, status: l.status || "new", amount: l.status === "closed" ? (l.amount || 0) : 0, closed_month: l.closed_month || null, t: l.t || null, meetings: (l.meetings || []).map(m => ({ outcome: m.outcome, needs: m.needs, objections: m.objections, next: m.next })) }]))); }   // 10 Dec: outcome fields (no personal data) for the ₹1 lakh tracker
       if (u.pathname === "/ops/insights") {
         const posted = await kv(env, "posted", {}); const out = {};
         for (const id of Object.keys(posted).filter(i => Date.now() - posted[i].t < 7 * 86400e3)) out[id] = { posted: posted[id], events: await kv(env, `ev:${id}`, null), snapshots: await kv(env, `snap:${id}`, []) };
@@ -2655,6 +2658,7 @@ async function dmStats(env) {   // hourly: messages / people / new people per da
   const leaders = Object.values(who).map(w => ({ ...w, comments: w.comments || 0, days: Math.max(w.days || 0, w.mdays || 0), score: Math.max(w.days || 0, w.mdays || 0) * 5 + (w.comments || 0) * 3 + Math.min(w.msgs, 40) + w.share * 10 }))
     .filter(w => w.score > 0).sort((a, b) => b.score - a.score).slice(0, 50);
   await kvPut(env, "dmstats", { at: Date.now(), since: "2026-12-10", days, returning, leaders, month: mon });
+  if (new Date().getUTCMinutes() < 20) await log(env, `dm stats: today ${JSON.stringify(days[todayIST()] || {})}, ${leaders.length} on the leaderboard`);
 }
 async function dashLink(env) {   // once: send the owner the private dashboard link on Discord
   if (!(await claimOnce(env, "dashlink1", 400 * 86400))) return;

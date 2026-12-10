@@ -105,7 +105,7 @@ function paint(){
 }
 function monthCard(L){
   const mon=new Date(Date.now()+19800e3).toISOString().slice(0,7), inMon=x=>String(x||"").slice(0,7)===mon||(typeof x==="number"&&new Date(x+19800e3).toISOString().slice(0,7)===mon);
-  const got=L.filter(x=>x.phone&&(inMon(x.t)||inMon(x.updated))).length;
+  const got=L.filter(x=>x.phone&&inMon(x.phone_at||x.t||x.updated)).length;
   const called=L.filter(x=>inMon(x.outcome_at)&&!["new",undefined].includes(x.status)).length;
   const won=L.filter(x=>x.status==="closed"&&(x.closed_month===mon||x._pending)), lost=L.filter(x=>x.status==="lost"&&inMon(x.outcome_at)).length;
   const fol=L.filter(x=>["noanswer","later","meeting","talked","replied"].includes(x.status)).length, pend=L.filter(x=>x.phone&&(x.status||"new")==="new").length;
@@ -118,9 +118,9 @@ function monthCard(L){
 function funnel(){
   const ist=t=>{if(!t)return"";if(typeof t==="number")return new Date(t+19800e3).toISOString().slice(0,10);return String(t).slice(0,10)};
   const L=leadsArr(), DS=(D.dmstats&&D.dmstats.days)||{}, today=new Date(Date.now()+19800e3).toISOString().slice(0,10), mon=today.slice(0,7);
-  const leadsOn=d=>L.filter(x=>x.phone&&ist(x.t||x.updated)===d).length, wonOn=d=>L.filter(x=>x.status==="closed"&&ist(x.outcome_at)===d).length;
+  const leadsOn=d=>L.filter(x=>x.phone&&ist(x.phone_at||x.t||x.updated)===d).length, wonOn=d=>L.filter(x=>x.status==="closed"&&ist(x.outcome_at)===d).length;
   const mDays=Object.keys(DS).filter(d=>d.startsWith(mon)), sum=k=>mDays.reduce((a,d)=>a+(DS[d][k]||0),0);
-  const mLeads=L.filter(x=>x.phone&&ist(x.t||x.updated).startsWith(mon));
+  const mLeads=L.filter(x=>x.phone&&ist(x.phone_at||x.t||x.updated).startsWith(mon));
   const stages=[["new","🆕 To call"],["noanswer","📵 No answer"],["later","💬 Follow up later"],["talked","☎️ Talked"],["replied","🔁 Replied on IG"],["meeting","📅 Meeting set"],["closed","🤝 Client"],["lost","❌ Not interested"]];
   const cnt=(arr,k)=>arr.filter(x=>(x.status||"new")===k).length;
   const row=(a,b,c)=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="grow">'+a+'</span><b style="width:64px;text-align:right">'+b+'</b>'+(c!==undefined?'<b style="width:64px;text-align:right">'+c+'</b>':'')+'</div>';
@@ -129,12 +129,12 @@ function funnel(){
    +row("Clients",L.filter(x=>x.status==="closed"&&x.closed_month===mon).length)+'</div>';
   h+='<div class="card"><b>Where the leads are now</b><div class="row mute" style="padding-top:6px"><span class="grow">Stage</span><span style="width:64px;text-align:right">This month</span><span style="width:64px;text-align:right">All time</span></div>'
    +stages.map(([k,t])=>row(t,cnt(mLeads,k),cnt(L.filter(x=>x.phone),k))).join("")+row("<b>Total leads</b>",mLeads.length,L.filter(x=>x.phone).length)+'</div>';
-  const days=[...new Set([...Object.keys(DS),...L.map(x=>ist(x.t||x.updated)).filter(Boolean)])].filter(d=>d<=today).sort().reverse().slice(0,21);
+  const days=[...new Set([...Object.keys(DS),...L.map(x=>ist(x.phone_at||x.t||x.updated)).filter(Boolean)])].filter(d=>d<=today).sort().reverse().slice(0,21);
   h+='<div class="card"><b>Day by day</b><div class="scroll"><table><tr><th>Date</th><th>Messages</th><th>People</th><th>New</th><th>Leads</th><th>Clients</th></tr>'
    +days.map(d=>'<tr><td>'+new Date(d+"T00:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</td><td>'+(DS[d]?DS[d].msgs:"–")+'</td><td>'+(DS[d]?DS[d].people:"–")+'</td><td>'+(DS[d]?DS[d].new:"–")+'</td><td>'+leadsOn(d)+'</td><td>'+wonOn(d)+'</td></tr>').join("")+'</table></div><div class="mute" style="margin-top:6px">"–" = before message counting started. Leads are counted on the day they were recorded.</div></div>';
-  const months=[...new Set([...Object.keys(DS).map(d=>d.slice(0,7)),...L.map(x=>ist(x.t||x.updated).slice(0,7)).filter(Boolean)])].sort().reverse().slice(0,12);
+  const months=[...new Set([...Object.keys(DS).map(d=>d.slice(0,7)),...L.map(x=>ist(x.phone_at||x.t||x.updated).slice(0,7)).filter(Boolean)])].sort().reverse().slice(0,12);
   h+='<div class="card"><b>Month by month</b><div class="scroll"><table><tr><th>Month</th><th>Messages</th><th>New people</th><th>Leads</th><th>Clients</th><th>Earned</th></tr>'
-   +months.map(m=>{const ds=Object.keys(DS).filter(d=>d.startsWith(m)),cl=L.filter(x=>x.status==="closed"&&x.closed_month===m);return '<tr><td>'+new Date(m+"-01T00:00:00Z").toLocaleDateString("en-IN",{month:"short",year:"numeric"})+'</td><td>'+(ds.length?ds.reduce((a,d)=>a+DS[d].msgs,0):"–")+'</td><td>'+(ds.length?ds.reduce((a,d)=>a+DS[d].new,0):"–")+'</td><td>'+L.filter(x=>x.phone&&ist(x.t||x.updated).startsWith(m)).length+'</td><td>'+cl.length+'</td><td>'+rs(cl.reduce((a,x)=>a+(+x.amount||0),0))+'</td></tr>'}).join("")+'</table></div></div>';
+   +months.map(m=>{const ds=Object.keys(DS).filter(d=>d.startsWith(m)),cl=L.filter(x=>x.status==="closed"&&x.closed_month===m);return '<tr><td>'+new Date(m+"-01T00:00:00Z").toLocaleDateString("en-IN",{month:"short",year:"numeric"})+'</td><td>'+(ds.length?ds.reduce((a,d)=>a+DS[d].msgs,0):"–")+'</td><td>'+(ds.length?ds.reduce((a,d)=>a+DS[d].new,0):"–")+'</td><td>'+L.filter(x=>x.phone&&ist(x.phone_at||x.t||x.updated).startsWith(m)).length+'</td><td>'+cl.length+'</td><td>'+rs(cl.reduce((a,x)=>a+(+x.amount||0),0))+'</td></tr>'}).join("")+'</table></div></div>';
   return h}
 function leaders(){
   const Ls=(D.dmstats&&D.dmstats.leaders)||[]; if(!Ls.length) return '<div class="empty">The leaderboard fills in within an hour as people comment and message.</div>';
@@ -176,6 +176,7 @@ function openLead(id){
    +'<button class="btn" onclick="tog(\\'c\\')">🤝 Closed, became a client</button><div id="c" style="display:none"><input type="number" id="ca" placeholder="Amount agreed (₹)" inputmode="numeric"><input id="cs" placeholder="Service(s), e.g. Pvt Ltd + GST"><button class="btn p" onclick="act(\\''+id+'\\',\\'closed\\',{amount:val(\\'ca\\'),service:val(\\'cs\\')})">Save client</button></div>'
    +'<button class="btn" onclick="act(\\''+id+'\\',\\'lost\\')">❌ Not interested</button>'
    +'<textarea id="nt" rows="2" placeholder="Note (optional)"></textarea><button class="btn" onclick="act(\\''+id+'\\',\\'talked\\',{note:val(\\'nt\\')})">☎️ Save note only</button></div>'
+   +((L.history||[]).length?'<div class="card"><b>Earlier needs</b>'+L.history.map(h=>'<div class="mute" style="margin-top:4px">'+esc([h.topic,ST[h.status]||h.status,h.amount?rs(h.amount):"",h.service||"",(h.at||"").slice(0,10)].filter(Boolean).join(" · "))+'</div>').join("")+'</div>':"")
    +((L.meetings||[]).length?'<div class="card"><b>Meeting reports</b>'+L.meetings.slice().reverse().map(m=>'<div class="mute" style="margin-top:6px">'+esc((m.at||"").replace("T"," "))+' · '+esc(ST[m.outcome]||m.outcome)+'</div><div>'+esc([m.needs&&"Needs: "+m.needs,m.objections&&"Concerns: "+m.objections,m.next&&"Next: "+m.next,m.note].filter(Boolean).join(" · "))+'</div>').join("")+'</div>':"")
    +((L.notes||[]).length?'<div class="card"><b>History</b>'+L.notes.slice().reverse().map(n=>'<div class="mute" style="margin-top:6px">'+esc(n.t?.replace("T"," "))+'</div><div>'+esc(n.note)+'</div>').join("")+'</div>':"");
   document.getElementById("sheet").classList.add("show");
