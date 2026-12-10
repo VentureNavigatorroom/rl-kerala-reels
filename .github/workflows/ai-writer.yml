@@ -9,7 +9,7 @@ on:
       target: { description: "scripts this run", default: "60" }
       topics: { description: "only these topics (comma list), empty = automatic", default: "" }
 concurrency: { group: bank-writers, cancel-in-progress: false }
-permissions: { contents: write }
+permissions: { contents: write, actions: write }
 jobs:
   write:
     runs-on: ubuntu-latest
