@@ -959,9 +959,10 @@ async function botReply(env, thread, topic = "co", lang = "en") {   // topic "le
   const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
   const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
   thread = thread.map(({ owner, ...m }) => m);
-  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN, thread)); if (g) return g; }
+  const UPD = await factUpdates(env, topic);
+  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD, thread)); if (g) return g; }
   try {
-    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
+    const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
     const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
@@ -1004,6 +1005,24 @@ async function igProfile(env, igsid) {
 }
 // Keyword matching that tolerates typos, spacing, case, and Malayalam spellings
 // (e.g. "strat", "Satrt🙏", "chek list", "nmae", "സ്റ്റാർട്ട്"), without firing on ordinary words like "star", "game" or "alter".
+// 10 Dec (owner): every real rule, number or deadline we give comes with an official source people can open and learn from.
+const SOURCES = {
+  gst: "https://www.gst.gov.in", co: "https://www.mca.gov.in", roc: "https://www.mca.gov.in", acc: "https://www.gst.gov.in",
+  iec: "https://www.dgft.gov.in", fssai: "https://foscos.fssai.gov.in", ud: "https://udyamregistration.gov.in",
+  pay: "https://www.epfindia.gov.in", jobsafe: "https://www.epfindia.gov.in", hire: "https://labour.gov.in", staff: "https://labour.gov.in",
+  intern: "https://labour.gov.in", team: "https://shebox.wcd.gov.in", tm: "https://ipindia.gov.in", sui: "https://www.startupindia.gov.in",
+  sk: "https://startupmission.kerala.gov.in", inc: "https://startupmission.kerala.gov.in", kl: "https://kswift.kerala.gov.in",
+  nri: "https://www.rbi.org.in", pg: "https://www.rbi.org.in", esop: "https://www.mca.gov.in", cap: "https://www.mca.gov.in", dpr: "https://www.msme.gov.in"
+};
+const srcLine = (t, ml) => SOURCES[t] ? (ml ? "\n\n📚 Official source: " : "\n\n📚 Official source: ") + SOURCES[t] : "";
+let _upd = null;   // latest official changes found by rules_watch.py (bank/FACT_UPDATES.md), cached an hour
+async function factUpdates(env, topic) {
+  try {
+    if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
+    const L = (_upd?.x || "").split("\n").filter(l => l.includes(`[${topic}]`));
+    return L.length ? "\nLATEST OFFICIAL CHANGES (these override anything above that they contradict):\n" + L.slice(-8).join("\n") : "";
+  } catch (e) { return ""; }
+}
 const KW_TOPIC = { START: "co", NAME: "co", AFTER: "co", CHECKLIST: "co", GST: "gst", LIMIT: "gst", PENALTY: "gst", INVEST: "inv", TERMSHEET: "inv", FUNDING: "inv",
   DPIIT: "sui", BENEFITS: "sui", KSUM: "sk", GRANT: "sk", UDYAM: "ud", MSME: "ud",
   ...Object.fromEntries(Object.entries(NEWT).flatMap(([t, c]) => Object.keys(c.kws).map(k => [k, t]))) };
@@ -1268,7 +1287,7 @@ const DISCOVERY_BASE = `CONVERSATION SKILL (very important):
 - When you spot a likely extra need, mention it in ONE light line as a tip (e.g. "With 50 people, POSH and PF also apply, are those set up?"). Never list many services at once, never push.
 - Closing: once you know their situation and at least one real need, say a short call with our team is the quickest way to sort everything (name the 1-2 needs), and ask for their phone number and preferred language.`;
 const DISCOVERY = DISCOVERY_BASE + "\n- Full list of our topics (any of these can be the real need): " + Object.values(TOPICS).map(t => t.label).filter(Boolean).join(", ") + ".";
-const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I want to make our HR process systematic', 'I need to register'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
+const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I want to make our HR process systematic', 'I need to register'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Whenever you state a real rule, number, limit, fee or deadline (law, tax, labour, licence), add one last line: 'Official source: <the official site for it>' using: GST gst.gov.in / cbic-gst.gov.in, company & ROC mca.gov.in, labour codes labour.gov.in, PF epfindia.gov.in, ESIC esic.gov.in, POSH shebox.wcd.gov.in, FSSAI foscos.fssai.gov.in, IEC dgft.gov.in, Udyam udyamregistration.gov.in, trademark ipindia.gov.in, Startup India startupindia.gov.in, KSUM startupmission.kerala.gov.in, Kerala licences kswift.kerala.gov.in, FEMA/NRI rbi.org.in. Name the law or section if you are sure of it (e.g. 'Code on Wages, 2019, Sec 17'); never invent one. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
 const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
 const NO_NEED = /\b(no ?need|not needed|don'?t need|dont need|do not need|no longer|not required|not interested|not anymore|no more needed|needed? (it )?anymore|already (done|got|have|sorted|registered))\b|വേണ്ട|ആവശ്യമില്ല|\b(venda|vendaa|aavashyamilla|avashyamilla)\b/i;
 const NOT_NOW = /\b(not now|not any ?soon|not soon|not yet|not ready|maybe later|later|quit|will ask later|i'?ll (ask|come back|message) later|not right now)\b|ഇപ്പോൾ വേണ്ട|ഇപ്പൊ വേണ്ട|പിന്നെ (പറയാം|നോക്കാം|ചോദിക്കാം)|\b(ippo|ippol) venda\b|\bpinne (parayam|nokkam|chodikkam)\b/i;
@@ -2101,7 +2120,7 @@ const LANG_BTNS = ["English", "മലയാളം"];
 const LANG_PICK = t => /^\s*english\s*$/i.test(t) ? "en" : /^\s*(മലയാളം|malayalam)\s*$/i.test(t) ? "ml" : null;   // the two buttons (exact)
 const LANG_SWITCH = t => /\b(in|to|use|speak|reply in|send in)\s+english\b|\benglish\s+(please|pls|plz|mathi|venam)\b|ഇംഗ്ലീഷിൽ|ഇംഗ്ലീഷ് മതി/i.test(t) ? "en"
   : /\b(in|to|use|speak|reply in|send in)\s+malayalam\b|\bmalayalam\s+(please|pls|plz|mathi|venam)\b|മലയാളത്തിൽ|മലയാളം മതി/i.test(t) ? "ml" : null;
-function guideFor(kw, lang) { return (lang === "ml" && GUIDES_ML[kw]) || KEYWORD_REPLY[kw]; }
+function guideFor(kw, lang) { const g = (lang === "ml" && GUIDES_ML[kw]) || KEYWORD_REPLY[kw]; return g && !/Official source:/.test(g) ? g + srcLine(KW_TOPIC[kw], lang === "ml") : g; }
 const KEYWORD_OPENER = {
   START: "Hi! 👋 Thanks for your comment. Want a quick guide on which company type suits you: OPC, Private Limited or LLP? Tap the button below.",
   NAME: "Hi! 👋 Thanks for your comment. Want our tips to keep your company name from getting rejected? Tap the button below.",

@@ -4,7 +4,7 @@ topic people actually type ("company registration Kerala", "private limited comp
 "annual filing", "documents") in all three ways Malayalis search. Hashtags: at most 5 (Instagram's limit since Dec 2025).
 A script may carry its own cap_ml / cap_en / cap_mg (written by the refill task); otherwise the topic text below is used.
 No prices anywhere; facts only from the checked list in bank/batch01.py."""
-import zlib
+import zlib, re
 
 TOPIC = {
     "START": dict(
@@ -441,6 +441,12 @@ def hashtags(item_id, base, segment, topic="co"):
         if x not in tags: tags.append(x)
     return " ".join(tags[:5])
 
+# 10 Dec (owner): reels that state rules point people to the official source so they can check and learn more
+OFFICIAL = {"gst": "gst.gov.in", "acc": "gst.gov.in", "co": "mca.gov.in", "roc": "mca.gov.in", "iec": "dgft.gov.in", "fssai": "foscos.fssai.gov.in",
+            "ud": "udyamregistration.gov.in", "pay": "epfindia.gov.in", "jobsafe": "epfindia.gov.in", "hire": "labour.gov.in", "staff": "labour.gov.in",
+            "intern": "labour.gov.in", "team": "shebox.wcd.gov.in", "tm": "ipindia.gov.in", "sui": "startupindia.gov.in", "sk": "startupmission.kerala.gov.in",
+            "inc": "startupmission.kerala.gov.in", "kl": "kswift.kerala.gov.in", "nri": "rbi.org.in", "pg": "rbi.org.in"}
+
 def caption(s, head):
     """s: script (needs id, segment, base, kw; optional cap_ml/cap_en/cap_mg). head: the first line people see (hook)."""
     base, kw, seg = s["base"], s["kw"], s.get("segment", "")
@@ -457,6 +463,8 @@ def caption(s, head):
                 para += ("\n" if own else " ") + g[lang]
             if lang == "ml": para += "\n" + SEND_ML
             parts.append(para + "\n" + CTA[lang].format(base=base, promise_ml=_promise_ml(s), promise_en=PROMISE_EN.get(base, "our free guide"), promise_mg=PROMISE_EN.get(base, "free guide").removeprefix("the ")))
+        src = s.get("source") or OFFICIAL.get(s.get("topic") or "")
+        if src: parts.append("📚 Official source: " + re.sub(r"^https?://(www\.)?", "", src).rstrip("/"))
         return "\n\n".join(parts + [tags])
     out = build(True)
     if len(out) > 2200: out = build(False)   # too long: drop the segment line from custom captions, never the CTA / hashtags
