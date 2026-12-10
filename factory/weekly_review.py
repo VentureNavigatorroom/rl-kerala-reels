@@ -121,7 +121,11 @@ def main():
     score = {t: (v[2] / max(1, v[1]) * 1000 * 50 + v[1] / v[0]) for t, v in elig.items()}   # leads count far more than reach
     ranked = sorted(score, key=score.get)
     changes = []
-    if len(ranked) >= 6:
+    # 10 Dec: a second run within 5 days (6 Dec: schedule + manual dispatch) must not shift shares again (kl lost 1 pt that day)
+    try: recent = any((datetime.date.today() - datetime.date.fromisoformat(d)).days < 5 for d in re.findall(r"^## Weekly review (\d{4}-\d\d-\d\d)", open(f"{ROOT}/bank/INSIGHTS.md").read(), re.M))
+    except Exception: recent = False
+    if recent: lines.append("Share changes: none (shares already changed by a review in the last 5 days)")
+    if len(ranked) >= 6 and not recent:
         sh = dict(topics.SHARE)
         for weak, strong in zip(ranked[:2], ranked[::-1][:2]):
             if sh[weak] - STEP >= FLOOR: sh[weak] = round(sh[weak] - STEP, 4); sh[strong] = round(sh[strong] + STEP, 4); changes.append(f"{weak} → {strong}")
@@ -135,7 +139,7 @@ def main():
     lines.append("Top topics: " + ", ".join(f"{t} ({A[t][1]//max(1,A[t][0])}/reel, {A[t][2]} leads)" for t in ranked[::-1][:5]))
     lines.append("Weakest: " + ", ".join(ranked[:3]))
     lines.append("Best reels: " + ", ".join(f"{p['id']} {p.get('reach')}" for p in best))
-    lines.append("Share changes: " + (", ".join(changes) if changes else "none (not enough data)"))
+    if not recent: lines.append("Share changes: " + (", ".join(changes) if changes else "none (not enough data)"))
     try:   # 5 Dec: the week day by day from the daily checks (ops/logs/daily.jsonl)
         rows = [json.loads(x) for x in open(f"{ROOT}/ops/logs/daily.jsonl")][-14:]
         if rows: lines.append("Day by day (date: leads / keyword comments / median reach / watch / followers): " + "  ".join(f"{r['date'][5:]}: {r['leads_1d']}/{r.get('keyword_comments_1d', 0)}/{r['median_reach']}/{r['watch_s']}/{r.get('followers')}" for r in rows[-7:]))
