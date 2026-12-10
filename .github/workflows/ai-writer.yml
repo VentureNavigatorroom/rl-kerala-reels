@@ -8,11 +8,24 @@ on:
     inputs:
       target: { description: "scripts this run", default: "60" }
       topics: { description: "only these topics (comma list), empty = automatic", default: "" }
-concurrency: { group: bank-writers, cancel-in-progress: false }
+# 10 Dec: concurrency is on the write job only. On the whole workflow, the 55-min next-run sleep held the bank-writers group, so the
+# writer occupied it nearly non-stop and each next writer run (a newer pending run) cancelled a pending weekly-review / ai-news / desk-audit / translate-guides.
 permissions: { contents: write, actions: write }
 jobs:
+  wait-turn:   # 10 Dec: a newer pending run in the bank-writers group cancels an older pending one, so the writer waits (max ~60 min)
+    runs-on: ubuntu-latest   # while weekly-review / ai-news / desk-audit / translate-guides / tips-research is waiting for its turn
+    timeout-minutes: 70
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for i in $(seq 1 30); do
+            w=0; for wf in weekly-review.yml ai-news.yml desk-audit.yml translate-guides.yml tips-research.yml; do
+              k=$(gh run list -R ${{ github.repository }} -w $wf -L 3 --json status -q '[.[] | select(.status=="queued" or .status=="waiting" or .status=="pending")] | length' || echo 0); w=$((w + k)); done
+            [ "$w" -eq 0 ] && break; echo "another bank job is waiting ($w); writer waits"; sleep 120; done
   write:
+    needs: wait-turn
     runs-on: ubuntu-latest
+    concurrency: { group: bank-writers, cancel-in-progress: false }
     timeout-minutes: 90
     env:
       GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
