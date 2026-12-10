@@ -1710,6 +1710,8 @@ async function handleWebhook(env, body) {
         await log(env, `duplicate DM ignored from ${uid}`); continue; } meta.last_txt = tx0; }
       const prevIn = meta.last_in || 0;
       meta.last_in = Date.now();                                     // 24h window starts from their last message
+      { const dd = todayIST(); meta.first = meta.first || Date.now(); meta.dc = meta.dc || {}; meta.dc[dd] = (meta.dc[dd] || 0) + 1;   // 10 Dec: messages per day for the dashboard funnel (saved with meta, no extra write)
+        for (const k of Object.keys(meta.dc)) if (k < IST(new Date(Date.now() - 70 * 864e5)).toISOString().slice(0, 10)) delete meta.dc[k]; }
       let leadNote = null, vNow = false;
       try { const rn = leadNote = await leadReplied(env, uid, ev.message.text); if (rn) thread.push({ role: "assistant", content: rn }); } catch (eR) { await log(env, `lead reply check: ${String(eR.message).slice(0, 60)}`); }
       if (OPT_OUT.test(ev.message.text.replace(/^🎤\s*/u, ""))) {                           // asked us to stop: no check-ins for this person, and no further questions now
@@ -2384,6 +2386,7 @@ export default {
           await discord(env, `⚠️ No reply sent to @${m.username || uid} for 3+ min. Their message: "${p.x}". Please reply in the Instagram app (or send me a screenshot).`); await log(env, `watchdog: unanswered DM from ${uid}`); }
       } catch (e) { await log(env, `watchdog failed: ${String(e.message).slice(0, 80)}`); }
       try { await dashLink(env); } catch (e) {}
+      if (new Date().getUTCMinutes() % 60 === 7) { try { await dmStats(env); } catch (e) { await log(env, `dm stats failed: ${String(e.message).slice(0, 60)}`); } }
       try { await pollComments(env); } catch (e) { await log(env, `comment poll failed: ${String(e.message).slice(0, 80)}`); }
       const t0 = Date.now();
       for (let k = 0; k < 6; k++) {
@@ -2607,9 +2610,17 @@ async function dashData(env) {
   const ex = expFor(day), raw = async p => { try { const r = await fetch("https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/" + p, { signal: AbortSignal.timeout(5000) }); return r.ok ? await r.text() : ""; } catch (e) { return ""; } };
   const rep = await raw(`ops/logs/${day.slice(0, 7)}.md`), parts = rep.split(/\n(?=## )/);
   return { at: Date.now(), leads, fu: Object.entries(fu).map(([id, e]) => ({ id, kind: e.kind, at: e.at || null })),
-    feed: await kv(env, "feed", []), report: (parts[parts.length - 1] || "").slice(0, 6000), experiments: (await raw("bank/EXPERIMENTS.md")).slice(0, 8000),
+    feed: await kv(env, "feed", []), dmstats: await kv(env, "dmstats", null), report: (parts[parts.length - 1] || "").slice(0, 6000), experiments: (await raw("bank/EXPERIMENTS.md")).slice(0, 8000),
     stats: { followers, posts_today: Object.values(posted).filter(p => IST(new Date(p.t)).toISOString().slice(0, 10) === day).length,
       exp: ex ? `${ex.id === "alt-days" ? "1 reel on alternate days (14-20 Dec)" : "1 reel a day (28 Dec-3 Jan)"}: ${ex.post ? "reel at 9:10 PM today" : "no reel today"}` : "" } };
+}
+async function dmStats(env) {   // hourly: messages / people / new people per day, from each person's daily counters (one KV write)
+  const days = {}; let cursor, n = 0;
+  do { const L = await env.STATE.list({ prefix: "m:", cursor }); cursor = L.list_complete ? null : L.cursor;
+    for (const k of L.keys) { if (++n > 3000) { cursor = null; break; } const m = await kv(env, k.name, null); if (!m?.dc) continue;
+      const fd = m.first ? IST(new Date(m.first)).toISOString().slice(0, 10) : null;
+      for (const [d, c] of Object.entries(m.dc)) { const x = days[d] = days[d] || { msgs: 0, people: 0, new: 0 }; x.msgs += c; x.people++; if (d === fd) x.new++; } } } while (cursor);
+  await kvPut(env, "dmstats", { at: Date.now(), since: "2026-12-10", days });
 }
 async function dashLink(env) {   // once: send the owner the private dashboard link on Discord
   if (!(await claimOnce(env, "dashlink1", 400 * 86400))) return;
