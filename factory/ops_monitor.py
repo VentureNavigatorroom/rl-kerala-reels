@@ -162,6 +162,21 @@ def main():
             if len(bad) >= 5: issues.append(f"{len(bad)} error lines in the worker log, e.g. {bad[0][:160]}")
             f = get(B + "/ops/graph", {"x-ops-key": key, "Content-Type": "application/json"}, json.dumps({"ig": True, "path": "me", "params": {"fields": "followers_count"}}).encode())
             notes.append(f"Followers: {f.get('followers_count')}")
+            # 10 Dec: ₹1 lakh/month tracker + lead funnel by reel (owner marks outcomes on the lead page from the Discord alert)
+            try:
+                LD = get(B + "/ops/leads", {"x-ops-key": key}); mon = datetime.datetime.utcnow().strftime("%Y-%m")
+                won = [l for l in LD.values() if l.get("status") == "closed" and l.get("closed_month") == mon]; rev = sum(l.get("amount") or 0 for l in won)
+                day = int(datetime.datetime.utcnow().strftime("%d")); pace = rev / max(day, 1) * 30
+                notes.append(f"💰 This month: ₹{rev:,} of ₹1,00,000 ({len(won)} client(s)); at this pace about ₹{int(pace):,} by month end")
+                fun = {}
+                for l in LD.values():
+                    src = (l.get("source_keyword") or l.get("topic") or "?"); f = fun.setdefault(src, [0, 0, 0, 0, 0])
+                    f[0] += 1; f[1] += 1 if l.get("has_phone") else 0; f[2] += 1 if l.get("status") not in ("new", None) else 0; f[3] += 1 if l.get("status") == "closed" else 0; f[4] += l.get("amount") or 0
+                top = sorted(fun.items(), key=lambda kv: (-kv[1][4], -kv[1][1]))[:6]
+                if top: notes.append("Lead funnel by keyword (chats → numbers → updated → clients → ₹): " + "; ".join(f"{k} {v[0]}→{v[1]}→{v[2]}→{v[3]}→₹{v[4]:,}" for k, v in top))
+                stale = sum(1 for l in LD.values() if l.get("has_phone") and l.get("status") in ("new", None))
+                if stale: issues.append(f"{stale} lead(s) with a number still not updated: tap 'Update lead' in their Discord alert after the call, so the ₹ tracker stays right")
+            except Exception as e: notes.append(f"₹ tracker skipped ({str(e)[:60]})")
             # 7 Dec: daily DM quality check, so the RR Fitness problems can't quietly repeat for anyone
             dd = get(B + "/ops/dmdigest?days=1", {"x-ops-key": key}); probs = []
             BOOKISH = r"അയച്ചുകയറ്റ|ആഗ്രഹിക്കുന്നു|ശരിയായിരിക്കുന്നു|ഇഷ്ടമുള്ളതെത്രയും|താങ്കൾ|അതിനാൽ"

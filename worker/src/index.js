@@ -1602,9 +1602,14 @@ async function pollComments(env) {   // 9 Dec: covers EVERY post: compare commen
     }
   }
   await kvPut(env, "ccount", cc);
+  if (await claimOnce(env, "echotry2", 30 * 86400)) {   // 10 Dec: try to also get the owner's typed DMs (message_echoes); keep the old list if Instagram refuses
+    const base = "comments,messages,messaging_postbacks,messaging_referral,messaging_seen,message_reactions,mentions";
+    try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: base + ",message_echoes" }); await log(env, `echo subscribe: ${JSON.stringify(rs).slice(0, 80)}`); await env.STATE.put("echo_on", "1"); }
+    catch (e) { await log(env, `echo subscribe refused: ${String(e.message).slice(0, 100)}`); try { await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: base }); } catch (e2) {} }
+  }
   const lw0 = +(await env.STATE.get("last_wh")) || 0;
   if ((Date.now() - lw0 > 90 * 6e4 || !(await env.STATE.get("resub3"))) && await claimOnce(env, "resub3", 6 * 3600)) {   // no live notification for 90 min: re-subscribe our account to the webhook (safe to repeat)
-    try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: "comments,messages,messaging_postbacks,messaging_referral,messaging_seen,message_reactions,mentions" }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
+    try { const rs = await graph(env, `${env.IG_USER_ID}/subscribed_apps`, { subscribed_fields: "comments,messages,messaging_postbacks,messaging_referral,messaging_seen,message_reactions,mentions" + ((await env.STATE.get("echo_on")) ? ",message_echoes" : "") }); await log(env, `webhook re-subscribe: ${JSON.stringify(rs).slice(0, 80)}`); } catch (e) { await log(env, `webhook re-subscribe failed: ${String(e.message).slice(0, 100)}`); }
   }
   if (new Date().getUTCMinutes() < 5) await log(env, `comment poll: ${Object.keys(cc).length} posts watched, ${mids.length} with new comments, ${seen} comments read, ${found} new, ${errs} errors`);
   if (found) { const lw = +(await env.STATE.get("last_wh")) || 0; await log(env, `comment poll caught ${found} comment(s) the webhook missed`);
@@ -1643,7 +1648,7 @@ async function handleWebhook(env, body) {
       if (ev.message?.is_echo && ev.message.text && /collab/i.test(ev.message.text) && ev.recipient?.id) { await collabSent(env, ev.recipient.id, ev.message.text); continue; }
       if (ev.message?.is_echo && ev.message.text && ev.recipient?.id) {   // 8 Dec: the owner typed in the chat from the app: remember it so the bot knows what the person is answering
         const tk = `t:${ev.recipient.id}`, th = await kv(env, tk, []), tx = ev.message.text.trim();
-        if (!th.slice(-8).some(m => m.role === "assistant" && (m.content || "").trim() === tx)) { th.push({ role: "assistant", content: tx, owner: true }); await kvPut(env, tk, th.slice(-60)); }
+        if (!th.slice(-8).some(m => m.role === "assistant" && (m.content || "").trim() === tx)) { th.push({ role: "assistant", content: tx, owner: true }); await kvPut(env, tk, th.slice(-60)); await log(env, `owner typed in chat ${ev.recipient.id}: saved for the bot`); }
         continue;
       }
       if (!ev.message?.is_echo && (ev.message?.attachments || []).some(x => x.type === "story_mention") && ev.sender?.id) {   // 8 Dec (owner asked): someone shared our reel on their story: thank them once
@@ -2432,7 +2437,7 @@ export default {
       if (!role || (role === "monitor" && !(await monitorAllowed(req, u)))) return new Response("no", { status: 403 });
       if (u.pathname === "/ops/dmdigest") return json(await dmDigest(env, +(u.searchParams.get("days") || 8)));
       if (u.pathname === "/ops/leads") { const L = await kv(env, "leads", {}); if (role === "owner") return json(L);
-        return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, t: l.t || null }]))); }
+        return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, source_keyword: l.source_keyword || null, topic: l.topic || null, status: l.status || "new", amount: l.status === "closed" ? (l.amount || 0) : 0, closed_month: l.closed_month || null, t: l.t || null }]))); }   // 10 Dec: outcome fields (no personal data) for the ₹1 lakh tracker
       if (u.pathname === "/ops/insights") {
         const posted = await kv(env, "posted", {}); const out = {};
         for (const id of Object.keys(posted).filter(i => Date.now() - posted[i].t < 7 * 86400e3)) out[id] = { posted: posted[id], events: await kv(env, `ev:${id}`, null), snapshots: await kv(env, `snap:${id}`, []) };
@@ -2670,7 +2675,12 @@ async function leadAction(env, id, f) {
     const t = Date.parse((f.when || "") + "T10:00:00+05:30"); if (!t) return { ok: false, msg: "Please pick a date." };
     fu[id] = { kind: "later", at: t, sent: {} }; msg = `You'll get a reminder on ${f.when} at 10:00.`;
   } else if (a === "talked") { msg = "Saved. Pick 'Meeting set' or 'Follow up later' if there is a next step."; }
-  else if (a === "closed") msg = "Great! 🎉 Saved as a client. Reminders stopped.";
+  else if (a === "closed") {   // 10 Dec: amount + service, for the ₹1 lakh/month target
+    L.amount = Math.max(0, parseInt(String(f.amount || "0").replace(/\D/g, "")) || 0); L.service = String(f.service || "").slice(0, 120); L.closed_month = IST().toISOString().slice(0, 7);
+    const mo = Object.values({ ...(await kv(env, "leads", {})), [id]: L }).filter(x => x.status === "closed" || x === L).filter(x => x.closed_month === L.closed_month).reduce((a, x) => a + (x.amount || 0), 0);
+    msg = `Great! 🎉 Saved as a client (₹${L.amount.toLocaleString("en-IN")}, ${escH(L.service)}). This month so far: ₹${mo.toLocaleString("en-IN")} of ₹1,00,000. Reminders stopped.`;
+    await discord(env, `💰 New client: ${TOPICS[L.topic]?.label || "lead"} · ₹${L.amount.toLocaleString("en-IN")} · ${L.service}\n📍 Came from: ${L.source_item || "?"}${L.source_keyword ? " (" + L.source_keyword + ")" : ""}\n📊 This month: ₹${mo.toLocaleString("en-IN")} / ₹1,00,000`);
+  }
   else if (a === "lost") msg = "Saved. Reminders stopped.";
   else return { ok: false, msg: "Unknown action." };
   await kvPut(env, "lead_fu", fu);
@@ -2698,7 +2708,7 @@ async function leadPage(env, id, k, note = "") {
 ${f("meeting", "📅 Talked, meeting set", `<small>Meeting date and time (IST)</small><input type="datetime-local" name="when" required>`, "p")}
 ${f("noanswer", "📵 No answer / phone off / not replying")}
 ${f("later", "💬 Talked, follow up later", `<small>Remind me on</small><input type="date" name="when" min="${today}" required>`)}
-${f("closed", "🤝 Closed, became a client")}
+${f("closed", "🤝 Closed, became a client", `<small>Amount agreed (₹)</small><input type="number" name="amount" min="0" step="500" required><small>Service(s)</small><input name="service" placeholder="e.g. Pvt Ltd + GST" required>`, "p")}
 ${f("lost", "❌ Not interested")}
 ${f("talked", "☎️ Talked (note only)", `<textarea name="note" rows="2" placeholder="Optional note"></textarea>`)}
 </div><small>Private link: anyone with it can update this lead, so don't share it.</small>`);
@@ -2707,8 +2717,9 @@ async function leadBoard(env, k) {
   const all = await kv(env, "leads", {}); const fu = await kv(env, "lead_fu", {});
   const open = Object.entries(all).filter(([, L]) => L.phone && !["closed", "lost"].includes(L.status)).sort((a, b) => String(b[1].updated || "").localeCompare(String(a[1].updated || "")));
   const rows = await Promise.all(open.slice(0, 60).map(async ([id, L]) => `<div class="card"><b>${escH(TOPICS[L.topic]?.label || "Lead")}</b> · ${escH(STATUS_TXT[L.status] || "🆕 New, not updated")}<br>📞 ${escH(L.phone)} · 🗣 ${escH(L.language || "?")}${fu[id]?.kind === "ghost" ? ` · follow-up ${(fu[id].step || 0) + 1}/${LEADFU_DAYS.length}` : ""}<br><small>${escH(L.updated || "")}</small> · <a href="${await leadUrl(env, id)}">update</a></div>`));
-  const closed = Object.values(all).filter(L => L.status === "closed").length;
-  return pageHtml("Open leads", `<h1>Open leads (${open.length})</h1><small>Clients so far: ${closed}</small>${rows.join("") || "<p>No open leads.</p>"}`);
+  const closed = Object.values(all).filter(L => L.status === "closed").length, mon = IST().toISOString().slice(0, 7);
+  const mo = Object.values(all).filter(L => L.status === "closed" && L.closed_month === mon).reduce((a, L) => a + (L.amount || 0), 0);
+  return pageHtml("Open leads", `<h1>Open leads (${open.length})</h1><small>Clients so far: ${closed} · This month: ₹${mo.toLocaleString("en-IN")} of ₹1,00,000 (${Math.round(mo / 1000)}%)</small>${rows.join("") || "<p>No open leads.</p>"}`);
 }
 // every 10 minutes: due reminders (meeting, follow-up steps, later); one daily list of leads not updated for 24 h
 async function leadReminders(env) {
