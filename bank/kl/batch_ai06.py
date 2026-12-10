@@ -46,19 +46,5 @@ duo('lct043', 'home_office', 'B', 'library', '3 കാര്യം:\nകേര�
  cap_en='3 essential points for starting an office in Kerala: Get the local body license first, register for Shops Act within 60 days, and renew it annually. Is your office compliance up to date?',
  cap_mg='Keralathil office thudangunnavar shraddhikkenda 3 pradhana karyangal ivayanu. Local body licensum Shops Actum nirbandhamanu. Ningalude office rekhakal krithyamano?')
 
-toon('lcx17', 'town_business', 'B', {'A': 'ബിനു', 'B': 'അപ്പൂപ്പൻ', 'C': 'സൽമ'}, 'കട ടൗണിലേക്ക് മാറ്റിയോ?\nകെ-സ്മാർട്ട് വഴി\nഅപേക്ഷിക്കാം!', [('A', 'അപ്പൂപ്പൻ പറഞ്ഞതുപോലെ ടൗണിലെ പുതിയ കടയിലേക്ക് ലൈസൻസ് മാറ്റണം.'), ('B', 'ബിനുവേ, ടൗണിലെ കാര്യങ്ങൾക്ക് ഇപ്പോൾ കെ-സ്മാർട്ട് എന്ന പോർട്ടലുണ്ട്.'), ('C', 'അതെന്താണ് അപ്പൂപ്പൻ ഈ കെ-സ്മാർട്ട് എന്ന് പറയുന്നത്?'), ('B', 'മുനിസിപ്പാലിറ്റിയിലും കോർപ്പറേഷനിലും സേവനങ്ങൾ ഓൺലൈനായി നൽകുന്ന സംവിധാനമാണത്.')],
- {'title': 'കെ-സ്മാർട്ട് അറിയാം', 'rows': [('ഉദ്ദേശ്യം', 'ഓൺലൈൻ സേവനങ്ങൾ'), ('സ്ഥലം', 'മുനിസിപ്പാലിറ്റി / കോർപ്പറേഷൻ'), ('നേട്ടം', 'ഓഫീസ് സന്ദർശനം വേണ്ട')], 'total': ('സേവനം', 'വേഗത്തിൽ ലഭ്യമാകും')},
- ['കെ-സ്മാർട്ട് എന്നത് നഗരസഭകളിലെ സേവനങ്ങൾക്കുള്ള ഓൺലൈൻ പോർട്ടലാണ്.', 'ലൈസൻസ് അപേക്ഷകളും പുതുക്കലും ഇതിലൂടെ എളുപ്പത്തിൽ ചെയ്യാം.'],
- 'നഗരസഭകളിലെ ബിസിനസ് ലൈസൻസ് ഇനി\nകെ-സ്മാർട്ട് പോർട്ടൽ വഴി ലളിതമായി നേടാം.', topics.CTAS['kl'][1], mentor='B', series='ബിനുവിന്റെ പുതിയ കട', ep=17, next='അടുത്ത എപ്പിസോഡിൽ ഷോപ്സ് ആക്ട് സൈറ്റിനെ കുറിച്ച്!', scene='shop', theme='new',
- cap_ml='ബിനുവിന്റെ പുതിയ കട, എപ്പിസോഡ് 17: ടൗണിൽ ബിസിനസ് തുടങ്ങുന്നവർക്ക് കെ-സ്മാർട്ട് വഴി ലൈസൻസ് നടപടികൾ ലളിതമാക്കാം. എന്താണ് ഈ പോർട്ടൽ? കൂടുതൽ അറിയാൻ വീഡിയോ കാണൂ. അടുത്ത എപ്പിസോഡിനായി ഫോളോ ചെയ്യൂ!',
- cap_en="Binu's New Shop, episode 17: K-SMART makes licensing easy for businesses in municipalities and corporations. What is this portal? Watch to learn more. Follow for the next episode!",
- cap_mg='Binuvinte Puthiya Kada, episode 17: Townil business thudangunnavarkk K-SMART vazhi licence nadapadikal lalithamaakkam. Enthanu ee portal? Kooduthal ariyan video kanoo. Next episodinayi follow cheyyoo!')
 
-toon('lcx18', 'new_shop', 'B', {'A': 'ബിനു', 'B': 'അപ്പൂപ്പൻ', 'C': 'സൽമ'}, 'ഷോപ്സ് ആക്ട് അപേക്ഷിക്കാൻ\nഎൽ.സി.എ.എസ്\nസൈറ്റ് അറിയാമോ?', [('A', 'അപ്പൂപ്പൻ പറഞ്ഞ ലൈസൻസ് കിട്ടി, ഇനി ഷോപ്സ് ആക്ട് മാറ്റണം.'), ('B', 'അതിനായി നീ എൽ.സി.എ.എസ് എന്ന ഓൺലൈൻ പോർട്ടൽ ഉപയോഗിക്കണം.'), ('C', 'അത് ലേബർ ഡിപ്പാർട്ട്മെന്റിന്റെ സൈറ്റാണോ അപ്പൂപ്പൻ?'), ('B', 'അതെ സൽമേ, ലേബർ കമ്മീഷണറേറ്റ് ഓട്ടോമേഷൻ സിസ്റ്റം വഴിയാണ് അപേക്ഷിക്കേണ്ടത്.')],
- {'title': 'എന്താണ് എൽ.സി.എ.എസ്?', 'rows': [('പൂർണ്ണരൂപം', 'ലേബർ കമ്മീഷണറേറ്റ് ഓട്ടോമേഷൻ സിസ്റ്റം'), ('ഉപയോഗം', 'ഷോപ്സ് ആക്ട് രജിസ്ട്രേഷൻ'), ('രീതി', 'പൂർണ്ണമായും ഓൺലൈൻ')], 'total': ('പോർട്ടൽ', 'രജിസ്ട്രേഷൻ എളുപ്പമാക്കുന്നു')},
- ['ഷോപ്സ് ആക്ട് രജിസ്ട്രേഷനും പുതുക്കലും എൽ.സി.എ.എസ് പോർട്ടൽ വഴി ചെയ്യാം.', 'ലേബർ കമ്മീഷണറേറ്റിന്റെ ഔദ്യോഗിക ഓൺലൈൻ സംവിധാനമാണിത്.'],
- 'ഷോപ്സ് ആക്ട് സർട്ടിഫിക്കറ്റിനായി എൽ.സി.എ.എസ്\nപോർട്ടൽ വഴി ഓൺലൈനായി അപേക്ഷിക്കാം.', topics.CTAS['kl'][0], mentor='B', series='ബിനുവിന്റെ പുതിയ കട', ep=18, next='അടുത്ത എപ്പിസോഡിൽ ഷോപ്സ് ആക്ട് പുതുക്കുന്നതിലെ ഒരു എളുപ്പവഴി!', scene='shop', theme='new',
- cap_ml='ബിനുവിന്റെ പുതിയ കട, എപ്പിസോഡ് 18: ഷോപ്സ് ആക്ട് രജിസ്ട്രേഷനായി ഉപയോഗിക്കേണ്ട എൽ.സി.എ.എസ് പോർട്ടലിനെ കുറിച്ചാണ് ഈ എപ്പിസോഡ്. എങ്ങനെയാണ് അപേക്ഷിക്കേണ്ടത്? കൂടുതൽ അറിയാൻ വീഡിയോ കാണൂ. അടുത്ത എപ്പിസോഡിനായി ഫോളോ ചെയ്യൂ!',
- cap_en="Binu's New Shop, episode 18: This episode explains the LCAS portal used for Shops Act registration. How to apply online? Watch to learn more. Follow for the next episode!",
- cap_mg='Binuvinte Puthiya Kada, episode 18: Shops Act registrationayi upayogikkenda LCAS portaline kurichanu ee episode. Enganeyanu apekshikkendath? Kooduthal ariyan video kanoo. Next episodinayi follow cheyyoo!')
 

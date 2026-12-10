@@ -222,16 +222,22 @@ for t in banks["stories"]:
 # 5. repeated or near-duplicate hooks (reels and carousels) and poster angles
 import difflib
 def norm(t): return re.sub(r"[\s\"'.,!?:…]+", "", t)
+def _near(pairs, lim):
+    """(a, b) index pairs whose SequenceMatcher ratio > lim (or equal). 10 Dec: same result as before, but the cheap upper
+    bounds (real_quick_ratio, quick_ratio) are tried first and seq2 is cached, so 3,000+ hooks take seconds, not ~7 minutes"""
+    s, out = difflib.SequenceMatcher(None), []
+    for b in range(len(pairs)):
+        s.set_seq2(pairs[b][1])
+        for a in range(b):
+            if pairs[a][1] == pairs[b][1]: out.append((a, b)); continue
+            s.set_seq1(pairs[a][1])
+            if s.real_quick_ratio() > lim and s.quick_ratio() > lim and s.ratio() > lim: out.append((a, b))
+    return sorted(out)
 for name in ("reels", "carousels"):
     hs = [(x["id"], norm(x["hook"])) for x in banks[name]]
-    for a in range(len(hs)):
-        for b in range(a + 1, len(hs)):
-            if hs[a][1] == hs[b][1] or difflib.SequenceMatcher(None, hs[a][1], hs[b][1]).ratio() > 0.85:
-                err(f"{hs[b][0]}: hook repeats / nearly repeats {hs[a][0]}")
+    for a, b in _near(hs, 0.85): err(f"{hs[b][0]}: hook repeats / nearly repeats {hs[a][0]}")
 pa = [(p["id"], norm(p.get("big", "") + p.get("text", "") + p.get("myth", "") + p.get("title", "") + "".join(p.get("items", [])))) for p in banks["posters"]]
-for a in range(len(pa)):
-    for b in range(a + 1, len(pa)):
-        if difflib.SequenceMatcher(None, pa[a][1], pa[b][1]).ratio() > 0.8: err(f"{pa[b][0]}: poster nearly repeats {pa[a][0]}")
+for a, b in _near(pa, 0.8): err(f"{pa[b][0]}: poster nearly repeats {pa[a][0]}")
 
 # tips + news (owner, 19 Nov night): news / opportunity / correction must cite an official source and an "as of" date
 import re as _re

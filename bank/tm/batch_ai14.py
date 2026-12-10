@@ -4,11 +4,6 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('tmd079', 'd2c_brand', 'B', 'home', 'കമ്പനി പേര് കിട്ടി. ബ്രാൻഡ് സേഫ് ആയോ?', [('A', 'wide', 'അരുണേ, ഞാൻ കമ്പനി രജിസ്റ്റർ ചെയ്തു, എന്റെ ബ്രാൻഡ് പേര് എന്റേത് തന്നെയല്ലേ?'), ('V', 'V', 'സ്നേഹേ, അത് തന്നെ പലരും തെറ്റിദ്ധരിക്കുന്നത്. കമ്പനി പേര് വേറെ, ബ്രാൻഡ് വേറെ.'), ('A', 'A', 'കമ്പനി നാമം അംഗീകാരം ബ്രാൻഡിനെ സംരക്ഷിക്കില്ല. ട്രേഡ്മാർക്ക് വേണം.'), ('V', 'wide', 'പേര് രജിസ്റ്റർ ചെയ്താലും ബ്രാൻഡ് ഓപ്പൺ ആകാം.')],
- 'കമ്പനി പേര്\nബ്രാൻഡ് അല്ല', topics.CTAS['tm'][1], theme='crm',
- cap_ml='കമ്പനി പേര് അംഗീകരിച്ചാൽ ബ്രാൻഡ് സംരക്ഷിക്കപ്പെടും എന്ന് പലരും കരുതുന്നു. ട്രേഡ്മാർക്ക് ഫയൽ ചെയ്യാത്തവർക്ക് പേര് നേരത്തെ ഉപയോഗിച്ച ആൾ വന്നാൽ ബുദ്ധിമുട്ട് ഉണ്ടാകാം. നിങ്ങൾ കമ്പനി പേര് മാത്രം കിട്ടി ബ്രാൻഡ് സേഫ് ആയി എന്ന് കരുതിയിട്ടുണ്ടോ?',
- cap_en='Many people think a company name approval protects their brand. Without a trademark filing, someone who used the name earlier can create trouble. Did you think company name approval alone made your brand safe?',
- cap_mg='Company peru angikarithal brand samrakshikkapedum ennu palarum karuthunnu. Trademark file cheyyathavarude peru nerathe upayogicha aal vannal budhimuttu undakum. Ningal company peru mathram kitti brand safe ayi ennu karuthiyittundo?')
 
 duo('tmd080', 'app_founder', 'A', 'office', 'ഫയൽ ചെയ്തു. ലേബലിൽ R വച്ചോ?', [('A', 'wide', 'രാഹുലേ, ആപ്പ് ലോഞ്ച് കഴിഞ്ഞു, ലേബലിൽ ആർ ചിഹ്നം വച്ചു. കുഴപ്പമില്ലല്ലോ?'), ('V', 'V', 'നേഹ, ഫയൽ ചെയ്താൽ ടി എം മാത്രം. ആർ രജിസ്റ്റർ ചെയ്ത ശേഷം മാത്രം.'), ('A', 'A', 'ട്രേഡ്മാർക്ക് ഫയൽ ചെയ്ത ശേഷം ടി എം ചിഹ്നം ഉപയോഗിക്കാം, ആർ അല്ല.'), ('V', 'wide', 'ഫയൽ ചെയ്താൽ ടി എം, രജിസ്ട്രേഷൻ കഴിഞ്ഞാലേ ആർ.')],
  'ഫയൽ ചെയ്താൽ ടി എം\nരജിസ്ട്രേഷനേ ആർ', topics.CTAS['tm'][0], theme='faq',
@@ -40,9 +35,4 @@ duo('tmd084', 'food_brand', 'A', 'beach', 'ഗൾഫിലെ സഹോദരന
  cap_en='A friend starting a shop in Kerala may think company name approval makes the brand safe. A name without a trademark filing can be lost to an earlier user. Send this to your friend who is starting a shop.',
  cap_mg='Nattil shop thudanguna suhruthinu company peru kittiyal brand safe ayi ennu thettidhharikkum. Trademark file cheyyatha peru nerathe upayogicha aalkku nashtam akum. Shop thudanguna ningalude suhruthinu ithu ayachu kodukku.')
 
-duo('tmt085', 'copied_brand', 'A', 'classroom', '3 കാര്യം: ട്രേഡ്മാർക്ക് തെറ്റുകൾ ഒഴിവാക്കൂ', [('A', 'wide', 'ആദർശേ, ട്രേഡ്മാർക്ക് എടുക്കുമ്പോൾ ഏത് ക്ലാസ് തിരഞ്ഞെടുക്കണം എന്ന് എനിക്ക് അറിയില്ല.'), ('V', 'V', 'നിമ്മീ, നീ വിൽക്കുന്ന സാധനത്തിന്റെ ക്ലാസിലാണ് ഫയൽ ചെയ്യേണ്ടത്.'), ('A', 'A', '45 ക്ലാസുകൾ ഉണ്ട്, നീ ട്രേഡ് ചെയ്യുന്ന ക്ലാസിൽ ഫയൽ ചെയ്യൂ.'), ('V', 'wide', 'തെറ്റായ ക്ലാസ്, പേര് സേഫ് അല്ല.')],
- 'ട്രേഡ് ക്ലാസിൽ ഫയൽ ചെയ്യൂ\n45 ക്ലാസുകൾ ഉണ്ട്', topics.CTAS['tm'][0], theme='tip',
- cap_ml='ട്രേഡ്മാർക്ക് ഫയൽ ചെയ്യുമ്പോൾ 45 ക്ലാസുകളിൽ നിന്ന് നീ ട്രേഡ് ചെയ്യുന്ന ക്ലാസ് തിരഞ്ഞെടുക്കണം. തെറ്റായ ക്ലാസിൽ ഫയൽ ചെയ്താൽ ആ ഉൽപ്പന്നത്തിന് സംരക്ഷണം കിട്ടില്ല. നീ ട്രേഡ് ചെയ്യുന്ന ക്ലാസ് ശരിയായി തിരഞ്ഞെടുത്തിട്ടുണ്ടോ?',
- cap_en='When filing a trademark, choose the class you trade in from the 45 classes. Filing in the wrong class may not protect that product. Did you choose the correct class you trade in?',
- cap_mg='Trademark file cheyumbol 45 classukalil ninne nee trade cheyunna class theranjedukkanam. Thettaya classil file cheythal aa ulpannathinu samrakshanam kittilla. Nee trade cheyunna class shariyayi theranjeduthittundo?')
 

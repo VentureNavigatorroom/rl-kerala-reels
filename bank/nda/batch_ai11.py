@@ -10,11 +10,6 @@ duo('ndd094', 'freelancer_nda', 'A', 'library', 'രണ്ട് പേർക്
  cap_en='Are NDAs only one-way? Mutual NDAs protect information shared by both parties. Comment to learn more.',
  cap_mg='NDA kararakal oru vasathekku mathramano? Mutual NDA vazhi rendu koottarkkum vivarangal surakshithamakkam. Kooduthal ariyan comment cheyyoo.')
 
-duo('ndt095', 'vendor_supplier', 'A', 'classroom', '3 കാര്യം:\nNDA ഒപ്പിടുമ്പോൾ', [('A', 'wide', 'ആദർശേ, NDA എഴുതുമ്പോൾ എന്തൊക്കെ ശ്രദ്ധിക്കണം? വെറുതെ ഒപ്പിട്ടാൽ മതിയോ?'), ('V', 'V', 'നിമ്മീ, ആദ്യം ഏതാണ് രഹസ്യ വിവരം എന്ന് കൃത്യമായി എഴുതി വെക്കണം.'), ('A', 'A', 'കാലാവധിയും അത് ലംഘിച്ചാൽ ഉള്ള പരിഹാരങ്ങളും ഉൾപ്പെടുത്തണം.'), ('V', 'wide', 'സംസ്ഥാനത്തെ സ്റ്റാമ്പ് നിയമം അനുസരിച്ച് സ്റ്റാമ്പ് ചെയ്തിരിക്കണം.')],
- 'ശരിയായ NDA\nബിസിനസ് സുരക്ഷയാണ്', topics.CTAS['nda'][0], theme='tip',
- cap_ml='NDA തയ്യാറാക്കുമ്പോൾ ശ്രദ്ധിക്കേണ്ട 3 പ്രധാന കാര്യങ്ങൾ. ബിസിനസ് വിവരങ്ങൾ സുരക്ഷിതമാക്കാൻ ഇത് സഹായിക്കും. കൂടുതൽ വിവരങ്ങൾക്ക് കമന്റ് ചെയ്യൂ.',
- cap_en='3 key things to check when drafting an NDA. This helps keep your business data safe. Comment for more information.',
- cap_mg='NDA tayyarakkumbol shraddhikenda 3 pradhana karyangal. Business vivarangal surakshithamakkan ithu sahayikkum. Kooduthal vivarangalkku comment cheyyoo.')
 
 desk('ndk001', 'founder_pitching', 'A', 'ഇൻവെസ്റ്റർ NDA ഒപ്പിടില്ല.\nഎന്റെ ഐഡിയ സേഫ് ആണോ?', [('W', 'wide', 'സത്യം പറ, ഇൻവെസ്റ്റർ NDA ഒപ്പിടില്ല. ഞാൻ എന്റെ ഐഡിയ പറയേണ്ടി വരുമോ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ നീ കോൺഫിഡൻഷ്യൽ ആയ വിവരങ്ങൾ മാത്രം തരംതിരിക്കണം.'), ('W', 'close', 'എല്ലാം രഹസ്യമാണല്ലോ. പിന്നെങ്ങനെ ബിസിനസ് പറയും?'), ('K', 'panel:idea', 'നിസാർ പബ്ലിക് ആയ കാര്യങ്ങൾ മാത്രം ആദ്യം ഇൻവെസ്റ്റർക്ക് നൽകി.'), ('K', 'panel:search', 'പൊതുവായി ലഭ്യമായ വിവരങ്ങൾക്ക് NDA ബാധകമല്ലെന്ന് അവൻ അറിഞ്ഞു.'), ('W', 'think:gulf', 'അപ്പോൾ പബ്ലിക് ആയ വിവരങ്ങൾ എല്ലാവർക്കും അറിയാമല്ലോ?'), ('K', 'panel:scale', 'ഇൻഡിപെൻഡന്റ് ആയി ഡെവലപ്പ് ചെയ്ത കാര്യങ്ങളും ഇതിൽ വരുമെന്ന് ഓർക്കുക.'), ('K', 'panel:warning', 'ഇൻവെസ്റ്റർ പലരും പിച്ച് സ്റ്റേജിൽ NDA ഒപ്പിടില്ലെന്നത് ഓർക്കുക.'), ('W', 'gag:papers', 'അപ്പോൾ ഞാൻ എന്റെ സീക്രട്ട് ഫോർമുല ഇപ്പോൾ നൽകേണ്ടതില്ലേ?'), ('K', 'react:laugh', 'ആദ്യം പബ്ലിക് ഡാറ്റ മാത്രം നൽകൂ. ബാക്കി പിന്നീട് സംസാരിക്കാം.')],
  'സീക്രട്ടുകൾ സൂക്ഷിക്കുക\nവിശ്വാസം വളർത്തുക', topics.CTAS['nda'][0], example='നിസാർ', theme='faq', opener='rejected',

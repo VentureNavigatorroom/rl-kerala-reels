@@ -4,7 +4,7 @@ for short 3D reels and tips that follow the same rules as ops/scheduled_tasks/re
 bank/<topic>/batch_aiNN.py, runs check_bank, and keeps only scripts that pass. Usage:
   python3 factory/ai_writer.py [--target 60] [--per-call 6] [--topics raise,deck] [--dry]
 """
-import os, re, sys, json, glob, argparse, subprocess, random, urllib.request
+import os, re, sys, json, glob, argparse, subprocess, random, urllib.request, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topics, ai_router, desk, voice
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -353,7 +353,9 @@ def check():
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
-    ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--budget", type=float, default=float(os.environ.get("WRITER_BUDGET_MIN") or 65)); a = ap.parse_args()
+    t0 = time.time()   # 10 Dec: stop starting new topics after --budget minutes, so the gate always runs before the job's 90-min timeout
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     order = [t for t in a.topics.split(",") if t] or [t for d, t in runway() if d < 45]   # topics with 45+ days of scripts are skipped (saves the free quota)
     if not a.topics:   # topics behind the monthly lead target (bank/PRIORITY.json, weekly) are written first
@@ -362,6 +364,7 @@ def main():
     written, files, log = 0, [], []
     for t in order:
         if written >= a.target: break
+        if time.time() - t0 > a.budget * 60: print(f"[writer] time budget ({a.budget:.0f} min) used; gating what was written"); break
         last, _, fno = existing(t)
         try: scripts, prov, model = ask(t, a.per_call, last + 1)
         except Exception as e: print(f"[writer] {t}: {e}"); log.append(f"{t}: failed ({str(e)[:120]})"); continue
