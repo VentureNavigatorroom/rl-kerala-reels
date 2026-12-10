@@ -421,7 +421,9 @@ const SHOUT_CTA = "Want your name here next time? Comment WELCOME on any post or
 async function shoutNote(env, uname, igsid, patch) {   // registry keyed by lowercase username
   if (!uname) return; const reg = await kv(env, "shout", {}); const k = uname.toLowerCase();
   const r = reg[k] || { u: uname, eng: {} }; if (igsid) r.id = igsid;
-  if (patch === "engage") { const mo = IST().toISOString().slice(0, 7), d = IST().toISOString().slice(8, 10); const a = r.eng[mo] || []; if (a.includes(d)) return; a.push(d); r.eng[mo] = a; for (const m0 of Object.keys(r.eng)) if (m0 < IST(new Date(Date.now() - 70 * 86400e3)).toISOString().slice(0, 7)) delete r.eng[m0]; }
+  if (patch === "engage" || patch === "comment") { const mo = IST().toISOString().slice(0, 7), d = IST().toISOString().slice(8, 10);
+    if (patch === "comment") { r.cm = r.cm || {}; r.cm[mo] = (r.cm[mo] || 0) + 1; }   // 10 Dec: comment count for the dashboard leaderboard
+    const a = r.eng[mo] || []; if (a.includes(d)) { if (patch === "comment") { reg[k] = r; await kvPut(env, "shout", reg); } return; } a.push(d); r.eng[mo] = a; for (const m0 of Object.keys(r.eng)) if (m0 < IST(new Date(Date.now() - 70 * 86400e3)).toISOString().slice(0, 7)) delete r.eng[m0]; }
   else Object.assign(r, patch);
   reg[k] = r; await kvPut(env, "shout", reg);
 }
@@ -1933,7 +1935,7 @@ async function handleWebhook(env, body) {
       await log(env, `comment from @${who}${ch.value.parent_id ? " (reply in thread)" : ""}: ${ch.value.text.slice(0, 60)}`);
       if ((ch.value.from?.id && ch.value.from.id === env.IG_USER_ID) || (ch.value.from?.username || "").toLowerCase() === OWN_USERNAME) continue;   // our own comments
       const item = await mediaToItem(env, ch.value.media?.id); await bumpPost(env, item, "comments");
-      if (ch.value.from?.username) await shoutNote(env, ch.value.from.username, null, "engage");
+      if (ch.value.from?.username) await shoutNote(env, ch.value.from.username, null, "comment");
       if (/^\s*welcome[.!🙏 ]*$/i.test(ch.value.text)) {   // asks to be featured: one private reply with the consent question
         try { await sendMsg(env, { comment_id: ch.value.id }, SHOUT_Q, SHOUT_BTN); await shoutNote(env, ch.value.from?.username, null, { asked: true }); } catch (e) { await log(env, `welcome reply failed: ${e.message}`); }
         continue;
@@ -2615,12 +2617,18 @@ async function dashData(env) {
       exp: ex ? `${ex.id === "alt-days" ? "1 reel on alternate days (14-20 Dec)" : "1 reel a day (28 Dec-3 Jan)"}: ${ex.post ? "reel at 9:10 PM today" : "no reel today"}` : "" } };
 }
 async function dmStats(env) {   // hourly: messages / people / new people per day, from each person's daily counters (one KV write)
-  const days = {}; let cursor, n = 0;
+  const days = {}, mon = todayIST().slice(0, 7), who = {}; let cursor, n = 0, returning = 0;
   do { const L = await env.STATE.list({ prefix: "m:", cursor }); cursor = L.list_complete ? null : L.cursor;
     for (const k of L.keys) { if (++n > 3000) { cursor = null; break; } const m = await kv(env, k.name, null); if (!m?.dc) continue;
       const fd = m.first ? IST(new Date(m.first)).toISOString().slice(0, 10) : null;
-      for (const [d, c] of Object.entries(m.dc)) { const x = days[d] = days[d] || { msgs: 0, people: 0, new: 0 }; x.msgs += c; x.people++; if (d === fd) x.new++; } } } while (cursor);
-  await kvPut(env, "dmstats", { at: Date.now(), since: "2026-12-10", days });
+      for (const [d, c] of Object.entries(m.dc)) { const x = days[d] = days[d] || { msgs: 0, people: 0, new: 0 }; x.msgs += c; x.people++; if (d === fd) x.new++; }
+      const md = Object.keys(m.dc).filter(d => d.startsWith(mon)); if (md.length >= 2) returning++;
+      if (m.username && md.length) who[m.username.toLowerCase()] = { u: m.username, msgs: md.reduce((a, d) => a + m.dc[d], 0), mdays: md.length, share: m.mention_thanked && IST(new Date(m.mention_thanked)).toISOString().startsWith(mon) ? 1 : 0 }; } } while (cursor);
+  const reg = await kv(env, "shout", {});
+  for (const r of Object.values(reg)) { const k = (r.u || "").toLowerCase(); if (!k) continue; const w = who[k] = who[k] || { u: r.u, msgs: 0, mdays: 0, share: 0 }; w.comments = r.cm?.[mon] || 0; w.days = (r.eng?.[mon] || []).length; }
+  const leaders = Object.values(who).map(w => ({ ...w, comments: w.comments || 0, days: Math.max(w.days || 0, w.mdays || 0), score: Math.max(w.days || 0, w.mdays || 0) * 5 + (w.comments || 0) * 3 + Math.min(w.msgs, 40) + w.share * 10 }))
+    .filter(w => w.score > 0).sort((a, b) => b.score - a.score).slice(0, 50);
+  await kvPut(env, "dmstats", { at: Date.now(), since: "2026-12-10", days, returning, leaders, month: mon });
 }
 async function dashLink(env) {   // once: send the owner the private dashboard link on Discord
   if (!(await claimOnce(env, "dashlink1", 400 * 86400))) return;

@@ -34,7 +34,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + 
 header h1{font-size:18px;margin:0;flex:1}.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--acc2);color:var(--acc);white-space:nowrap}.pill.off{background:#fde68a;color:#78350f}
 main{padding:12px 14px calc(84px + env(safe-area-inset-bottom));max-width:760px;margin:0 auto}
 nav{position:fixed;bottom:0;left:0;right:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-nav button{flex:1;border:0;background:none;color:var(--mute);padding:9px 0 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button{flex:1;min-width:0;border:0;background:none;color:var(--mute);padding:9px 0 8px;font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px}
 nav button b{font-size:20px;line-height:1}nav button.on{color:var(--acc);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -56,7 +56,7 @@ table{width:100%;border-collapse:collapse;font-size:12px}td,th{border-bottom:1px
 </style></head><body>
 <header><h1 id="ttl">Today</h1><span id="net" class="pill">Online</span><span id="sync" class="pill" style="display:none"></span></header>
 <main id="main"></main>
-<nav><button data-t="home" class="on"><b>◉</b>Today</button><button data-t="leads"><b>☎</b>Leads</button><button data-t="fun"><b>⏬</b>Funnel</button><button data-t="feed"><b>🔔</b>Alerts</button><button data-t="rep"><b>📊</b>Reports</button></nav>
+<nav><button data-t="home" class="on"><b>◉</b>Today</button><button data-t="leads"><b>☎</b>Leads</button><button data-t="fun"><b>⏬</b>Funnel</button><button data-t="top"><b>🏆</b>Top fans</button><button data-t="feed"><b>🔔</b>Alerts</button><button data-t="rep"><b>📊</b>Reports</button></nav>
 <div class="sheet" id="sheet"><div id="sheetBody"></div></div><div class="toast" id="toast"></div>
 <script>
 const BASE=${JSON.stringify(base)}, TARGET=${target};
@@ -72,7 +72,7 @@ function paint(){
   const on=navigator.onLine, n=document.getElementById("net"); n.textContent=on?"Online":"Offline";n.className="pill"+(on?"":" off");
   const ob=out().length, s=document.getElementById("sync"); s.style.display=ob?"":"none"; s.textContent=ob+" to sync";
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.t===tab));
-  document.getElementById("ttl").textContent={home:"Today",leads:"Leads",fun:"Funnel",feed:"Alerts",rep:"Reports"}[tab];
+  document.getElementById("ttl").textContent={home:"Today",leads:"Leads",fun:"Funnel",top:"Top fans",feed:"Alerts",rep:"Reports"}[tab];
   const M=document.getElementById("main");
   if(!D){M.innerHTML='<div class="empty">Loading… (needs the internet the first time)</div>';return}
   const upd='<div class="mute" style="text-align:center;margin-top:6px">Updated '+ago(D.at)+(on?"":" · showing saved data")+'</div>';
@@ -94,6 +94,7 @@ function paint(){
     M.innerHTML='<input id="q" placeholder="Search name, business, phone, topic…" value="'+esc(q)+'"><div class="chips">'+[["open","Open"],["new","To call"],["follow","Follow-up"],["meeting","Meetings"],["closed","Clients"],["lost","Lost"],["all","All"]].map(([k,t])=>'<button class="'+(filt===k?"on":"")+'" onclick="filt=\\''+k+'\\';paint()">'+t+'</button>').join("")+'</div>'+(L.map(x=>'<div class="card">'+leadRow(x)+'</div>').join("")||'<div class="empty">No leads here</div>')+upd;
     const qi=document.getElementById("q"); qi.oninput=e=>{q=e.target.value;clearTimeout(qi.h);qi.h=setTimeout(()=>{paint();const n=document.getElementById("q");n.focus();n.setSelectionRange(q.length,q.length)},250)};
   } else if(tab==="fun"){ M.innerHTML=funnel()+upd;
+  } else if(tab==="top"){ M.innerHTML=leaders()+upd;
   } else if(tab==="feed"){
     M.innerHTML=(D.feed||[]).map(f=>'<div class="card feed"><time>'+new Date(f.t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+' · '+ago(f.t)+'</time>'+esc(f.x)+'</div>').join("")||'<div class="empty">No alerts yet. New Discord alerts show here too.</div>';
   } else {
@@ -122,14 +123,22 @@ function funnel(){
   const cnt=(arr,k)=>arr.filter(x=>(x.status||"new")===k).length;
   const row=(a,b,c)=>'<div class="row" style="padding:5px 0;border-bottom:1px solid var(--line)"><span class="grow">'+a+'</span><b style="width:64px;text-align:right">'+b+'</b>'+(c!==undefined?'<b style="width:64px;text-align:right">'+c+'</b>':'')+'</div>';
   let h='<div class="card"><b>This month</b><div class="mute">Messages are counted from 10 Dec.</div>'
-   +row("Messages received",sum("msgs"))+row("Chats (one person on one day)",sum("people"))+row("New people",sum("new"))+row("Became leads (gave a number)",mLeads.length)
+   +row("Messages received",sum("msgs"))+row("Chats (one person on one day)",sum("people"))+row("New people",sum("new"))+row("Returning people (2+ days)",(D.dmstats&&D.dmstats.returning)||0)+row("Became leads (gave a number)",mLeads.length)
    +row("Clients",L.filter(x=>x.status==="closed"&&x.closed_month===mon).length)+'</div>';
   h+='<div class="card"><b>Where the leads are now</b><div class="row mute" style="padding-top:6px"><span class="grow">Stage</span><span style="width:64px;text-align:right">This month</span><span style="width:64px;text-align:right">All time</span></div>'
    +stages.map(([k,t])=>row(t,cnt(mLeads,k),cnt(L.filter(x=>x.phone),k))).join("")+row("<b>Total leads</b>",mLeads.length,L.filter(x=>x.phone).length)+'</div>';
   const days=[...new Set([...Object.keys(DS),...L.map(x=>ist(x.t||x.updated)).filter(Boolean)])].filter(d=>d<=today).sort().reverse().slice(0,21);
   h+='<div class="card"><b>Day by day</b><div class="scroll"><table><tr><th>Date</th><th>Messages</th><th>People</th><th>New</th><th>Leads</th><th>Clients</th></tr>'
    +days.map(d=>'<tr><td>'+new Date(d+"T00:00:00Z").toLocaleDateString("en-IN",{day:"numeric",month:"short"})+'</td><td>'+(DS[d]?DS[d].msgs:"–")+'</td><td>'+(DS[d]?DS[d].people:"–")+'</td><td>'+(DS[d]?DS[d].new:"–")+'</td><td>'+leadsOn(d)+'</td><td>'+wonOn(d)+'</td></tr>').join("")+'</table></div><div class="mute" style="margin-top:6px">"–" = before message counting started. Leads are counted on the day they were recorded.</div></div>';
+  const months=[...new Set([...Object.keys(DS).map(d=>d.slice(0,7)),...L.map(x=>ist(x.t||x.updated).slice(0,7)).filter(Boolean)])].sort().reverse().slice(0,12);
+  h+='<div class="card"><b>Month by month</b><div class="scroll"><table><tr><th>Month</th><th>Messages</th><th>New people</th><th>Leads</th><th>Clients</th><th>Earned</th></tr>'
+   +months.map(m=>{const ds=Object.keys(DS).filter(d=>d.startsWith(m)),cl=L.filter(x=>x.status==="closed"&&x.closed_month===m);return '<tr><td>'+new Date(m+"-01T00:00:00Z").toLocaleDateString("en-IN",{month:"short",year:"numeric"})+'</td><td>'+(ds.length?ds.reduce((a,d)=>a+DS[d].msgs,0):"–")+'</td><td>'+(ds.length?ds.reduce((a,d)=>a+DS[d].new,0):"–")+'</td><td>'+L.filter(x=>x.phone&&ist(x.t||x.updated).startsWith(m)).length+'</td><td>'+cl.length+'</td><td>'+rs(cl.reduce((a,x)=>a+(+x.amount||0),0))+'</td></tr>'}).join("")+'</table></div></div>';
   return h}
+function leaders(){
+  const Ls=(D.dmstats&&D.dmstats.leaders)||[]; if(!Ls.length) return '<div class="empty">The leaderboard fills in within an hour as people comment and message.</div>';
+  const medal=i=>["🥇","🥈","🥉"][i]||(i+1)+".";
+  return '<div class="card"><b>Most active this month</b><div class="mute">Active days (comments or messages) count most, then comments, messages and story shares. Instagram does not tell anyone who liked a post, so likes cannot be counted.</div></div>'
+   +Ls.map((w,i)=>'<div class="card"><div class="row"><span style="width:34px;font-size:18px">'+medal(i)+'</span><div class="grow"><a href="https://instagram.com/'+encodeURIComponent(w.u)+'" style="color:var(--acc);font-weight:600;text-decoration:none;font-size:16px">@'+esc(w.u)+'</a><div class="mute">'+w.days+' active day'+(w.days===1?"":"s")+' · '+w.comments+' comment'+(w.comments===1?"":"s")+' · '+w.msgs+' message'+(w.msgs===1?"":"s")+(w.share?' · shared a reel':'')+'</div></div><a href="https://ig.me/m/'+encodeURIComponent(w.u)+'" class="tag" style="text-decoration:none;color:var(--ink)">💬 DM</a></div></div>').join("")}
 function md(s){const L=s.split("\\n");let h="",tb=[];const flush=()=>{if(tb.length){h+="<table>"+tb.filter(r=>!/^\\|[-| ]+\\|$/.test(r)).map((r,i)=>"<tr>"+r.split("|").slice(1,-1).map(c=>(i?"<td>":"<th>")+esc(c.trim())+(i?"</td>":"</th>")).join("")+"</tr>").join("")+"</table>";tb=[]}};
   for(const l of L){if(l.startsWith("|")){tb.push(l);continue}flush();if(l.startsWith("# "))h+="<p><b>"+esc(l.slice(2))+"</b></p>";else if(l.trim())h+="<p class='mute'>"+esc(l)+"</p>"}flush();return h}
 function leadRow(x){return '<div class="row lead" onclick="openLead(\\''+x.id+'\\')"><div class="grow"><h3>'+esc(x.business||x.need||(x.username?"@"+x.username:"Lead"))+'</h3><div class="mute">'+esc([x.topic_label||x.topic,x.language,x.phone].filter(Boolean).join(" · "))+'</div></div><span class="tag">'+(x._pending?"⏳ ":"")+esc(ST[x.status||"new"]||x.status)+'</span></div>'}
