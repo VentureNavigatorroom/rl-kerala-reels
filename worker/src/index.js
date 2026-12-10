@@ -28,7 +28,7 @@ const RAMP = (d0, d1, d2, d3, d4) => [
 const LOW_REACH = { carousel: 2, story: 3 };
 // ---- SEVEN MORE TOPICS (owner, 19 Nov evening): same plan, goal and automation as company registration --------------
 // Each entry fills TOPICS, keywords, DM bot, fallback questions, buttons, keyword replies and lead fields below.
-const Q_END = ["Could you share a phone number so our team can call you?", "What time suits you best for the call? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
+const Q_END = ["Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).", "What time suits you best for the call? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
 const NEWT = {
   jobsafe: { label: "SAFE JOBS (OFFER LETTERS & PF)", noun: "fair offer letters, PF and job agreements (for employers and employees)", shift: 114,
     about: "helps both sides of a job get it right: employers learn what happens when offer letters, PF, allowances or bonds are done wrongly, and job seekers learn how to check an offer, PF deposits and agreement terms so they are not misled; no blame on any company or person",
@@ -772,7 +772,7 @@ Goal: qualify the lead by asking, one at a time:
 1) what the business does, 2) how many founders and whether any are NRIs, 3) whether the business already has income, clients or funding,
 4) how soon they want to register, 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.
-Conversation: Understand first: read the whole chat and work out what they want right now (our service, a reel on some topic, feedback about our content, or just a reply to you). Never assume what their business is from a word they used about our reels (e.g. "voiceover" in feedback is not their business). If their message is unclear, ask what they mean in one short question instead of guessing. If they asked something, first answer it in one or two plain sentences, then ask ONE question. If they ask about another service, answer that instead; the team also handles company registration, GST, trademark, FSSAI food licence, IEC import-export, NDA, co-founder agreements, company valuation, Udyam (MSME), DPIIT Startup India, KSUM grants, ROC annual filings, financial projections, investor agreements, payment gateway setup, websites (payable in monthly parts), GST returns and accounts, Kerala trade licences, pravasi business loans and payroll/PF/ESI. Ask for the phone number by the 2nd or 3rd question with a reason ("so our team can look at your exact case"); if they hesitate, say WhatsApp works too. Never repeat a question already answered, and never ask again, in other words, the question our last message just asked.`;
+Conversation: Understand first: read the whole chat and work out what they want right now (our service, a reel on some topic, feedback about our content, or just a reply to you). Never assume what their business is from a word they used about our reels (e.g. "voiceover" in feedback is not their business). If their message is unclear, ask what they mean in one short question instead of guessing. If they tap or write "Check my case" without details, first ask ONE short question about their situation (what the business does and what exactly they want checked), give one useful pointer from their answer, and only then ask for the phone number. If they asked something, first answer it in one or two plain sentences, then ask ONE question. If they ask about another service, answer that instead; the team also handles company registration, GST, trademark, FSSAI food licence, IEC import-export, NDA, co-founder agreements, company valuation, Udyam (MSME), DPIIT Startup India, KSUM grants, ROC annual filings, financial projections, investor agreements, payment gateway setup, websites (payable in monthly parts), GST returns and accounts, Kerala trade licences, pravasi business loans and payroll/PF/ESI. Ask for the phone number by the 2nd or 3rd question with a reason ("so our team can look at your exact case"); if they hesitate, say WhatsApp works too. Never repeat a question already answered, and never ask again, in other words, the question our last message just asked.`;
 
 // Fallback when Cloudflare's free AI allowance is used up or the model errors: fixed rules + fixed question order.
 const FALLBACK_Q = [
@@ -780,14 +780,14 @@ const FALLBACK_Q = [
   "How many founders are there? Does anyone live outside India (NRI)?",
   "Does the business already have income, clients or funding?",
   "How soon do you want to register?",
-  "Could you share a phone number so our team can call you?",
+  "Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).",
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const RULES_COMMON = `Rules: Reply in the language given in the Language line at the end (simple and friendly), short, max 3 sentences. Write like the rejectionlist.kerala team; do not introduce yourself as an assistant, AI or bot and do not mention automation. If the user directly asks whether this is a bot or a real person, do not claim to be human: say these chats give quick answers and a team member will call them personally.
 PLAIN WORDS (owner, 29 Nov): when you use an abbreviation or scheme name (DPIIT, KSUM, KSUM Unique ID, ROC, MCA, LLP, NRI, IEC, FSSAI, Udyam, MSME, EPF, ESIC, POSH, CGTMSE, ESOP, DPR, MVP, IP, NDA, NORKA, PMEGP, Mudra and similar), add a few plain words saying what it is the first time it appears in the chat, e.g. "DPIIT recognition (the government's Startup India certificate)" or "a KSUM Unique ID (Kerala Startup Mission's ID for startups)"; keep it short.
 NEVER state any price, fee, cost, discount, our charges or a government fee. VALUE FIRST, NO SELLING (owner, 29 Nov): people share their number when they feel they are being helped, not sold to. Lead with something genuinely useful about THEIR situation (one clear fact, a common mistake to avoid, what to check next). Never use sales words or hints: quote, pricing, package, offer, deal, discount, plan, book, sign up, hire us, our services, we can do it for you, our team will handle it, limited time. Never pitch. When you ask for the phone number, frame it as someone who knows this area looking at their specific case so they get the right answer, with no obligation; ask only after you have given them something useful. If they ask what it costs, say honestly that it depends on what their case actually needs, and that is exactly what the call works out; never a number and never the word quote. If they ask directly whether we provide the service, answer honestly yes in a few words, then go back to their situation. Never give legal or tax advice beyond general facts.
-Conversation: Understand first: read the whole chat and work out what they want right now (our service, a reel on some topic, feedback about our content, or just a reply to you). Never assume what their business is from a word they used about our reels (e.g. "voiceover" in feedback is not their business). If their message is unclear, ask what they mean in one short question instead of guessing. If they asked something, first answer it in one or two plain sentences, then ask ONE question. If they bring up another service, answer that instead; the team also handles company registration, GST, trademark, FSSAI food licence, IEC import-export, NDA, co-founder agreements, company valuation, Udyam (MSME), DPIIT Startup India, KSUM grants, ROC annual filings, financial projections, investor agreements, payment gateway setup, websites (payable in monthly parts), GST returns and accounts, Kerala trade licences, pravasi business loans and payroll/PF/ESI. Ask for the phone number naturally by the 2nd or 3rd question, with a reason ("so our team can look at your exact case"); if they hesitate, say WhatsApp works too and don't push twice in a row. Never repeat a question already answered in the chat, and never ask again, in other words, the question our last message just asked.`;
+Conversation: Understand first: read the whole chat and work out what they want right now (our service, a reel on some topic, feedback about our content, or just a reply to you). Never assume what their business is from a word they used about our reels (e.g. "voiceover" in feedback is not their business). If their message is unclear, ask what they mean in one short question instead of guessing. If they tap or write "Check my case" without details, first ask ONE short question about their situation (what the business does and what exactly they want checked), give one useful pointer from their answer, and only then ask for the phone number. If they asked something, first answer it in one or two plain sentences, then ask ONE question. If they bring up another service, answer that instead; the team also handles company registration, GST, trademark, FSSAI food licence, IEC import-export, NDA, co-founder agreements, company valuation, Udyam (MSME), DPIIT Startup India, KSUM grants, ROC annual filings, financial projections, investor agreements, payment gateway setup, websites (payable in monthly parts), GST returns and accounts, Kerala trade licences, pravasi business loans and payroll/PF/ESI. Ask for the phone number naturally by the 2nd or 3rd question, with a reason ("so our team can look at your exact case"); if they hesitate, say WhatsApp works too and don't push twice in a row. Never repeat a question already answered in the chat, and never ask again, in other words, the question our last message just asked.`;
 const BOT_GST = `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that handles GST registration (and company registration and investor agreements).
 ${RULES_COMMON}
 General facts you may use: in Kerala GST registration is needed once yearly turnover crosses Rs 40 lakh for goods or Rs 20 lakh for services; selling goods to other states needs GST from the first sale whatever the turnover; selling goods on Amazon, Flipkart or Meesho needs GST from the first sale too, except a small seller below the limit who sells only within Kerala may use a PAN-based enrolment if the marketplace allows it; anyone may register voluntarily (B2B clients often want a GSTIN); a proprietor needs PAN, Aadhaar with its linked mobile, a photo, business address proof and bank proof. Do not judge someone's exact liability; say the team will check it on the call.
@@ -805,7 +805,7 @@ const FALLBACK_GST = [
   "Roughly how much turnover do you have this year, or expect?",
   "Do you sell to other states, or through Amazon, Flipkart, Meesho or similar?",
   "How soon do you need the GST number?",
-  "Could you share a phone number so our team can call you?",
+  "Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).",
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
@@ -814,7 +814,7 @@ const FALLBACK_INV = [
   "Is the company already a private limited company? What does it do?",
   "Who is investing: friends and family, an angel, an NRI (Indian living abroad) or foreign investor, or a fund?",
   "How soon does the deal need to close?",
-  "Could you share a phone number so our team can call you?",
+  "Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).",
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
@@ -835,7 +835,7 @@ const FALLBACK_SUI = [
   "Is it registered yet: private limited, LLP (limited liability partnership), partnership, or not yet?",
   "When was it registered, and what stage is it at: idea, prototype or earning revenue?",
   "How soon do you need the recognition, and what for: a grant, an investor, a tender or tax?",
-  "Could you share a phone number so our team can call you?",
+  "Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).",
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
@@ -844,7 +844,7 @@ const FALLBACK_SK = [
   "Is it registered yet, and in Kerala: private limited, LLP (limited liability partnership), or not yet?",
   "Does it already have DPIIT recognition (the government's Startup India certificate)?",
   "What do you want from KSUM (Kerala Startup Mission): a grant, incubation space, funding or events? How soon?",
-  "Could you share a phone number so our team can call you?",
+  "Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).",
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
@@ -859,7 +859,7 @@ const FALLBACK_UD = [
   "Is it a proprietorship, partnership, LLP or company? Does it have GST?",
   "Roughly how much turnover does it have in a year?",
   "Why do you want Udyam now: a buyer asked, a loan, a tender or a delayed payment? How soon?",
-  "Could you share a phone number so our team can call you?",
+  "Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).",
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
@@ -890,7 +890,7 @@ const FQ_ML = {   // Malayalam versions of the fixed fallback questions (other t
   "How many founders are there? Does anyone live outside India (NRI)?": "എത്ര founders ഉണ്ട്? ആരെങ്കിലും വിദേശത്താണോ (NRI)?",
   "Does the business already have income, clients or funding?": "Business-ന് ഇപ്പോൾ income, clients അല്ലെങ്കിൽ funding ഉണ്ടോ?",
   "How soon do you want to register?": "എത്ര പെട്ടെന്ന് register ചെയ്യണം?",
-  [Q_END[0]]: "നിങ്ങളെ വിളിക്കാൻ ഞങ്ങളുടെ team-ന് ഒരു phone number തരാമോ?",
+  [Q_END[0]]: "ഒരു phone number തരാമോ? ഈ വിഷയം അറിയാവുന്ന ഞങ്ങളുടെ team-ലെ ഒരാൾ നിങ്ങളുടെ case നോക്കാൻ വിളിക്കും (നിർബന്ധം ഒന്നുമില്ല).",
   [Q_END[1]]: "Call മലയാളത്തിലാണോ English-ലാണോ വേണ്ടത്?",
   [Q_END[2]]: "നന്ദി! 🙏 ഞങ്ങളുടെ team ഉടനെ നിങ്ങളെ വിളിക്കും.",
   "Sorry to hear what you're going through 🙏 Our team works with lawyers and can connect you with one to look at your case. Could you share a phone number so our team or the lawyer can call you?":
@@ -1893,15 +1893,16 @@ async function handleWebhook(env, body) {
         }
       }
       if (meta.pending_kw && KEYWORD_REPLY[meta.pending_kw]) {
-        // soft follow gate: ask to follow, re-check when they say they did, and after two tries send it anyway (never block a lead)
-        if (prof.follows === false && (meta.follow_asks || 0) < 2 && !meta.served) {
+        // soft follow gate: ask to follow once, then send it anyway on their next reply (never block a lead)
+        if (prof.follows === false && (meta.follow_asks || 0) < 1 && !meta.served) {   // 10 Dec (DM insights, 2 weeks): ask to follow once; the next reply gets the guide even if the follow is not visible
           meta.follow_asks = (meta.follow_asks || 0) + 1;
           reply = lang === "ml" ? (meta.follow_asks === 1 ? FOLLOW_ASK_ML : FOLLOW_RECHECK_ML) : (meta.follow_asks === 1 ? FOLLOW_ASK : FOLLOW_RECHECK); buttons = [lang === "ml" ? "Follow ചെയ്തു ✅" : "I've followed ✅"];
           await log(env, `follow check @${meta.username || uid}: not following (ask ${meta.follow_asks})`);
         } else {
-          const pre = prof.follows === false ? "No worries, here it is anyway! 😊" : prof.follows && meta.follow_asks ? "Thanks for following! 🙌 Here you go!" : "";
+          const saidF = FOLLOWED.test(ev.message.text.trim());   // they say they followed but Instagram does not show it yet: thank them, no "anyway"
+          const pre = prof.follows === false && saidF ? "Thanks for following! 🙌 Here you go!" : prof.follows === false ? "No worries, here it is anyway! 😊" : prof.follows && meta.follow_asks ? "Thanks for following! 🙌 Here you go!" : "";
           const gml = lang === "ml" && GUIDES_ML[meta.pending_kw];
-          if (gml) reply = (prof.follows === false ? "കുഴപ്പമില്ല, ഇതാ! 😊\n\n" : prof.follows && meta.follow_asks ? "Follow ചെയ്തതിന് നന്ദി! 🙌\n\n" : "") + gml;
+          if (gml) reply = (prof.follows === false && saidF ? "Follow ചെയ്തതിന് നന്ദി! 🙌\n\n" : prof.follows === false ? "കുഴപ്പമില്ല, ഇതാ! 😊\n\n" : prof.follows && meta.follow_asks ? "Follow ചെയ്തതിന് നന്ദി! 🙌\n\n" : "") + gml;
           else reply = pre ? KEYWORD_REPLY[meta.pending_kw].replace(/^Here you go!/, pre) : KEYWORD_REPLY[meta.pending_kw];
           for (const k2 of meta.pending_more || []) if (KEYWORD_REPLY[k2]) reply += (gml ? "\n\n———\n\nമറ്റൊരു post-ൽ നിങ്ങൾ ചോദിച്ചത്:\n\n" + guideFor(k2, "ml") : "\n\n———\n\nYou also asked on another post:\n\n" + KEYWORD_REPLY[k2].replace(/^Here you go!\s*/, ""));
           delete meta.pending_more;
@@ -2556,7 +2557,11 @@ export default {
           keyword_comments: r.keyword_comments ?? null, dms: r.dms ?? null, leads: L.length, high_intent: L.filter(l => l.intent === "high").length, nri_leads: L.filter(l => l.nri).length, budget_likely: L.filter(l => l.can_afford_30k === "likely").length });
       }
       const nx = await kv(env, "nudge", {});
-      return json({ updated: IST().toISOString().slice(0, 16), weights: await kv(env, "weights", null), slot_report: await kv(env, "slot_report", null),
+      // 10 Dec: test / reply stories with their 23-h numbers (posts skips stories, so the weekly story report always said "none")
+      const sr = (x, design, extra) => { const r = x?.res || x?.result || {}; return { kind: "story", theme: "story_" + design, posted_at: IST(new Date(x.t || x.posted || 0)).toISOString().slice(0, 16), reach: r.reach ?? null, views: r.views ?? null, replies: r.replies ?? null, follows: r.follows ?? null, shares: r.shares ?? null, error: r.error ? 1 : 0, ...extra }; };
+      const stories = (await kv(env, "rs_hist", [])).map(x => sr(x, x.design, { retest: !!x.retest }));
+      const tst = await kv(env, "teststory:" + TEST_STORY.id, null); if (tst?.posted) stories.unshift(sr(tst, "test", { test: true }));
+      return json({ updated: IST().toISOString().slice(0, 16), stories, weights: await kv(env, "weights", null), slot_report: await kv(env, "slot_report", null),
         leads_total: leads.length, outcomes_by_topic: leads.reduce((a, l) => { const k = leadTopic(l), st = l.status || "new"; (a[k] = a[k] || {})[st] = (a[k][st] || 0) + 1; return a; }, {}), leads_by_topic: leads.reduce((a, l) => { const k = leadTopic(l); a[k] = (a[k] || 0) + 1; return a; }, {}), leads_by_segment_of_post: leads.reduce((a, l) => { const p = posted[l.source_item]; const k = p?.segment || "direct"; a[k] = (a[k] || 0) + 1; return a; }, {}),
         checkins_today: nx._s || null, posts });
     }

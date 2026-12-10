@@ -101,7 +101,8 @@ def dm_insights():
     except Exception as e: return [f"DM insights: skipped ({str(e)[:120]})"]
 
 def main():
-    posts = json.load(urllib.request.urlopen(urllib.request.Request(B + "/public/insights", headers=UA), timeout=60)).get("posts", [])
+    ins = json.load(urllib.request.urlopen(urllib.request.Request(B + "/public/insights", headers=UA), timeout=60)); posts = ins.get("posts", [])
+    posts = posts + (ins.get("stories") or [])   # 10 Dec: test / reply stories come as their own list
     now = time.time(); day = 86400
     def age(p):
         try: return now - datetime.datetime.fromisoformat(p["posted_at"].replace("Z", "+00:00")).timestamp()
