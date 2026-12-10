@@ -8,7 +8,7 @@ let src = fs.readFileSync(new URL("index.js", dir), "utf8")
   .replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};")
   .replace(/^import COLLAB_TARGETS from .*$/m, "const COLLAB_TARGETS = [];")
   .replace(/^import \{ DASH_HTML.*$/m, `import { DASH_HTML, DASH_SW, DASH_MANIFEST, DASH_ICON } from "${new URL("dash.js", dir).href}";`)
-  .replace(/^export default/m, "const __d =") + "\nexport { __d, leadAction, leadReminders, dashData, leadToken, IST };\n";
+  .replace(/^export default/m, "const __d =") + "\nexport { __d, leadAction, leadReminders, dashData, leadToken, IST, teamCalledCheck };\n";
 fs.writeFileSync("/tmp/_crmtest.mjs", src);
 let NOW = Date.parse("2026-12-11T03:30:00Z");   // 09:00 IST
 const realNow = Date.now; Date.now = () => NOW;
@@ -22,7 +22,7 @@ globalThis.fetch = async (url, opt = {}) => {
 const store = new Map();
 const KV = { get: async (k, t) => { const v = store.get(k); return v === undefined ? null : (t === "json" ? JSON.parse(v) : v); }, put: async (k, v) => { store.set(k, String(v)); }, delete: async k => { store.delete(k); },
   list: async ({ prefix = "" } = {}) => ({ keys: [...store.keys()].filter(k => k.startsWith(prefix)).map(name => ({ name })), list_complete: true }) };
-const env = { STATE: KV, ADMIN_KEY: "test-admin", DISCORD_WEBHOOK: "https://discord.test/x", IG_USER_ID: "1", IG_TOKEN: "t" };
+const env = { STATE: KV, ADMIN_KEY: "test-admin", DISCORD_WEBHOOK: "https://discord.test/x", IG_USER_ID: "1", IG_TOKEN: "t", GRAPH: "https://graph.test/v21.0" };
 const m = await import("/tmp/_crmtest.mjs");
 const W = m.__d; const fails = []; const ok = (c, what) => { if (!c) fails.push(what); };
 const leads = { L1: { topic: "gst", phone: "9400958999", language: "Malayalam", business: "RR Fitness", intent: "high", status: "new", updated: "2026-12-09T10:00", location: "Kayamkulam", best_time: "tomorrow 10-11:30" },
@@ -55,6 +55,16 @@ ok(discordMsgs.some(x => /Meeting in 1 hour/.test(x)), "1 hour before reminder (
 NOW = Date.parse("2026-12-11T17:01:00+05:30"); await m.leadReminders(env);
 ok(discordMsgs.some(x => /How did the meeting go/.test(x)), "after-meeting ask (17:00)");
 ok(discordMsgs.filter(x => /Meeting in 1 hour/.test(x)).length === 1 && discordMsgs.filter(x => /Meeting today/.test(x)).length === 1, "each reminder only once");
+// owner update stops the bot's own check-ins
+await KV.put("m:L2", JSON.stringify({ username: "kids", last_in: NOW, lang: "ml" }));
+r = await act({ cid: "b1", id: "L2", a: "talked", note: "x" }); ok(JSON.parse(store.get("m:L2")).no_nudge === true, "owner update stops bot check-ins");
+// "did our team call you?" goes out ~20 h after the number when the lead is still not updated
+const sent = []; const f0 = globalThis.fetch; globalThis.fetch = async (u, o = {}) => { if (String(u).includes("/messages")) sent.push(String(o.body)); return f0(u, o); };
+const LDx = JSON.parse(store.get("leads")); LDx.L3 = { topic: "gst", phone: "9000000003", status: "new", alerted: true }; await KV.put("leads", JSON.stringify(LDx));
+NOW = Date.parse("2026-12-12T11:00:00+05:30"); await KV.put("m:L3", JSON.stringify({ username: "l3", last_in: NOW - 21 * 36e5, lang: "ml" }));
+await m.teamCalledCheck(env); ok(JSON.parse(store.get("m:L3")).tc_asked, "team-called question sent ~21 h after the number");
+await m.teamCalledCheck(env); ok(sent.length === 1 && /team/.test(decodeURIComponent(sent[0])), "team-called question only once");
+globalThis.fetch = f0;
 // meeting done -> client
 r = await act({ cid: "a6", id: "L1", a: "meetdone", outcome: "closed", needs: "IEC + GST", objections: "price", next: "send docs", amount: "30000", service: "IEC + GST" });
 const l1 = await L("L1"); ok(r.j.ok && l1.status === "closed" && l1.amount === 30000 && l1.meetings?.[0]?.objections === "price", "meeting done -> client with report");

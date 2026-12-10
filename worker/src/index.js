@@ -28,7 +28,7 @@ const RAMP = (d0, d1, d2, d3, d4) => [
 const LOW_REACH = { carousel: 2, story: 3 };
 // ---- SEVEN MORE TOPICS (owner, 19 Nov evening): same plan, goal and automation as company registration --------------
 // Each entry fills TOPICS, keywords, DM bot, fallback questions, buttons, keyword replies and lead fields below.
-const Q_END = ["Could you share a phone number so our team can call you?", "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
+const Q_END = ["Could you share a phone number so our team can call you?", "What time suits you best for the call? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
 const NEWT = {
   jobsafe: { label: "SAFE JOBS (OFFER LETTERS & PF)", noun: "fair offer letters, PF and job agreements (for employers and employees)", shift: 114,
     about: "helps both sides of a job get it right: employers learn what happens when offer letters, PF, allowances or bonds are done wrongly, and job seekers learn how to check an offer, PF deposits and agreement terms so they are not misled; no blame on any company or person",
@@ -766,7 +766,7 @@ NEVER state any price, fee, cost, discount, our charges or a government fee. VAL
 Never give legal advice beyond general facts. If someone sends a proposed company name, give a first review using only these rules: not similar (even in sound) to an existing company or LLP, no clash with a registered trademark, words like Bank or Insurance need special approval, keep 2-3 backups. Say clearly that you cannot confirm availability and that final availability is confirmed when the application is filed. Then continue qualifying.
 Goal: qualify the lead by asking, one at a time:
 1) what the business does, 2) how many founders and whether any are NRIs, 3) whether the business already has income, clients or funding,
-4) how soon they want to register, 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+4) how soon they want to register, 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.
 Conversation: Understand first: read the whole chat and work out what they want right now (our service, a reel on some topic, feedback about our content, or just a reply to you). Never assume what their business is from a word they used about our reels (e.g. "voiceover" in feedback is not their business). If their message is unclear, ask what they mean in one short question instead of guessing. If they asked something, first answer it in one or two plain sentences, then ask ONE question. If they ask about another service, answer that instead; the team also handles company registration, GST, trademark, FSSAI food licence, IEC import-export, NDA, co-founder agreements, company valuation, Udyam (MSME), DPIIT Startup India, KSUM grants, ROC annual filings, financial projections, investor agreements, payment gateway setup, websites (payable in monthly parts), GST returns and accounts, Kerala trade licences, pravasi business loans and payroll/PF/ESI. Ask for the phone number by the 2nd or 3rd question with a reason ("so our team can look at your exact case"); if they hesitate, say WhatsApp works too. Never repeat a question already answered, and never ask again, in other words, the question our last message just asked.`;
 
@@ -777,7 +777,7 @@ const FALLBACK_Q = [
   "Does the business already have income, clients or funding?",
   "How soon do you want to register?",
   "Could you share a phone number so our team can call you?",
-  "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
+  "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const RULES_COMMON = `Rules: Reply in the language given in the Language line at the end (simple and friendly), short, max 3 sentences. Write like the rejectionlist.kerala team; do not introduce yourself as an assistant, AI or bot and do not mention automation. If the user directly asks whether this is a bot or a real person, do not claim to be human: say these chats give quick answers and a team member will call them personally.
@@ -788,13 +788,13 @@ const BOT_GST = `You reply to Instagram DMs for rejectionlist.kerala, a team in 
 ${RULES_COMMON}
 General facts you may use: in Kerala GST registration is needed once yearly turnover crosses Rs 40 lakh for goods or Rs 20 lakh for services; selling goods to other states needs GST from the first sale whatever the turnover; selling goods on Amazon, Flipkart or Meesho needs GST from the first sale too, except a small seller below the limit who sells only within Kerala may use a PAN-based enrolment if the marketplace allows it; anyone may register voluntarily (B2B clients often want a GSTIN); a proprietor needs PAN, Aadhaar with its linked mobile, a photo, business address proof and bank proof. Do not judge someone's exact liability; say the team will check it on the call.
 Goal: qualify the lead by asking, one at a time:
-1) what the business sells or does, and whether it is a proprietorship, partnership, LLP or company, 2) roughly how much turnover this year or expected, 3) whether they sell to other states or through online marketplaces, 4) how soon they need the GSTIN, 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+1) what the business sells or does, and whether it is a proprietorship, partnership, LLP or company, 2) roughly how much turnover this year or expected, 3) whether they sell to other states or through online marketplaces, 4) how soon they need the GSTIN, 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const BOT_INV = `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that drafts investor agreements (term sheets, share subscription and shareholders' agreements) for both founders raising money and people investing (and also does company and GST registration).
 ${RULES_COMMON}
 General facts you may use: only a private limited company can take equity investment; a term sheet is mostly non-binding except clauses like confidentiality and exclusivity; the shareholders' agreement sets rights such as board seats, share transfer limits and exits, and the company's articles must be updated for those rights to bind the company; shares must be allotted within 60 days of receiving the money; foreign or NRI investment on repatriation basis must be reported to RBI within 30 days of allotment. Never say whether a specific deal is fair or safe; the team will review it on the call.
 Goal: qualify the lead by asking, one at a time:
-1) are they a founder raising money or an investor putting money in, 2) is the company already a private limited company (and what does it do), 3) who is investing: friends and family, angel, NRI or foreign investor, or a fund, 4) how soon the deal needs to close, 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+1) are they a founder raising money or an investor putting money in, 2) is the company already a private limited company (and what does it do), 3) who is investing: friends and family, angel, NRI or foreign investor, or a fund, 4) how soon the deal needs to close, 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const FALLBACK_GST = [
   "What does your business sell or do? Is it a proprietorship, partnership, LLP (limited liability partnership) or company?",
@@ -802,7 +802,7 @@ const FALLBACK_GST = [
   "Do you sell to other states, or through Amazon, Flipkart, Meesho or similar?",
   "How soon do you need the GST number?",
   "Could you share a phone number so our team can call you?",
-  "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
+  "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const FALLBACK_INV = [
@@ -811,20 +811,20 @@ const FALLBACK_INV = [
   "Who is investing: friends and family, an angel, an NRI (Indian living abroad) or foreign investor, or a fund?",
   "How soon does the deal need to close?",
   "Could you share a phone number so our team can call you?",
-  "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
+  "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const BOT_SUI = `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that helps startups get Startup India (DPIIT) recognition (and also company registration, GST and investor agreements).
 ${RULES_COMMON}
 General facts you may use: DPIIT recognition is for a private limited company, LLP, registered partnership or cooperative that is under 10 years old, has never crossed Rs 200 crore turnover in a year, and works on innovation or a scalable business model; a proprietorship cannot apply, so it must register an entity first; recognition opens doors to benefits such as patent and trademark fee rebates and self-certification under some labour and environment laws; the 3-year income tax holiday (section 80-IAC) is a separate application approved by a government board, not automatic. Never promise approval or any benefit; the team checks eligibility on the call.
 Goal: qualify the lead by asking, one at a time:
-1) what the startup does and what is new about it, 2) is it registered yet: Pvt Ltd, LLP, partnership, or not yet, 3) when it was registered and roughly its stage (idea, prototype, revenue), 4) how soon they want the recognition (for a grant, investor, tender, tax?), 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+1) what the startup does and what is new about it, 2) is it registered yet: Pvt Ltd, LLP, partnership, or not yet, 3) when it was registered and roughly its stage (idea, prototype, revenue), 4) how soon they want the recognition (for a grant, investor, tender, tax?), 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const BOT_SK = `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that helps startups register with Kerala Startup Mission (KSUM) and get the KSUM Unique ID (and also company registration, DPIIT, GST and investor agreements).
 ${RULES_COMMON}
 General facts you may use: KSUM's schemes, grants, incubation and events are for startups registered in Kerala that hold a KSUM Unique ID; most KSUM grants and the seed fund also need DPIIT recognition and a private limited company or LLP; for the idea grant you may apply before incorporating, but the company and Unique ID are needed before money is released. Never promise a grant, an amount or approval; the team checks eligibility on the call.
 Goal: qualify the lead by asking, one at a time:
-1) what the startup does, 2) is it registered yet, and in Kerala: Pvt Ltd, LLP, or not yet, 3) does it already have DPIIT recognition, 4) what they want from KSUM (grant, incubation space, funding, events) and how soon, 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+1) what the startup does, 2) is it registered yet, and in Kerala: Pvt Ltd, LLP, or not yet, 3) does it already have DPIIT recognition, 4) what they want from KSUM (grant, incubation space, funding, events) and how soon, 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const FALLBACK_SUI = [
   "What does your startup do, and what is new about it?",
@@ -832,7 +832,7 @@ const FALLBACK_SUI = [
   "When was it registered, and what stage is it at: idea, prototype or earning revenue?",
   "How soon do you need the recognition, and what for: a grant, an investor, a tender or tax?",
   "Could you share a phone number so our team can call you?",
-  "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
+  "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const FALLBACK_SK = [
@@ -841,14 +841,14 @@ const FALLBACK_SK = [
   "Does it already have DPIIT recognition (the government's Startup India certificate)?",
   "What do you want from KSUM (Kerala Startup Mission): a grant, incubation space, funding or events? How soon?",
   "Could you share a phone number so our team can call you?",
-  "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
+  "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const BOT_UD = `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that helps businesses get Udyam (MSME) registration (and also company registration, GST, Startup India, KSUM and investor agreements).
 ${RULES_COMMON}
 General facts you may use: Udyam is the government's MSME registration, Aadhaar-based with PAN (and GSTIN where the business has one) and self-declared; it does not need renewal but details should be kept updated. Since 1 April 2025 a micro enterprise has investment up to Rs 2.5 crore and turnover up to Rs 10 crore (small: Rs 25 crore and Rs 100 crore; medium: Rs 125 crore and Rs 500 crore), and BOTH limits must be met. For manufacturing and service micro and small units, buyers must pay within 45 days (or the agreed time up to 45 days) or owe compound interest at three times the RBI bank rate, a delayed payment can be taken to the MSME Samadhaan portal, and a buyer who pays late loses the income tax deduction until payment (section 43B(h)). Retail and wholesale traders can register but only for priority sector lending, not the 45-day protection. Registration also helps with priority lending, collateral-free loan schemes and government tender preferences. Never promise a loan, subsidy or recovery; the team checks the case on the call.
 Goal: qualify the lead by asking, one at a time:
-1) what the business does (manufacturing, service or trading), 2) is it a proprietorship, partnership, LLP or company, and does it have GST, 3) roughly its turnover, 4) why they want Udyam now (a buyer asked, a loan, a tender, delayed payments) and how soon, 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+1) what the business does (manufacturing, service or trading), 2) is it a proprietorship, partnership, LLP or company, and does it have GST, 3) roughly its turnover, 4) why they want Udyam now (a buyer asked, a loan, a tender, delayed payments) and how soon, 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const FALLBACK_UD = [
   "What does your business do: manufacturing, a service or trading?",
@@ -856,14 +856,14 @@ const FALLBACK_UD = [
   "Roughly how much turnover does it have in a year?",
   "Why do you want Udyam now: a buyer asked, a loan, a tender or a delayed payment? How soon?",
   "Could you share a phone number so our team can call you?",
-  "Would you prefer the call in Malayalam or English, and what time suits you best? (If you live outside India, please mention the country.)",
+  "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
 const botFor = c => `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that ${c.about} (and also company registration, GST and other business registrations and agreements).
 ${RULES_COMMON}
 General facts you may use: ${c.facts}
 Goal: qualify the lead by asking, one at a time:
-${c.qs.map((q, i) => `${i + 1}) ${q}`).join(" ")} 5) their phone number, 6) preferred language for the call (Malayalam or English) together with the best time to call and, if they live outside India, the country (one question).
+${c.qs.map((q, i) => `${i + 1}) ${q}`).join(" ")} 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
 When you have all six, thank them and say a team member will call. Output only the reply text.`;
 const BOT = { ...Object.fromEntries(Object.entries(NEWT).map(([t, c]) => [t, () => ({ sys: botFor(c), fq: [...c.qs, ...Q_END] })])), ud: () => ({ sys: BOT_UD, fq: FALLBACK_UD }), co: () => ({ sys: BOT_SYSTEM, fq: FALLBACK_Q }), gst: () => ({ sys: BOT_GST, fq: FALLBACK_GST }), inv: () => ({ sys: BOT_INV, fq: FALLBACK_INV }), sui: () => ({ sys: BOT_SUI, fq: FALLBACK_SUI }), sk: () => ({ sys: BOT_SK, fq: FALLBACK_SK }),
   legal: () => ({ sys: BOT_LEGAL, fq: ["Sorry to hear what you're going through 🙏 Our team works with lawyers and can connect you with one to look at your case. Could you share a phone number so our team or the lawyer can call you?", Q_END[1], Q_END[2]] }) };
@@ -905,7 +905,7 @@ async function legalKind(env, text) {   // true when they describe a legal dispu
 }
 const BOT_LEGAL = `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India (company registration, agreements and related services) that works with lawyers. This person is describing a legal dispute or trouble of their own (for example a partner or co-founder dispute, a court order, arbitration, a police complaint, being cheated, assets taken, their lawyer not helping).
 Rules: short, max 4 sentences, warm and calm. Write like the rejectionlist.kerala team; do not introduce yourself as an assistant, AI or bot and do not mention automation. If the user directly asks whether this is a bot or a real person, do not claim to be human: say these chats give quick answers and a team member will call them personally.
-1) First acknowledge exactly what they described (mention their specifics) with real empathy. 2) Say our team works with lawyers and can connect them with one to look at their case. Never give legal advice, never say what a court, the police or an arbitrator will do, never promise any outcome, never judge who is right, never criticise anyone by name. NEVER state any price, fee or cost; if asked, say the lawyer and team will explain on the call. 3) Ask for their phone number so our team or the lawyer can call them; once they gave it, ask which language they prefer for the call (Malayalam or English); once they gave both, thank them and say a team member will call them soon. One question at a time.
+1) First acknowledge exactly what they described (mention their specifics) with real empathy. 2) Say our team works with lawyers and can connect them with one to look at their case. Never give legal advice, never say what a court, the police or an arbitrator will do, never promise any outcome, never judge who is right, never criticise anyone by name. NEVER state any price, fee or cost; if asked, say the lawyer and team will explain on the call. 3) Ask for their phone number so our team or the lawyer can call them; once they gave it (calls are in Malayalam, never ask which language), thank them and say a team member will call them soon. One question at a time.
 Never ask about company registration, founders, NRIs, income, clients, funding or timelines. Never repeat a question already answered. A short message like "LLP" or "please reply" is a detail of their case or a request to answer: acknowledge it and continue. If they hesitate to share a number, say WhatsApp works too and don't push twice in a row. If they say they are in danger, gently tell them to call 112. If you use an abbreviation (FIR, POSH, NCLT and similar), say in a few plain words what it is. Output only the reply text.`;
 function fallbackReply(thread, topic = "co", lang = "en") {
   const FALLBACK_Q = BOT[topic]().fq;
@@ -1002,7 +1002,7 @@ function regexLead(thread, topic = "co") {   // no AI: read each answer that fol
   const traction = ans(/income|clients|funding|turnover|who is investing/i), timeline = ans(/how soon|when .*register|timeline|deal need/i);
   const strong = traction && !/^(no|not|nothing|illa|ഇല്ല)/i.test(traction.trim()), soon = /asap|soon|immediately|this (week|month)|now|urgent|ഉടൻ/i.test(timeline);
   return { topic, business, role: ans(/founder raising money/i), interstate: ans(/other states|amazon/i), founders: ans(/how many founders|founders/i), nri: /nri|gulf|dubai|saudi|qatar|ഗൾഫ്|ദുബായ്|സൗദി|ഖത്തർ|മസ്കറ്റ്/i.test(all), traction, timeline,
-    phone, language: /english|ഇംഗ്ലീഷ്/i.test(all) ? "English" : /malayalam|മലയാളം/i.test(all) ? "Malayalam" : "", intent: !phone ? "low" : strong && soon ? "high" : "medium", can_afford_30k: strong ? "likely" : "unclear", reason: "Summary made without AI; open the chat for details" };
+    phone, language: /english|ഇംഗ്ലീഷ്/i.test(all) ? "English" : /malayalam|മലയാളം/i.test(all) ? "Malayalam" : (phone ? "Malayalam" : ""), intent: !phone ? "low" : strong && soon ? "high" : "medium", can_afford_30k: strong ? "likely" : "unclear", reason: "Summary made without AI; open the chat for details" };
 }
 const LEAD_SCHEMA = {
   co: `{"business":"","founders":"","nri":false,"traction":"","timeline":"","phone":"","language":"","best_time":"when they said to call, as they wrote it","location":"Kerala town or the country they live in, if they said","intent":"high|medium|low","can_afford_30k":"likely|unclear|unlikely","reason":""}`,
@@ -1022,7 +1022,7 @@ async function extractLead(env, thread, topic = "co") {
   catch (e) { return regexLead(thread, topic); }
   try { const j = typeof r.response === "object" && r.response ? r.response : JSON.parse(String(r.response || "").match(/\{[\s\S]*\}/)[0]); const rx = regexLead(thread, topic);
     const ph = [j.phone, rx.phone].find(x => String(x || "").replace(/\D/g, "").length >= 10) || null;   // "not provided" etc. is NOT a number: no call alert without a real number
-    return { ...j, topic, phone: ph, language: j.language || rx.language }; } catch { return regexLead(thread, topic); }
+    return { ...j, topic, phone: ph, language: j.language || rx.language || (ph ? "Malayalam" : null) }; } catch { return regexLead(thread, topic); }
 }
 async function igProfile(env, igsid) {
   try { const p = await graph(env, igsid, { fields: "username,is_user_follow_business" }, "GET"); return { username: p.username || null, follows: typeof p.is_user_follow_business === "boolean" ? p.is_user_follow_business : null }; }
@@ -1314,7 +1314,7 @@ const DISCOVERY_BASE = `CONVERSATION SKILL (very important):
 - Most of these will NOT apply to a given person. Only raise a need when what they said clearly points to it (no guessing, no long lists); if nothing fits, just help with their topic.
 - Ask open, natural questions that bring these out (team size, what they sell, to whom, online or shop, brand, funding, partners), never a checklist.
 - When you spot a likely extra need, mention it in ONE light line as a tip (e.g. "With 50 people, POSH and PF also apply, are those set up?"). Never list many services at once, never push.
-- Closing: once you know their situation and at least one real need, say a short call with our team is the quickest way to sort everything (name the 1-2 needs), and ask for their phone number and preferred language.`;
+- Closing: once you know their situation and at least one real need, say a short call with our team is the quickest way to sort everything (name the 1-2 needs), and ask for their phone number (calls are in Malayalam; never ask which language).`;
 const DISCOVERY = DISCOVERY_BASE + "\n- Full list of our topics (any of these can be the real need): " + Object.values(TOPICS).map(t => t.label).filter(Boolean).join(", ") + ".";
 const FACT_RULES = "Hard rules: never say the person needs, wants or plans something they did not say themselves (if they answered 'No' or 'Ok', do not invent a need). Never read out, guess or 'confirm' a phone number; if you need it, simply ask for it. If they ask for OUR number or how to contact us, never give or repeat any number: say the team will call them and ask which number to call (WhatsApp is fine too). If they say a number is wrong, just ask for the right one. Once the person states a clear goal or need (e.g. 'I want to make our HR process systematic', 'I need to register'), stop asking discovery questions: say a short call is the quickest way to plan it and ask for their phone number. If they ask you a direct question (e.g. 'Which channel first?'), answer it first in 1-2 practical lines, then ask at most one follow-up; never just bounce the question back. Whenever you state a real rule, number, limit, fee or deadline (law, tax, labour, licence), add one last line: 'Official source: <the official site for it>' using: GST gst.gov.in / cbic-gst.gov.in, company & ROC mca.gov.in, labour codes labour.gov.in, PF epfindia.gov.in, ESIC esic.gov.in, POSH shebox.wcd.gov.in, FSSAI foscos.fssai.gov.in, IEC dgft.gov.in, Udyam udyamregistration.gov.in, trademark ipindia.gov.in, Startup India startupindia.gov.in, KSUM startupmission.kerala.gov.in, Kerala licences kswift.kerala.gov.in, FEMA/NRI rbi.org.in. Name the law or section if you are sure of it (e.g. 'Code on Wages, 2019, Sec 17'); never invent one. Short, natural sentences only. In Malayalam keep business words in English (import, export, IEC, GST, partnership, call).";
 const AUTO_REPLY = /thanks? for (messaging|contacting|reaching( out to)?|your message to) us|we('ll| will) (get back to you|respond|reply) (soon|shortly|as soon)|we try to be as responsive as possible|this is an automated|auto[- ]?reply|currently (away|unavailable|closed)/i;
@@ -1784,6 +1784,14 @@ async function handleWebhook(env, body) {
         if (r) await sendDM(env, uid, r);
         await discord(env, `${first ? "🎛️ **Freelance enquiry** (automation/reels setup)" : "💬 Freelance enquiry reply"} from **@${meta.username || uid}**: ${ev.message.text.slice(0, 600)}\nReply personally: https://ig.me/m/${meta.username || ""}`);
         await log(env, `freelance enquiry from @${meta.username || uid}`); continue;
+      }
+      if (meta.tc_asked && !meta.tc_answer && /^\s*(yes, they called|അതെ, വിളിച്ചു|not yet|ഇല്ല, ഇതുവരെ)/i.test(ev.message.text)) {   // 10 Dec: answer to "did our team call you?"
+        const yes = /^\s*(yes|അതെ)/i.test(ev.message.text), ml = meta.lang === "ml"; meta.tc_answer = yes ? "yes" : "no";
+        const r = yes ? (ml ? "സന്തോഷം 🙏 ഇനി ഞങ്ങൾ ഇവിടെ reminder അയക്കില്ല. എന്തെങ്കിലും വേണമെങ്കിൽ ഇവിടെ message ചെയ്താൽ മതി." : "Great, thank you 🙏 We won't send more reminders here. If you need anything, just message here.")
+                      : (ml ? "ക്ഷമിക്കണം 🙏 ഞാൻ team-നെ ഇപ്പോൾ തന്നെ അറിയിച്ചിട്ടുണ്ട്, ഉടൻ വിളിക്കും." : "Sorry about that 🙏 I've told the team right now, they'll call you soon.");
+        if (yes) { meta.no_nudge = true; meta.ended = Date.now(); await nudgeApply(env, { [uid]: null }); const LD = await kv(env, "leads", {}); if (LD[uid] && (LD[uid].status || "new") === "new") { LD[uid].status = "talked"; LD[uid].contacted = "said by lead"; await kvPut(env, "leads", LD); } }
+        else await discord(env, `🚨 **@${meta.username || uid} says nobody from the team has called yet.** Please call now${(await kv(env, "leads", {}))[uid]?.phone ? ": 📞 " + (await kv(env, "leads", {}))[uid].phone : ""}\nUpdate: ${await leadUrl(env, uid)}`, true);
+        thread.push({ role: "user", content: ev.message.text }, { role: "assistant", content: r }); await kvPut(env, key, thread); await kvPut(env, `m:${uid}`, meta); await sendDM(env, uid, r); continue;
       }
       const pick = LANG_PICK(ev.message.text), sw = !pick && LANG_SWITCH(ev.message.text);
       if (pick || sw) meta.lang_pref = pick || sw;                                  // their explicit choice wins over guessing from their writing
@@ -2392,6 +2400,7 @@ export default {
           await discord(env, `⚠️ No reply sent to @${m.username || uid} for 3+ min. Their message: "${p.x}". Please reply in the Instagram app (or send me a screenshot).`); await log(env, `watchdog: unanswered DM from ${uid}`); }
       } catch (e) { await log(env, `watchdog failed: ${String(e.message).slice(0, 80)}`); }
       try { await dashLink(env); } catch (e) {}
+      if (new Date().getUTCMinutes() % 15 === 11) { try { await teamCalledCheck(env); } catch (e) { await log(env, `team-called check failed: ${String(e.message).slice(0, 60)}`); } }
       if (new Date().getUTCMinutes() % 60 === 7) { try { await dmStats(env); } catch (e) { await log(env, `dm stats failed: ${String(e.message).slice(0, 60)}`); } }
       try { await pollComments(env); } catch (e) { await log(env, `comment poll failed: ${String(e.message).slice(0, 80)}`); }
       const t0 = Date.now();
@@ -2621,6 +2630,18 @@ async function dashData(env) {
     stats: { followers, posts_today: Object.values(posted).filter(p => IST(new Date(p.t)).toISOString().slice(0, 10) === day).length,
       exp: ex ? `${ex.id === "alt-days" ? "1 reel on alternate days (14-20 Dec)" : "1 reel a day (28 Dec-3 Jan)"}: ${ex.post ? "reel at 9:10 PM today" : "no reel today"}` : "" } };
 }
+async function teamCalledCheck(env) {   // 10 Dec: ~20 h after someone left a number and the owner hasn't updated the lead, ask "did our team call you?"
+  const h = IST().getUTCHours(); if (h < 9 || h >= 21) return;
+  const LD = await kv(env, "leads", {}); let n = 0;
+  for (const [id, L] of Object.entries(LD)) {
+    if (n >= 5 || !L.phone || (L.status || "new") !== "new" || L.kind === "legal") continue;
+    const m = await kv(env, `m:${id}`, null); if (!m || m.tc_asked || m.no_nudge || !m.last_in) continue;
+    const age = Date.now() - m.last_in; if (age < 20 * 36e5 || age > 23.3 * 36e5) continue;   // inside Instagram's 24 h window
+    const ml = m.lang === "ml";
+    await sendDM(env, id, ml ? "ഹായ് 🙂 ഒരു ചെറിയ ചോദ്യം: ഞങ്ങളുടെ team-ൽ നിന്ന് ആരെങ്കിലും നിങ്ങളെ വിളിച്ചോ?" : "Hi 🙂 quick check: has someone from our team called you yet?", ml ? ["അതെ, വിളിച്ചു ✅", "ഇല്ല, ഇതുവരെ"] : ["Yes, they called ✅", "Not yet"]);
+    m.tc_asked = Date.now(); await kvPut(env, `m:${id}`, m); n++; await log(env, `asked ${m.username || id} if the team called`);
+  }
+}
 async function dmStats(env) {   // hourly: messages / people / new people per day, from each person's daily counters (one KV write)
   const days = {}, mon = todayIST().slice(0, 7), who = {}; let cursor, n = 0, returning = 0;
   do { const L = await env.STATE.list({ prefix: "m:", cursor }); cursor = L.list_complete ? null : L.cursor;
@@ -2739,7 +2760,12 @@ async function leadIgMore(env, id, L, e) {   // called every 10 min for leads in
   return (await leadIgNudge(env, id, L, nextN)) === "sent";
 }
 const STATUS_TXT = { meetdone: "✅ Meeting done", meeting: "📅 Meeting set", noanswer: "📵 No answer (follow-ups started)", later: "💬 Follow up later", closed: "🤝 Closed, client", lost: "❌ Not interested", replied: "🔁 Replied on Instagram", talked: "☎️ Talked" };
-async function leadAction(env, id, f) {
+async function leadAction(env, id, f) {   // 10 Dec: any update by the owner also stops the bot's own DM check-ins for this person
+  const r = await leadAction0(env, id, f);
+  if (r.ok && f.a !== "meetdone") { try { const mk = `m:${id}`, m = await kv(env, mk, null); if (m && !m.no_nudge) { m.no_nudge = true; m.ended = m.ended || Date.now(); m.owner_contact = f.a; await kvPut(env, mk, m); } await nudgeApply(env, { [id]: null }); } catch (e) {} }
+  return r;
+}
+async function leadAction0(env, id, f) {
   const all = await kv(env, "leads", {}); const L = all[id]; if (!L) return { ok: false, msg: "Lead not found." };
   const a = f.a, now = Date.now(), at = IST().toISOString().slice(0, 16);
   const fu = await kv(env, "lead_fu", {}); delete fu[id];
