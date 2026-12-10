@@ -328,7 +328,8 @@ def main():
     if only: todo = [s for s in urgent + forced + tips + bank if s["id"] in only]
     else:   # each topic tops up its own stock; the lists are interleaved so the time budget is shared fairly
         lists = [pick([s for s in bank if topic_of(s) == t], man, max(0, n - stock[t])) for t, n in per_topic(target).items()]
-        todo = urgent + forced + tip_first + [x for row in __import__("itertools").zip_longest(*lists, tip_rest) for x in row if x]   # second tips interleaved so new topics still get normal reels
+        desk_new = [s for s in bank if s.get("kind") == "desk" and fresh(s)][:6]   # 10 Dec (owner): the new desk format gets built early, up to 6 per run
+        todo = urgent + forced + desk_new + tip_first + [x for row in __import__("itertools").zip_longest(*lists, tip_rest) for x in row if x]   # second tips interleaved so new topics still get normal reels
     seen = set(); todo = [s for s in todo if not (s["id"] in seen or seen.add(s["id"]))]   # a REDO tip may also be its topic's next tip
     print(f"stock {stock}, building {len(todo)}", flush=True)
     t0 = time.time()

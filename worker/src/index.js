@@ -547,7 +547,11 @@ async function postReel(env, topic = "co", want = "reel") {
     : (topicOf(i) === topic && (want === "tip" ? i.theme === "tip" : !SPECIAL.includes(i.theme)))));
   if (want === "news") avail.sort((a, b) => ["correction", "thanks", "news", "opportunity"].indexOf(a.theme) - ["correction", "thanks", "news", "opportunity"].indexOf(b.theme) || (b.built || 0) - (a.built || 0));
   if (want !== "reel") { if (!avail.length) { await log(env, `no ${want} item for ${topic}: slot left empty`); return; } return publishReel(env, avail[0], topicOf(avail[0]), m, posted); }
-  if (exNow && want === "reel" && avail.some(i => i.kind === "duo3d")) avail = avail.filter(i => i.kind === "duo3d");   // test reels: 3D duo, the best-reach format
+  if (exNow && want === "reel" && avail.some(i => i.kind === "duo3d")) avail = avail.filter(i => i.kind === "duo3d");
+  if (!exNow && want === "reel" && avail.some(i => i.kind === "desk")) {   // 10 Dec (owner): new desk format: about 1 reel in 4 until the format is judged
+    const td = Object.values(posted).filter(p => p.t && IST(new Date(p.t)).toISOString().slice(0, 10) === todayIST() && !["story", "shoutout"].includes(p.kind)), dn = td.filter(p => p.kind === "desk").length;
+    if (dn * 4 <= td.length) avail = avail.filter(i => i.kind === "desk");
+  }   // test reels: 3D duo, the best-reach format
   if (!avail.length) { await log(env, `NO STOCK: ${topic} reel library empty`); await alertOnce(env, "noreel_" + topic, `⚠️ [${L}] Reel library is empty. Nothing to post. Check the factory on GitHub.`); return; }
   if (avail.length < 35 && IST().getUTCHours() === 7 && IST().getUTCMinutes() < 30) await alertOnce(env, "lowreel_" + topic, `⚠️ [${L}] Reel backup is low: ${avail.length} left. The refill task writes more scripts automatically.`);
   const recent = Object.values(posted).filter(p => topicOf(p) === topic).sort((a, b) => b.t - a.t).slice(0, 2);
