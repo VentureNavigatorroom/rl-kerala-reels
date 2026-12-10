@@ -7,7 +7,7 @@ on:
     inputs:
       stock_target: { description: "reels to keep ready", default: "220" }
       time_budget_min: { description: "minutes of building", default: "170" }
-permissions: { contents: write, pages: write, id-token: write }
+permissions: { contents: write, pages: write, id-token: write, actions: write }
 concurrency: { group: factory, cancel-in-progress: false }
 jobs:
   build:
@@ -84,3 +84,14 @@ jobs:
       - name: Fail the run if the bank check found problems (after building and publishing, so nothing is lost)
         if: ${{ !cancelled() && steps.bankcheck.outcome == 'failure' }}
         run: echo "::error::check_bank.py found problems in bank/ (see the Check bank step)"; exit 1
+  next-run:   # 10 Dec: GitHub keeps skipping scheduled runs; every finished run starts the next one 20 min later, so the factory never stops
+    needs: build
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sleep 1200
+          n=$(gh run list -R ${{ github.repository }} -w "${{ github.workflow }}" -L 5 --json status -q '[.[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting" or .status=="pending")] | length')
+          if [ "$n" -le 1 ]; then gh workflow run "${{ github.workflow }}" -R ${{ github.repository }} && echo "next factory run started"; else echo "a run is already queued"; fi
+

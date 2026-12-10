@@ -54,3 +54,14 @@ jobs:
         env: { HOOK: "${{ secrets.DISCORD_WEBHOOK }}" }
         run: |
           curl -s -H "Content-Type: application/json" -d '{"content":"⚠️ ai-writer run failed (no scripts written this run). Check the AI keys or the Actions log. Stock covers the gap."}' "$HOOK" || true
+  next-run:   # 10 Dec: GitHub skips scheduled runs; each run starts the next about an hour later
+    needs: write
+    if: ${{ always() && !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          sleep 3300
+          n=$(gh run list -R ${{ github.repository }} -w "${{ github.workflow }}" -L 5 --json status -q '[.[] | select(.status=="queued" or .status=="in_progress" or .status=="waiting" or .status=="pending")] | length')
+          if [ "$n" -le 1 ]; then gh workflow run "${{ github.workflow }}" -R ${{ github.repository }} && echo "next writer run started"; else echo "a run is already queued"; fi
+
