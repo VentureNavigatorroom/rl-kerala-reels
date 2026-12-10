@@ -17,6 +17,7 @@ jobs:
         run: |
           git fetch -q origin library --depth 1 && git show FETCH_HEAD:manifest.json > /tmp/manifest.json || echo '{"kwmap":{}}' > /tmp/manifest.json
           node worker/test/keywords.mjs /tmp/manifest.json
+          node worker/test/crm.mjs
       - name: Create or find the KV store
         working-directory: worker
         run: |

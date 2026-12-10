@@ -57,6 +57,23 @@ def story_report(stories):
         x = g[(p.get("theme") or "story").replace("story_", "")]; x[0] += 1; x[1] += p.get("reach") or 0; x[2] += p.get("replies") or 0; x[3] += p.get("follows") or 0; x[4] += p.get("leads") or 0
     return ["Stories (design: posts, reach, replies, follows, leads): " + "; ".join(f"{k} {v[0]}, {v[1]}, {v[2]}, {v[3]}, {v[4]}" for k, v in sorted(g.items(), key=lambda kv: -(kv[1][2] + 2 * kv[1][3])))]
 
+def meeting_learnings():
+    """10 Dec: the owner's after-meeting reports (outcome, needs, concerns, next step; no names or phones) -> bank/MEETING_LEARNINGS.md,
+    which the DM bot and the script writer read, so the bot asks better questions and handles concerns before the call."""
+    key = os.environ.get("OPS_KEY")
+    if not key: return []
+    try:
+        L = json.load(urllib.request.urlopen(urllib.request.Request(B + "/ops/leads", headers={**UA, "x-ops-key": key}), timeout=90))
+        M = [dict(m, topic=l.get("topic")) for l in L.values() for m in (l.get("meetings") or [])]
+        if len(M) < 2: return [f"Meeting learnings: {len(M)} report(s) so far (need 2+)"]
+        out, prov, _ = ai_router.chat([{"role": "user", "content": "These are reports written after sales calls with leads of a Kerala business-registration / compliance service (outcome, what they needed, their concerns, next step):\n" + json.dumps(M[-80:], ensure_ascii=False) +
+            "\n\nWrite max 10 short bullet lessons for the DM bot that talks to new leads before the call: which needs come together, which concerns come up and how to answer them early (never prices or promises), what to ask so the call goes better, what predicts a client. Plain English, no names. Return JSON {\"lessons\": [...]}"}], json_mode=True, max_tokens=1200)
+        o = out if isinstance(out, dict) else json.loads(out); les = [str(x) for x in o.get("lessons", [])][:10]
+        if les: open(f"{ROOT}/bank/MEETING_LEARNINGS.md", "w").write("\n".join("- " + x for x in les) + "\n")
+        won = sum(1 for m in M if m.get("outcome") == "closed")
+        return [f"Meeting learnings: {len(M)} reports, {won} became clients; {len(les)} lessons for the DM bot ({prov})"]
+    except Exception as e: return [f"Meeting learnings skipped ({str(e)[:60]})"]
+
 def dm_insights():
     """learn from real DM conversations (anonymised by the worker): questions, doubts, drop-off points, what gets numbers.
     Writes bank/DM_INSIGHTS.md; ai_writer puts its content ideas and real questions into every script prompt.
@@ -126,6 +143,7 @@ def main():
     lines += learn(posts, age)
     lines += story_report(stories)
     lines += dm_insights()
+    lines += meeting_learnings()
     summary = "\n".join(lines)
     try:
         import ai_router

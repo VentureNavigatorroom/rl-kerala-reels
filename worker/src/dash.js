@@ -65,8 +65,8 @@ let D=JSON.parse(localStorage.getItem("d")||"null"), tab="home", filt="open", q=
 const out=()=>JSON.parse(localStorage.getItem("outbox")||"[]"), setOut=o=>{localStorage.setItem("outbox",JSON.stringify(o));paint()};
 const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const rs=n=>"₹"+Number(n||0).toLocaleString("en-IN"), ago=t=>{if(!t)return"";const m=(Date.now()-(typeof t==="number"?t:Date.parse(t)))/6e4;return m<60?Math.max(1,Math.round(m))+" min ago":m<1440?Math.round(m/60)+" h ago":Math.round(m/1440)+" d ago"};
-function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",2600)}
-function leadsArr(){if(!D)return[];const o=out();return Object.entries(D.leads||{}).map(([id,L])=>{const p=o.filter(a=>a.id===id).pop();return{id,...L,...(p?{status:p.a,_pending:1,...(p.a==="closed"?{amount:+p.amount,service:p.service}:{})}:{})}}).sort((a,b)=>String(b.updated||b.t||"").localeCompare(String(a.updated||a.t||"")))}
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display="none",Math.min(6000,1800+m.length*40))}
+function leadsArr(){if(!D)return[];const o=out();return Object.entries(D.leads||{}).map(([id,L])=>{const p=o.filter(a=>a.id===id).pop();return{id,...L,...(p?{status:p.a==="meetdone"?p.outcome:p.a,_pending:1,...((p.a==="closed"||p.outcome==="closed")?{amount:+p.amount,service:p.service,closed_month:new Date(Date.now()+19800e3).toISOString().slice(0,7)}:{})}:{})}}).sort((a,b)=>String(b.updated||b.t||"").localeCompare(String(a.updated||a.t||"")))}
 function monthRev(){const mon=new Date(Date.now()+19800e3).toISOString().slice(0,7);return leadsArr().filter(L=>L.status==="closed"&&(L.closed_month===mon||L._pending)).reduce((a,L)=>a+(+L.amount||0),0)}
 function paint(){
   const on=navigator.onLine, n=document.getElementById("net"); n.textContent=on?"Online":"Offline";n.className="pill"+(on?"":" off");
@@ -86,6 +86,7 @@ function paint(){
       \${monthCard(L)}
       \${D.stats?.exp?'<div class="card">🧪 <b>Posting test:</b> '+esc(D.stats.exp)+'</div>':""}
       \${staleCard(L)}
+      \${meetCard(L)}
       <div class="card"><b>Call next</b>\${fresh.slice(0,6).map(leadRow).join("")||'<div class="mute">No new leads waiting 🎉</div>'}</div>
       \${due.length?'<div class="card"><b>Due in the next 24 h</b>'+due.map(f=>'<div class="row lead" onclick="openLead(\\''+f.id+'\\')"><span class="grow">'+esc(f.kind==="meeting"?"📅 Meeting":f.kind==="later"?"💬 Follow-up":"📵 Follow-up step")+' · '+esc((D.leads[f.id]?.business)||D.leads[f.id]?.topic||"")+'</span><span class="mute">'+new Date(f.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</span></div>').join("")+'</div>':""}
       <div class="card"><b>Latest alerts</b>\${(D.feed||[]).slice(0,4).map(f=>'<div class="feed" style="margin-top:8px"><time>'+ago(f.t)+'</time>'+linkify(f.x.slice(0,220))+'</div>').join("")}<button class="btn" onclick="go('feed')">All alerts →</button></div>\`+upd;
@@ -147,6 +148,16 @@ function staleCard(L){
   return '<div class="card" style="border-color:#f59e0b"><b>📋 No update for 24 h ('+st.length+')</b><div class="mute">Tap to record what happened, so follow-ups can start.</div>'+st.slice(0,10).map(leadRow).join("")+(st.length>10?'<button class="btn" onclick="filt=&quot;stale&quot;;go(&quot;leads&quot;)">See all '+st.length+' →</button>':'')+'</div>'}
 function linkify(t){return esc(t).replace(/https?:\\/\\/[^\\s<]+/g,u=>{const m=u.match(/\\/lead\\/([^?\\s]+)\\?/);return m?'<a href="#" onclick="openLead(&quot;'+decodeURIComponent(m[1])+'&quot;);return false" style="color:var(--acc)">open lead</a>':'<a href="'+u+'" target="_blank" rel="noopener" style="color:var(--acc);word-break:break-all">'+u+'</a>'})}
 function copyTxt(i){const f=(D.feed||[])[i];if(!f)return;navigator.clipboard?.writeText(f.x).then(()=>toast("Copied"),()=>toast("Copy failed"))}
+function meetAt(x){const m=x.meeting||"";return m?Date.parse(m.replace(" ","T")+":00+05:30"):0}
+function gcal(x){const t=meetAt(x);if(!t)return"";const f=d=>new Date(d).toISOString().replace(/[-:]/g,"").slice(0,15)+"Z";return "https://calendar.google.com/calendar/render?action=TEMPLATE&text="+encodeURIComponent("Call: "+(x.business||x.need||("@"+(x.username||"lead"))))+"&dates="+f(t)+"/"+f(t+30*6e4)+"&details="+encodeURIComponent([x.phone,x.need,x.username?"https://instagram.com/"+x.username:""].filter(Boolean).join(" · "))}
+function meetCard(L){
+  const up=L.filter(x=>x.status==="meeting"&&meetAt(x)).sort((a,b)=>meetAt(a)-meetAt(b)); if(!up.length) return "";
+  const day=t=>new Date(t+19800e3).toISOString().slice(0,10), today=day(Date.now()), tmr=day(Date.now()+864e5);
+  let h='<div class="card"><b>📅 Meetings</b>', last="";
+  for(const x of up){const t=meetAt(x),d=day(t),past=t<Date.now()-30*6e4;
+    if(d!==last){h+='<div class="mute" style="margin-top:10px;font-weight:600">'+(d===today?"Today":d===tmr?"Tomorrow":new Date(t).toLocaleDateString("en-IN",{weekday:"short",day:"numeric",month:"short"}))+'</div>';last=d}
+    h+='<div class="row" style="padding:6px 0"><b style="width:62px">'+new Date(t).toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})+'</b><span class="grow lead" onclick="openLead(&quot;'+x.id+'&quot;)">'+esc(x.business||x.need||("@"+(x.username||"lead")))+(past?' <span class="tag" style="border-color:#f59e0b">update</span>':'')+'</span><a class="tag" style="text-decoration:none;color:var(--ink)" href="'+gcal(x)+'" target="_blank" rel="noopener">+ Calendar</a></div>'}
+  return h+'<div class="mute" style="margin-top:6px">Reminders come on Discord the morning of the meeting and 1 hour before. After it, tap the lead → "Meeting done".</div></div>'}
 function md(s){const L=s.split("\\n");let h="",tb=[];const flush=()=>{if(tb.length){h+="<table>"+tb.filter(r=>!/^\\|[-| ]+\\|$/.test(r)).map((r,i)=>"<tr>"+r.split("|").slice(1,-1).map(c=>(i?"<td>":"<th>")+esc(c.trim())+(i?"</td>":"</th>")).join("")+"</tr>").join("")+"</table>";tb=[]}};
   for(const l of L){if(l.startsWith("|")){tb.push(l);continue}flush();if(l.startsWith("# "))h+="<p><b>"+esc(l.slice(2))+"</b></p>";else if(l.trim())h+="<p class='mute'>"+esc(l)+"</p>"}flush();return h}
 function leadRow(x){return '<div class="row lead" onclick="openLead(\\''+x.id+'\\')"><div class="grow"><h3>'+esc(x.business||x.need||(x.username?"@"+x.username:"Lead"))+'</h3><div class="mute">'+esc([x.username&&(x.business||x.need)?"@"+x.username:"",x.topic_label||x.topic,x.language,x.phone,x.location].filter(Boolean).join(" · "))+'</div></div><span class="tag">'+(x._pending?"⏳ ":"")+esc(ST[x.status||"new"]||x.status)+'</span></div>'}
@@ -158,28 +169,35 @@ function openLead(id){
    +(L.best_time?'<div class="card" style="border-color:var(--acc)">🕑 <b>Best time to call:</b> '+esc(L.best_time)+'</div>':'')
    +'<div class="card">'+[["Name",L.name],["Instagram",L.username?"@"+L.username:""],["Phone",L.phone],["Language",L.language],["Location",L.location||L.where],["Need",L.need],["Role",L.role],["Founders",L.founders],["NRI",L.nri===true?"Yes":L.nri===false?"No":L.nri],["Sells to other states",L.interstate===true?"Yes":L.interstate===false?"No":L.interstate],["Budget fit",L.can_afford_30k],["Reason",L.reason],["Business",L.business],["Team",L.team],["Traction",L.traction],["Timeline",L.timeline],["Other needs",(L.other_needs||[]).join(", ")],["Intent",L.intent],["Came from",[L.source_item,L.source_keyword].filter(Boolean).join(" · ")],["Meeting",(L.meeting||"").replace("T"," ")],["Client",L.status==="closed"?rs(L.amount)+" · "+(L.service||""):""]].filter(r=>r[1]).map(r=>'<div class="row" style="padding:3px 0"><span class="mute" style="width:96px">'+r[0]+'</span><span class="grow">'+esc(r[1])+'</span></div>').join("")+'</div>'
    +'<div class="card"><b>What happened?</b>'
+   +'<button class="btn'+(L.status==="meeting"?' p':'')+'" onclick="tog(\\'md\\')">✅ Meeting done: how did it go?</button><div id="md" style="display:none"><select id="mo"><option value="">How did it end?</option><option value="closed">Became a client</option><option value="later">Follow up later</option><option value="talked">Talked, no decision yet</option><option value="lost">Not interested</option><option value="noanswer">They didn\\'t join / no answer</option></select><input id="mn" placeholder="What they need (e.g. Pvt Ltd + GST)"><input id="mj" placeholder="Concerns / objections (e.g. price, timing)"><input id="mx" placeholder="Next step"><input type="number" id="ma" placeholder="If client: amount (₹)" inputmode="numeric"><input id="ms" placeholder="If client: service(s)"><input type="date" id="mw2" min="'+today+'"><div class="mute">Date only if follow-up later</div><textarea id="mnt" rows="2" placeholder="Anything else"></textarea><button class="btn p" onclick="act(\\''+id+'\\',\\'meetdone\\',{outcome:val(\\'mo\\'),needs:val(\\'mn\\'),objections:val(\\'mj\\'),next:val(\\'mx\\'),amount:val(\\'ma\\'),service:val(\\'ms\\'),when:val(\\'mw2\\'),note:val(\\'mnt\\')})">Save meeting report</button></div>'
    +'<button class="btn" onclick="tog(\\'m\\')">📅 Talked, meeting set</button><div id="m" style="display:none"><input type="datetime-local" id="mw"><button class="btn p" onclick="act(\\''+id+'\\',\\'meeting\\',{when:val(\\'mw\\')})">Save meeting</button></div>'
    +'<button class="btn" onclick="act(\\''+id+'\\',\\'noanswer\\')">📵 No answer / not replying</button>'
    +'<button class="btn" onclick="tog(\\'l\\')">💬 Talked, follow up later</button><div id="l" style="display:none"><input type="date" id="lw" min="'+today+'"><button class="btn p" onclick="act(\\''+id+'\\',\\'later\\',{when:val(\\'lw\\')})">Save reminder</button></div>'
    +'<button class="btn" onclick="tog(\\'c\\')">🤝 Closed, became a client</button><div id="c" style="display:none"><input type="number" id="ca" placeholder="Amount agreed (₹)" inputmode="numeric"><input id="cs" placeholder="Service(s), e.g. Pvt Ltd + GST"><button class="btn p" onclick="act(\\''+id+'\\',\\'closed\\',{amount:val(\\'ca\\'),service:val(\\'cs\\')})">Save client</button></div>'
    +'<button class="btn" onclick="act(\\''+id+'\\',\\'lost\\')">❌ Not interested</button>'
    +'<textarea id="nt" rows="2" placeholder="Note (optional)"></textarea><button class="btn" onclick="act(\\''+id+'\\',\\'talked\\',{note:val(\\'nt\\')})">☎️ Save note only</button></div>'
+   +((L.meetings||[]).length?'<div class="card"><b>Meeting reports</b>'+L.meetings.slice().reverse().map(m=>'<div class="mute" style="margin-top:6px">'+esc((m.at||"").replace("T"," "))+' · '+esc(ST[m.outcome]||m.outcome)+'</div><div>'+esc([m.needs&&"Needs: "+m.needs,m.objections&&"Concerns: "+m.objections,m.next&&"Next: "+m.next,m.note].filter(Boolean).join(" · "))+'</div>').join("")+'</div>':"")
    +((L.notes||[]).length?'<div class="card"><b>History</b>'+L.notes.slice().reverse().map(n=>'<div class="mute" style="margin-top:6px">'+esc(n.t?.replace("T"," "))+'</div><div>'+esc(n.note)+'</div>').join("")+'</div>':"");
   document.getElementById("sheet").classList.add("show");
 }
 const val=i=>document.getElementById(i).value, tog=i=>{const e=document.getElementById(i);e.style.display=e.style.display==="none"?"block":"none"};
+function result(j){
+  if(!j.links||!j.links.length){ toast(j.msg.split(String.fromCharCode(10))[0].slice(0,140)); return }
+  document.getElementById("sheetBody").innerHTML='<button class="x" onclick="closeSheet()">✕</button><h2 style="margin:4px 0 8px;font-size:18px">'+(j.ok?"✅ Saved":"⚠️ Not saved")+'</h2><div class="card" style="white-space:pre-wrap">'+esc(j.msg)+'</div>'+j.links.map(l=>'<a class="btn p" style="text-decoration:none" target="_blank" rel="noopener" href="'+esc(l.href)+'">'+esc(l.text.charAt(0).toUpperCase()+l.text.slice(1))+'</a>').join("");
+  document.getElementById("sheet").classList.add("show") }
 function closeSheet(){document.getElementById("sheet").classList.remove("show")}
 document.getElementById("sheet").onclick=e=>{if(e.target.id==="sheet")closeSheet()};
 function act(id,a,f={}){
   if(a==="meeting"&&!f.when) return toast("Pick the meeting date and time");
   if(a==="later"&&!f.when) return toast("Pick a date");
   if(a==="closed"&&(!f.amount||!f.service)) return toast("Add the amount and the service");
+  if(a==="meetdone"){ if(!f.outcome) return toast("Pick how the meeting ended"); if(f.outcome==="closed"&&(!f.amount||!f.service)) return toast("Add the amount and the service"); if(f.outcome==="later"&&!f.when) return toast("Pick the follow-up date") }
   const o=out(); o.push({cid:Date.now().toString(36)+Math.random().toString(36).slice(2,7),id,a,...f,at:Date.now()}); setOut(o);
   closeSheet(); toast(navigator.onLine?"Saving…":"Saved offline. It will sync when you're back online."); flush();
 }
 async function flush(){
   if(flush.busy||!navigator.onLine) return; flush.busy=1;
-  try{ for(const x of out()){ const r=await fetch(BASE+"act",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(x)}); if(!r.ok&&r.status!==409) throw 0; const j=await r.json().catch(()=>({})); setOut(out().filter(y=>y.cid!==x.cid)); if(j.msg) toast(j.msg) } await load() }
+  try{ for(const x of out()){ const r=await fetch(BASE+"act",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(x)}); if(!r.ok&&r.status!==409) throw 0; const j=await r.json().catch(()=>({})); setOut(out().filter(y=>y.cid!==x.cid)); if(j.msg) result(j) } await load() }
   catch(e){} finally{flush.busy=0}
 }
 async function load(){ try{ const r=await fetch(BASE+"data",{cache:"no-store"}); if(r.ok){ D=await r.json(); localStorage.setItem("d",JSON.stringify(D)) } }catch(e){} paint() }

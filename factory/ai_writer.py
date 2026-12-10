@@ -92,6 +92,9 @@ def lessons():
     try:   # 8 Dec: topics followers asked for in DMs (bank/FOLLOWER_REQUESTS.md, kept by the owner / weekly check)
         out += "\n\nTOPICS FOLLOWERS ASKED FOR (if one matches this topic, make at least one script on that angle; rules above still win):\n" + open(f"{ROOT}/bank/FOLLOWER_REQUESTS.md").read()[:1500]
     except Exception: pass
+    try:   # 10 Dec: what calls with leads taught us (weekly, from the owner's meeting reports)
+        out += "\n\nWHAT OUR CALLS WITH LEADS TAUGHT US (address these worries in scripts when they fit):\n" + open(f"{ROOT}/bank/MEETING_LEARNINGS.md").read()[:1200]
+    except Exception: pass
     try:   # 9 Dec: questions asked in comments and DMs (no names), newest first
         import urllib.request as _u
         cr = json.load(_u.urlopen("https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev/public/content_requests", timeout=20))[-15:][::-1]

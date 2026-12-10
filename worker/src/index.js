@@ -984,7 +984,7 @@ async function botReply(env, thread, topic = "co", lang = "en") {   // topic "le
   const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
   const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
   thread = thread.map(({ owner, ...m }) => m);
-  const UPD = await factUpdates(env, topic);
+  const UPD = (await factUpdates(env, topic)) + (await meetLearn());
   if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD, thread)); if (g) return g; }
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
@@ -1041,6 +1041,10 @@ const SOURCES = {
 };
 const srcLine = (t, ml) => SOURCES[t] ? (ml ? "\n\n📚 Official source: " : "\n\n📚 Official source: ") + SOURCES[t] : "";
 let _upd = null;   // latest official changes found by rules_watch.py (bank/FACT_UPDATES.md), cached an hour
+let _ml = null;   // what past meetings taught us (bank/MEETING_LEARNINGS.md, weekly), cached an hour
+async function meetLearn() {
+  try { if (!_ml || Date.now() - _ml.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/bank/MEETING_LEARNINGS.md", { signal: AbortSignal.timeout(4000) }); _ml = { t: Date.now(), x: r.ok ? (await r.text()).slice(0, 1500) : "" }; } return _ml.x ? "\nWHAT OUR CALLS WITH LEADS TAUGHT US (use it to ask better questions and handle concerns early):\n" + _ml.x : ""; } catch (e) { return ""; }
+}
 async function factUpdates(env, topic) {
   try {
     if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
@@ -2467,7 +2471,7 @@ export default {
       if (!role || (role === "monitor" && !(await monitorAllowed(req, u)))) return new Response("no", { status: 403 });
       if (u.pathname === "/ops/dmdigest") return json(await dmDigest(env, +(u.searchParams.get("days") || 8)));
       if (u.pathname === "/ops/leads") { const L = await kv(env, "leads", {}); if (role === "owner") return json(L);
-        return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, source_keyword: l.source_keyword || null, topic: l.topic || null, status: l.status || "new", amount: l.status === "closed" ? (l.amount || 0) : 0, closed_month: l.closed_month || null, t: l.t || null }]))); }   // 10 Dec: outcome fields (no personal data) for the ₹1 lakh tracker
+        return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, source_keyword: l.source_keyword || null, topic: l.topic || null, status: l.status || "new", amount: l.status === "closed" ? (l.amount || 0) : 0, closed_month: l.closed_month || null, t: l.t || null, meetings: (l.meetings || []).map(m => ({ outcome: m.outcome, needs: m.needs, objections: m.objections, next: m.next })) }]))); }   // 10 Dec: outcome fields (no personal data) for the ₹1 lakh tracker
       if (u.pathname === "/ops/insights") {
         const posted = await kv(env, "posted", {}); const out = {};
         for (const id of Object.keys(posted).filter(i => Date.now() - posted[i].t < 7 * 86400e3)) out[id] = { posted: posted[id], events: await kv(env, `ev:${id}`, null), snapshots: await kv(env, `snap:${id}`, []) };
@@ -2558,8 +2562,9 @@ export default {
       if (sub === "act" && req.method === "POST") {
         const f = await req.json().catch(() => ({})); if (!f.cid || !f.id || !f.a) return json({ ok: false, msg: "Bad request" }, 400);
         if (!(await claimOnce(env, "act:" + f.cid, 30 * 86400))) return json({ ok: true, msg: "Already saved" }, 409);
-        const r = await leadAction(env, f.id, { a: f.a, when: f.when || "", note: f.note || "", amount: f.amount || "", service: f.service || "" });
-        return json({ ok: r.ok, msg: String(r.msg || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200) });
+        const r = await leadAction(env, f.id, { a: f.a, when: f.when || "", note: f.note || "", amount: f.amount || "", service: f.service || "", outcome: f.outcome || "", needs: f.needs || "", objections: f.objections || "", next: f.next || "" });
+        const links = [...String(r.msg || "").matchAll(/<a href="([^"]+)">([^<]+)<\/a>/g)].map(x => ({ href: x[1].replace(/&amp;/g, "&"), text: x[2] }));   // e.g. the ready WhatsApp follow-up
+        return json({ ok: r.ok, msg: String(r.msg || "").replace(/<a [^>]*>[^<]*<\/a>/g, "").replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, " ").replace(/[ \t]+/g, " ").replace(/\n\s*/g, "\n").trim().slice(0, 900), links });
       }
       return new Response("Not found", { status: 404 });
     }
@@ -2733,12 +2738,20 @@ async function leadIgMore(env, id, L, e) {   // called every 10 min for leads in
   const nextN = e.start < meta.last_in ? 2 : sent.length; if (e.start < meta.last_in && sent.length >= 2) return false;
   return (await leadIgNudge(env, id, L, nextN)) === "sent";
 }
-const STATUS_TXT = { meeting: "📅 Meeting set", noanswer: "📵 No answer (follow-ups started)", later: "💬 Follow up later", closed: "🤝 Closed, client", lost: "❌ Not interested", replied: "🔁 Replied on Instagram", talked: "☎️ Talked" };
+const STATUS_TXT = { meetdone: "✅ Meeting done", meeting: "📅 Meeting set", noanswer: "📵 No answer (follow-ups started)", later: "💬 Follow up later", closed: "🤝 Closed, client", lost: "❌ Not interested", replied: "🔁 Replied on Instagram", talked: "☎️ Talked" };
 async function leadAction(env, id, f) {
   const all = await kv(env, "leads", {}); const L = all[id]; if (!L) return { ok: false, msg: "Lead not found." };
   const a = f.a, now = Date.now(), at = IST().toISOString().slice(0, 16);
   const fu = await kv(env, "lead_fu", {}); delete fu[id];
   let msg = "";
+  if (a === "meetdone") {   // 10 Dec: after-meeting report; the outcome then runs as the matching normal action
+    const o = String(f.outcome || ""); if (!["closed", "later", "lost", "noanswer", "talked"].includes(o)) return { ok: false, msg: "Pick how the meeting ended." };
+    L.meetings = [...(L.meetings || []), { at, meeting: L.meeting || null, outcome: o, needs: String(f.needs || "").slice(0, 300), objections: String(f.objections || "").slice(0, 300), next: String(f.next || "").slice(0, 200), note: String(f.note || "").slice(0, 400) }].slice(-10);
+    await env.STATE.put("meetlearn_dirty", "1");
+    const fresh0 = await kv(env, "leads", {}); fresh0[id] = { ...fresh0[id], ...L }; await kvPut(env, "leads", fresh0);
+    const r = await leadAction(env, id, { ...f, a: o, note: ["Meeting done", f.needs && "needs: " + f.needs, f.objections && "concerns: " + f.objections, f.next && "next: " + f.next, f.note].filter(Boolean).join(" · ") });
+    return { ok: r.ok, msg: "Meeting report saved. " + r.msg };
+  }
   if (a === "meeting") {
     const t = Date.parse((f.when || "") + ":00+05:30"); if (!t || t < now - 3600e3) return { ok: false, msg: "Please pick the meeting date and time." };
     fu[id] = { kind: "meeting", at: t, sent: {}, set: now }; L.meeting = f.when; await voiceQueue(env, id, "v5_reminder", "owner: meeting set"); msg = `Meeting saved for ${f.when.replace("T", " ")} IST. You'll get a reminder that morning and 30 minutes before, with the confirmation message ready.`;
@@ -2786,6 +2799,7 @@ async function leadPage(env, id, k, note = "") {
 ${f("meeting", "📅 Talked, meeting set", `<small>Meeting date and time (IST)</small><input type="datetime-local" name="when" required>`, "p")}
 ${f("noanswer", "📵 No answer / phone off / not replying")}
 ${f("later", "💬 Talked, follow up later", `<small>Remind me on</small><input type="date" name="when" min="${today}" required>`)}
+${f("meetdone", "✅ Meeting done: how did it go?", `<small>How did it end?</small><select name="outcome" required><option value="">Choose…</option><option value="closed">Became a client</option><option value="later">Follow up later</option><option value="talked">Talked, no decision yet</option><option value="lost">Not interested</option><option value="noanswer">They didn't join / no answer</option></select><small>What they need</small><input name="needs" placeholder="e.g. Pvt Ltd + GST, 3 founders"><small>Concerns / objections</small><input name="objections" placeholder="e.g. price, timing, trust"><small>Next step</small><input name="next" placeholder="e.g. send documents list"><small>If client: amount (₹) and service</small><input type="number" name="amount" min="0" step="500"><input name="service" placeholder="Service(s)"><small>If follow up later: date</small><input type="date" name="when"><textarea name="note" rows="2" placeholder="Anything else"></textarea>`, "p")}
 ${f("closed", "🤝 Closed, became a client", `<small>Amount agreed (₹)</small><input type="number" name="amount" min="0" step="500" required><small>Service(s)</small><input name="service" placeholder="e.g. Pvt Ltd + GST" required>`, "p")}
 ${f("lost", "❌ Not interested")}
 ${f("talked", "☎️ Talked (note only)", `<textarea name="note" rows="2" placeholder="Optional note"></textarea>`)}
@@ -2821,9 +2835,9 @@ async function leadReminders(env) {
       const confTxt = meetTxt(L, e.at, false); const wa = waLink(L.phone, confTxt) ? await waShort(env, id, "mtoday") : null; const wa2 = wa ? await waShort(env, id, "msoon") : null;
       if (!e.sent.lm && (e.set || 0) < morn && now >= morn && now < morn + 3 * 3600e3 && e.at - morn >= 2 * 3600e3) { e.sent.lm = 1; changed = true; if (await leadCallReminder(env, id, L, e.at, "morning")) sent++; }
       if (!e.sent.ls && now >= e.at - 35 * 60e3 && now < e.at - 10 * 60e3) { e.sent.ls = 1; changed = true; if (await leadCallReminder(env, id, L, e.at, "soon")) sent++; }
-      if (!e.sent.morn && now >= morn && now < e.at - 30 * 60e3) { e.sent.morn = 1; changed = true; sent++; await discord(env, `📅 **Meeting today** ${await leadLine(env, id, L)} at ${L.meeting?.slice(11) || ""} IST\nSend a reminder now:\n> ${confTxt}\n${wa ? "📲 " + wa + "\n" : ""}✅ Update: ${await leadUrl(env, id)}`, true); }
-      else if (!e.sent.soon && now >= e.at - 30 * 60e3 && now < e.at + 15 * 60e3) { e.sent.soon = 1; changed = true; sent++; await discord(env, `⏳ **Meeting in 30 min** ${await leadLine(env, id, L)}\n${wa2 ? "📲 Quick reminder: " + wa2 + "\n" : ""}✅ Update: ${await leadUrl(env, id)}`, true); }
-      else if (!e.sent.after && now >= e.at + 2 * 3600e3) { e.sent.after = 1; changed = true; sent++; await discord(env, `❓ **How did the meeting go?** ${await leadLine(env, id, L)}\nIf they didn't pick up, tap "No answer" and the follow-ups start.\n✅ Update: ${await leadUrl(env, id)}`, true); delete fu[id]; }
+      if (!e.sent.morn && now >= morn && now < e.at - 60 * 60e3) { e.sent.morn = 1; changed = true; sent++; await discord(env, `📅 **Meeting today** ${await leadLine(env, id, L)} at ${L.meeting?.slice(11) || ""} IST\nSend a reminder now:\n> ${confTxt}\n${wa ? "📲 " + wa + "\n" : ""}✅ Update: ${await leadUrl(env, id)}`, true); }
+      else if (!e.sent.soon && now >= e.at - 60 * 60e3 && now < e.at + 15 * 60e3) { e.sent.soon = 1; changed = true; sent++; await discord(env, `⏳ **Meeting in 1 hour** ${await leadLine(env, id, L)}\n${wa2 ? "📲 Quick reminder: " + wa2 + "\n" : ""}✅ Update: ${await leadUrl(env, id)}`, true); }
+      else if (!e.sent.after && now >= e.at + 2 * 3600e3) { e.sent.after = 1; changed = true; sent++; await discord(env, `❓ **How did the meeting go?** ${await leadLine(env, id, L)}\nTap "Meeting done" in the dashboard (or the link) and add what they need and any concerns, so the bot learns. If they didn't pick up, tap "No answer" and the follow-ups start.\n✅ Update: ${await leadUrl(env, id)}`, true); delete fu[id]; }
     } else if (e.kind === "later" && now >= e.at) { await discord(env, `💬 **Follow up today** ${await leadLine(env, id, L)}\n✅ Update: ${await leadUrl(env, id)}`, true); delete fu[id]; changed = true; sent++; }
   }
   if (changed) await kvPut(env, "lead_fu", fu);
