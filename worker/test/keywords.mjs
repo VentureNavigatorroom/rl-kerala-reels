@@ -1,7 +1,7 @@
 // Keyword routing test (29 Nov): every comment keyword must reach ITS topic's guide, on any post, with the real own-keyword map.
 // Run: node worker/test/keywords.mjs <manifest.json>   (deploy-autopilot runs it before every deploy; a failure stops the deploy)
 import fs from "fs";
-const src = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8").replace(/^export default/m, "const __d =").replace(/^import RECORDER from .*$/m, "const RECORDER = \"\";").replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};").replace(/^import COLLAB_TARGETS from .*$/m, "const COLLAB_TARGETS = [];")
+const src = fs.readFileSync(new URL("../src/index.js", import.meta.url), "utf8").replace(/^export default/m, "const __d =").replace(/^import RECORDER from .*$/m, "const RECORDER = \"\";").replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};").replace(/^import \{ DASH_HTML.*$/m, "const DASH_HTML = () => \"\", DASH_SW = () => \"\", DASH_MANIFEST = () => \"{}\", DASH_ICON = \"\";").replace(/^import COLLAB_TARGETS from .*$/m, "const COLLAB_TARGETS = [];")
   + "\nexport { uniqueKw, matchKeyword, KW_TOPIC, KEYWORDS, KEYWORD_REPLY, KEYWORD_OPENER, TOPICS, BOT, NEXT };\n";
 fs.writeFileSync("/tmp/_kwtest.mjs", src);
 const man = JSON.parse(fs.readFileSync(process.argv[2] || "manifest.json", "utf8"));
