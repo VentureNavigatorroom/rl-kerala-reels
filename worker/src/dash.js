@@ -38,7 +38,7 @@ nav button{flex:1;border:0;background:none;color:var(--mute);padding:9px 0 8px;f
 nav button b{font-size:20px;line-height:1}nav button.on{color:var(--acc);font-weight:600}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:10px 0}
 .kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px}.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
-.kpi small{color:var(--mute);display:block}.kpi b{font-size:22px}.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
+.kpi small{color:var(--mute);display:block}.kpi b{font-size:22px}.kpi[onclick]{cursor:pointer}.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}
 .row{display:flex;align-items:center;gap:8px}.grow{flex:1;min-width:0}.mute{color:var(--mute);font-size:13px}.tag{font-size:12px;padding:2px 8px;border-radius:99px;border:1px solid var(--line);white-space:nowrap}
 .lead{cursor:pointer}.lead h3{margin:0;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px}.chips button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:6px 12px;font-size:13px;white-space:nowrap}.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}
@@ -81,16 +81,17 @@ function paint(){
     const fresh=L.filter(x=>x.phone&&(x.status||"new")==="new"), due=(D.fu||[]).filter(f=>f.at&&f.at<Date.now()+864e5).sort((a,b)=>a.at-b.at);
     M.innerHTML=\`<div class="kpis">
       <div class="kpi" style="grid-column:1/-1"><small>This month</small><b>\${rs(rev)}</b> <span class="mute">of \${rs(TARGET)} · \${pct}%</span><div class="bar"><i style="width:\${pct}%"></i></div></div>
-      <div class="kpi"><small>New leads to call</small><b>\${fresh.length}</b></div><div class="kpi"><small>Open leads</small><b>\${open.length}</b></div>
+      <div class="kpi" onclick="filt='new';go('leads')"><small>Pending to act (call)</small><b>\${fresh.length}</b></div><div class="kpi" onclick="filt='open';go('leads')"><small>Open leads</small><b>\${open.length}</b></div>
       <div class="kpi"><small>Followers</small><b>\${(D.stats?.followers??"–").toLocaleString?.("en-IN")??D.stats?.followers}</b></div><div class="kpi"><small>Posts today</small><b>\${D.stats?.posts_today??"–"}</b></div></div>
+      \${monthCard(L)}
       \${D.stats?.exp?'<div class="card">🧪 <b>Posting test:</b> '+esc(D.stats.exp)+'</div>':""}
       <div class="card"><b>Call next</b>\${fresh.slice(0,6).map(leadRow).join("")||'<div class="mute">No new leads waiting 🎉</div>'}</div>
       \${due.length?'<div class="card"><b>Due in the next 24 h</b>'+due.map(f=>'<div class="row lead" onclick="openLead(\\''+f.id+'\\')"><span class="grow">'+esc(f.kind==="meeting"?"📅 Meeting":f.kind==="later"?"💬 Follow-up":"📵 Follow-up step")+' · '+esc((D.leads[f.id]?.business)||D.leads[f.id]?.topic||"")+'</span><span class="mute">'+new Date(f.at).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+'</span></div>').join("")+'</div>':""}
       <div class="card"><b>Latest alerts</b>\${(D.feed||[]).slice(0,4).map(f=>'<div class="feed" style="margin-top:8px"><time>'+ago(f.t)+'</time>'+esc(f.x.slice(0,220))+'</div>').join("")}<button class="btn" onclick="go('feed')">All alerts →</button></div>\`+upd;
   } else if(tab==="leads"){
-    const C={open:x=>x.phone&&!["closed","lost"].includes(x.status),new:x=>x.phone&&(x.status||"new")==="new",follow:x=>["noanswer","later","meeting","talked","replied"].includes(x.status),closed:x=>x.status==="closed",lost:x=>x.status==="lost",all:x=>1};
+    const C={open:x=>x.phone&&!["closed","lost"].includes(x.status),meeting:x=>x.status==="meeting",new:x=>x.phone&&(x.status||"new")==="new",follow:x=>["noanswer","later","meeting","talked","replied"].includes(x.status),closed:x=>x.status==="closed",lost:x=>x.status==="lost",all:x=>1};
     let L=leadsArr().filter(C[filt]); if(q) L=L.filter(x=>JSON.stringify(x).toLowerCase().includes(q.toLowerCase()));
-    M.innerHTML='<input id="q" placeholder="Search name, business, phone, topic…" value="'+esc(q)+'"><div class="chips">'+[["open","Open"],["new","New"],["follow","Follow-up"],["closed","Clients"],["lost","Lost"],["all","All"]].map(([k,t])=>'<button class="'+(filt===k?"on":"")+'" onclick="filt=\\''+k+'\\';paint()">'+t+'</button>').join("")+'</div>'+(L.map(x=>'<div class="card">'+leadRow(x)+'</div>').join("")||'<div class="empty">No leads here</div>')+upd;
+    M.innerHTML='<input id="q" placeholder="Search name, business, phone, topic…" value="'+esc(q)+'"><div class="chips">'+[["open","Open"],["new","To call"],["follow","Follow-up"],["meeting","Meetings"],["closed","Clients"],["lost","Lost"],["all","All"]].map(([k,t])=>'<button class="'+(filt===k?"on":"")+'" onclick="filt=\\''+k+'\\';paint()">'+t+'</button>').join("")+'</div>'+(L.map(x=>'<div class="card">'+leadRow(x)+'</div>').join("")||'<div class="empty">No leads here</div>')+upd;
     const qi=document.getElementById("q"); qi.oninput=e=>{q=e.target.value;clearTimeout(qi.h);qi.h=setTimeout(()=>{paint();const n=document.getElementById("q");n.focus();n.setSelectionRange(q.length,q.length)},250)};
   } else if(tab==="feed"){
     M.innerHTML=(D.feed||[]).map(f=>'<div class="card feed"><time>'+new Date(f.t).toLocaleString("en-IN",{day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})+' · '+ago(f.t)+'</time>'+esc(f.x)+'</div>').join("")||'<div class="empty">No alerts yet. New Discord alerts show here too.</div>';
@@ -98,6 +99,18 @@ function paint(){
     M.innerHTML='<div class="card"><b>Daily report</b><div class="feed" style="margin-top:6px">'+esc(D.report||"Not available yet")+'</div></div><div class="card"><b>Posting tests</b><div class="scroll">'+md(D.experiments||"Starts 14 Dec.")+'</div></div>'+upd;
   }
 }
+function monthCard(L){
+  const mon=new Date(Date.now()+19800e3).toISOString().slice(0,7), inMon=x=>String(x||"").slice(0,7)===mon||(typeof x==="number"&&new Date(x+19800e3).toISOString().slice(0,7)===mon);
+  const got=L.filter(x=>x.phone&&(inMon(x.t)||inMon(x.updated))).length;
+  const called=L.filter(x=>inMon(x.outcome_at)&&!["new",undefined].includes(x.status)).length;
+  const won=L.filter(x=>x.status==="closed"&&(x.closed_month===mon||x._pending)), lost=L.filter(x=>x.status==="lost"&&inMon(x.outcome_at)).length;
+  const fol=L.filter(x=>["noanswer","later","meeting","talked","replied"].includes(x.status)).length, pend=L.filter(x=>x.phone&&(x.status||"new")==="new").length;
+  const meet=L.filter(x=>x.status==="meeting").length, earned=won.reduce((a,x)=>a+(+x.amount||0),0), conv=called?Math.round(won.length/called*100):0;
+  const t=(lbl,v,f)=>'<div class="kpi" '+(f?'data-f="'+f+'" onclick="filt=this.dataset.f;go(&quot;leads&quot;)"':'')+'><small>'+lbl+'</small><b>'+v+'</b></div>';
+  return '<div class="card"><b>This month ('+new Date(Date.now()+19800e3).toLocaleString("en-IN",{month:"long"})+')</b><div class="kpis" style="margin-top:8px">'
+   +t("Leads with a number",got,"all")+t("Calls done (updated)",called,"follow")+t("Closed (clients)",won.length,"closed")+t("Earned",rs(earned),"closed")
+   +t("Pending to act",pend,"new")+t("In follow-up",fol,"follow")+t("Meetings set",meet,"meeting")+t("Not interested",lost,"lost")+'</div>'
+   +'<div class="mute" style="margin-top:8px">Calls → clients: '+conv+'% · Average deal: '+(won.length?rs(Math.round(earned/won.length)):"–")+' · Still needed: '+rs(Math.max(0,TARGET-earned))+'</div></div>'}
 function md(s){const L=s.split("\\n");let h="",tb=[];const flush=()=>{if(tb.length){h+="<table>"+tb.filter(r=>!/^\\|[-| ]+\\|$/.test(r)).map((r,i)=>"<tr>"+r.split("|").slice(1,-1).map(c=>(i?"<td>":"<th>")+esc(c.trim())+(i?"</td>":"</th>")).join("")+"</tr>").join("")+"</table>";tb=[]}};
   for(const l of L){if(l.startsWith("|")){tb.push(l);continue}flush();if(l.startsWith("# "))h+="<p><b>"+esc(l.slice(2))+"</b></p>";else if(l.trim())h+="<p class='mute'>"+esc(l)+"</p>"}flush();return h}
 function leadRow(x){return '<div class="row lead" onclick="openLead(\\''+x.id+'\\')"><div class="grow"><h3>'+esc(x.business||x.need||(x.username?"@"+x.username:"Lead"))+'</h3><div class="mute">'+esc([x.topic_label||x.topic,x.language,x.phone].filter(Boolean).join(" · "))+'</div></div><span class="tag">'+(x._pending?"⏳ ":"")+esc(ST[x.status||"new"]||x.status)+'</span></div>'}
