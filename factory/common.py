@@ -128,10 +128,10 @@ class Mixer:
         f = SR; self.x[:f] *= np.linspace(0, 1, f); self.x[-f:] *= np.linspace(1, 0, f)
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af", "loudnorm=I=-14:TP=-1.5:LRA=7", "-ar", str(SR), path], input=np.clip(self.x, -1, 1).tobytes(), check=True)
 
-def encode(frame_fn, dur, wav, out):
+def encode(frame_fn, dur, wav, out, crf=20):
     tmp, vid = out + ".tmp.mp4", out + ".video.mp4"
     ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
-                           "-c:v", "libx264", "-crf", "20", "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
+                           "-c:v", "libx264", "-crf", str(crf), "-preset", "veryfast", "-pix_fmt", "yuv420p", tmp], stdin=subprocess.PIPE)
     last_key, last = None, None
     for n in range(int(dur * FPS)):
         im, key = frame_fn(n / FPS)

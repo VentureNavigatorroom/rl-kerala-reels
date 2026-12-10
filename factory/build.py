@@ -124,7 +124,7 @@ def pick(bank, man, n):
     fails = man.get("failed", {})
     todo = [s for s in bank if s["id"] not in built and fails.get(s["id"], 0) < 2]   # skip scripts that failed twice
     w = json.load(open(f"{LIB}/weights.json")) if os.path.exists(f"{LIB}/weights.json") else {}
-    kw = {"toon": 0.4, **w.get("kind", {"duo3d": 0.45, "chat": 0.35, "list": 0.2})};   # toon: 2D story series, A/B test from 23 Nov
+    kw = {"toon": 0.4, "desk": 0.45, **w.get("kind", {"duo3d": 0.45, "chat": 0.35, "list": 0.2})};   # toon: 2D story series, A/B test from 23 Nov; desk: 2D desk reels from 10 Dec
     sw = w.get("segment", {})
     out, last_kind, last_seg = [], None, None
     for _ in range(n):
@@ -228,6 +228,14 @@ def pick_look(s, man):
     def last(n): return max([k for k, v in enumerate(hist) if v == (s["scene"], n)], default=-1)
     s["look"] = sorted(duo3d.looks(s["scene"]), key=lambda n: (last(n), abs(hash(s["id"] + str(n))) % 7))[0]; return s
 
+def desk_place(s, man):
+    """10 Dec: desk reels rotate their two people and the room: least-recently-used pair (never within the last 8 desk reels)
+    and room, from the desk reels already built (manifest order = build order, close to posting order)."""
+    import desk
+    hist = [dict(pair=i.get("pair"), room=(i.get("scene") or "")[5:]) for i in sorted(man["items"], key=lambda i: i.get("built", 0)) if i.get("kind") == "desk"]
+    s = dict(s); s["pair"], s["room"] = desk.assign(s, hist); s["scene"] = "desk:" + s["room"]
+    return s
+
 def drop_orphans(man, byid):
     """Unposted reels whose script was deleted from the bank (e.g. a removed near-duplicate) must not be posted:
     drop them and their stories. Posted items are never touched. byid must be the FULL bank (tips/news included)."""
@@ -326,9 +334,10 @@ def main():
     t0 = time.time()
     for s in todo:
         if time.time() - t0 > budget: print("time budget reached"); break
-        mod = {"duo3d": "duo3d", "chat": "chat", "list": "listreel", "toon": "toon"}[s["kind"]]
+        mod = {"duo3d": "duo3d", "chat": "chat", "list": "listreel", "toon": "toon", "desk": "desk"}[s["kind"]]
         build = importlib.import_module(mod).build
         if s["kind"] == "duo3d": s = place(s, man)
+        if s["kind"] == "desk": s = desk_place(s, man)
         s = with_kw(s, man)
         out = f"{LIB}/media/{s['id']}.mp4"
         try: info = build(s, out, seed=abs(hash(s["id"])) % 10000)
@@ -340,7 +349,7 @@ def main():
         man.setdefault("stories", [])
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
-        man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
+        man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), pair=s.get("pair"), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
             video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION)]
         json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         print("built", s["id"], info["duration"], flush=True)

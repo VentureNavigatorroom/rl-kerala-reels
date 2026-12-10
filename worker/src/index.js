@@ -529,7 +529,9 @@ async function postReel(env, topic = "co", want = "reel") {
   const score = i => (w?.kind?.[i.kind] ?? 1) * (w?.segment?.[i.segment] ?? 1) * (recent.some(r => r.kind === i.kind) ? 0.5 : 1) * (0.8 + Math.random() * 0.4);
   // A/B start (23 Nov): a topic's first cartoon (toon) reel goes out at that topic's first reel slot after it is built
   const firstToon = !Object.values(posted).some(p => p.kind === "toon" && topicOf(p) === topic) && avail.find(i => i.kind === "toon");
-  const it = firstToon || avail.sort((a, b) => score(b) - score(a))[0];
+  // 10 Dec: same for the new 2D desk reels (two people at a desk): a topic's first one goes out at its next reel slot, then the normal mix
+  const firstDesk = !firstToon && !Object.values(posted).some(p => p.kind === "desk" && topicOf(p) === topic) && avail.find(i => i.kind === "desk");
+  const it = firstToon || firstDesk || avail.sort((a, b) => score(b) - score(a))[0];
   return publishReel(env, it, topic, m, posted);
 }
 async function publishReel(env, it, topic, m, posted) {

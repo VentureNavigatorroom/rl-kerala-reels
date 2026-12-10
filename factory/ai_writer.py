@@ -6,7 +6,7 @@ bank/<topic>/batch_aiNN.py, runs check_bank, and keeps only scripts that pass. U
 """
 import os, re, sys, json, glob, argparse, subprocess, random, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-import topics, ai_router
+import topics, ai_router, desk, voice
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 CB = ROOT + "/factory/check_bank.py"
 PREFIX = dict(re.findall(r'"(\w+)": "(\w+)"', open(CB).read().split("PREFIX = {", 1)[1].split("}", 1)[0]))
@@ -17,6 +17,7 @@ SC = {"office": ("രാഹുലേ", "നേഹ"), "library": ("അനൂപ�
 HDR = '''import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
 '''
 
 RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @rejectionlist.kerala,
@@ -66,6 +67,7 @@ def existing(t):
     p = PREFIX.get(t, t[:2])
     nums = [int(n) for n in re.findall(r"['\"]" + re.escape(p) + r"[dt](\d+)['\"]", txt)]
     hooks = re.findall(r"duo\('[^']+', '[^']*', '[AB]', '[a-z]+', '([^']+)'", txt) + re.findall(r'duo\("[^"]+", "[^"]*", "[AB]", "[a-z]+", "([^"]+)"', txt)
+    hooks += re.findall(r"desk\('[^']+', '[^']*', '[AB]', '([^']+)'", txt)
     files = [int(x) for x in re.findall(r"batch_ai(\d+)\.py", " ".join(glob.glob(d + "/batch_ai*.py")))]
     return (max(nums) if nums else 0), [h.replace("\\n", " ") for h in hooks][-60:], (max(files) if files else 0)
 
@@ -224,13 +226,87 @@ def toon_due(t):
     left = [x for x in _toons if x.get("topic") == t and x["id"] not in posted]
     return len(left) < 6
 
+# ---------------- desk reels (10 Dec): 2D, two humans at a desk (factory/desk.py), about 1 in 5 reel scripts
+DESK_RULES = """You write one kind of Instagram reel for @rejectionlist.kerala (Kerala and Gulf Malayalis starting and running businesses):
+a 30-50 second flat 2D cartoon where TWO ORDINARY PEOPLE sit side by side at a desk. W is worried. K is a calm friend who knows the subject
+(a CA friend, a lawyer neighbour, an older cousin who runs a business, a mentor, an aunt who runs a business in the Gulf).
+Both are HUMANS: never a robot, an AI, a mascot or an animal, and never mention AI. The factory picks the two people and draws their names, so
+NEVER write W's or K's name, and NEVER use address words like ചേട്ടാ, ചേച്ചീ, ഇക്കാ, ഇത്താ, മോനേ, മോളേ, സാറേ, മാഡം, ഡാ, അളിയാ (their gender is not known). Use നീ / നിനക്ക്.
+STORY PATTERN (follow it):
+ 1. W opens with a direct, scary, relatable question to K, e.g. "സത്യം പറ, ... ഞാൻ ... പൂട്ടേണ്ടി വരുമോ?" (shot "wide").
+ 2. K answers with a short twist ("ഇല്ല. പക്ഷേ ... നീ തന്നെ ..."), shot "react:shock" or "react:mouth" (W's face reacting).
+ 3. W pushes back in one short line (shot "close").
+ 4-5. K tells what the EXAMPLE PERSON (name given below, third person; use the right pronoun അവൻ / അവൾ) did right, in 1-2 lines with "panel:<pic>" shots.
+ 6. W imagines something in one short line: shot "think:<pic>".
+ 7-8. The lesson in 2-3 short lines by K, each with a "panel:<pic>" shot, facts ONLY from FACTS.
+ 9. W's funny reaction: shot "gag:papers" (paper storm) or "gag:shake".
+ 10. K's warm, calm ending (shot "react:laugh" or "wide"), optionally 11. W's short happy reply ("close").
+Shots: "wide", "close", "react:<shock|hands|mouth|eyeroll|laugh|think|smile>", "panel:<pic>", "think:<pic>", "gag:papers", "gag:shake".
+Pictures <pic> (choose ones that illustrate the line): """ + ", ".join(desk.PICS) + """.
+"opener": one <pic> shown on the phone in the first 2 seconds.
+LENGTH: 9 to 11 lines, each under 100 characters; all lines together 420-680 characters. hook at most 7 words, max 2 lines (\\n), the scary question as a headline.
+""" + RULES.split("HARD RULES", 1)[1].split("- SHORT:", 1)[0] + """- "end": a 2-line quotable takeaway (\\n), max 6 words.
+- Captions cap_ml / cap_en / cap_mg: 2-3 specific sentences with the key facts, last one a short question. No hashtags, emojis or prices.
+- theme: crm, faq or new.
+Return JSON only: {"scripts": [{"segment": <one of SEGMENTS>, "theme": "...", "hook": "...", "opener": "<pic>", "example": "<the name given>",
+ "lines": [["W","wide","..."],["K","react:shock","..."], ...], "end": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
+
+def next_examples(n):
+    """least-used example names across every desk script in the bank, so the 'Rahul who did it right' keeps changing"""
+    use = {e: 0 for e in desk.EXAMPLES}; last = {e: -1 for e in desk.EXAMPLES}; k = 0
+    for f in sorted(glob.glob(ROOT + "/bank/**/batch*.py", recursive=True), key=os.path.getmtime):
+        for e in re.findall(r"example='([^']+)'", open(f, encoding="utf-8").read()):
+            if e in use: use[e] += 1; last[e] = k; k += 1
+    return sorted(desk.EXAMPLES, key=lambda e: (use[e], last[e], random.random()))[:n]
+
+def ask_desk(t, n):
+    _, avoid, _ = existing(t)
+    ex = next_examples(n)
+    who = "; ".join(f"script {i + 1}: example person {e} ({'woman, അവൾ' if voice.is_female(e) else 'man, അവൻ'})" for i, e in enumerate(ex))
+    user = (f"TOPIC: {t}\nWrite {n} desk scripts, each on a different angle. {who}.\nSEGMENTS: {topics.SEGMENTS.get(t)}\n"
+            f"CTA 0 = {topics.CTAS[t][0][0]} ; CTA 1 = {topics.CTAS[t][1][0] if len(topics.CTAS[t]) > 1 else ''}\n"
+            + ("FOUNDER TIPS: use ONLY a tip from FACTS and name its source (study or law) in a line.\n" if t == "hacks" else "")
+            + f"FACTS:\n{facts(t)}\n\nCOVERAGE MAP:\n{curriculum(t)}\n\nGLOSSARY:\n{glossary()}\n\nAVOID (hooks already used):\n" + "\n".join(avoid[-30:]) + lessons())
+    def ok(o):
+        x = o.get("scripts")
+        if not isinstance(x, list) or not x: raise ValueError("no scripts")
+        for y in x:
+            for k in ("hook", "lines", "end", "cap_ml", "cap_en", "cap_mg"):
+                if k not in y: raise ValueError("missing " + k)
+    out, prov, model = ai_router.chat([{"role": "system", "content": DESK_RULES}, {"role": "user", "content": user}], validate=ok)
+    for sc, e in zip(out["scripts"], ex): sc["example"] = e
+    return out["scripts"][:n], prov, model
+
+def render_desk(t, sc, sid):
+    L = []
+    for x in sc["lines"]:
+        if not isinstance(x, (list, tuple)) or len(x) != 3: raise ValueError("desk line is not [who, shot, text]")
+        who, shot, txt = str(x[0]).strip().upper(), str(x[1]).strip(), str(x[2]).strip()
+        if who not in ("W", "K"): raise ValueError("bad speaker " + who)
+        if not desk.shot_ok(shot): shot = "close" if L and L[-1][1] == "wide" else "wide"
+        L.append((who, shot, txt))
+    if not 8 <= len(L) <= 12: raise ValueError(f"desk needs 8-12 lines, got {len(L)}")
+    ex = sc.get("example")
+    if ex not in desk.EXAMPLES: raise ValueError("example name missing")
+    theme = sc.get("theme") if sc.get("theme") in ("crm", "faq", "new") else "faq"
+    segs = topics.SEGMENTS.get(t, ["general"]); seg = sc.get("segment") if sc.get("segment") in segs else segs[0]
+    op = sc.get("opener") if sc.get("opener") in desk.PICS else "notice"
+    cta = f"topics.CTAS[{t!r}][{1 if sc.get('cta') == 1 and len(topics.CTAS.get(t, [])) > 1 else 0}]"
+    return (f"desk({sid!r}, {seg!r}, 'A', {sc['hook'].strip()!r}, {L!r},\n {sc['end'].strip()!r}, {cta}, example={ex!r}, theme={theme!r}, opener={op!r},\n"
+            f" cap_ml={sc['cap_ml'].strip()!r},\n cap_en={sc['cap_en'].strip()!r},\n cap_mg={sc['cap_mg'].strip()!r})\n\n")
+
+def desk_num(t):
+    p = PREFIX.get(t, t[:2])
+    nums = [int(m) for m in re.findall(r"['\"]" + re.escape(p) + r"k(\d+)['\"]", "".join(open(f).read() for f in glob.glob(ROOT + "/" + topics.DIRS[t] + "/*.py")))]
+    return p, (max(nums) if nums else 0)
+
 def check():
     r = subprocess.run([sys.executable, CB], capture_output=True, text=True, cwd=ROOT)
     return r.returncode == 0, r.stdout + r.stderr
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
-    ap.add_argument("--topics", default=""); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
+    ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--dry", action="store_true"); a = ap.parse_args()
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     order = [t for t in a.topics.split(",") if t] or [t for d, t in runway() if d < 45]   # topics with 45+ days of scripts are skipped (saves the free quota)
     if not a.topics:   # topics behind the monthly lead target (bank/PRIORITY.json, weekly) are written first
@@ -260,6 +336,15 @@ def main():
                         body.append(render_toon(t, ep, last, (last.get("ep") or 0) + 1 + k, sid)); ids.append(sid)
                     except Exception as e: print(f"[writer] {t}: toon episode dropped ({e})")
             except Exception as e: print(f"[writer] {t}: toon failed ({str(e)[:120]})")
+        if a.desk:   # 10 Dec: desk reels, about 1 in 5 reel scripts (owner, 7 Dec)
+            try:
+                dsc, dprov, dmodel = ask_desk(t, a.desk)
+                rv = review(t, [{"hook": d["hook"], "lines": [x[2] for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 3], "end": d["end"], "cap_ml": d["cap_ml"], "cap_en": d["cap_en"], "cap_mg": d["cap_mg"], "_i": i} for i, d in enumerate(dsc)], dprov)
+                dp, dn = desk_num(t)
+                for d in [dsc[r["_i"]] for r in rv]:
+                    try: sid = f"{dp}k{dn + 1:03d}"; body.append(render_desk(t, d, sid)); ids.append(sid); dn += 1
+                    except Exception as e: print(f"[writer] {t}: desk script dropped ({e})")
+            except Exception as e: print(f"[writer] {t}: desk failed ({str(e)[:120]})")
         path = f"{ROOT}/{topics.DIRS[t]}/batch_ai{fno + 1:02d}.py"
         head = f"# {t}: written by a free AI ({prov} / {model}) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.\n" + HDR + "\n"
         open(path, "w").write(head + "".join(body)); files.append((path, ids, prov))
@@ -269,7 +354,7 @@ def main():
         """(id, first line, last line) of each duo() block in a file"""
         out, cur = [], None
         for n, l in enumerate(open(path).read().split("\n"), 1):
-            m = re.match(r"(?:duo|toon)\('([a-z]+\d{2,3})'", l)
+            m = re.match(r"(?:duo|toon|desk)\('([a-z]+\d{2,3})'", l)
             if m:
                 if cur: out.append((cur[0], cur[1], n - 1))
                 cur = (m.group(1), n)
@@ -296,7 +381,7 @@ def main():
             for i, b0, b1 in blocks(path):
                 if i in bad: drop |= set(range(b0, min(b1, len(L)) + 1))
             keep = [l for n, l in enumerate(L, 1) if n not in drop]
-            if not any(re.match(r"(?:duo|toon)\(", l) for l in keep): os.remove(path)
+            if not any(re.match(r"(?:duo|toon|desk)\(", l) for l in keep): os.remove(path)
             else: open(path, "w").write("\n".join(keep))
         mine -= bad; print(f"[writer] dropped {len(bad)} scripts that failed check_bank")
     okk, out = check()
@@ -304,7 +389,7 @@ def main():
         for path, _, _ in files:
             if os.path.exists(path): os.remove(path)
         print("[writer] check_bank still failing; removed this run's files.\n" + out[-2000:]); sys.exit(1)
-    kept = sum(len(re.findall(r"^(?:duo|toon)\(", open(p).read(), re.M)) for p, _, _ in files if os.path.exists(p))
+    kept = sum(len(re.findall(r"^(?:duo|toon|desk)\(", open(p).read(), re.M)) for p, _, _ in files if os.path.exists(p))
     print(f"[writer] done: {kept} scripts kept in {sum(os.path.exists(p) for p, _, _ in files)} files; " + "; ".join(log))
     if a.dry:
         for p, _, _ in files:

@@ -18,6 +18,10 @@ for name, fn in (("reels", build.load_bank), ("carousels", build.load_carousels)
         if x["id"] in seen: err(f"{name}: duplicate id {x['id']}")
         seen[x["id"]] = 1
 
+FEM_ADDR = ("ചേച്ചി", "ചേച്ചീ", "മോളേ", "ഇത്താ", "ടീച്ചറേ", "സിസ്റ്റർ", "മാഡം")
+MAL_ADDR = ("ചേട്ടാ", "ഏട്ടാ", "ഇക്കാ", "മോനേ", "അളിയാ", "സാറേ", "ചേട്ടായി", "മച്ചാനേ", "അണ്ണാ", "ഡാ")
+def has_word(t, w): return re.search(r"(^|[\s\"'(,!?.]|[ഀ-ൿ])" + re.escape(w) + r"($|[\s\"'),!?.])", t) is not None
+
 # 2. locations exist, have stills, and their drawn people match the names
 def stills(scene):
     d = f"{ROOT}/assets/stills" + ("/" + duo3d.SCENES[scene]["dir"] if duo3d.SCENES[scene]["dir"] else "")
@@ -53,6 +57,42 @@ for s in banks["reels"]:
         if s.get("mentor", "B") not in s["cast"]: err(f"{sid}: mentor not in cast")
         if not (1 <= len(s["rules"]) <= 3): err(f"{sid}: toon needs 1-3 rules")
         if len(s["card"]["rows"]) > 4: err(f"{sid}: toon card over 4 rows")
+    elif s["kind"] == "desk":   # 10 Dec: 2D desk reels (factory/desk.py)
+        import desk as _desk
+        L = s["lines"]
+        if not (7 <= len(L) <= 12): err(f"{sid}: desk needs 7-12 lines (30-50 s), has {len(L)}")
+        tot = 0
+        for ln in L:
+            if not (isinstance(ln, (list, tuple)) and len(ln) == 3): err(f"{sid}: desk line must be (who, shot, text)"); continue
+            who, shot, txt = ln; tot += len(txt)
+            if who not in ("W", "K"): err(f"{sid}: desk speaker {who} must be W (worried) or K (knows)")
+            if not _desk.shot_ok(shot): err(f"{sid}: desk shot '{shot}' unknown (wide, close, react:<{'/'.join(_desk.EXPRS)}>, panel:<pic>, think:<pic>, gag:papers/shake; pics in desk.PICS)")
+            if len(txt) > 110: err(f"{sid}: desk line over 110 chars")
+        if not (380 <= tot <= 700): err(f"{sid}: desk dialogue is {tot} characters (380-700 keeps the reel at about 30-50 s; the voice says ~16 a second)")
+        for wd in re.split(r"\s+", s["hook"]):
+            if len(wd) > 15: err(f"{sid}: hook word '{wd}' is too long for the cover (max 15 characters a word)")
+        if L and L[0][0] != "W": err(f"{sid}: a desk reel opens with the worried person's question (first line W)")
+        kinds = [str(x[1]).split(":")[0] for x in L if len(x) == 3]
+        if kinds.count("panel") + kinds.count("think") < 2: err(f"{sid}: desk needs at least 2 panel/think shots (a new picture every few seconds)")
+        if not ({"react", "gag"} & set(kinds)): err(f"{sid}: desk needs a reaction or a gag shot")
+        ex = s.get("example")
+        if ex not in _desk.EXAMPLES: err(f"{sid}: desk example name '{ex}' must be one of desk.EXAMPLES")
+        elif not voice.gender_known(ex): err(f"{sid}: example {ex} is in neither FEMALE nor MALE in voice.py")
+        else:
+            stem = ex[:-1] if ex[-1] in "ൽൻർൾൺ്ംാിീുൂെേൈൊോ" else ex
+            if not any(stem in x[2] for x in L if len(x) == 3): err(f"{sid}: the example person {ex} is never named in the dialogue")
+        alltxt = " ".join(str(x[2]) for x in L if len(x) == 3)
+        for c in _desk.CAST.values():   # the pair is chosen at build time, so the dialogue must not name it
+            if re.search(r"(^|[\s,.!?])" + re.escape(c["name"]), alltxt): err(f"{sid}: desk dialogue names cast member {c['name']} (cast names are added by the factory)")
+        if s.get("pair"):
+            pr = s["pair"]
+            if len(pr) != 2 or any(k not in _desk.CAST for k in pr) or pr[0] == pr[1]: err(f"{sid}: pair {pr} must be two different desk.CAST keys")
+            elif pr[1] not in _desk.knowers(s.get("topic") or "co"): err(f"{sid}: {pr[1]} cannot be the knower for topic {s.get('topic')} (desk.knowers)")
+        if s.get("room") and s["room"] not in _desk.ROOMS: err(f"{sid}: room {s['room']} is not in desk.ROOMS")
+        if s.get("opener") and s["opener"] not in _desk.PICS: err(f"{sid}: opener {s['opener']} is not in desk.PICS")
+        if not s.get("pair"):   # the people are chosen at build time: no gendered address words
+            for w in FEM_ADDR + MAL_ADDR:
+                if has_word(alltxt, w): err(f"{sid}: desk dialogue uses '{w}' but the pair (and their genders) is chosen at build time")
     elif s["kind"] == "chat":
         for n in s["names"]:
             if not voice.gender_known(n): err(f"{sid}: chat name {n} is in neither FEMALE nor MALE in voice.py")
@@ -133,9 +173,6 @@ for name, xs in banks.items():
                 if EMOJI.search(t): err(f"{x['id']}: emoji in on-screen text ({k})")
 
 # 4d. dialogue fits the people: address words match the listener's gender; nobody calls themselves by name
-FEM_ADDR = ("ചേച്ചി", "ചേച്ചീ", "മോളേ", "ഇത്താ", "ടീച്ചറേ", "സിസ്റ്റർ", "മാഡം")
-MAL_ADDR = ("ചേട്ടാ", "ഏട്ടാ", "ഇക്കാ", "മോനേ", "അളിയാ", "സാറേ", "ചേട്ടായി", "മച്ചാനേ", "അണ്ണാ", "ഡാ")
-def has_word(t, w): return re.search(r"(^|[\s\"'(,!?.]|[ഀ-ൿ])" + re.escape(w) + r"($|[\s\"'),!?.])", t) is not None
 for s in banks["reels"]:
     if s["kind"] != "duo3d": continue
     sc = s.get("scene") or "teashop"
