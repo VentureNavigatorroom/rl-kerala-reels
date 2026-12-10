@@ -244,7 +244,7 @@ STORY PATTERN (follow it):
 Shots: "wide", "close", "react:<shock|hands|mouth|eyeroll|laugh|think|smile>", "panel:<pic>", "think:<pic>", "gag:papers", "gag:shake".
 Pictures <pic> (choose ones that illustrate the line): """ + ", ".join(desk.PICS) + """.
 "opener": one <pic> shown on the phone in the first 2 seconds.
-LENGTH: 9 to 11 lines, each under 100 characters; all lines together 420-680 characters. hook at most 7 words, max 2 lines (\\n), the scary question as a headline.
+LENGTH: 9 to 11 lines, each 45-90 characters (never under 30); all lines together 450-650 characters (count them). hook at most 7 words, max 2 lines (\\n), the scary question as a headline.
 """ + RULES.split("HARD RULES", 1)[1].split("- SHORT:", 1)[0] + """- "end": a 2-line quotable takeaway (\\n), max 6 words.
 - Captions cap_ml / cap_en / cap_mg: 2-3 specific sentences with the key facts, last one a short question. No hashtags, emojis or prices.
 - theme: crm, faq or new.
@@ -276,6 +276,47 @@ def ask_desk(t, n):
     out, prov, model = ai_router.chat([{"role": "system", "content": DESK_RULES}, {"role": "user", "content": user}], validate=ok)
     for sc, e in zip(out["scripts"], ex): sc["example"] = e
     return out["scripts"][:n], prov, model
+
+ADDR = ("ചേച്ചി", "ചേച്ചീ", "മോളേ", "ഇത്താ", "ടീച്ചറേ", "മാഡം", "ചേട്ടാ", "ഏട്ടാ", "ഇക്കാ", "മോനേ", "അളിയാ", "സാറേ", "ചേട്ടായി", "മച്ചാനേ", "അണ്ണാ", "ഡാ")
+def desk_problems(sc):
+    """the check_bank desk rules, checked before the gate so the model can fix them in one more call"""
+    pr = []; L = [x for x in sc.get("lines") or [] if isinstance(x, (list, tuple)) and len(x) == 3]
+    if len(L) != len(sc.get("lines") or []): pr.append("every line must be [who, shot, text]")
+    tot = sum(len(str(x[2])) for x in L)
+    if not 9 <= len(L) <= 11: pr.append(f"it has {len(L)} lines; write 9 to 11")
+    if tot < 430: pr.append(f"the lines together have only {tot} characters; they need 450-650 (add detail to each line, 45-80 characters each)")
+    if tot > 680: pr.append(f"the lines together have {tot} characters; cut to 450-650")
+    if any(len(str(x[2])) > 105 for x in L): pr.append("a line is over 105 characters")
+    if L and str(L[0][0]).upper() != "W": pr.append("line 1 must be W's scary question")
+    k = [str(x[1]).split(":")[0] for x in L]
+    if k.count("panel") + k.count("think") < 3: pr.append("use at least 3 panel:<pic> or think:<pic> shots")
+    if not {"react", "gag"} & set(k): pr.append("add a react:<expr> shot and a gag shot")
+    ex = sc.get("example") or ""; stem = ex[:-1] if ex and ex[-1] in "ൽൻർൾൺ്ംാിീുൂെേൈൊോ" else ex
+    txt = " ".join(str(x[2]) for x in L)
+    if stem and stem not in txt: pr.append(f"K must name the example person {ex} in line 4 or 5")
+    for c in desk.CAST.values():
+        if c["name"] in txt and c["name"] != ex: pr.append(f"do not use the name {c['name']}")
+    for w in ADDR:
+        if re.search(r"(^|[\s,.!?])" + re.escape(w) + r"($|[\s,.!?])", txt): pr.append(f"remove the address word {w}")
+    if any(len(w) > 15 for w in str(sc.get("hook", "")).split()): pr.append("the hook has a word over 15 characters; use shorter words")
+    if any(len(l) > 36 for l in str(sc.get("hook", "")).split("\n")) or any(len(l) > 30 for l in str(sc.get("end", "")).split("\n")): pr.append("hook lines max 36 characters, end lines max 30 characters")
+    return pr
+
+def fix_desk(t, scs, prov):
+    """one repair round: scripts with problems go back to the model with the list; still failing ones are dropped"""
+    out = []
+    for sc in scs:
+        pr = desk_problems(sc)
+        if pr:
+            try:
+                o, _, _ = ai_router.chat([{"role": "system", "content": DESK_RULES}, {"role": "user", "content": f"TOPIC: {t}\nFACTS:\n{facts(t)}\n\nFix this script. Problems: " + "; ".join(pr) + ". Keep the same story, facts and example person. Return JSON {\"scripts\": [<the fixed script>]}.\n" + json.dumps(sc, ensure_ascii=False)}],
+                                     validate=lambda o: o["scripts"][0]["lines"])
+                f = dict(o["scripts"][0], example=sc.get("example")); pr = desk_problems(f)
+                if not pr: sc = f
+            except Exception as e: pr = [f"repair failed {str(e)[:60]}"]
+        if pr: print(f"[writer] {t}: desk script dropped before the gate: {'; '.join(pr)[:200]}")
+        else: out.append(sc)
+    return out
 
 def render_desk(t, sc, sid):
     L = []
@@ -339,6 +380,7 @@ def main():
         if a.desk:   # 10 Dec: desk reels, about 1 in 5 reel scripts (owner, 7 Dec)
             try:
                 dsc, dprov, dmodel = ask_desk(t, a.desk)
+                dsc = fix_desk(t, dsc, dprov)
                 rv = review(t, [{"hook": d["hook"], "lines": [x[2] for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 3], "end": d["end"], "cap_ml": d["cap_ml"], "cap_en": d["cap_en"], "cap_mg": d["cap_mg"], "_i": i} for i, d in enumerate(dsc)], dprov)
                 dp, dn = desk_num(t)
                 for d in [dsc[r["_i"]] for r in rv]:
