@@ -318,6 +318,15 @@ const REEL_RAMP = [["2026-11-20", 40], ["2026-11-21", 60], ["2026-11-22", 80]]; 
 // checklist, comparison, what-if), and NEWS_SLOTS slots for verified news / opportunity / correction reels (theme
 // "news" | "opportunity" | "correction"). These themes are reserved: normal reel slots never use them. Empty slots post nothing.
 const NEWS_SLOTS = 4;
+// 10 Dec (owner): posting-frequency tests. ONE reel per posting day at 21:10 IST (best hour: 1,667 past reels), 3D duo format
+// (highest reach), rotating the best-reach topics; nothing else posts except a due thank-you / correction reel. No trial reels.
+// Results: daily in the ops report + bank/EXPERIMENTS.md (factory/experiment_report.py). After each test: back to normal.
+const EXPERIMENTS = [
+  { id: "alt-days", from: "2026-12-14", to: "2026-12-20", on: d => ((Date.parse(d) - Date.parse("2026-12-14")) / 864e5) % 2 === 0 },
+  { id: "one-a-day", from: "2026-12-28", to: "2027-01-03", on: d => true },
+];
+const EXP_TOPICS = ["pay", "team", "staff", "jobsafe", "intern", "price", "acc", "hire"], EXP_TIME = [21, 10];
+const expFor = d => { const e = EXPERIMENTS.find(x => d >= x.from && d <= x.to); return e ? { id: e.id, post: e.on(d) } : null; };
 const RETIRED = ["thx01", "thx02"];
 const MIN_BUILT = { thx07: 1796824281 };   // 9 Dec: rewritten after it was built (now opens with an apology): wait for the new build   // merged into thx03 (owner: one thank-you reel per person); never post them even if a build made them
 const SPECIAL = ["tip", "news", "opportunity", "correction", "thanks"];
@@ -334,6 +343,14 @@ const REEL_SHARE = { co: 0.0488, gst: 0.0276, inv: 0.0198, sui: 0.0212, sk: 0.02
 const TIP_EVERY = 3;
 async function reelMaxPlan(env, day) {
   const ck = `plan2:${day}`; const cached = await kv(env, ck, null); if (cached) return cached;   // frozen once a day so slot times never move
+  const ex = expFor(day);
+  if (ex) {   // test day: one reel (or none), plus one slot for a due thank-you / correction
+    const m0 = await manifest(env); const pd = await kv(env, "posted", {}); const n0 = Math.floor(Date.parse(day) / 864e5);
+    const has = t => (m0.items || []).some(i => !i.posted && !pd[i.id] && topicOf(i) === t && !SPECIAL.includes(i.theme));
+    const order = EXP_TOPICS.map((_, k) => EXP_TOPICS[(n0 + k) % EXP_TOPICS.length]); const t = order.find(has) || "co";
+    const P = { mode: "experiment", exp: ex.id, exp_post: ex.post, exp_topic: t, plan: { [t]: { reel: ex.post ? 1 : 0, carousel: 0, story: 0, poster: 0, tip: 0 } }, news: 1, total: ex.post ? 1 : 0 };
+    await kvPut(env, ck, P); await log(env, `experiment ${ex.id} ${day}: ${ex.post ? "one " + t + " reel at 21:10" : "no reel today"}`); return P;
+  }
   let total = 0; for (const [d, n] of REEL_RAMP) if (day >= d) total = n;
   // 29 Nov night: size the day from Instagram's REAL limit (content_publishing_limit quota_total: 50 since 28 Nov, was 100).
   // reel_cap 21 was set only because of the 50 limit, so it is ignored automatically on days Instagram allows 100 again.
@@ -359,7 +376,7 @@ async function reelMaxPlan(env, day) {
   await kvPut(env, ck, P); return P;
 }
 async function planDay(env, day) {
-  if (day >= REEL_RAMP[0][0] && (await env.STATE.get("low_reach_mode")) !== "0") return reelMaxPlan(env, day);
+  if (expFor(day) || (day >= REEL_RAMP[0][0] && (await env.STATE.get("low_reach_mode")) !== "0")) return reelMaxPlan(env, day);   // test days always use the experiment plan
   const cap = +(await env.STATE.get("daily_cap") || DAILY_CAP); const stages = {}, plan = {};
   const low = (await env.STATE.get("low_reach_mode")) !== "0";
   for (const t of Object.keys(TOPICS)) { const st = await stageNow(env, day, t); if (st) { stages[t] = st; plan[t] = { reel: st.reel, carousel: low ? Math.min(st.carousel, LOW_REACH.carousel) : st.carousel, story: low ? Math.min(st.story, LOW_REACH.story) : st.story, poster: st.poster }; } }
@@ -372,6 +389,7 @@ async function planDay(env, day) {
   return { cap, stages, plan, total: total() };
 }
 function slotsFor(P) {   // P = planDay result (or one stage, old style). Feed posts spread 06:30-23:15 IST, topics and types interleaved
+  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [12, 20, "news", "co"]];   // the news slot only takes thanks / corrections on test days
   if (!P.plan) P = { plan: { co: P } };
   const out = [];
   for (const [t, p] of Object.entries(P.plan)) STORY_TIMES.slice(0, p.story).forEach(([h, m]) => { const x = h * 60 + m + TOPICS[t].storyShift; out.push([Math.floor(x / 60), x % 60, "story", t]); });
@@ -423,6 +441,7 @@ async function shoutPlan(env) {   // Sunday 09:41: queue this week's welcomes (a
   await kvPut(env, "shout", reg); await kvPut(env, "shout_queue", queue); await log(env, `shout-outs queued: ${fresh.length} welcomes`);
 }
 async function shoutPost(env) {   // daily 12:47: post the oldest queued shout-out whose image the factory has made
+  if (expFor(todayIST())) return;   // posting-frequency test: nothing extra
   const queue = await kv(env, "shout_queue", []); if (!queue.length) return;
   const m = await manifest(env); const q = queue[0]; const img = (m.shoutouts || []).find(x => x.id === q.id); if (!img) return;
   const reg = await kv(env, "shout", {}); const names = q.names.filter(u => reg[u.toLowerCase()]?.yes);   // someone may have opted out since
@@ -519,10 +538,12 @@ async function waitReady(env, id) {
 async function postReel(env, topic = "co", want = "reel") {
   const m = await manifest(env); const posted = await kv(env, "posted", {});
   const w = await kv(env, "weights", null); const L = TOPICS[topic].label;
-  const avail = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && (want === "news" ? ["correction", "thanks", "news", "opportunity"].includes(i.theme)
+  const exNow = expFor(todayIST());
+  let avail = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && (want === "news" ? (exNow ? ["correction", "thanks"] : ["correction", "thanks", "news", "opportunity"]).includes(i.theme)
     : (topicOf(i) === topic && (want === "tip" ? i.theme === "tip" : !SPECIAL.includes(i.theme)))));
   if (want === "news") avail.sort((a, b) => ["correction", "thanks", "news", "opportunity"].indexOf(a.theme) - ["correction", "thanks", "news", "opportunity"].indexOf(b.theme) || (b.built || 0) - (a.built || 0));
   if (want !== "reel") { if (!avail.length) { await log(env, `no ${want} item for ${topic}: slot left empty`); return; } return publishReel(env, avail[0], topicOf(avail[0]), m, posted); }
+  if (exNow && want === "reel" && avail.some(i => i.kind === "duo3d")) avail = avail.filter(i => i.kind === "duo3d");   // test reels: 3D duo, the best-reach format
   if (!avail.length) { await log(env, `NO STOCK: ${topic} reel library empty`); await alertOnce(env, "noreel_" + topic, `⚠️ [${L}] Reel library is empty. Nothing to post. Check the factory on GitHub.`); return; }
   if (avail.length < 35 && IST().getUTCHours() === 7 && IST().getUTCMinutes() < 30) await alertOnce(env, "lowreel_" + topic, `⚠️ [${L}] Reel backup is low: ${avail.length} left. The refill task writes more scripts automatically.`);
   const recent = Object.values(posted).filter(p => topicOf(p) === topic).sort((a, b) => b.t - a.t).slice(0, 2);
@@ -548,7 +569,7 @@ async function publishReel(env, it, topic, m, posted) {
   // adaptive daily cap: starts at TRIAL_DAY, +1 every 2 clean days (max 8); a cap error cuts it by 2 (min 2)
   const tcap = await kv(env, "trial_cap", { n: TRIAL_DAY, t: Date.now() });
   if (Date.now() - tcap.t > 2 * 864e5) { tcap.n = Math.min(8, tcap.n + 1); tcap.t = Date.now(); await kvPut(env, "trial_cap", tcap); }
-  const asTrial = !trialOff && tn < tcap.n && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && (tn === 0 || Math.random() < TRIAL_SHARE);   // the day's first reel always tries trial; news goes to followers too
+  const asTrial = !expFor(todayIST()) && !trialOff && tn < tcap.n && !it.collab?.length && !["news", "opportunity", "correction", "thanks"].includes(it.theme) && (tn === 0 || Math.random() < TRIAL_SHARE);   // the day's first reel always tries trial; news goes to followers too
   let c;
   try { c = await graph(env, `${env.IG_USER_ID}/media`, asTrial ? { ...p, trial_params: JSON.stringify({ graduation_strategy: "SS_PERFORMANCE" }) } : p); }
   catch (e) {
@@ -2246,6 +2267,7 @@ async function postReplyStory(env, design) {
   return pub.id;
 }
 async function replyStories(env) {
+  if (expFor(todayIST())) return;   // posting-frequency test: no reply stories
   const now = Date.now(), ist = IST(), day = ist.toISOString().slice(0, 10), nm = ist.getUTCHours() * 60 + ist.getUTCMinutes();
   const H = await kv(env, "rs_hist", []);
   // results ~23 h after each story (retest result decides on/off)
