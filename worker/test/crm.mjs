@@ -8,7 +8,7 @@ let src = fs.readFileSync(new URL("index.js", dir), "utf8")
   .replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};")
   .replace(/^import COLLAB_TARGETS from .*$/m, "const COLLAB_TARGETS = [];")
   .replace(/^import \{ DASH_HTML.*$/m, `import { DASH_HTML, DASH_SW, DASH_MANIFEST, DASH_ICON } from "${new URL("dash.js", dir).href}";`)
-  .replace(/^export default/m, "const __d =") + "\nexport { __d, leadAction, leadReminders, dashData, leadToken, IST, teamCalledCheck };\n";
+  .replace(/^export default/m, "const __d =") + "\nexport { __d, leadAction, leadReminders, dashData, leadToken, IST, teamCalledCheck, notYetReminders };\n";
 fs.writeFileSync("/tmp/_crmtest.mjs", src);
 let NOW = Date.parse("2026-12-11T03:30:00Z");   // 09:00 IST
 const realNow = Date.now; Date.now = () => NOW;
@@ -65,6 +65,14 @@ NOW = Date.parse("2026-12-12T11:00:00+05:30"); await KV.put("m:L3", JSON.stringi
 await m.teamCalledCheck(env); ok(JSON.parse(store.get("m:L3")).tc_asked, "team-called question sent ~21 h after the number");
 await m.teamCalledCheck(env); ok(sent.length === 1 && /team/.test(decodeURIComponent(sent[0])), "team-called question only once");
 globalThis.fetch = f0;
+// "No answer" keeps the missed-call follow-ups (bot must not be silenced)
+await KV.put("m:L4", JSON.stringify({ username: "l4", last_in: NOW - 36e5 })); const LD4 = JSON.parse(store.get("leads")); LD4.L4 = { topic: "gst", phone: "9000000004", status: "new" }; await KV.put("leads", JSON.stringify(LD4));
+r = await act({ cid: "c1", id: "L4", a: "noanswer" }); ok(r.j.ok && !JSON.parse(store.get("m:L4")).no_nudge && JSON.parse(store.get("lead_fu")).L4?.kind === "ghost", "No answer keeps follow-ups running");
+// "Not yet" -> owner reminded every 3 h until updated
+const LD5 = JSON.parse(store.get("leads")); LD5.L5 = { topic: "gst", phone: "9000000005", status: "new", notyet: NOW - 4 * 36e5 }; await KV.put("leads", JSON.stringify(LD5));
+discordMsgs.length = 0; await m.notYetReminders(env); ok(discordMsgs.some(x => /Still waiting for a call/.test(x)), "Not-yet reminder to owner");
+discordMsgs.length = 0; await m.notYetReminders(env); ok(!discordMsgs.length, "Not-yet reminder not repeated within 3 h");
+r = await act({ cid: "c2", id: "L5", a: "talked" }); NOW += 4 * 36e5; discordMsgs.length = 0; await m.notYetReminders(env); ok(!discordMsgs.length, "Not-yet reminders stop after the owner updates");
 // meeting done -> client
 r = await act({ cid: "a6", id: "L1", a: "meetdone", outcome: "closed", needs: "IEC + GST", objections: "price", next: "send docs", amount: "30000", service: "IEC + GST" });
 const l1 = await L("L1"); ok(r.j.ok && l1.status === "closed" && l1.amount === 30000 && l1.meetings?.[0]?.objections === "price", "meeting done -> client with report");

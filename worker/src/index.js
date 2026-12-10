@@ -980,11 +980,11 @@ async function syncOwner(env, uid, thread) {
     await kvPut(env, `t:${uid}`, thread.slice(-60)); await log(env, `owner's typed message(s) picked up for ${uid}: ${add.length}`);
   } catch (e) { await log(env, `owner sync skipped: ${String(e.message).slice(0, 80)}`); }
 }
-async function botReply(env, thread, topic = "co", lang = "en") {   // topic "legal" = legal-help route
+async function botReply(env, thread, topic = "co", lang = "en", knownPhone = null) {   // topic "legal" = legal-help route
   const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
   const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
   thread = thread.map(({ owner, ...m }) => m);
-  const UPD = (await factUpdates(env, topic)) + (await meetLearn());
+  const UPD = (await factUpdates(env, topic)) + (await meetLearn()) + (knownPhone ? `\nRETURNING PERSON: they talked to us before about another topic and already gave us their number (ending ${String(knownPhone).replace(/\D/g, "").slice(-4)}). Greet them warmly as someone we remember ("good to see you again"). Never ask for the number again: once you understand the new need, ask if our team can call them on the number ending ${String(knownPhone).replace(/\D/g, "").slice(-4)}, or whether they prefer another number. Never write the full number.` : "");
   if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD, thread)); if (g) return g; }
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
@@ -1790,7 +1790,8 @@ async function handleWebhook(env, body) {
         const r = yes ? (ml ? "സന്തോഷം 🙏 ഇനി ഞങ്ങൾ ഇവിടെ reminder അയക്കില്ല. എന്തെങ്കിലും വേണമെങ്കിൽ ഇവിടെ message ചെയ്താൽ മതി." : "Great, thank you 🙏 We won't send more reminders here. If you need anything, just message here.")
                       : (ml ? "ക്ഷമിക്കണം 🙏 ഞാൻ team-നെ ഇപ്പോൾ തന്നെ അറിയിച്ചിട്ടുണ്ട്, ഉടൻ വിളിക്കും." : "Sorry about that 🙏 I've told the team right now, they'll call you soon.");
         if (yes) { meta.no_nudge = true; meta.ended = Date.now(); await nudgeApply(env, { [uid]: null }); const LD = await kv(env, "leads", {}); if (LD[uid] && (LD[uid].status || "new") === "new") { LD[uid].status = "talked"; LD[uid].contacted = "said by lead"; LD[uid].outcome_at = IST().toISOString().slice(0, 16); LD[uid].notes = [...(LD[uid].notes || []), { t: IST().toISOString().slice(0, 16), note: "☎️ Talked (the lead confirmed the team called)" }]; await kvPut(env, "leads", LD); await discord(env, `✅ @${meta.username || uid} confirmed our team already called, so I marked the lead as Talked and stopped reminders. Add details or the next step if you like: ${await leadUrl(env, uid)}`); } }
-        else await discord(env, `🚨 **@${meta.username || uid} says nobody from the team has called yet.** Please call now${(await kv(env, "leads", {}))[uid]?.phone ? ": 📞 " + (await kv(env, "leads", {}))[uid].phone : ""}\nUpdate: ${await leadUrl(env, uid)}`, true);
+        else { const LD2 = await kv(env, "leads", {}); if (LD2[uid]) { LD2[uid].notyet = Date.now(); LD2[uid].notyet_pings = 0; await kvPut(env, "leads", LD2); } }
+        if (!yes) await discord(env, `🚨 **@${meta.username || uid} says nobody from the team has called yet.** Please call now${(await kv(env, "leads", {}))[uid]?.phone ? ": 📞 " + (await kv(env, "leads", {}))[uid].phone : ""}\nUpdate: ${await leadUrl(env, uid)}`, true);
         thread.push({ role: "user", content: ev.message.text }, { role: "assistant", content: r }); await kvPut(env, key, thread); await kvPut(env, `m:${uid}`, meta); await sendDM(env, uid, r); continue;
       }
       const pick = LANG_PICK(ev.message.text), sw = !pick && LANG_SWITCH(ev.message.text);
@@ -1907,7 +1908,7 @@ async function handleWebhook(env, body) {
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
         }
         await kvPut(env, `m:${uid}`, meta);
-      } else { await kvPut(env, `m:${uid}`, meta); reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang); }
+      } else { await kvPut(env, `m:${uid}`, meta); const pl = (await kv(env, "leads", {}))[uid]; reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
@@ -2392,6 +2393,7 @@ export default {
     ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(voiceSend(env).catch(e => log(env, `ERROR voice send: ${String(e.message).slice(0, 90)}`)));
+    if (mi % 15 === 12) ctx.waitUntil(notYetReminders(env).catch(e => log(env, `ERROR not-yet reminders: ${String(e.message).slice(0, 90)}`)));
     if (mi % 15 === 11) ctx.waitUntil(teamCalledCheck(env).catch(e => log(env, `ERROR team-called check: ${String(e.message).slice(0, 90)}`)));
     if (mi % 20 === 13) ctx.waitUntil(dmStats(env).catch(e => log(env, `ERROR dm stats: ${String(e.message).slice(0, 90)}`)));   // 10 Dec: every 20 min (was skipped by the snapshot minute)
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
@@ -2633,6 +2635,17 @@ async function dashData(env) {
     stats: { followers, posts_today: Object.values(posted).filter(p => IST(new Date(p.t)).toISOString().slice(0, 10) === day).length,
       exp: ex ? `${ex.id === "alt-days" ? "1 reel on alternate days (14-20 Dec)" : "1 reel a day (28 Dec-3 Jan)"}: ${ex.post ? "reel at 9:10 PM today" : "no reel today"}` : "" } };
 }
+async function notYetReminders(env) {   // 10 Dec: after "Not yet", remind the owner every 3 h (09:00-21:00) until the lead is updated
+  const h = IST().getUTCHours(); if (h < 9 || h >= 21) return;
+  const LD = await kv(env, "leads", {}); let changed = false;
+  for (const [id, L] of Object.entries(LD)) {
+    if (!L.notyet || (L.status || "new") !== "new" || Date.now() - (L.notyet_last || L.notyet) < 3 * 36e5 || (L.notyet_pings || 0) >= 12) continue;
+    L.notyet_last = Date.now(); L.notyet_pings = (L.notyet_pings || 0) + 1; changed = true;
+    const m = await kv(env, `m:${id}`, {});
+    await discord(env, `⏰ Still waiting for a call: @${m.username || id} (📞 ${L.phone}) said nobody has called yet, ${Math.round((Date.now() - L.notyet) / 36e5)} h ago. Call, then update: ${await leadUrl(env, id)}`, true);
+  }
+  if (changed) await kvPut(env, "leads", LD);
+}
 async function teamCalledCheck(env) {   // 10 Dec: ~20 h after someone left a number and the owner hasn't updated the lead, ask "did our team call you?"
   const h = IST().getUTCHours(); if (h < 9 || h >= 21) return;
   const LD = await kv(env, "leads", {}); let n = 0;
@@ -2766,7 +2779,8 @@ async function leadIgMore(env, id, L, e) {   // called every 10 min for leads in
 const STATUS_TXT = { meetdone: "✅ Meeting done", meeting: "📅 Meeting set", noanswer: "📵 No answer (follow-ups started)", later: "💬 Follow up later", closed: "🤝 Closed, client", lost: "❌ Not interested", replied: "🔁 Replied on Instagram", talked: "☎️ Talked" };
 async function leadAction(env, id, f) {   // 10 Dec: any update by the owner also stops the bot's own DM check-ins for this person
   const r = await leadAction0(env, id, f);
-  if (r.ok && f.a !== "meetdone") { try { const mk = `m:${id}`, m = await kv(env, mk, null); if (m && !m.no_nudge) { m.no_nudge = true; m.ended = m.ended || Date.now(); m.owner_contact = f.a; await kvPut(env, mk, m); } await nudgeApply(env, { [id]: null }); } catch (e) {} }
+  // "No answer" keeps the missed-call follow-ups going, so only the other updates stop the bot
+  if (r.ok && !["meetdone", "noanswer"].includes(f.a)) { try { const mk = `m:${id}`, m = await kv(env, mk, null); if (m && !m.no_nudge) { m.no_nudge = true; m.ended = m.ended || Date.now(); m.owner_contact = f.a; await kvPut(env, mk, m); } await nudgeApply(env, { [id]: null }); } catch (e) {} }
   return r;
 }
 async function leadAction0(env, id, f) {
