@@ -48,8 +48,11 @@ def verify(facts, text, writer=None):
         try: out, prov, _ = ai_router.chat([{"role": "system", "content": CHECK}, {"role": "user", "content": "FACTS:\n" + facts + "\n\nSCRIPTS (index order):\n" + json.dumps([{"i": 0, "guide": text}], ensure_ascii=False)}],
                                            only=[p], max_tokens=3000, temperature=0.1, validate=lambda o: o["results"])
         except Exception: continue
-        r = (out.get("results") or [{}])[0]
-        bad = [c for c in r.get("claims", []) if not desk_check.quote_ok(c.get("quote", ""), facts)]
+        r = (out.get("results") or [{}])[0] if isinstance(out, dict) else {}
+        if not isinstance(r, dict): continue
+        cl = [c for c in (r.get("claims") or []) if isinstance(c, dict)]
+        if not cl and not r.get("ok", False): continue   # a checker that returns no usable claims does not count as a pass
+        bad = [c for c in cl if not desk_check.quote_ok(str(c.get("quote", "")), facts)]
         if bad or r.get("wrong_answer") or r.get("selling"):
             return False, f"{prov}: " + ("; ".join(c.get("claim", "")[:60] for c in bad[:2]) or ("disagrees with facts" if r.get("wrong_answer") else "selling"))
         passed.append(prov)
@@ -78,7 +81,7 @@ def research(k, guide):
             o, _, _ = ai_router.chat([{"role": "system", "content": RX}, {"role": "user", "content": f"SUBJECT: {k} — {subj}\nPAGE ({url}):\n{txt}"}], json_mode=True, max_tokens=2500, temperature=0.1)
             o = o if isinstance(o, dict) else json.loads(o)
         except Exception: continue
-        good = [f for f in o.get("facts", []) if desk_check.quote_ok(f.get("quote", ""), txt)]
+        good = [f for f in (o.get("facts") or []) if isinstance(f, dict) and f.get("fact") and desk_check.quote_ok(str(f.get("quote", "")), txt)]
         if good: srcs.append(url); out += [f"- {f['fact']} (\"{f['quote']}\" — {url})" for f in good]
     return out, srcs
 
@@ -89,6 +92,7 @@ def main():
     todo = [k for k in K if old(k)][:MAX]; log = []
     print(f"{len(K)} guides, {len(v2)} upgraded, doing {len(todo)}")
     for k in todo:
+      try:
         topic = T.get(k) or "co"; facts = ai_writer.facts({"co": "inc"}.get(topic, topic))   # company-registration guides use the incorporation facts
         rf, srcs = research(k, K[k])
         if rf: facts += "\nRESEARCHED FROM OFFICIAL PAGES TODAY (each quote checked on the page):\n" + "\n".join(rf)
@@ -111,6 +115,7 @@ def main():
         except Exception: pass
         v2[k] = {"en": text, "at": today.isoformat(), "topic": topic, "v": VER, "sources": srcs}; log.append(f"- {k}: upgraded ({len(text)} chars)")
         json.dump(v2, open(V2, "w"), ensure_ascii=False, indent=1); json.dump(ml, open(ML, "w"), ensure_ascii=False, indent=1)
+      except Exception as e: log.append(f"- {k}: kept old guide (error {str(e)[:60]})")
     with open(LOG, "a") as f: f.write(f"\n## {today}\n" + "\n".join(log) + "\n")
     up = sum(1 for l in log if "upgraded" in l)
     try:
