@@ -83,19 +83,60 @@ def say(text, voice):
     sf.write(out + ".tmp.wav", np.concatenate(chunks[:-1]), sr); os.replace(out + ".tmp.wav", out)
     return out
 
+# 11 Dec (owner: "in between some gibberish happens, not in the caption"): the voice model sometimes babbles extra
+# sounds inside or after a line. Every clip is now listened to by a Malayalam speech recogniser; a clip whose words
+# don't match the line (extra / missing speech, or far too long for the text) is made again with another seed,
+# and the best of up to 6 tries is kept. Lines that still fail are written to audit/gibberish.json.
+_ASR = None
+def _hear(path):
+    global _ASR
+    if os.environ.get("VOICE_HEAR", "1") != "1": return None
+    try:
+        if _ASR is None:
+            from transformers import pipeline
+            _ASR = pipeline("automatic-speech-recognition", model="thennal/whisper-medium-ml", device="cpu")
+        return _ASR(path)["text"]
+    except Exception as e:
+        print("hearing check unavailable:", str(e)[:80]); os.environ["VOICE_HEAR"] = "0"; return None
+def _norm_ml(t): return re.sub(r"[^\u0D00-\u0D7F]", "", t).replace("\u200c", "").replace("\u200d", "")
+def _clip_score(text, audio, sr, path):
+    """0..1, higher is cleaner. Also catches babble with no recogniser: speech far longer than the text needs."""
+    import difflib
+    n = max(len(_norm_ml(text)), 1); dur = audio.size / sr
+    if dur > 0.16 * n + 1.2: return 0.0, f"too long ({dur:.1f}s for {n} letters)"
+    heard = _hear(path)
+    if heard is None: return 1.0, "not heard"
+    h = _norm_ml(heard); r = difflib.SequenceMatcher(a=_norm_ml(text), b=h).ratio(); lr = len(h) / n
+    sc = r * (1.0 if 0.65 <= lr <= 1.3 else 0.6)
+    return sc, f"match {r:.2f}, length {lr:.2f}"
+GOOD_CLIP = 0.62
+
 def _say(text, voice):
-    key = hashlib.sha1(f"{voice}|{VOICES[voice]}|{text}".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{voice}|{VOICES[voice]}|{text}|h1".encode()).hexdigest()[:16]   # h1: heard-checked clips
     out = f"{CACHE}/{key}.wav"
     if os.path.exists(out): return out
     import torch, soundfile as sf
     model, tok, dtok = _load()
     d = dtok(VOICES[voice], return_tensors="pt"); p = tok(text, return_tensors="pt")
-    for tryno in range(4):   # the model now and then returns (almost) no audio: try other seeds
+    sr = model.config.sampling_rate; best = (-1, None, "")
+    for tryno in range(6):   # no audio, babble or missing words: try other seeds, keep the best
         torch.manual_seed(int(key[:6], 16) + tryno * 7919)
         a = model.generate(input_ids=d.input_ids, attention_mask=d.attention_mask, prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask)
         a = a.cpu().numpy().reshape(-1)
-        if a.size > 0.3 * model.config.sampling_rate: break
-    else:
-        raise RuntimeError(f"no audio for line: {text[:40]}")
-    sf.write(out + ".tmp.wav", a, model.config.sampling_rate); os.replace(out + ".tmp.wav", out)
+        if a.size <= 0.3 * sr: continue
+        sf.write(out + ".try.wav", a, sr)
+        sc, why = _clip_score(text, a, sr, out + ".try.wav")
+        if sc > best[0]: best = (sc, a, why)
+        if sc >= GOOD_CLIP: break
+        print(f"voice retry {tryno + 1} ({why}): {text[:50]}")
+    if best[1] is None: raise RuntimeError(f"no audio for line: {text[:40]}")
+    if best[0] < GOOD_CLIP:
+        import json
+        f = os.path.join(ROOT, "audit", "gibberish.json"); os.makedirs(os.path.dirname(f), exist_ok=True)
+        try: L = json.load(open(f))
+        except Exception: L = []
+        L.append({"text": text, "voice": voice, "score": round(best[0], 2), "why": best[2]}); json.dump(L[-200:], open(f, "w"), ensure_ascii=False, indent=1)
+    try: os.remove(out + ".try.wav")
+    except OSError: pass
+    sf.write(out + ".tmp.wav", best[1], sr); os.replace(out + ".tmp.wav", out)
     return out
