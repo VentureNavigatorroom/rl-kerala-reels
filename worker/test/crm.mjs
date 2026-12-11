@@ -5,7 +5,7 @@ import fs from "fs";
 const dir = new URL("../src/", import.meta.url);
 let src = fs.readFileSync(new URL("index.js", dir), "utf8")
   .replace(/^import RECORDER from .*$/m, "const RECORDER = \"\";")
-  .replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};")
+  .replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};").replace(/^import GUIDES_V2 from .*$/m, "const GUIDES_V2 = {};")
   .replace(/^import COLLAB_TARGETS from .*$/m, "const COLLAB_TARGETS = [];")
   .replace(/^import \{ DASH_HTML.*$/m, `import { DASH_HTML, DASH_SW, DASH_MANIFEST, DASH_ICON } from "${new URL("dash.js", dir).href}";`)
   .replace(/^export default/m, "const __d =") + "\nexport { __d, leadAction, leadReminders, dashData, leadToken, IST, teamCalledCheck, notYetReminders };\n";

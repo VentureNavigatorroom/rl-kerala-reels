@@ -1,5 +1,6 @@
 import RECORDER from "./recorder.html";
 import GUIDES_ML from "./guides_ml.json";
+import GUIDES_V2 from "./guides_v2.json";   // 11 Dec: expert guides (factory/guide_upgrade.py, fact-checked by two AIs)
 import COLLAB_TARGETS from "./collab_targets.json";
 import { DASH_HTML, DASH_SW, DASH_MANIFEST, DASH_ICON } from "./dash.js";   // 10 Dec: owner CRM dashboard (PWA)   // creators the owner DMs for collab posts (6 Dec)   // Malayalam guides, translated by the free AIs (translate-guides workflow)
 // rl-kerala-autopilot: runs 24/7 on Cloudflare, independent of Claude.
@@ -1125,6 +1126,14 @@ async function refreshIgToken(env) {   // Instagram-login tokens last 60 days; r
   else { await log(env, `ERROR token refresh: ${r.error?.message}`); await discord(env, `⚠️ Instagram DM token refresh failed: ${r.error?.message}. Generate a new token in the Rejectionlist app.`); }
 }
 async function sendMsg(env, recipient, text, buttons = []) {
+  if (typeof text === "string" && text.length > 990) {   // 11 Dec: Instagram caps a message at ~1000 characters: long guides go as 2+ messages, buttons on the last
+    const parts = []; let cur = "";
+    for (const p of text.split(/\n\n/)) { if (cur && (cur + "\n\n" + p).length > 980) { parts.push(cur); cur = p; } else cur = cur ? cur + "\n\n" + p : p; }
+    if (cur) parts.push(cur);
+    const fin = parts.flatMap(p => p.length <= 990 ? [p] : p.match(/[\s\S]{1,980}(\s|$)/g));
+    let r; for (let k = 0; k < fin.length; k++) r = await sendMsg(env, recipient, fin[k], k === fin.length - 1 ? buttons : []);
+    return r;
+  }
   try { const rid = arguments[1]?.id; if (rid) await env.STATE.delete(`pend:${rid}`); } catch (e) {}
   const msg = buttons.length ? { text, quick_replies: qr(buttons) } : { text };
   try { const r = await igMsg(env, { recipient: JSON.stringify(recipient), message: JSON.stringify(msg) }); if (recipient.id) await voiceHook(env, recipient.id, text); return r; }
@@ -2174,7 +2183,7 @@ const LANG_BTNS = ["English", "മലയാളം"];
 const LANG_PICK = t => /^\s*english\s*$/i.test(t) ? "en" : /^\s*(മലയാളം|malayalam)\s*$/i.test(t) ? "ml" : null;   // the two buttons (exact)
 const LANG_SWITCH = t => /\b(in|to|use|speak|reply in|send in)\s+english\b|\benglish\s+(please|pls|plz|mathi|venam)\b|ഇംഗ്ലീഷിൽ|ഇംഗ്ലീഷ് മതി/i.test(t) ? "en"
   : /\b(in|to|use|speak|reply in|send in)\s+malayalam\b|\bmalayalam\s+(please|pls|plz|mathi|venam)\b|മലയാളത്തിൽ|മലയാളം മതി/i.test(t) ? "ml" : null;
-function guideFor(kw, lang) { const g = (lang === "ml" && GUIDES_ML[kw]) || KEYWORD_REPLY[kw]; return g && !/Official source:/.test(g) ? g + srcLine(KW_TOPIC[kw], lang === "ml") : g; }
+function guideFor(kw, lang) { const g = (lang === "ml" && GUIDES_ML[kw]) || GUIDES_V2[kw]?.en || KEYWORD_REPLY[kw]; return g && !/Official source:/.test(g) ? g + srcLine(KW_TOPIC[kw], lang === "ml") : g; }
 const KEYWORD_OPENER = {
   START: "Hi! 👋 Thanks for your comment. Want a quick guide on which company type suits you: OPC, Private Limited or LLP? Tap the button below.",
   NAME: "Hi! 👋 Thanks for your comment. Want our tips to keep your company name from getting rejected? Tap the button below.",
@@ -2196,7 +2205,7 @@ const KEYWORD_OPENER = {
 };
 const KEYWORD_REPLY = {
   START: "Here you go!\n\nIn short:\n• Starting alone: OPC (One Person Company)\n• 2+ founders, may raise funding later: Private Limited\n• Partners, no funding plans: LLP is also an option\n\nWe'll help you pick the right one. What does your business do?",
-  NAME: "Here you go! How to keep your company name from being rejected:\n\n1. It must not be similar (even in sound) to an existing company or LLP name\n2. It must not clash with a registered trademark\n3. Words like Bank or Insurance need special approval\n4. Keep 2–3 backup names ready\n\nSend us the name you have in mind and we'll give a first review against these rules. Final availability is confirmed when the application is filed.",
+  NAME: "Here you go! What actually gets company names rejected at MCA, and how to pass the first time:\n\n🔍 1. The similarity test is stricter than people think (Rule 8). A name counts as the SAME if it differs only by a plural, spacing or punctuation, \"Pvt Ltd\" / \"LLP\", a .com or .in, a different spelling that sounds alike, or extra words like New, Modern, The, India or a place name. So \"Kochi Spices\" and \"New Cochin Spice\" clash.\n™️ 2. Trademarks are the #1 silent rejection (Rule 8A). Search IP India across ALL classes, not just yours. Even a pending trademark application can block the name unless you have the owner's consent.\n🏦 3. Some words need a regulator's no-objection first: Bank, Insurance, Stock Exchange, Mutual Fund, Venture Capital, Nidhi and similar. Words suggesting a government link (National, Bharat, Board, Commission…) are refused without approval.\n🧩 4. Purely descriptive names fail (e.g. \"Kerala Tech Solutions\"). Add a coined or unusual word, and make sure the name fits your main business object and NIC code, or the CRC asks you to change it.\n🔁 5. You get two names per application and only ONE free resubmission (within 15 days of \"Resubmission Required\"). After that you file again and pay again, so send your best two, not your first two.\n⏳ 6. An approved name is held for only 20 days for a new company (extendable to 60 with a fee). Have founders' documents and DSCs ready before you apply, so Part B goes in on time.\n\nBefore filing: check the MCA company + LLP list, names already reserved, IP India (all classes), and the domain and Instagram handle.\n\nSend us the 2–3 names you're considering and your main business, and we'll check them against these rules.",
   AFTER: "Here you go! Your checklist after registration:\n\n✅ Within 30 days: appoint the first auditor\n✅ Open a current account in the company's name\n✅ Within 180 days: file the commencement of business declaration (INC-20A). Missing it means a penalty of Rs 50,000 on the company\n✅ Annual filings every year, even with zero revenue. Late fee of Rs 100 per day per form\n\nHow long ago was your company registered?",
   CHECKLIST: "Here you go! Documents needed for registration:\n\n📄 For each director: PAN, Aadhaar/ID, address proof (bank statement or utility bill), photo\n🏠 For the office: a recent electricity/water bill + owner's NOC (your home works too)\n📝 2–3 company name options\n\nA Private Limited needs at least 2 directors (one must live in India). How many founders are there?",
   GST: "Here you go! When you need GST registration (Kerala):\n\n✅ Turnover above Rs 40 lakh a year for goods, or Rs 20 lakh for services\n✅ From the first sale, whatever the turnover: selling goods to another state, including online to buyers in other states (Amazon, Flipkart, Meesho)\n✅ Below the limit and selling online only within Kerala: a PAN-based enrolment may be enough, if the marketplace allows it\n✅ Anyone can also register voluntarily (many B2B clients ask for your GSTIN)\n\n📄 A proprietor needs: PAN, Aadhaar with its linked mobile, photo, business address proof, bank proof\n\nWhat does your business sell or do?",
