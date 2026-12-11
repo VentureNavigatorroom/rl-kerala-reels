@@ -81,3 +81,18 @@ toon("thx07", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ�
  cap_en="Sorry, we got this wrong in an earlier reel. Thank you @joppnh_2255 for correcting us! Here is the update: under CBIC Circular 257/03/2026-GST (26 Oct 2026), a registered rent agreement alone is enough proof for a rented business place. No owner's NOC. Officers can't ask for documents outside the list, and queries come only through REG-03. Spot a mistake? Tell us in the comments.",
  cap_ml="ക്ഷമിക്കണം, മുമ്പത്തെ ഒരു reel-ൽ ഞങ്ങൾ പറഞ്ഞത് തെറ്റായിരുന്നു. തിരുത്തിയതിന് നന്ദി @joppnh_2255! പുതിയ update: CBIC Circular 257/03/2026-GST (26 ഒക്ടോബർ 2026) പ്രകാരം വാടക സ്ഥലത്തിന് register ചെയ്ത rent agreement മാത്രം മതി. ഉടമയുടെ NOC വേണ്ട. List-ൽ ഇല്ലാത്ത രേഖ officers ചോദിക്കാൻ പാടില്ല, ചോദ്യം REG-03 വഴി മാത്രം. തെറ്റ് കണ്ടാൽ comment-ൽ പറയൂ.",
  cap_mg="Kshamikkanam, munpathe oru reel-il njangal paranjathu thettaayirunnu. Thiruthiyathinu nanni @joppnh_2255! Puthiya update: CBIC Circular 257/03/2026-GST (26 October 2026) prakaaram vaadaka sthalathinu register cheytha rent agreement maathram mathi. Udamayude NOC venda. List-il illaatha rekha officers chodikkaan paadilla, chodyam REG-03 vazhi maathram. Thettu kandaal comment-il parayoo.")
+
+# 11 Dec: @joppnh_2255 again, under the time-barred-returns reel: the portal's "Application for Unbarring Returns". Thank-you + tip.
+toon("thx08", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ്പൻ"}, "മൂന്ന് വർഷം\nകഴിഞ്ഞ റിട്ടേൺ?\nഒരു വഴി ഉണ്ട്!", [
+ ("A", "അപ്പൂപ്പാ, ജോപ്പൻ വീണ്ടും ഒരു നല്ല tip തന്നു. നന്ദി ജോപ്പൻ!"),
+ ("B", "മൂന്ന് വർഷം കഴിഞ്ഞ റിട്ടേൺ portal എടുക്കില്ല എന്ന് നമ്മൾ പറഞ്ഞില്ലേ?"),
+ ("A", "അതെ. പക്ഷേ ഒരു അപേക്ഷ കൊടുക്കാമത്രേ."),
+ ("B", "ശരിയാണ്. Returns-ൽ Application for Unbarring Returns എന്ന ഒരു option ഉണ്ട്."),
+ ("A", "അപ്പോൾ എല്ലാവർക്കും കിട്ടുമോ?"),
+ ("B", "Officer നോക്കി തീരുമാനിക്കും. ഉറപ്പില്ല. അതുകൊണ്ട് pending റിട്ടേൺ മൂന്ന് വർഷത്തിനു മുമ്പ് തന്നെ file ചെയ്യുക.")],
+ dict(title="മൂന്ന് വർഷം കഴിഞ്ഞ റിട്ടേൺ", rows=[("Portal", "file എടുക്കില്ല"), ("വഴി", "Unbarring അപേക്ഷ"), ("തീരുമാനം", "officer-ന്റേത്")], total=("ഏറ്റവും നല്ലത്", "മുമ്പേ file")),
+ ["Pending റിട്ടേൺ ഉണ്ടോ? ഇന്ന് തന്നെ നോക്കൂ.", "നിങ്ങൾക്കും tip ഉണ്ടോ? Comment ചെയ്യൂ."],
+ "Tip-ന്\nനന്ദി!", CTA_START, mentor="B", series="വിഷ്ണുവിന്റെ കട", scene="office", theme="thanks",
+ cap_en="Thank you again @joppnh_2255! A GST return blocked after 3 years isn't always the end: on the GST portal, go to Services → Returns → Application for Unbarring Returns. The officer decides, so approval isn't guaranteed. Best is still to file pending returns before 3 years. Got a tip? Comment it.",
+ cap_ml="വീണ്ടും നന്ദി @joppnh_2255! മൂന്ന് വർഷം കഴിഞ്ഞ് block ആയ GST റിട്ടേണിന് ഒരു വഴി ഉണ്ട്: GST portal-ൽ Services → Returns → Application for Unbarring Returns. Officer ആണ് തീരുമാനിക്കുന്നത്, അതുകൊണ്ട് ഉറപ്പില്ല. ഏറ്റവും നല്ലത് മൂന്ന് വർഷത്തിനു മുമ്പ് pending റിട്ടേൺ file ചെയ്യുന്നതാണ്. നിങ്ങൾക്കും tip ഉണ്ടോ? Comment ചെയ്യൂ.",
+ cap_mg="Veendum nanni @joppnh_2255! Moonnu varsham kazhinju block aaya GST return-inu oru vazhi und: GST portal-il Services → Returns → Application for Unbarring Returns. Officer aanu theerumanikkunnathu, athukondu urappilla. Ettavum nallathu moonnu varshathinu munpu pending return file cheyyunnathaanu. Ningalkkum tip undo? Comment cheyyoo.")

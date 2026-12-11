@@ -1097,6 +1097,7 @@ function matchKeyword(text, exactOnly = false) {
   const w = (text.toLowerCase().match(/[a-z]+/g) || []);
   const toks = [...w, ...w.slice(1).map((x, i) => w[i] + x)];   // "check list" -> "checklist"
   const long = w.length > 4;   // in a long comment only a clear keyword counts, and "after" only when written AFTER
+  if (w.length > 12) { const up = KEYWORDS.find(kw => new RegExp(`(^|\\s)${kw}(\\s|[.!?]*$)`).test(text.trim()) && (text.trim().startsWith(kw) || new RegExp(`${kw}[.!? ]*$`).test(text.trim()))); return up || null; }   // 11 Dec: a tip or question written as sentences ("...Returns tab il Application for unbarring...") is not a keyword request; only an UPPERCASE keyword at its start or end counts
   for (const t of toks) for (const kw of KEYWORDS) if (t === kw.toLowerCase() && !(long && KW_UPPER_IN_LONG.has(kw) && !new RegExp(`\\b${kw}\\b`).test(text.replace(/TERM\s+SHEET/g, "TERMSHEET")))) return kw;   // exact first
   if (exactOnly) return null;
   for (const t of toks) {
