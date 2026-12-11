@@ -1981,7 +1981,14 @@ async function handleWebhook(env, body) {
         }
       }
       const uq = await uniqueKw(env, ch.value.text, item);                 // the post's own keyword ("LAUNCH") maps to its general one
-      const k0 = uq ? uq.base : matchKeyword(ch.value.text); if (!k0) { await commentReply(env, ch.value, item); continue; } const m = [k0, k0];
+      let k0 = uq ? uq.base : matchKeyword(ch.value.text);
+      if (!k0) {   // 11 Dec: "Llp" / "Ph" under a reel = they want the guide but typed the topic, not the keyword: send this reel's own guide
+        const wds = ch.value.text.trim().split(/\s+/);
+        if (wds.length <= 2 && /^[A-Za-z][A-Za-z.&-]{1,11}$/.test(wds.join("")) && !SHORT_NOT_KW.test(ch.value.text.trim())) {
+          try { const mf = await manifest(env); const it0 = [...(mf.items || []), ...(mf.carousels || []), ...(mf.posters || [])].find(i => i.id === item); const pk = it0 && postKw(it0); if (pk && KEYWORD_REPLY[pk]) { k0 = pk; await log(env, `short comment "${ch.value.text.slice(0, 20)}" from @${who}: sent the reel's own guide ${pk}`); } } catch (e) {}
+        }
+      }
+      if (!k0) { await commentReply(env, ch.value, item); continue; } const m = [k0, k0];
       if (uq) { await bumpPost(env, item, "kw:" + uq.kw); await log(env, `own keyword ${uq.kw} (${uq.base}, post ${uq.item})`); }
       await bumpPost(env, item, "kw:" + m[1].toUpperCase());
       if (ch.value.from?.id) {                                       // remember where this person came from, per keyword
@@ -2070,6 +2077,7 @@ function isThanks(text) {
 const CREPLY_THX = ["Thank you! 🙌", "Thanks a lot! 🙏 Glad it helped.", "Thank you so much 😊🙏", "Means a lot, thank you! 🙌"];
 const CREPLY_THX_ML = ["നന്ദി! 🙌", "വളരെ സന്തോഷം, നന്ദി! 😊🙏", "ഒരുപാട് നന്ദി! 🙏"];
 const CREPLY_THX_MG = ["Nanni! 🙌", "Orupaadu nanni 😊🙏", "Valare santhosham, nanni! 🙏"];
+const SHORT_NOT_KW = /^(nice|good|super|wow|great|thanks?|thank\s*you|tnx|thx|ok(ay)?|yes|no|hi|hello|hai|sir|bro|done|cool|true|correct|right|useful|helpful|informative|amazing|awesome|perfect|poli|adipoli|kidu|nanni|nandi|first|mass|sooper|supr|nyc|gud|gd)[.!🙏 ]*$/i;
 function postKw(it) {   // the keyword of the reel's own topic; none on thanks / correction / news reels
   if (!it || ["thanks", "correction", "news", "opportunity"].includes(it.theme)) return "";
   return it.base || Object.keys(KW_TOPIC).find(k => KW_TOPIC[k] === topicOf(it)) || "";
