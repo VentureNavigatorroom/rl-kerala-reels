@@ -67,13 +67,25 @@ RX = """From this official page text, list the facts useful for a business owner
 quote (8-40 words, copied character for character) from the page that proves it. Only rules, numbers, deadlines, thresholds, forms,
 penalties, exemptions. Return JSON {"facts":[{"fact":"...","quote":"..."}]} (max 12)."""
 
+OFFICIAL = re.compile(r"(\.gov\.in|\.nic\.in|rbi\.org\.in|sebi\.gov\.in|epfindia|esic\.gov|startupindia|fssai|ipindia|mca\.gov|cbic|incometax|indiacode)")
+def find_pages(q):
+    """official pages only. DuckDuckGo first, Bing RSS as fallback (DDG often answers runners with an empty page)."""
+    urls = [u for u in rules_watch.search(q) if OFFICIAL.search(u)]
+    if len(urls) < 2:
+        try:
+            import urllib.request, urllib.parse, html as H
+            t = urllib.request.urlopen(urllib.request.Request("https://www.bing.com/search?format=rss&q=" + urllib.parse.quote(q + " site:gov.in OR site:nic.in"), headers=rules_watch.UA), timeout=30).read().decode("utf-8", "ignore")
+            urls += [H.unescape(u) for u in re.findall(r"<link>(https?://[^<]+)</link>", t) if OFFICIAL.search(u)]
+        except Exception as e: print("bing failed", str(e)[:80])
+    urls = list(dict.fromkeys(urls))[:3]; print(f"research '{q}': {len(urls)} official page(s)"); return urls
+
 def research(k, guide):
     """official pages (gov / regulator sites only, via rules_watch.search) -> facts whose quote is really on the page"""
     subj = guide.split("\n")[0][:140]
     try: q, _, _ = ai_router.chat([{"role": "user", "content": f'Write one web search query (max 8 words) to find the OFFICIAL Indian government rules for this guide subject. Keyword: {k}. Guide starts: {subj}. Return JSON {{"q":"..."}}'}], json_mode=True, max_tokens=200, temperature=0.2); q = q["q"] if isinstance(q, dict) else json.loads(q)["q"]
     except Exception: q = f"{k} rules India official"
     out, srcs = [], []
-    for url in rules_watch.search(q)[:3]:
+    for url in find_pages(q):
         try: txt = rules_watch.page(url)
         except Exception: txt = None
         if not txt or len(txt) < 800: continue
@@ -93,7 +105,9 @@ def main():
     print(f"{len(K)} guides, {len(v2)} upgraded, doing {len(todo)}")
     for k in todo:
       try:
-        topic = T.get(k) or "co"; facts = ai_writer.facts({"co": "inc"}.get(topic, topic))   # company-registration guides use the incorporation facts
+        topic = T.get(k) or "co"
+        if topic == "co": log.append(f"- {k}: skipped (company-registration guides are written by hand from MCA rules)"); continue
+        facts = ai_writer.facts(topic)
         rf, srcs = research(k, K[k])
         if rf: facts += "\nRESEARCHED FROM OFFICIAL PAGES TODAY (each quote checked on the page):\n" + "\n".join(rf)
         if len(facts) < 300: log.append(f"- {k}: skipped (topic {topic} has too few facts)"); continue
@@ -105,6 +119,11 @@ def main():
                 o = out if isinstance(out, dict) else json.loads(out); text = str(o.get("guide", "")).strip()
             except Exception as e: why = f"writer failed ({str(e)[:50]})"; continue
             if not (1000 <= len(text) <= 2800) or re.search(r"our (team|fee|charge|price)|guarantee|we (will|can) (file|register|do)", text, re.I): why = f"length/forbidden ({len(text)})"; continue
+            try:
+                j, _, _ = ai_router.chat([{"role": "user", "content": f'Keyword: {k}. OLD guide:\n{K[k][:900]}\n\nNEW guide:\n{text[:1500]}\n\nIs the NEW guide mainly about the same subject a person commenting this keyword wanted (as the OLD guide shows), without drifting into other topics for more than one point? Return JSON {{"same": true/false, "why": "..."}}'}], json_mode=True, max_tokens=300, temperature=0)
+                j = j if isinstance(j, dict) else json.loads(j)
+                if not j.get("same"): why = "off subject: " + str(j.get("why", ""))[:60]; continue
+            except Exception: pass
             ok, why = verify(facts, text, prov)
             if ok: break
         if not ok: log.append(f"- {k}: kept old guide ({why})"); continue
