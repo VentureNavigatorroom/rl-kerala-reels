@@ -28,6 +28,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
+      - run: pip install -q -r requirements.txt || pip install -q numpy pillow requests
       - run: python factory/guide_upgrade.py
       - name: commit and redeploy
         run: |
