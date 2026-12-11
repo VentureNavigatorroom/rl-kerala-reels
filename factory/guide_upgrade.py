@@ -64,7 +64,7 @@ def main():
     todo = [k for k in K if old(k)][:MAX]; log = []
     print(f"{len(K)} guides, {len(v2)} upgraded, doing {len(todo)}")
     for k in todo:
-        topic = T.get(k) or "co"; facts = ai_writer.facts(topic)
+        topic = T.get(k) or "co"; facts = ai_writer.facts({"co": "inc"}.get(topic, topic))   # company-registration guides use the incorporation facts
         if len(facts) < 300: log.append(f"- {k}: skipped (topic {topic} has too few facts)"); continue
         ok, why, text = False, "", ""
         for attempt in range(2):
