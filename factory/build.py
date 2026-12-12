@@ -302,6 +302,8 @@ def main():
     if redo: print("re-rendering changed scripts:", sorted(redo), flush=True)
     old |= redo
     if old:
+        if len(old) > 15:   # 12 Dec: dropping all 327 at once emptied the posting queue; redo at most 15 per run, the rest keep posting meanwhile
+            old = set(sorted(old)[:15])
         print("rebuilding older-version reels:", len(old))
         man["items"] = [i for i in man["items"] if i["id"] not in old]
         man["stories"] = [x for x in man.get("stories", []) if x.get("reel") not in old]

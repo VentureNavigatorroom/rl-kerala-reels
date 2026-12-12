@@ -553,6 +553,13 @@ async function postReel(env, topic = "co", want = "reel") {
     const td = Object.values(posted).filter(p => p.t && IST(new Date(p.t)).toISOString().slice(0, 10) === todayIST() && !["story", "shoutout"].includes(p.kind)), dn = td.filter(p => p.kind === "desk").length;
     if (dn * 4 <= td.length) avail = avail.filter(i => i.kind === "desk");
   }   // test reels: 3D duo, the best-reach format
+  if (!avail.length && want === "reel") {   // 12 Dec: while reels are being rebuilt (voice check), a topic with no stock borrows another topic's reel, at most one every 3 h
+    const lastT = Math.max(0, ...Object.values(posted).filter(p => p.t && !["story", "shoutout"].includes(p.kind)).map(p => p.t));
+    if (Date.now() - lastT > 3 * 3600e3) {
+      const any = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && !SPECIAL.includes(i.theme) && TOPICS[topicOf(i)]);
+      if (any.length) { const cnt = {}; for (const p of Object.values(posted)) if (p.topic) cnt[p.topic] = Math.max(cnt[p.topic] || 0, p.t || 0); any.sort((a, b) => (cnt[topicOf(a)] || 0) - (cnt[topicOf(b)] || 0)); await log(env, `${topic} has no stock: borrowed ${any[0].id} (${topicOf(any[0])})`); return publishReel(env, any[0], topicOf(any[0]), m, posted); }
+    }
+  }
   if (!avail.length) { await log(env, `NO STOCK: ${topic} reel library empty`); await alertOnce(env, "noreel_" + topic, `⚠️ [${L}] Reel library is empty. Nothing to post. Check the factory on GitHub.`); return; }
   if (avail.length < 35 && IST().getUTCHours() === 7 && IST().getUTCMinutes() < 30) await alertOnce(env, "lowreel_" + topic, `⚠️ [${L}] Reel backup is low: ${avail.length} left. The refill task writes more scripts automatically.`);
   const recent = Object.values(posted).filter(p => topicOf(p) === topic).sort((a, b) => b.t - a.t).slice(0, 2);
