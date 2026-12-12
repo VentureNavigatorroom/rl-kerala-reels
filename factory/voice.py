@@ -66,7 +66,14 @@ def sentences(text):
         cur = (cur + " " + piece).strip() if cur else piece
         if cur[-1:] in ".?!" and cur.split()[-1] not in ABBR: parts.append(cur); cur = ""
     if cur: parts.append(cur)
-    return parts or [text]
+    # 12 Dec: a one- or two-word sentence spoken alone ("ഇല്ല.") makes the voice model babble after it
+    # (heard in gk004 and dpk002). Join it to the next sentence with a comma instead.
+    out = []
+    for x in parts:
+        if out and len(out[-1].split()) <= 2 and out[-1][-1:] == ".": out[-1] = out[-1][:-1] + ", " + x
+        else: out.append(x)
+    if len(out) > 1 and len(out[-1].split()) <= 2 and out[-1][-1:] == ".": out[-2] = out[-2] + " " + out.pop()
+    return out or [text]
 
 def say(text, voice):
     """One line of dialogue. Each sentence is spoken on its own (so a question sounds like a question) and joined with a real pause."""
@@ -103,7 +110,7 @@ def _clip_score(text, audio, sr, path):
     """0..1, higher is cleaner. Also catches babble with no recogniser: speech far longer than the text needs."""
     import difflib
     n = max(len(_norm_ml(text)), 1); dur = audio.size / sr
-    if dur > 0.16 * n + 1.2: return 0.0, f"too long ({dur:.1f}s for {n} letters)"
+    if dur > 0.13 * n + 0.8: return 0.0, f"too long ({dur:.1f}s for {n} letters)"
     heard = _hear(path)
     if heard is None: return 1.0, "not heard"
     h = _norm_ml(heard); r = difflib.SequenceMatcher(a=_norm_ml(text), b=h).ratio(); lr = len(h) / n

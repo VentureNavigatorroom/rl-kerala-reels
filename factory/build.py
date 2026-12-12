@@ -12,7 +12,7 @@ import topics
 LIB = f"{ROOT}/library"; os.makedirs(f"{LIB}/media", exist_ok=True)
 MAN = f"{LIB}/manifest.json"
 POSTER_V = 2   # bump when the poster look changes: unposted posters get re-rendered
-VERSION = 12   # bump when voices/look change: unposted reels from older versions get rebuilt
+VERSION = 13   # bump when voices/look change: unposted reels from older versions get rebuilt
 # One-off re-renders of single unposted reels whose script text changed after they were built (no VERSION bump):
 # id -> cutoff time; a reel built before the cutoff is rebuilt once, first in the run, then its new build time is past it.
 REDO = {"ut013": 1796342564, "wbd111": 1796342564, "gt010": 1796342564,   # 4 Dec: DPIIT / LLP, KYC, GST / GSTIN explained (GLOSSARY rule)
@@ -285,7 +285,8 @@ def main():
         if i.get("v", 1) < 9 and sc.get("kind") == "list": return True   # v9: list cards shrink to fit above Instagram's caption area (3rd card was hidden)
         if i.get("v", 1) < 10 and any(re.search(r"(?<![\u0d00-\u0d7f])ഫെയർ(?![\u0d00-\u0d7f\u200c\u200d])", t) for t in spoken_texts(sc)): return True   # v10: fair said as ഫേയർ (voice audit 20 Nov)
         if i.get("v", 1) < 11 and i["id"] in {"ut011"}: return True   # v11: 80-IAC -> now Section 140 on screen/spoken (monitor 2 Dec)
-        if i.get("v", 1) < 12: return True   # v12: every voice clip heard back and re-made if it has gibberish (owner, 11 Dec)
+        if i.get("v", 1) < 12: return True
+        if i.get("v", 1) < 13 and any(len(x.split()) <= 2 for t in spoken_texts(sc) for x in re.split(r"(?<=[.?!])\s+", t.strip())[:-1]): return True   # v13: one-word sentences ("ഇല്ല.") made the voice babble   # v12: every voice clip heard back and re-made if it has gibberish (owner, 11 Dec)
         return voice_changed(i, sc)
     old = set()
     for i in man["items"]:   # any unposted reel whose names do not match the people drawn in its location
