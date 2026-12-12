@@ -360,8 +360,9 @@ def main():
     ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--dry", action="store_true")
     ap.add_argument("--budget", type=float, default=float(os.environ.get("WRITER_BUDGET_MIN") or 65)); a = ap.parse_args()
     ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
-    if ist.weekday() == 6 and ist.date() >= datetime.date(2026, 12, 13) and not os.environ.get("FORCE_WRITE"):
-        print("Judgment Day (Sunday): the writers don't write today, they sit in the council (factory/council.py)"); return
+    import council
+    if council.judgment_day(ist.date()) and not os.environ.get("FORCE_WRITE"):
+        print("Judgment Day: the writers don't write today, they sit in the council (factory/council.py)"); return
     t0 = time.time()   # 10 Dec: stop starting new topics after --budget minutes, so the gate always runs before the job's 90-min timeout
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     rw = runway()

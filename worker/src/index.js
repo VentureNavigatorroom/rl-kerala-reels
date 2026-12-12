@@ -329,11 +329,18 @@ const EXPERIMENTS = [
 ];
 const EXP_TOPICS = ["pay", "team", "staff", "jobsafe", "intern", "price", "acc", "hire"], EXP_TIME = [21, 10];
 const expFor = d => { const e = EXPERIMENTS.find(x => d >= x.from && d <= x.to); return e ? { id: e.id, post: e.on(d) } : null; };
-// 12 Dec (owner): JUDGMENT DAY. Every Sunday from 13 Dec the page rests: nothing is posted (reels, carousels, posters,
+// 12 Dec (owner): JUDGMENT DAY. One Sunday a month the page rests: nothing is posted (reels, carousels, posters,
 // stories, welcome posts). The free AIs don't write; they sit as a council (factory/council.py), debate the week's
 // numbers and vote on changes, which are carried out automatically. DMs and comments are still answered all day.
 // Owner-set test days (EXPERIMENTS) win over Judgment Day.
-const JUDGMENT = d => d >= "2026-12-13" && new Date(d + "T12:00:00Z").getUTCDay() === 0 && !expFor(d);
+// owner, 12 Dec 22:09: once a MONTH only. Judgment Day = the first Sunday of the month that is not a test day
+// (December's is 13 Dec, the first after this was built).
+const JUDGMENT = d => {
+  if (d < "2026-12-13" || new Date(d + "T12:00:00Z").getUTCDay() !== 0 || expFor(d)) return false;
+  if (d.slice(0, 7) === "2026-12") return d === "2026-12-13";
+  for (let k = 7; k < 31; k += 7) { const e = new Date(Date.parse(d + "T12:00:00Z") - k * 864e5).toISOString().slice(0, 10); if (e.slice(0, 7) !== d.slice(0, 7)) break; if (!expFor(e)) return false; }
+  return true;
+};
 const RETIRED = ["thx01", "thx02"];
 const MIN_BUILT = { thx07: 1796824281 };   // 9 Dec: rewritten after it was built (now opens with an apology): wait for the new build   // merged into thx03 (owner: one thank-you reel per person); never post them even if a build made them
 const SPECIAL = ["tip", "news", "opportunity", "correction", "thanks"];

@@ -1,4 +1,4 @@
-"""JUDGMENT DAY COUNCIL (owner, 12 Dec 2026). Every Sunday the page posts nothing and the free AIs stop writing scripts.
+"""JUDGMENT DAY COUNCIL (owner, 12 Dec 2026). One Sunday a month (the first that is not a posting-test day) the page posts nothing and the free AIs stop writing scripts.
 Instead they sit as a council: each AI (a different provider where possible) holds one seat with one job, reads the week's
 evidence, proposes changes, argues for and against each other's proposals, and votes. Motions that pass are carried out
 by this script, within safe limits. Anything outside those limits (prices, DM wording, turning features on or off,
@@ -18,7 +18,7 @@ Order of the day:
 
 What the council can do by itself (motion types):
   SHIFT     move one step (0.5 pt) of posting share from one topic to another (once per council, floor 1%)
-  PRIORITY  topics the writers fill first this week (max 3)
+  PRIORITY  topics the writers fill first this month (max 3)
   ORDER     an instruction to the script writers for the week (e.g. "answer the 3 most asked DM questions on GST as reels")
   BAN       a pattern the writers must stop using (a hook style, a phrase, a format) with the evidence
   GUIDE     send a keyword guide back for a rewrite (the guide upgrade job redoes it)
@@ -32,6 +32,17 @@ B = "https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev"; UA = {"U
 LOG, ORDERS = f"{ROOT}/bank/COUNCIL_LOG.md", f"{ROOT}/bank/COUNCIL_ORDERS.md"
 TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
 FLOOR, STEP = 0.01, 0.005
+TESTS = [("2026-12-14", "2026-12-20", lambda d: (d - datetime.date(2026, 12, 14)).days % 2 == 0), ("2026-12-28", "2027-01-03", lambda d: True)]   # same as EXPERIMENTS in the worker
+def is_test(d): return any(a <= str(d) <= b and f(d) for a, b, f in TESTS if f)
+def judgment_day(d):
+    """owner, 12 Dec: once a month. The first Sunday of the month that is not a test day (December: 13 Dec). Same rule as JUDGMENT in the worker."""
+    if d < datetime.date(2026, 12, 13) or d.weekday() != 6 or is_test(d): return False
+    if (d.year, d.month) == (2026, 12): return d == datetime.date(2026, 12, 13)
+    e = d - datetime.timedelta(days=7)
+    while e.month == d.month:
+        if not is_test(e): return False
+        e -= datetime.timedelta(days=7)
+    return True
 FORBID = re.compile(r"₹|\brs\.?\s*\d|price|fee|discount|offer|guarantee|promise|free consult|delete|unfollow|spam|mass dm|buy followers", re.I)
 
 SEATS = [
@@ -41,18 +52,18 @@ SEATS = [
     ("Guardian", "You hold the GUARDIAN seat. Your job: trust and safety. Facts must be right and current (rule changes, outdated reels, guide checks, voice quality), no selling, no promises, no prices, no harm to anyone's privacy. You may VETO a motion only on these grounds."),
     ("Skeptic", "You hold the SKEPTIC seat. Your job: stop bad decisions. Small samples, one lucky reel, numbers that don't support the claim, changes that undo last week's decision before it had time to work. Support only what the evidence carries."),
 ]
-RULES = """Council rules: speak only from the EVIDENCE below; quote the exact numbers you rely on. One week is a small sample:
-say so when it is. Never propose prices, fees, offers, promises, deleting anything, or automatic DMs. Business is a Kerala
+RULES = """Council rules: speak only from the EVIDENCE below; quote the exact numbers you rely on. Judge the month, not one lucky reel:
+say when a sample is small. Never propose prices, fees, offers, promises, deleting anything, or automatic DMs. Business is a Kerala
 page (@rejectionlist.kerala) making Malayalam reels on registration, GST, compliance, HR and funding, to get leads (people who
 share a phone number for a call). Monthly target: Rs 1 lakh revenue."""
 MOTION_SPEC = """Motion types (use exactly these):
 {"type":"SHIFT","from":"<topic>","to":"<topic>"}            one step of posting share
-{"type":"PRIORITY","topics":["<topic>",...]}                writers fill these first this week (max 3)
+{"type":"PRIORITY","topics":["<topic>",...]}                writers fill these first this month (max 3)
 {"type":"ORDER","text":"<instruction to the script writers>"}
 {"type":"BAN","text":"<pattern to stop using>"}
 {"type":"GUIDE","keyword":"<KEYWORD>"}                       redo that DM guide
 {"type":"ASK_OWNER","text":"<question/proposal for the owner>"}
-Every motion also needs "why" (2 lines), "evidence" (the exact numbers from the evidence) and "measure" (how next Sunday's council
+Every motion also needs "why" (2 lines), "evidence" (the exact numbers from the evidence) and "measure" (how next month's council
 will know if it worked, with a number)."""
 
 def get(url):
@@ -71,21 +82,21 @@ def evidence():
         def age(p):
             try: return now - datetime.datetime.fromisoformat(p["posted_at"].replace("Z", "+00:00")).timestamp()
             except Exception: return 1e12
-        wk = [p for p in posts if age(p) < 8 * 86400]
+        wk = [p for p in posts if age(p) < 31 * 86400]   # monthly council: the last 30 days
         g = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
         for p in wk:
             x = g[p.get("topic") or "co"]; x[0] += 1; x[1] += p.get("reach") or 0; x[2] += p.get("leads") or 0; x[3] += p.get("keyword_comments") or 0; x[4] += (p.get("shares") or 0) + (p.get("saved") or 0)
-        parts.append("TOPICS, last 7 days (topic: reels / total reach / leads / keyword comments / shares+saves):\n" + "\n".join(f"{t}: {v[0]} / {v[1]} / {v[2]} / {v[3]} / {v[4]}" for t, v in sorted(g.items(), key=lambda kv: -kv[1][1])))
+        parts.append("TOPICS, last 30 days (topic: reels / total reach / leads / keyword comments / shares+saves):\n" + "\n".join(f"{t}: {v[0]} / {v[1]} / {v[2]} / {v[3]} / {v[4]}" for t, v in sorted(g.items(), key=lambda kv: -kv[1][1])))
         best = sorted(wk, key=lambda p: -(p.get("reach") or 0))
         fmt = lambda p: f"{p.get('id')} [{p.get('topic')}, {p.get('kind')}/{p.get('layout') or p.get('scene') or '-'}{', trial' if p.get('trial') else ''}] reach {p.get('reach')}, watch {p.get('avg_watch_s')} s, shares {p.get('shares') or 0}, saves {p.get('saved') or 0}, DMs {p.get('dms') or 0}, leads {p.get('leads') or 0}, keyword comments {p.get('keyword_comments') or 0}"
-        parts.append("BEST 6 POSTS:\n" + "\n".join(fmt(p) for p in best[:6]))
-        parts.append("WORST 6 POSTS:\n" + "\n".join(fmt(p) for p in best[-6:]))
+        parts.append("BEST 8 POSTS OF THE MONTH:\n" + "\n".join(fmt(p) for p in best[:8]))
+        parts.append("WORST 8 POSTS OF THE MONTH:\n" + "\n".join(fmt(p) for p in best[-8:]))
         kinds = collections.Counter(); kr = collections.Counter()
         for p in wk: k = (p.get("kind") or "?") + "/" + str(p.get("layout") or p.get("scene") or "-"); kinds[k] += 1; kr[k] += p.get("reach") or 0
         parts.append("BY FORMAT (format: posts / average reach): " + ", ".join(f"{k}: {kinds[k]} / {kr[k] // max(1, kinds[k])}" for k in kinds))
     except Exception as e: parts.append(f"(post numbers unavailable: {str(e)[:80]})")
     try:
-        rows = [json.loads(x) for x in open(f"{ROOT}/ops/logs/daily.jsonl")][-8:]
+        rows = [json.loads(x) for x in open(f"{ROOT}/ops/logs/daily.jsonl")][-31:]
         parts.append("DAY BY DAY (date: leads / keyword comments / median reach / followers):\n" + "\n".join(f"{r['date']}: {r.get('leads_1d')} / {r.get('keyword_comments_1d', 0)} / {r.get('median_reach')} / {r.get('followers')}" for r in rows))
     except Exception: pass
     for title, path, n in (("WEEKLY REVIEW (this morning)", "bank/INSIGHTS.md", 2200), ("TARGET / PRIORITY", "bank/PRIORITY.json", 600), ("DM THEMES", "bank/DM_INSIGHTS.md", 1800),
@@ -99,7 +110,7 @@ def evidence():
         if cr: parts.append("CONTENT REQUESTS FROM COMMENTS/DMS:\n" + "\n".join("- " + c["text"][:160] for c in cr))
     except Exception: pass
     last = read(LOG, 3500)
-    parts.append("LAST WEEK'S COUNCIL (judge these decisions against their measures):\n" + (last if last.strip() else "none: this is the first council"))
+    parts.append("LAST MONTH'S COUNCIL (judge these decisions against their measures):\n" + (last if last.strip() else "none: this is the first council"))
     return "\n\n".join(parts)
 
 def seat_providers():
@@ -171,12 +182,13 @@ def execute(passed):
             else: done.append("not done")
         except Exception as e: done.append(f"failed: {str(e)[:60]}")
     if orders:
-        open(ORDERS, "w").write(f"# Council orders, Judgment Day {TODAY} (valid until next Sunday)\n" + "\n".join("- " + o for o in orders) + "\n")
+        open(ORDERS, "w").write(f"# Council orders, Judgment Day {TODAY} (valid until the next council)\n" + "\n".join("- " + o for o in orders) + "\n")
     elif os.path.exists(ORDERS) and f"{TODAY}" not in open(ORDERS).read():
         open(ORDERS, "w").write("")   # last week's orders expire
     return done
 
 def main():
+    if not judgment_day(TODAY) and not os.environ.get("FORCE_COUNCIL"): print(f"{TODAY} is not Judgment Day (first non-test Sunday of the month)"); return
     ev = evidence(); seats = seat_providers()
     if not seats or not seats[0][1]: print("no AI available"); return
     print(f"council of {len(seats)}: " + ", ".join(f"{s[0]}={p}" for s, p in seats), flush=True)
