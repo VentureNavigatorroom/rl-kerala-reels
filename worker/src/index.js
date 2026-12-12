@@ -348,7 +348,7 @@ async function reelMaxPlan(env, day) {
   const ex = expFor(day);
   if (ex) {   // test day: one reel (or none), plus one slot for a due thank-you / correction
     const m0 = await manifest(env); const pd = await kv(env, "posted", {}); const n0 = Math.floor(Date.parse(day) / 864e5);
-    const has = t => (m0.items || []).some(i => !i.posted && !pd[i.id] && topicOf(i) === t && !SPECIAL.includes(i.theme));
+    const has = t => (m0.items || []).some(i => !i.posted && i.qa === true && !pd[i.id] && topicOf(i) === t && !SPECIAL.includes(i.theme));
     const order = EXP_TOPICS.map((_, k) => EXP_TOPICS[(n0 + k) % EXP_TOPICS.length]); const t = order.find(has) || "co";
     const P = { mode: "experiment", exp: ex.id, exp_post: ex.post, exp_topic: t, plan: { [t]: { reel: ex.post ? 1 : 0, carousel: 0, story: 0, poster: 0, tip: 0 } }, news: 1, total: ex.post ? 1 : 0 };
     await kvPut(env, ck, P); await log(env, `experiment ${ex.id} ${day}: ${ex.post ? "one " + t + " reel at 21:10" : "no reel today"}`); return P;
@@ -362,7 +362,7 @@ async function reelMaxPlan(env, day) {
   const tipEvery = qt < 100 ? 6 : TIP_EVERY;   // with only 50 posts a day, tips (lowest reach, 0 breakouts) give their slots to story reels
   const m = await manifest(env); const posted = await kv(env, "posted", {});
   const avail = {}; for (const t of Object.keys(TOPICS)) avail[t] = 0;
-  for (const i of m.items || []) if (!i.posted && !posted[i.id] && !SPECIAL.includes(i.theme)) avail[topicOf(i)]++;
+  for (const i of m.items || []) if (!i.posted && i.qa === true && !posted[i.id] && !SPECIAL.includes(i.theme)) avail[topicOf(i)]++;
   const live = Object.keys(TOPICS).filter(t => day >= TOPICS[t].stages[0].from);
   const dn = Math.floor(Date.parse(day + "T00:00:00Z") / 86400e3);
   const plan = {}; live.forEach((t, k) => { plan[t] = { reel: 0, carousel: 0, story: 0, poster: 0, tip: (dn + k) % tipEvery === 0 ? 1 : 0 }; });
@@ -544,7 +544,7 @@ async function postReel(env, topic = "co", want = "reel") {
   const m = await manifest(env); const posted = await kv(env, "posted", {});
   const w = await kv(env, "weights", null); const L = TOPICS[topic].label;
   const exNow = expFor(todayIST());
-  let avail = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && (want === "news" ? (exNow ? ["correction", "thanks"] : ["correction", "thanks", "news", "opportunity"]).includes(i.theme)
+  let avail = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && i.qa === true && (want === "news" ? (exNow ? ["correction", "thanks"] : ["correction", "thanks", "news", "opportunity"]).includes(i.theme)
     : (topicOf(i) === topic && (want === "tip" ? i.theme === "tip" : !SPECIAL.includes(i.theme)))));
   if (want === "news") avail.sort((a, b) => ["correction", "thanks", "news", "opportunity"].indexOf(a.theme) - ["correction", "thanks", "news", "opportunity"].indexOf(b.theme) || (b.built || 0) - (a.built || 0));
   if (want !== "reel") { if (!avail.length) { await log(env, `no ${want} item for ${topic}: slot left empty`); return; } return publishReel(env, avail[0], topicOf(avail[0]), m, posted); }
@@ -556,7 +556,7 @@ async function postReel(env, topic = "co", want = "reel") {
   if (!avail.length && want === "reel") {   // 12 Dec: while reels are being rebuilt (voice check), a topic with no stock borrows another topic's reel, at most one every 3 h
     const lastT = Math.max(0, ...Object.values(posted).filter(p => p.t && !["story", "shoutout"].includes(p.kind)).map(p => p.t));
     if (Date.now() - lastT > 3 * 3600e3) {
-      const any = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && !SPECIAL.includes(i.theme) && TOPICS[topicOf(i)]);
+      const any = m.items.filter(i => !posted[i.id] && !RETIRED.includes(i.id) && !((i.built || 0) < (MIN_BUILT[i.id] || 0)) && live_(i) && i.qa === true && !SPECIAL.includes(i.theme) && TOPICS[topicOf(i)]);
       if (any.length) { const cnt = {}; for (const p of Object.values(posted)) if (p.topic) cnt[p.topic] = Math.max(cnt[p.topic] || 0, p.t || 0); any.sort((a, b) => (cnt[topicOf(a)] || 0) - (cnt[topicOf(b)] || 0)); await log(env, `${topic} has no stock: borrowed ${any[0].id} (${topicOf(any[0])})`); return publishReel(env, any[0], topicOf(any[0]), m, posted); }
     }
   }

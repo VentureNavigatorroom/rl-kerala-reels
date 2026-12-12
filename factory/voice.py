@@ -79,7 +79,7 @@ def say(text, voice):
     """One line of dialogue. Each sentence is spoken on its own (so a question sounds like a question) and joined with a real pause."""
     sents = [spoken(x) for x in sentences(text)]
     if len(sents) == 1: return _say(sents[0], voice)
-    key = hashlib.sha1(f"{voice}|{VOICES[voice]}|{'|'.join(sents)}|p1".encode()).hexdigest()[:16]
+    key = hashlib.sha1(f"{voice}|{VOICES[voice]}|{'|'.join(sents)}|p1{os.environ.get('VOICE_SALT', '')}".encode()).hexdigest()[:16]
     out = f"{CACHE}/{key}.wav"
     if os.path.exists(out): return out
     import numpy as np, soundfile as sf
@@ -119,7 +119,7 @@ def _clip_score(text, audio, sr, path):
 GOOD_CLIP = 0.62
 
 def _say(text, voice):
-    key = hashlib.sha1(f"{voice}|{VOICES[voice]}|{text}|h1".encode()).hexdigest()[:16]   # h1: heard-checked clips
+    key = hashlib.sha1(f"{voice}|{VOICES[voice]}|{text}|h1{os.environ.get('VOICE_SALT', '')}".encode()).hexdigest()[:16]   # h1: heard-checked clips
     out = f"{CACHE}/{key}.wav"
     if os.path.exists(out): return out
     import torch, soundfile as sf

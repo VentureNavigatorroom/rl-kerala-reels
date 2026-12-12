@@ -337,6 +337,22 @@ def main():
     seen = set(); todo = [s for s in todo if not (s["id"] in seen or seen.add(s["id"]))]   # a REDO tip may also be its topic's next tip
     print(f"stock {stock}, building {len(todo)}", flush=True)
     t0 = time.time()
+    try:   # 12 Dec: reels already in the queue from before the listening check are listened to first; failures are rebuilt
+        import reel_qa
+        unchecked = [i for i in man["items"] if not i.get("posted") and not i.get("qa") and i["id"] in byid and os.path.exists(f"{LIB}/{i['video']}")]
+        print(f"listening check: {len(unchecked)} queued reel(s) not yet checked", flush=True)
+        redo_ids = []
+        for i in unchecked:
+            if time.time() - t0 > budget * 0.5: break
+            ok, probs = reel_qa.check(f"{LIB}/{i['video']}", spoken_texts(byid[i["id"]]))
+            print(f"listen check queued {i['id']}: {'OK' if ok else probs}", flush=True)
+            if ok: i["qa"] = True
+            else: redo_ids.append(i["id"])
+        if redo_ids:
+            man["items"] = [i for i in man["items"] if i["id"] not in redo_ids]
+            todo = [byid[x] for x in redo_ids] + [x for x in todo if x["id"] not in redo_ids]
+        json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
+    except Exception as e: print("listening check of queue skipped:", repr(e)[:120], flush=True)
     for s in todo:
         if time.time() - t0 > budget: print("time budget reached"); break
         mod = {"duo3d": "duo3d", "chat": "chat", "list": "listreel", "toon": "toon", "desk": "desk"}[s["kind"]]
@@ -345,7 +361,18 @@ def main():
         if s["kind"] == "desk": s = desk_place(s, man)
         s = with_kw(s, man)
         out = f"{LIB}/media/{s['id']}.mp4"
-        try: info = build(s, out, seed=abs(hash(s["id"])) % 10000)
+        try:
+            import reel_qa   # 12 Dec: every finished reel is listened to; gibberish or missing lines -> new voice takes, never queued
+            for qa_try in range(3):
+                os.environ["VOICE_SALT"] = "" if qa_try == 0 else f"q{qa_try}"
+                info = build(s, out, seed=abs(hash(s["id"])) % 10000)
+                ok, probs = reel_qa.check(out, spoken_texts(s))
+                print(f"listen check {s['id']} try {qa_try + 1}: {'OK' if ok else probs}", flush=True)
+                if ok: break
+            os.environ["VOICE_SALT"] = ""
+            if not ok:
+                if os.path.exists(out): os.remove(out)
+                raise RuntimeError(f"voice failed the listening check 3 times: {probs[:2]}")
         except Exception as e:   # one bad script must not lose the whole night's work
             fails = man.setdefault("failed", {}); fails[s["id"]] = fails.get(s["id"], 0) + 1
             print("FAILED", s["id"], repr(e), flush=True); run_fail.append(f"{s['id']}: {e!r}"); json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1); continue
@@ -355,7 +382,7 @@ def main():
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
         man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), pair=s.get("pair"), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
-            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION)]
+            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=True)]
         json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         print("built", s["id"], info["duration"], flush=True)
     left = len([s for s in bank if s["id"] not in {i["id"] for i in man["items"]}])
