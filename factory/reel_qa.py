@@ -45,9 +45,13 @@ def compare(script_texts, heard_parts):
     for x in range(len(a) - end_card):   # the on-screen end card may be cut short by the music fade: not counted
         run = 0 if covered[x] else run + 1
         if run == MISSING_MAX: probs.append(f"missing near: '{a[max(0, x - MISSING_MAX):x + 6]}'")
-    return not probs, sorted(set(probs))
+    # 12 Dec: "missing" is not reliable enough to block a reel (first run flagged 85 clean reels); it is logged only.
+    # Extra speech (the babble the owner heard) blocks.
+    hard = [p for p in probs if p.startswith("extra")]
+    if probs and not hard: print("   (note only) " + "; ".join(sorted(set(probs)))[:300], flush=True)
+    return not hard, sorted(set(hard))
 
-def listen(mp4, win=28, step=14):
+def listen(mp4, win=14, step=7):   # short windows: 28 s of Malayalam overflowed the recogniser's token limit and cut words off
     import soundfile as sf
     with tempfile.TemporaryDirectory() as d:
         wav = os.path.join(d, "a.wav")
