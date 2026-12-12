@@ -1,5 +1,5 @@
 {
- "_why": "Scripts whose facts became wrong. Never built or posted again; unposted built copies are dropped. 9 Dec 2026: CBIC Circular 257/03/2026-GST (26.10.2026) - a registered rent agreement is enough for GST, no owner NOC; officers cannot ask beyond the list (pointed out by @joppnh_2255). 10 Dec: 18 AI scripts that skipped the gate (ai-writer run timed out and committed un-gated files) and fail check_bank.",
+ "_why": "Scripts whose facts became wrong. Never built or posted again; unposted built copies are dropped. 9 Dec 2026: CBIC Circular 257/03/2026-GST (26.10.2026) - a registered rent agreement is enough for GST, no owner NOC; officers cannot ask beyond the list (pointed out by @joppnh_2255). 10 Dec: 18 AI scripts that skipped the gate (ai-writer run timed out and committed un-gated files) and fail check_bank. | 2026-12-12: rules watch retired 0",
  "ids": [
   "gd019",
   "gl002",
