@@ -1,0 +1,262 @@
+"""JUDGMENT DAY COUNCIL (owner, 12 Dec 2026). Every Sunday the page posts nothing and the free AIs stop writing scripts.
+Instead they sit as a council: each AI (a different provider where possible) holds one seat with one job, reads the week's
+evidence, proposes changes, argues for and against each other's proposals, and votes. Motions that pass are carried out
+by this script, within safe limits. Anything outside those limits (prices, DM wording, turning features on or off,
+anything with money or people) is never executed: it goes to the owner on Discord as a question.
+
+Order of the day:
+  0. Evidence pack: last 7 days per post (reach, watch, saves, shares, leads, keyword comments), day by day followers and
+     leads, DM themes, sales-call learnings, follower requests, the weekly review, rule changes, guide and voice checks,
+     and LAST WEEK'S COUNCIL DECISIONS with what happened after them (each decision named its own success measure).
+  1. Opening statements: each seat analyses the evidence from its job and tables up to 2 motions, with the numbers.
+  2. Evidence check (code, not AI): a motion whose numbers are not in the evidence pack is struck out.
+  3. Debate: every seat argues for or against every motion.
+  4. Vote, after reading the debate. A motion passes with a majority of the seats and at least 3 yes votes.
+     The Guardian seat can veto on fact or risk grounds (wrong law, harm to people, selling, promises).
+  5. Execution: passed motions are carried out (max 6). Minutes to bank/COUNCIL_LOG.md, orders to bank/COUNCIL_ORDERS.md,
+     a short report to Discord. Next Sunday starts by judging these decisions against their success measures.
+
+What the council can do by itself (motion types):
+  SHIFT     move one step (0.5 pt) of posting share from one topic to another (once per council, floor 1%)
+  PRIORITY  topics the writers fill first this week (max 3)
+  ORDER     an instruction to the script writers for the week (e.g. "answer the 3 most asked DM questions on GST as reels")
+  BAN       a pattern the writers must stop using (a hook style, a phrase, a format) with the evidence
+  GUIDE     send a keyword guide back for a rewrite (the guide upgrade job redoes it)
+  ASK_OWNER a question or proposal only the owner can decide (sent to Discord, never executed)
+"""
+import os, re, sys, json, time, datetime, collections, urllib.request
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import ai_router, topics
+from common import ROOT
+B = "https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev"; UA = {"User-Agent": "Mozilla/5.0 (rl-kerala-reels council)"}
+LOG, ORDERS = f"{ROOT}/bank/COUNCIL_LOG.md", f"{ROOT}/bank/COUNCIL_ORDERS.md"
+TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
+FLOOR, STEP = 0.01, 0.005
+FORBID = re.compile(r"₹|\brs\.?\s*\d|price|fee|discount|offer|guarantee|promise|free consult|delete|unfollow|spam|mass dm|buy followers", re.I)
+
+SEATS = [
+    ("Growth", "You hold the GROWTH seat. Your job: reach, watch time, shares, saves, follower growth. Which topics, hooks, formats and post types grow the page, which waste slots."),
+    ("Leads", "You hold the LEADS seat. Your job: money. Keyword comments, DMs, phone numbers, calls, meetings, closed deals against the monthly target. Reach that brings no leads is worth little to you."),
+    ("Craft", "You hold the CRAFT seat. Your job: the reels themselves. Hooks in the first 2 seconds, story, Malayalam that sounds human, which formats people finish, what comments say they liked or didn't understand."),
+    ("Guardian", "You hold the GUARDIAN seat. Your job: trust and safety. Facts must be right and current (rule changes, outdated reels, guide checks, voice quality), no selling, no promises, no prices, no harm to anyone's privacy. You may VETO a motion only on these grounds."),
+    ("Skeptic", "You hold the SKEPTIC seat. Your job: stop bad decisions. Small samples, one lucky reel, numbers that don't support the claim, changes that undo last week's decision before it had time to work. Support only what the evidence carries."),
+]
+RULES = """Council rules: speak only from the EVIDENCE below; quote the exact numbers you rely on. One week is a small sample:
+say so when it is. Never propose prices, fees, offers, promises, deleting anything, or automatic DMs. Business is a Kerala
+page (@rejectionlist.kerala) making Malayalam reels on registration, GST, compliance, HR and funding, to get leads (people who
+share a phone number for a call). Monthly target: Rs 1 lakh revenue."""
+MOTION_SPEC = """Motion types (use exactly these):
+{"type":"SHIFT","from":"<topic>","to":"<topic>"}            one step of posting share
+{"type":"PRIORITY","topics":["<topic>",...]}                writers fill these first this week (max 3)
+{"type":"ORDER","text":"<instruction to the script writers>"}
+{"type":"BAN","text":"<pattern to stop using>"}
+{"type":"GUIDE","keyword":"<KEYWORD>"}                       redo that DM guide
+{"type":"ASK_OWNER","text":"<question/proposal for the owner>"}
+Every motion also needs "why" (2 lines), "evidence" (the exact numbers from the evidence) and "measure" (how next Sunday's council
+will know if it worked, with a number)."""
+
+def get(url):
+    return json.load(urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60))
+
+def read(p, n=3000, tail=True):
+    try: s = open(p).read()
+    except Exception: return ""
+    return s[-n:] if tail else s[:n]
+
+def evidence():
+    parts = []
+    try:
+        ins = get(B + "/public/insights"); posts = [p for p in ins.get("posts", []) if p.get("kind") != "story"]
+        now = time.time()
+        def age(p):
+            try: return now - datetime.datetime.fromisoformat(p["posted_at"].replace("Z", "+00:00")).timestamp()
+            except Exception: return 1e12
+        wk = [p for p in posts if age(p) < 8 * 86400]
+        g = collections.defaultdict(lambda: [0, 0, 0, 0, 0])
+        for p in wk:
+            x = g[p.get("topic") or "co"]; x[0] += 1; x[1] += p.get("reach") or 0; x[2] += p.get("leads") or 0; x[3] += p.get("keyword_comments") or 0; x[4] += (p.get("shares") or 0) + (p.get("saved") or 0)
+        parts.append("TOPICS, last 7 days (topic: reels / total reach / leads / keyword comments / shares+saves):\n" + "\n".join(f"{t}: {v[0]} / {v[1]} / {v[2]} / {v[3]} / {v[4]}" for t, v in sorted(g.items(), key=lambda kv: -kv[1][1])))
+        best = sorted(wk, key=lambda p: -(p.get("reach") or 0))
+        fmt = lambda p: f"{p.get('id')} [{p.get('topic')}, {p.get('kind')}/{p.get('layout') or p.get('scene') or '-'}{', trial' if p.get('trial') else ''}] reach {p.get('reach')}, watch {p.get('avg_watch_s')} s, shares {p.get('shares') or 0}, saves {p.get('saved') or 0}, DMs {p.get('dms') or 0}, leads {p.get('leads') or 0}, keyword comments {p.get('keyword_comments') or 0}"
+        parts.append("BEST 6 POSTS:\n" + "\n".join(fmt(p) for p in best[:6]))
+        parts.append("WORST 6 POSTS:\n" + "\n".join(fmt(p) for p in best[-6:]))
+        kinds = collections.Counter(); kr = collections.Counter()
+        for p in wk: k = (p.get("kind") or "?") + "/" + str(p.get("layout") or p.get("scene") or "-"); kinds[k] += 1; kr[k] += p.get("reach") or 0
+        parts.append("BY FORMAT (format: posts / average reach): " + ", ".join(f"{k}: {kinds[k]} / {kr[k] // max(1, kinds[k])}" for k in kinds))
+    except Exception as e: parts.append(f"(post numbers unavailable: {str(e)[:80]})")
+    try:
+        rows = [json.loads(x) for x in open(f"{ROOT}/ops/logs/daily.jsonl")][-8:]
+        parts.append("DAY BY DAY (date: leads / keyword comments / median reach / followers):\n" + "\n".join(f"{r['date']}: {r.get('leads_1d')} / {r.get('keyword_comments_1d', 0)} / {r.get('median_reach')} / {r.get('followers')}" for r in rows))
+    except Exception: pass
+    for title, path, n in (("WEEKLY REVIEW (this morning)", "bank/INSIGHTS.md", 2200), ("TARGET / PRIORITY", "bank/PRIORITY.json", 600), ("DM THEMES", "bank/DM_INSIGHTS.md", 1800),
+                           ("SALES CALL LEARNINGS", "bank/MEETING_LEARNINGS.md", 1200), ("FOLLOWER REQUESTS", "bank/FOLLOWER_REQUESTS.md", 1000),
+                           ("RULE CHANGES", "bank/FACT_UPDATES.md", 1200), ("GUIDE UPGRADE LOG", "bank/GUIDE_UPGRADE_LOG.md", 1000),
+                           ("POSTING EXPERIMENTS", "bank/EXPERIMENTS.md", 1200), ("CURRENT LESSONS", "bank/LESSONS.md", 1200)):
+        t = read(f"{ROOT}/{path}", n)
+        if t.strip(): parts.append(f"{title}:\n{t}")
+    try:
+        cr = get(B + "/public/content_requests")[-10:]
+        if cr: parts.append("CONTENT REQUESTS FROM COMMENTS/DMS:\n" + "\n".join("- " + c["text"][:160] for c in cr))
+    except Exception: pass
+    last = read(LOG, 3500)
+    parts.append("LAST WEEK'S COUNCIL (judge these decisions against their measures):\n" + (last if last.strip() else "none: this is the first council"))
+    return "\n\n".join(parts)
+
+def seat_providers():
+    av = ai_router.available(); out = []
+    for k, seat in enumerate(SEATS): out.append((seat, av[k % len(av)] if av else None))
+    return out
+
+def ask(prov, system, user, tokens=2500):
+    tries = ([prov] if prov else []) + [p for p in ai_router.available() if p != prov]
+    for p in tries[:3]:
+        try:
+            out, used, _ = ai_router.chat([{"role": "system", "content": system}, {"role": "user", "content": user}], only=[p], max_tokens=tokens, temperature=0.5)
+            return (out if isinstance(out, dict) else json.loads(out)), used
+        except Exception: continue
+    return None, None
+
+NUM = re.compile(r"\d[\d,.]*")
+def evidence_ok(m, ev):
+    """every number a motion relies on must appear in the evidence pack (nobody argues from invented numbers).
+    SHIFT and PRIORITY must rest on numbers; ORDER / BAN / GUIDE may rest on what people said (DM themes, comments)."""
+    ev_n = set(x.replace(",", "").rstrip(".") for x in NUM.findall(ev))
+    nums = [x.replace(",", "").rstrip(".") for x in NUM.findall(str(m.get("evidence", "")))]
+    if not nums: return m["type"] in ("ORDER", "BAN", "GUIDE") and len(str(m.get("evidence", ""))) >= 15
+    return all(x in ev_n for x in nums)
+
+def valid(m):
+    t = m.get("type")
+    if t == "SHIFT": return m.get("from") in topics.SHARE and m.get("to") in topics.SHARE and m["from"] != m["to"]
+    if t == "PRIORITY": return isinstance(m.get("topics"), list) and 0 < len(m["topics"]) <= 3 and all(x in topics.SHARE for x in m["topics"])
+    if t in ("ORDER", "BAN"): return 15 <= len(str(m.get("text", ""))) <= 400 and not FORBID.search(m["text"])
+    if t == "GUIDE": return bool(re.fullmatch(r"[A-Z0-9]{2,20}", str(m.get("keyword", ""))))
+    if t == "ASK_OWNER": return 10 <= len(str(m.get("text", ""))) <= 500
+    return False
+
+def label(m):
+    t = m["type"]
+    return {"SHIFT": lambda: f"Move posting share {m['from']} → {m['to']}", "PRIORITY": lambda: "Writers first: " + ", ".join(m["topics"]),
+            "ORDER": lambda: "Order to writers: " + m["text"], "BAN": lambda: "Stop: " + m["text"], "GUIDE": lambda: f"Rewrite DM guide {m['keyword']}",
+            "ASK_OWNER": lambda: "Ask the owner: " + m["text"]}[t]()
+
+def execute(passed):
+    done = []; orders = []; shifted = False
+    for m in passed:
+        t = m["type"]
+        try:
+            if t == "SHIFT" and not shifted:
+                sh = dict(topics.SHARE)
+                if sh[m["from"]] - STEP < FLOOR: done.append(f"not done ({m['from']} already at the floor)"); continue
+                sh[m["from"]] = round(sh[m["from"]] - STEP, 4); sh[m["to"]] = round(sh[m["to"]] + STEP, 4)
+                tp = f"{ROOT}/factory/topics.py"; s = open(tp).read()
+                s = re.sub(r"SHARE = \{[^}]*\}", "SHARE = {" + ", ".join(f'"{k}": {v}' for k, v in sh.items()) + "}", s, count=1); open(tp, "w").write(s)
+                wp = f"{ROOT}/worker/src/index.js"; w = open(wp).read()
+                w = re.sub(r"const REEL_SHARE = \{[^}]*\}", "const REEL_SHARE = { " + ", ".join(f"{k}: {v}" for k, v in sh.items()) + " }", w, count=1); open(wp, "w").write(w)
+                shifted = True; done.append("done")
+            elif t == "PRIORITY":
+                p = f"{ROOT}/bank/PRIORITY.json"
+                try: P = json.load(open(p))
+                except Exception: P = {}
+                P["behind"] = m["topics"] + [x for x in P.get("behind", []) if x not in m["topics"]]; P["council"] = {"topics": m["topics"], "date": str(TODAY)}
+                json.dump(P, open(p, "w"), ensure_ascii=False, indent=1); done.append("done")
+            elif t in ("ORDER", "BAN"):
+                orders.append(("DO: " if t == "ORDER" else "STOP: ") + m["text"]); done.append("done")
+            elif t == "GUIDE":
+                p = f"{ROOT}/worker/src/guides_v2.json"; g = json.load(open(p)) if os.path.exists(p) else {}
+                if m["keyword"] in g and g[m["keyword"]].get("topic") != "co":
+                    g[m["keyword"]]["at"] = "2000-01-01"; json.dump(g, open(p, "w"), ensure_ascii=False, indent=1); done.append("done (redone in the next guide run)")
+                else: done.append("not done (hand-written guide or not upgraded yet)")
+            elif t == "ASK_OWNER": done.append("sent to the owner")
+            else: done.append("not done")
+        except Exception as e: done.append(f"failed: {str(e)[:60]}")
+    if orders:
+        open(ORDERS, "w").write(f"# Council orders, Judgment Day {TODAY} (valid until next Sunday)\n" + "\n".join("- " + o for o in orders) + "\n")
+    elif os.path.exists(ORDERS) and f"{TODAY}" not in open(ORDERS).read():
+        open(ORDERS, "w").write("")   # last week's orders expire
+    return done
+
+def main():
+    ev = evidence(); seats = seat_providers()
+    if not seats or not seats[0][1]: print("no AI available"); return
+    print(f"council of {len(seats)}: " + ", ".join(f"{s[0]}={p}" for s, p in seats), flush=True)
+    # 1. opening statements + motions
+    motions, speeches = [], []
+    for (name, job), prov in seats:
+        o, used = ask(prov, f"{job}\n{RULES}\n{MOTION_SPEC}", f"EVIDENCE:\n{ev}\n\nGive your opening statement: 3-5 lines of analysis from your seat (exact numbers), then table at most 2 motions. "
+                      'Return JSON {"statement":"...","motions":[...]}')
+        if not o: speeches.append((name, prov, "(absent)")); continue
+        speeches.append((name, used, str(o.get("statement", ""))[:900]))
+        for m in (o.get("motions") or [])[:2]:
+            if isinstance(m, dict) and valid(m): m["by"] = name; motions.append(m)
+    # 2. evidence check + de-duplication
+    seen, table, struck = set(), [], []
+    for m in motions:
+        key = (m["type"], json.dumps({k: v for k, v in m.items() if k in ("from", "to", "topics", "keyword")}, sort_keys=True), str(m.get("text", ""))[:40].lower())
+        if key in seen: continue
+        seen.add(key)
+        if m["type"] != "ASK_OWNER" and not evidence_ok(m, ev): struck.append(m); continue
+        table.append(m)
+    for k, m in enumerate(table, 1): m["n"] = k
+    print(f"{len(table)} motion(s) on the table, {len(struck)} struck for numbers not in the evidence", flush=True)
+    listing = "\n".join(f"#{m['n']} ({m['by']}) {label(m)} | why: {m.get('why','')} | evidence: {m.get('evidence','')} | measure: {m.get('measure','')}" for m in table)
+    st = "\n".join(f"{n} ({p}): {s}" for n, p, s in speeches)
+    # 3. debate
+    debate = []
+    if table:
+        for (name, job), prov in seats:
+            o, _ = ask(prov, f"{job}\n{RULES}", f"EVIDENCE:\n{ev}\n\nOPENING STATEMENTS:\n{st}\n\nMOTIONS:\n{listing}\n\nArgue for or against EVERY motion from your seat, 1-2 lines each, with numbers. "
+                        'Return JSON {"positions":[{"motion":1,"stance":"support|oppose","argument":"..."}]}')
+            for x in (o or {}).get("positions", []) or []:
+                if isinstance(x, dict): debate.append((name, x.get("motion"), x.get("stance"), str(x.get("argument", ""))[:300]))
+    dtxt = "\n".join(f"{n} on #{mn}: {s} - {a}" for n, mn, s, a in debate)
+    # 4. vote
+    votes = collections.defaultdict(dict); vetoes = {}
+    if table:
+        for (name, job), prov in seats:
+            extra = ' You may also veto: "veto":[{"motion":n,"reason":"..."}] (fact or risk grounds only).' if name == "Guardian" else ""
+            o, _ = ask(prov, f"{job}\n{RULES}", f"MOTIONS:\n{listing}\n\nDEBATE:\n{dtxt}\n\nNow vote yes or no on every motion, after weighing the debate.{extra} "
+                        'Return JSON {"votes":[{"motion":1,"vote":"yes|no"}]' + (',"veto":[]' if name == "Guardian" else "") + "}", tokens=1200)
+            for v in (o or {}).get("votes", []) or []:
+                if isinstance(v, dict) and str(v.get("vote", "")).lower() in ("yes", "no"): votes[v.get("motion")][name] = v["vote"].lower()
+            if name == "Guardian":
+                for v in (o or {}).get("veto", []) or []:
+                    if isinstance(v, dict): vetoes[v.get("motion")] = str(v.get("reason", ""))[:200]
+    passed, results = [], []
+    for m in table:
+        vs = votes.get(m["n"], {}); yes = sum(1 for x in vs.values() if x == "yes"); n = len(vs)
+        ok = n >= 3 and yes >= 3 and yes * 2 > n and m["n"] not in vetoes
+        why = f"{yes}/{n} yes" + (f", VETO: {vetoes[m['n']]}" if m["n"] in vetoes else "")
+        results.append((m, ok, why))
+        if ok and len(passed) < 6: passed.append(m)
+    # 5. execute
+    done = execute(passed)
+    asks = [m for m in passed if m["type"] == "ASK_OWNER"]
+    # minutes
+    try:
+        o, _ = ask(seats[0][1], "You are the council's clerk. Plain English for a busy business owner.",
+                   f"STATEMENTS:\n{st}\n\nRESULTS:\n" + "\n".join(f"#{m['n']} {label(m)}: {'PASSED' if ok else 'REJECTED'} ({w})" for m, ok, w in results) +
+                   '\n\nWrite 4-6 lines: what the council saw this week, what it decided and why, and the main disagreement. Return JSON {"summary":"..."}', tokens=800)
+        summary = str((o or {}).get("summary", "")).strip()
+    except Exception: summary = ""
+    lines = [f"\n## Judgment Day {TODAY}", f"Seats: " + ", ".join(f"{n} ({p})" for n, p, _ in speeches), "", summary, "", "### Statements"] + [f"- **{n}**: {s}" for n, _, s in speeches]
+    lines += ["", "### Motions"]
+    k = 0
+    for m, ok, w in results:
+        res = "PASSED" if ok else "REJECTED"
+        if ok and m in passed: res += f" → {done[passed.index(m)]}"
+        lines.append(f"- #{m['n']} {label(m)} — {res} ({w}). Measure: {m.get('measure', '')}")
+    if struck: lines.append("- Struck (numbers not in the evidence): " + "; ".join(label(m) for m in struck))
+    with open(LOG, "a") as f: f.write("\n".join(lines) + "\n")
+    msg = f"⚖️ **Judgment Day {TODAY}: the AI council met** ({len(speeches)} seats, {len(table)} motions)\n" + (summary + "\n\n" if summary else "")
+    msg += "\n".join(f"{'✅' if ok else '❌'} {label(m)[:160]} ({w})" for m, ok, w in results) or "No motion survived the evidence check."
+    if asks: msg += "\n\n🙋 **The council needs your decision:**\n" + "\n".join("• " + m["text"] for m in asks)
+    msg += "\n\nFull minutes: bank/COUNCIL_LOG.md"
+    print(msg)
+    try:
+        from discord_send import send
+        send(msg[:1990])
+    except Exception as e: print("discord:", e)
+
+if __name__ == "__main__":
+    main()

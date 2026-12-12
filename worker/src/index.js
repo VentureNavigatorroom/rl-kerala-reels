@@ -329,6 +329,11 @@ const EXPERIMENTS = [
 ];
 const EXP_TOPICS = ["pay", "team", "staff", "jobsafe", "intern", "price", "acc", "hire"], EXP_TIME = [21, 10];
 const expFor = d => { const e = EXPERIMENTS.find(x => d >= x.from && d <= x.to); return e ? { id: e.id, post: e.on(d) } : null; };
+// 12 Dec (owner): JUDGMENT DAY. Every Sunday from 13 Dec the page rests: nothing is posted (reels, carousels, posters,
+// stories, welcome posts). The free AIs don't write; they sit as a council (factory/council.py), debate the week's
+// numbers and vote on changes, which are carried out automatically. DMs and comments are still answered all day.
+// Owner-set test days (EXPERIMENTS) win over Judgment Day.
+const JUDGMENT = d => d >= "2026-12-13" && new Date(d + "T12:00:00Z").getUTCDay() === 0 && !expFor(d);
 const RETIRED = ["thx01", "thx02"];
 const MIN_BUILT = { thx07: 1796824281 };   // 9 Dec: rewritten after it was built (now opens with an apology): wait for the new build   // merged into thx03 (owner: one thank-you reel per person); never post them even if a build made them
 const SPECIAL = ["tip", "news", "opportunity", "correction", "thanks"];
@@ -378,6 +383,7 @@ async function reelMaxPlan(env, day) {
   await kvPut(env, ck, P); return P;
 }
 async function planDay(env, day) {
+  if (JUDGMENT(day)) return { mode: "judgment", plan: {}, news: 0, total: 0 };   // Judgment Day: no posts
   if (expFor(day) || (day >= REEL_RAMP[0][0] && (await env.STATE.get("low_reach_mode")) !== "0")) return reelMaxPlan(env, day);   // test days always use the experiment plan
   const cap = +(await env.STATE.get("daily_cap") || DAILY_CAP); const stages = {}, plan = {};
   const low = (await env.STATE.get("low_reach_mode")) !== "0";
@@ -2420,15 +2426,17 @@ export default {
     if (h === 10 && mi === 7) ctx.waitUntil(collabFollowups(env).catch(e => log(env, `ERROR collab follow-ups: ${String(e.message).slice(0, 80)}`)));   // 6 Dec
     const snapRun = h === 3 && mi >= 1 && !(await env.STATE.get(`snapdone:${day}`));
     if (IST().getUTCDay() === 0 && h === 9 && mi === 41 && !(await env.STATE.get(`shoutplan:${day}`))) { await env.STATE.put(`shoutplan:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPlan(env).catch(e => log(env, `shout plan: ${e.message}`))); }
-    ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
-    ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
+    const jday = JUDGMENT(day);
+    if (jday && h === 8 && mi === 2 && !(await env.STATE.get(`jday:${day}`))) { await env.STATE.put(`jday:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(log(env, "⚖️ Judgment Day: no posts today, the AI council meets at 10:00")); }
+    if (!jday) ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
+    if (!jday) ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(voiceSend(env).catch(e => log(env, `ERROR voice send: ${String(e.message).slice(0, 90)}`)));
     if (mi % 15 === 12) ctx.waitUntil(notYetReminders(env).catch(e => log(env, `ERROR not-yet reminders: ${String(e.message).slice(0, 90)}`)));
     if (mi % 15 === 11) ctx.waitUntil(teamCalledCheck(env).catch(e => log(env, `ERROR team-called check: ${String(e.message).slice(0, 90)}`)));
     if (mi % 20 === 13) ctx.waitUntil(dmStats(env).catch(e => log(env, `ERROR dm stats: ${String(e.message).slice(0, 90)}`)));   // 10 Dec: every 20 min (was skipped by the snapshot minute)
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
-    if (h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
+    if (!jday && h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
     if (!snapRun && await env.STATE.get("poll_inbox")) ctx.waitUntil((async () => {   // backup route, off while Meta delivers DMs by webhook                                    // check the inbox every 10 s so replies feel instant
       try {   // 9 Dec watchdog: a person's message got no reply within 3 min (AI timeout, crash, anything): tell the owner
         const L = await env.STATE.list({ prefix: "pend:" });

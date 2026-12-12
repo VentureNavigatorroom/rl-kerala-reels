@@ -4,7 +4,7 @@ for short 3D reels and tips that follow the same rules as ops/scheduled_tasks/re
 bank/<topic>/batch_aiNN.py, runs check_bank, and keeps only scripts that pass. Usage:
   python3 factory/ai_writer.py [--target 60] [--per-call 6] [--topics raise,deck] [--dry]
 """
-import os, re, sys, json, glob, argparse, subprocess, random, urllib.request, time
+import os, re, sys, json, glob, argparse, subprocess, random, urllib.request, time, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import topics, ai_router, desk, voice
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -82,6 +82,10 @@ def runway():
 def lessons():
     """bank/LESSONS.md, written every Sunday by weekly_review.py from the best vs worst reels"""
     out = ""
+    try:   # 12 Dec: orders from Sunday's AI council (bank/COUNCIL_ORDERS.md), valid for the week
+        co = open(f"{ROOT}/bank/COUNCIL_ORDERS.md").read()
+        if co.strip(): out += "\n\nTHIS WEEK'S COUNCIL ORDERS (voted on Judgment Day; follow them, rules above still win):\n" + co[:2500]
+    except Exception: pass
     try: out += "\n\nLESSONS FROM OUR OWN RESULTS (follow them, rules above still win):\n" + open(f"{ROOT}/bank/LESSONS.md").read()[:1500]
     except Exception: pass
     try:   # weekly DM insights: real questions people ask in our DMs (anonymised); bot suggestions are left out
@@ -355,6 +359,9 @@ def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
     ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--dry", action="store_true")
     ap.add_argument("--budget", type=float, default=float(os.environ.get("WRITER_BUDGET_MIN") or 65)); a = ap.parse_args()
+    ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
+    if ist.weekday() == 6 and ist.date() >= datetime.date(2026, 12, 13) and not os.environ.get("FORCE_WRITE"):
+        print("Judgment Day (Sunday): the writers don't write today, they sit in the council (factory/council.py)"); return
     t0 = time.time()   # 10 Dec: stop starting new topics after --budget minutes, so the gate always runs before the job's 90-min timeout
     if not ai_router.available(): print("No AI keys found: add at least one provider key as a GitHub secret."); sys.exit(2)
     rw = runway()
