@@ -1,0 +1,152 @@
+{
+ "vk004": {
+  "h": "09164ac20392",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "tmk004": {
+  "h": "6ce28f70fadc",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "tmk005": {
+  "h": "72f7125e5e06",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "ack003": {
+  "h": "bd316c2c8960",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "ack005": {
+  "h": "0d21c0b90e34",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "pyk002": {
+  "h": "1946d2fcb5c4",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "zai"
+  ],
+  "day": "2026-12-12"
+ },
+ "pyk003": {
+  "h": "7b73444cd7c2",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "zai"
+  ],
+  "day": "2026-12-12"
+ },
+ "ctk004": {
+  "h": "ff35d1f71d63",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "esk006": {
+  "h": "e39af45bac2e",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "esk007": {
+  "h": "c28f47144ddc",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "esk008": {
+  "h": "9263f5046d92",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "clk006": {
+  "h": "98d4be24cd7a",
+  "ok": false,
+  "why": "groq: unsupported: എല്ലാ ഡെലിവറബിൾസും കരാറിൽ ഉൾപ്പെടുത്തുക; കരാറിൽ വ്യക്തമാക്കുക",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "jmk001": {
+  "h": "3907971b6e57",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "jmk002": {
+  "h": "636b46127a56",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-12"
+ },
+ "jsk001": {
+  "h": "d4e14fd7b3fb",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-12"
+ }
+}
