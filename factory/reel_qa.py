@@ -51,16 +51,32 @@ def compare(script_texts, heard_parts):
     if probs and not hard: print("   (note only) " + "; ".join(sorted(set(probs)))[:300], flush=True)
     return not hard, sorted(set(hard))
 
-def listen(mp4, win=14, step=7):   # short windows: 28 s of Malayalam overflowed the recogniser's token limit and cut words off
+def listen(mp4):
+    """13 Dec: the recogniser stops after the first sentence when given a long piece (owner's sample gd175: only line 1
+    was heard, so later lines were never checked). The audio is now cut at the pauses between lines and every piece
+    (1-9 s) is heard on its own."""
     import soundfile as sf
     with tempfile.TemporaryDirectory() as d:
         wav = os.path.join(d, "a.wav")
         subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", mp4, "-ac", "1", "-ar", "16000", wav], check=True)
-        a, sr = sf.read(wav, dtype="float32"); dur = len(a) / sr; out = []; t = 0.0
-        while True:
-            out.append(_asr()({"raw": a[int(t * sr):int(min(dur, t + win) * sr)], "sampling_rate": sr}, generate_kwargs={"max_new_tokens": 400})["text"])
-            if t + win >= dur: break
-            t += step
+        log = subprocess.run(["ffmpeg", "-i", wav, "-af", "silencedetect=noise=-30dB:d=0.1", "-f", "null", "-"], capture_output=True, text=True).stderr
+        a, sr = sf.read(wav, dtype="float32"); dur = len(a) / sr
+        st = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", log)]; en = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", log)]
+        speech, cur = [], 0.0   # speech stretches between silences
+        for s0, e0 in zip(st, en + [dur]):
+            if s0 - cur > 0.15: speech.append([cur, s0])
+            cur = e0
+        if dur - cur > 0.15: speech.append([cur, dur])
+        pieces = []
+        for s0, e0 in speech:   # each stretch between pauses is heard alone
+            if pieces and (pieces[-1][1] - pieces[-1][0] < 0.7 or e0 - s0 < 0.5) and e0 - pieces[-1][0] <= 9: pieces[-1][1] = e0   # only tiny bits are joined: the recogniser drops the 2nd sentence of a joined piece
+            else: pieces.append([s0, e0])
+        out = []
+        for s0, e0 in pieces:
+            k = s0
+            while k < e0 - 0.3:   # anything longer than 9 s without a pause is cut into 8 s parts
+                seg = a[int(max(0, k - 0.1) * sr):int(min(dur, min(e0, k + 8) + 0.1) * sr)]
+                out.append(_asr()({"raw": seg, "sampling_rate": sr}, generate_kwargs={"max_new_tokens": 200})["text"]); k += 8
         return out
 
 def check(mp4, script_texts):

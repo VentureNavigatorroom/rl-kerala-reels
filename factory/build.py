@@ -354,14 +354,14 @@ def main():
     t0 = time.time()
     try:   # 12 Dec: reels already in the queue from before the listening check are listened to first; failures are rebuilt
         import reel_qa
-        unchecked = [i for i in man["items"] if not i.get("posted") and not i.get("qa") and i["id"] in byid and os.path.exists(f"{LIB}/{i['video']}")]
+        unchecked = [i for i in man["items"] if not i.get("posted") and i.get("qa") != 2 and i["id"] in byid and os.path.exists(f"{LIB}/{i['video']}")]
         print(f"listening check: {len(unchecked)} queued reel(s) not yet checked", flush=True)
         redo_ids = []
         for i in unchecked:
             if time.time() - t0 > budget * 0.5: break
             ok, probs = reel_qa.check(f"{LIB}/{i['video']}", spoken_texts(byid[i["id"]]))
             print(f"listen check queued {i['id']}: {'OK' if ok else probs}", flush=True)
-            if ok: i["qa"] = True
+            if ok: i["qa"] = 2   # 2 = every line heard (13 Dec); before that only the first line was really heard
             else: redo_ids.append(i["id"])
         if redo_ids:
             man["items"] = [i for i in man["items"] if i["id"] not in redo_ids]
@@ -397,7 +397,7 @@ def main():
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
         man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), pair=s.get("pair"), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
-            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=True, clar=bool(s.get("clar")))]
+            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=2, clar=bool(s.get("clar")))]
         json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         print("built", s["id"], info["duration"], flush=True)
     left = len([s for s in bank if s["id"] not in {i["id"] for i in man["items"]}])
