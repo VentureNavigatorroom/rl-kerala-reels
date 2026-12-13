@@ -72,7 +72,7 @@ def sentences(text):
     for x in parts:
         if out and len(out[-1].split()) <= 2 and out[-1][-1:] == ".": out[-1] = out[-1][:-1] + ", " + x
         else: out.append(x)
-    if len(out) > 1 and len(out[-1].split()) <= 2 and out[-1][-1:] == ".": out[-2] = out[-2] + " " + out.pop()
+    if len(out) > 1 and len(out[-1].split()) <= 2 and out[-1][-1:] == ".": last = out.pop(); out[-1] = out[-1] + " " + last
     return out or [text]
 
 def say(text, voice):
