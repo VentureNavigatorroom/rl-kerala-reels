@@ -140,7 +140,7 @@ def build(s, out, seed=0):
         card, chip = caption(seg); p = ease(lt / 0.2) if seg is not segs[0] else 1.0
         # 13 Dec (owner's sample): in a close-up the face fills 540-1120 px; a subtitle pushed down by the hook covered it.
         # Close-ups put the subtitle under the face whenever it would reach the face.
-        if seg["cam"] != "wide" and cy + card.height > 520: cy = 1150
+        if seg["cam"] != "wide" and cy + card.height > 520: cy = max(1130, H - 470 - card.height - 34)   # just above the keyword pill
         paste(im, card, (W - card.width) // 2, cy + (1 - p) * 24, alpha=p, scale=0.94 + 0.06 * p)
         paste(im, chip, (W - card.width) // 2 + 30, cy - 40 + (1 - p) * 24, alpha=p)
         if KWB is not None: paste(im, KWB, (W - KWB.width) // 2, H - 470)   # above the Instagram caption overlay
