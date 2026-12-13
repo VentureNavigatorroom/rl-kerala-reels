@@ -3,10 +3,10 @@
  "pace": 10,
  "behind": [
   "gst",
-  "inv",
-  "fssai",
-  "sui",
   "tm",
+  "fssai",
+  "inv",
+  "sui",
   "roc",
   "nda",
   "cfa",
@@ -38,14 +38,14 @@
   "esop",
   "inc",
   "team",
+  "co",
   "val",
   "pay",
   "gtm",
-  "iec",
-  "co"
+  "iec"
  ],
  "leads": {
-  "co": 4,
+  "co": 2,
   "gst": 0,
   "inv": 0,
   "sui": 0,
@@ -89,7 +89,7 @@
  },
  "focus_today": [
   "gst",
-  "inv",
+  "tm",
   "fssai"
  ]
 }
