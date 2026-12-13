@@ -16,7 +16,7 @@ def text_of(x): return x if isinstance(x, str) else (x[-1] if isinstance(x, (lis
 
 def ask(msgs, avoid=None, tokens=600):
     order = [p for p in ai_router.available() if p not in (avoid or [])] + list(avoid or [])
-    for p in order[:3]:
+    for p in order[:5]:
         try:
             o, used, _ = ai_router.chat(msgs, only=[p], max_tokens=tokens, temperature=0.2)
             return (o if isinstance(o, dict) else json.loads(o)), used
