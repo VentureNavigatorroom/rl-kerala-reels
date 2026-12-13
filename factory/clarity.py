@@ -5,7 +5,7 @@ really about (its caption). If the opening doesn't name the subject, an AI rewri
 they name it (same meaning, same speaker names, no new facts or numbers), and a third AI must then understand it from
 those two alone. Fixes go to bank/CLARITY.json; build.py applies them and rebuilds affected reels that are already made.
 New scripts follow the same rule in ai_writer.py ("CLEAR FROM SECOND ONE")."""
-import os, re, sys, json, urllib.request
+import os, re, sys, json, time, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import ai_router, build
 from common import ROOT
@@ -52,14 +52,15 @@ def main():
     todo = [s for s in S if s["id"] not in posted and s["id"] not in have and s.get("kind") != "list"]
     if not todo: print("all unposted reels checked"); return
     todo.sort(key=lambda s: s["id"] not in built)   # reels already made and waiting to post go first
-    fixed = okc = failed = 0
+    fixed = okc = failed = 0; t0 = time.time(); budget = float(os.environ.get("CLARITY_BUDGET_MIN", "70")) * 60
     for s in todo[:MAX]:
+        if time.time() - t0 > budget: print("time budget reached, the rest go in the next run"); break
         L = s.get("lines") or []
         if not L: continue
         hook = s["hook"].replace("\n", " "); l0 = text_of(L[0]); l1 = text_of(L[1]) if len(L) > 1 else ""
         truth = s.get("cap_ml") or s.get("cap_en") or s.get("end", "")
         ok, subj, p1 = judge(hook, l0, l1, truth)
-        if ok: have[s["id"]] = {"ok": 1}; okc += 1
+        if ok: have[s["id"]] = {"ok": 1}; okc += 1; print(f"{s['id']}: clear ({subj})", flush=True)
         else:
             full = "\n".join(text_of(x) for x in L) + "\n" + truth
             o, pw = ask([{"role": "system", "content": FIX}, {"role": "user", "content": f"REEL (all lines):\n{full}\n\nHOOK: {s['hook']}\nFIRST LINE: {l0}"}], [p1], tokens=700)
@@ -67,10 +68,11 @@ def main():
             good = bool(h2 and n2) and len(h2.split()) <= 9 and len(n2.split()) <= 22 and nums(h2 + n2) <= nums(full + s["hook"]) \
                    and not re.search(r"[A-Za-z]{2,}", re.sub(r"\b(GST|ROC|MCA|PF|EPF|ESI|ESIC|LLP|OPC|KSUM|DPIIT|PAN|TAN|FSSAI|DIN|DSC|NOC|ITR|TDS|CA|CS|MSME|UDYAM|IEC|RBI|SEBI|NRI|POSH|HR|KYC|AOC|MGT|INC|DIR|ADT|IT)\b[-\w]*", "", h2 + " " + n2))
             if good: good, subj2, _ = judge(h2, n2, l1, truth, [p1, pw])
+            print(f"{s['id']}: {'fixed' if good else 'not fixed'}: {n2[:70]}", flush=True)
             if good: have[s["id"]] = {"hook": h2.replace("\\n", "\n"), "line0": n2, "was": {"hook": s["hook"], "line0": l0}}; fixed += 1
             else: failed += 1
         json.dump(have, open(OUT, "w"), ensure_ascii=False, indent=1)
-    msg = f"🎯 Clear openings: checked {okc + fixed + failed} unposted reels. {okc} already clear, {fixed} openings rewritten to name the subject, {failed} could not be fixed safely (left for the next run). {max(0, len(todo) - MAX)} still to check."
+    msg = f"🎯 Clear openings: checked {okc + fixed + failed} unposted reels. {okc} already clear, {fixed} openings rewritten to name the subject, {failed} could not be fixed safely (left for the next run). {len(todo) - okc - fixed} still to check."
     print(msg)
     try:
         from discord_send import send
