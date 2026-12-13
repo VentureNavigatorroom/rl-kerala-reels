@@ -35,7 +35,20 @@ def load_bank():
     ids = [s["id"] for s in S]; assert len(ids) == len(set(ids)), "duplicate script ids"
     try: out = set(json.load(open(f"{ROOT}/bank/OUTDATED.json"))["ids"])   # 9 Dec: facts that became wrong are never built again
     except Exception: out = set()
-    return [s for s in S if s["id"] not in out]
+    try: CL = json.load(open(f"{ROOT}/bank/CLARITY.json"))   # 13 Dec: clearer openings (factory/clarity.py) replace hook + first line
+    except Exception: CL = {}
+    res = []
+    for s in S:
+        if s["id"] in out: continue
+        c = CL.get(s["id"])
+        if c and (c.get("line0") or c.get("hook")):
+            s = dict(s); s["hook"] = c.get("hook") or s["hook"]; s["clar"] = 1
+            if c.get("line0") and s.get("lines"):
+                L = list(s["lines"]); x = L[0]
+                L[0] = (tuple(x[:-1]) + (c["line0"],)) if isinstance(x, (list, tuple)) else (c["line0"] if isinstance(x, str) else x)
+                s["lines"] = L
+        res.append(s)
+    return res
 
 def load_carousels():
     C = _load("carousels", "C")
@@ -286,6 +299,7 @@ def main():
         if i.get("v", 1) < 10 and any(re.search(r"(?<![\u0d00-\u0d7f])ഫെയർ(?![\u0d00-\u0d7f\u200c\u200d])", t) for t in spoken_texts(sc)): return True   # v10: fair said as ഫേയർ (voice audit 20 Nov)
         if i.get("v", 1) < 11 and i["id"] in {"ut011"}: return True   # v11: 80-IAC -> now Section 140 on screen/spoken (monitor 2 Dec)
         if i.get("v", 1) < 12: return True
+        if sc.get("clar") and not i.get("clar"): return True   # 13 Dec: opening rewritten to name the subject
         if i.get("v", 1) < 13 and any(len(x.split()) <= 2 for t in spoken_texts(sc) for x in re.split(r"(?<=[.?!])\s+", t.strip())[:-1]): return True   # v13: one-word sentences ("ഇല്ല.") made the voice babble   # v12: every voice clip heard back and re-made if it has gibberish (owner, 11 Dec)
         return voice_changed(i, sc)
     old = set()
@@ -382,7 +396,7 @@ def main():
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
         man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), pair=s.get("pair"), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
-            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=True)]
+            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=True, clar=bool(s.get("clar")))]
         json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         print("built", s["id"], info["duration"], flush=True)
     left = len([s for s in bank if s["id"] not in {i["id"] for i in man["items"]}])

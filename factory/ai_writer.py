@@ -31,6 +31,10 @@ HARD RULES (a script that breaks any of them is thrown away):
 - NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "price", "fee", "fees", "cost", "charge" anywhere (not even for government fees: say "സർക്കാർ നിരക്ക്" is not allowed either; just leave money out),
 - Never promise or guarantee: no "ഉറപ്പ്", "ഉറപ്പാക്കാം", "guaranteed", "sure success", "ലാഭം ഉറപ്പ്".
 - Inside the Malayalam dialogue, hook and end, use NO English words at all except the allowed capital abbreviations; write every other English word in Malayalam letters (യൂണിക്ക് ഐഡി, ഫോം, പോർട്ടൽ). and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
+- CLEAR FROM SECOND ONE (13 Dec, owner: people listen and don't know what the reel is about): many people only LISTEN.
+  The FIRST spoken line must name the subject in plain words (the exact thing: "കമ്പനിയുടെ ROC ഫയലിംഗ്", "GST രജിസ്ട്രേഷൻ",
+  "ജീവനക്കാരുടെ PF"), so someone who hears only line 1 knows what the reel is about. Never open with a reply ("ഇല്ല", "അത് ശരിയാ")
+  or a vague word ("ഫയലിംഗ്", "അത്", "ഇത്", "പേപ്പർ") without saying which one. The hook on screen must also name the subject.
 - SHORT: hook at most 7 words, max 3 short lines (use \\n between lines), naming the viewer's pain or a common myth, with a number if it comes from FACTS.
   Exactly 4 dialogue lines, each under 90 characters. Line 1: person A states the problem. Line 2: person B asks or reacts. Line 3: A or B gives the key fact or fix. Line 4: a short memorable takeaway.
   Do NOT put any names or greetings in the lines (names are added automatically).
@@ -132,7 +136,7 @@ REVIEW = """You are a strict fact and rules checker for short Malayalam business
 Reject a script if it: gives a tip or advice that is not in FACTS, presents an invented case as a real success story, states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
 promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services, sells ("our team will do it", offer, package),
 mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM) inside the Malayalam hook, lines or end,
-or has a hook longer than 8 words. Be strict: when unsure, reject.
+or has a hook longer than 8 words, or whose hook + first line do not tell a stranger what the subject is (e.g. "filing" without saying which filing). Be strict: when unsure, reject.
 Return JSON only: {"reject": [{"i": <index starting at 0>, "why": "<short reason>"}]}"""
 
 def review(t, scripts, writer):
