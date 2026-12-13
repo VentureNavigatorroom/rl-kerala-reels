@@ -148,5 +148,275 @@
    "gemini"
   ],
   "day": "2026-12-12"
+ },
+ "yk005": {
+  "h": "d8af8c1aabb3",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "yk007": {
+  "h": "f7740aacf067",
+  "ok": false,
+  "why": "groq: unsupported: Online registration",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "tmk006": {
+  "h": "2bdc26f1c1db",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "tmk007": {
+  "h": "e51d8d847fb4",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "rck001": {
+  "h": "132827f80965",
+  "ok": false,
+  "why": "groq: unsupported: Rosmery's company has zero transactions this year.; Even if there is no business, filing of return is mandatory ",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "ndk002": {
+  "h": "673db70e8b68",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "ndk003": {
+  "h": "af0a8a0c843e",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "ndk004": {
+  "h": "c64420ec0516",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "cfk001": {
+  "h": "8982cfc54701",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "cfk002": {
+  "h": "09794e4ede2d",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "fpk003": {
+  "h": "8babf82c4b02",
+  "ok": false,
+  "why": "groq: unsupported: Projections should cover 3 years.",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "dpk003": {
+  "h": "25c12b3513d3",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "dpk004": {
+  "h": "0a76561e23ab",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "dpk005": {
+  "h": "25753b2e73ac",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "ctk001": {
+  "h": "30990d7564fc",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "ctk002": {
+  "h": "541ad7d463d4",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "ctk003": {
+  "h": "c0f101cc1397",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "kck002": {
+  "h": "849582263bde",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "kck003": {
+  "h": "694700fb8059",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "clk003": {
+  "h": "e96d85797053",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "clk004": {
+  "h": "fe71f343d7a9",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "clk005": {
+  "h": "04e717883233",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "swk003": {
+  "h": "3e9cdebb850a",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "swk004": {
+  "h": "864175eb6e66",
+  "ok": false,
+  "why": "groq: answer disagrees with FACTS ",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "hkk002": {
+  "h": "e2882cf0a1ac",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "hkk003": {
+  "h": "ab7624bbaaf9",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
+ },
+ "hkk004": {
+  "h": "935d9eaf896e",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-13"
  }
 }
