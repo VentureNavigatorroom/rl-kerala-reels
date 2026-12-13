@@ -138,6 +138,9 @@ def build(s, out, seed=0):
         if tt < HOOK_T:   # clean cut when the next line starts
             paste(im, hook_im, (W - hook_im.width) // 2, 170); cy = max(300, 170 + hook_im.height + 70)
         card, chip = caption(seg); p = ease(lt / 0.2) if seg is not segs[0] else 1.0
+        # 13 Dec (owner's sample): in a close-up the face fills 540-1120 px; a subtitle pushed down by the hook covered it.
+        # Close-ups put the subtitle under the face whenever it would reach the face.
+        if seg["cam"] != "wide" and cy + card.height > 520: cy = 1150
         paste(im, card, (W - card.width) // 2, cy + (1 - p) * 24, alpha=p, scale=0.94 + 0.06 * p)
         paste(im, chip, (W - card.width) // 2 + 30, cy - 40 + (1 - p) * 24, alpha=p)
         if KWB is not None: paste(im, KWB, (W - KWB.width) // 2, H - 470)   # above the Instagram caption overlay
