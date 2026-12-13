@@ -1,41 +1,46 @@
-# DM insights 2026-12-06 (25 conversations, openrouter)
+# DM insights 2026-12-13 (37 conversations, gemini)
 
 REAL QUESTIONS (answer these in reels, in these words):
-- Can you send the guide/checklist?
-- Which company type suits me?
-- What documents are needed for registration?
-- I want to know the details for registration.
-- Yearly update?
-- Can a higher gross salary still get ESI if basic + DA is half?
-- What documents are needed for adding employees under ESI?
-- Can I run my massage centre with Udyam and GST registration?
-- Check my case.
-- No idea about registration processing.
+- What documents are needed to register a company?
+- Which business registration type suits my business (Pvt Ltd, LLP, or OPC)?
+- How does KSUM (Kerala Startup Mission) Unique ID benefit my startup?
+- When is GST registration mandatory for a new business?
+- What is the notice period and full & final settlement timeline when an employee exits?
+- Do I need an Import Export Code (IEC) for exporting products abroad?
+- Is an appointment letter mandatory for all staff members?
+- Are these consultation calls paid or free?
 
 DOUBTS:
-- Not ready now / not any soon / will ask later.
-- Not registered yet and no GST or company registration, so unsure where to start.
-- We are beginners and need handholding.
-- No idea about the registration process or timeline.
-- Still exploring options; no one has reached out with an offer.
-- Why should I follow before getting the guide, and why is my follow not visible?
+- Worried about automated bot loops and persistent follow-up messages.
+- Hesitant to share phone numbers via Instagram DM.
+- Uncertain whether international/Gulf phone numbers can be called or contacted on WhatsApp.
+- Concerned about paid charges for introductory guidance calls.
+- Skeptical if simple business advice provided by the bot is just common knowledge.
 
-WHERE PEOPLE GO QUIET: People often stop after the bot asks a qualifying question or requests a phone number, because the next step feels like a sales call rather than a useful answer.
-WHAT NUMBER-GIVERS HAVE IN COMMON: The conversations that ended with a phone number had already shared a concrete business situation, a specific registration need, and enough back-and-forth for the bot to offer a tailored next step.
+WHERE PEOPLE GO QUIET: Users drop off primarily when asked to share their phone number or when overloaded with automated check-in follow-ups after receiving the requested guide/checklist.
+WHAT NUMBER-GIVERS HAVE IN COMMON: Conversations ending with a phone number involved users with immediate, active business needs (like exporting goods or registering a specific startup) who were reassured that contact could happen over WhatsApp or at a convenient time.
+
+STORY SEEDS (real situations, details changed):
+- A boutique clothing store owner in Kozhikode wants to expand online sales across India but isn't sure if GST is required from day one.
+- A Gulf-based Malayali in Dubai plans to register a partnership business back home in Kannur and asks if an international number works for legal consultations.
+- A food processing startup founder in Kottayam has already registered an LLP and IEC to export local spices to Europe but needs guidance on grant schemes.
+- An IT service agency owner in Kochi with 12 staff members realizes none of their employees have written appointment letters.
+- A sole entrepreneur in Palakkad wants to launch an e-commerce brand but is confused between choosing an OPC or a Private Limited company.
+- A manufacturing unit owner in Kollam faces a sudden employee resignation and asks about legal timelines for final salary settlements.
 
 CONTENT IDEAS:
-- Explain how to choose between OPC, private limited and LLP using simple founder and funding scenarios.
-- Show the basic document checklist for GST, Udyam and company registration in one reel.
-- Clarify ESI eligibility when gross salary is higher but basic + DA is at the ceiling.
-- Explain the yearly IEC update and what happens if it is missed.
-- Show how Udyam and GST work together for a service business like a massage centre.
-- Explain what “check my case” means and what details a business should keep ready.
-- Walk through common registration timelines and steps without quoting fees.
-- Explain why a follow gate appears and how to get the guide if the bot cannot see the follow.
+- Pvt Ltd vs LLP vs OPC: Which one should Kerala founders choose?
+- Complete checklist of documents needed for company registration in Kerala
+- How to get KSUM Unique ID and apply for startup grants in Kerala
+- Is your staff appointment letter legal? 5 mandatory clauses under Indian Labour Codes
+- Exporting from Kerala to Gulf: Step-by-step guide to IEC registration
+- When do you actually need GST for an online business?
+- Employee Exits: The 2-day full and final settlement rule explained
+- POSH compliance in Kerala: Do small businesses with 10+ employees really need it?
 
 BOT SUGGESTIONS (for the Thursday Claude check; never applied automatically):
-- Answer the user’s actual question first, then ask one qualifying question.
-- Stop repeating the same question after every check-in; vary the next step or offer a guide instead.
-- When asking for a phone number, explain exactly what the call will cover and that no commitment is needed.
-- Handle “check my case” by giving a short self-check list before asking for personal details.
-- Reduce follow-gate friction by offering the guide immediately or giving a clear fallback if follow status is not detected.
+- Stop repeating automated check-in messages immediately after a user says 'Stop', 'Not now', or asks to communicate only via chat.
+- Support direct WhatsApp chat links or handle international/Gulf phone numbers seamlessly without triggering rigid call-time prompts.
+- Reduce the friction of forcing an Instagram follow before providing basic checklists or requested information.
+- Clearly clarify early in the conversation that the initial review call/chat consultation is completely free of cost.
+- Improve voice message processing to smoothly acknowledge or transcribe user audio inputs instead of throwing immediate error messages.

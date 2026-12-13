@@ -438,3 +438,19 @@ Stories: none posted this week
 DM insights from 25 conversations. Top questions: Can you send the guide/checklist? | Which company type suits me? | What documents are needed for registration?
 Where people go quiet: People often stop after the bot asks a qualifying question or requests a phone number, because the next step feels like a sales call rather than a useful answer.
 Bot suggestions: Answer the user’s actual question first, then ask one qualifying question. | Stop repeating the same question after every check-in; vary the next step or offer a guide instead. | When asking for a phone number, explain exactly what the call will cover and that no commitment is needed.
+
+## Weekly review 2026-12-13 (free-AI, factory/weekly_review.py)
+Week reach 350,426 vs 265,687 before; reels 660 vs 611; leads 6 vs 8; keyword comments 38 vs 35
+Top topics: jobsafe (1123/reel, 0 leads), team (1021/reel, 1 leads), pay (987/reel, 1 leads), hire (911/reel, 0 leads), staff (868/reel, 0 leads)
+Weakest: sui, inc, inv
+Best reels: jsd004 3026, jsd008 1575, jsx02 1560, pyd011 1524, bzx07 1472
+Share changes: sui → jobsafe, inc → team
+Day by day (date: leads / keyword comments / median reach / watch / followers): 12-07: 0/0/239/6.06/881  12-08: 2/0/329/6.01/951  12-09: 2/0/401/6.14/995  12-10: 0/0/438/6.36/1041  12-11: 0/6/375/6.39/1079  12-12: 0/9/288/5.9/1097  12-13: 0/6/228/5.89/1100
+Target 10 leads/topic in 30 days. Met: none yet. Behind (41): gst 0, inv 0, sui 0, tm 0, roc 0, fssai 0, nda 0, cfa 0, fp 0, pg 0, web 0, acc 0
+Why best beat worst: Best videos leverage dramatic dialogue and relatable real-world business scenarios, whereas worst videos rely on flat listicles, form codes, and abstract legal advice.
+New writing rules: Frame hooks around specific narrative conflicts like employee exits, co-founder disputes, or sudden compliance panics.; Use direct, emotional conversational Malayalam quotes as the opening line.; Set the scene in grounded everyday locations like shops, auto stands, teashops, or local offices.
+Stories (design: posts, reach, replies, follows, leads): name 1, 0, 3, 0, 0; test 1, 0, 0, 0, 0
+DM insights from 37 conversations. Top questions: What documents are needed to register a company? | Which business registration type suits my business (Pvt Ltd, LLP, or OPC)? | How does KSUM (Kerala Startup Mission) Unique ID benefit my startup?
+Where people go quiet: Users drop off primarily when asked to share their phone number or when overloaded with automated check-in follow-ups after receiving the requested guide/checklist.
+Bot suggestions: Stop repeating automated check-in messages immediately after a user says 'Stop', 'Not now', or asks to communicate only via chat. | Support direct WhatsApp chat links or handle international/Gulf phone numbers seamlessly without triggering rigid call-time prompts. | Reduce the friction of forcing an Instagram follow before providing basic checklists or requested information.
+Meeting learnings: 0 report(s) so far (need 2+)

@@ -1,14 +1,14 @@
-# Lessons 2026-12-06 (weekly_review, openrouter)
+# Lessons 2026-12-13 (weekly_review, gemini)
 DO:
-- Open on a concrete micro-scene: one character, one object/number, one setting, then the registration problem
-- Put the hook in a character’s dialogue or reaction, not a narrator’s topic label
-- Use a two-person conflict or surprise turn that can be understood in 2 lines
-- Make the business-registration issue the consequence of the story, not the title
-- Use everyday Kerala/Gulf settings and roles: tailor, teashop, airport, fishmarket, courier
-- Keep the script as a mini-story with a clear before/after turn, even for a single rule
+- Frame hooks around specific narrative conflicts like employee exits, co-founder disputes, or sudden compliance panics.
+- Use direct, emotional conversational Malayalam quotes as the opening line.
+- Set the scene in grounded everyday locations like shops, auto stands, teashops, or local offices.
+- Focus hooks on immediate operational anxieties such as salary delays, PF deductions, or losing business equity.
+- Script short punchy questions that directly challenge a common business owner assumption.
+- Maintain character-driven dialogues rather than impersonal announcements.
 AVOID:
-- Do not open with list/checklist framing like “3 steps”, “3 conditions”, “checklist”, “tip”
-- Do not use vague chat teasers with no scene, object, or visible conflict
-- Do not make the hook a generic question such alone (“എവിടെ കൊടുക്കും?”)
-- Do not lead with abstract compliance terms before the human problem
-- Do not use a topic label as the first line; start with the incident
+- Avoid generic listicle hooks, checklists, or numbered tip titles.
+- Avoid using legal jargon, form numbers, or regulatory codes in the hook.
+- Avoid vague chat-style prompts that lack clear dramatic tension or context.
+- Avoid dry, purely informative compliance warnings without human characters.
+- Avoid abstract hypothetical scenarios that lack concrete everyday Malayali business settings.
