@@ -23,3 +23,7 @@
 
 - CHANGE [gst] CBIC Circular No. 258/04/2026-GST dated 26 October 2026 requires show cause notices to clearly disclose material facts, evidence, statutory provisions and quantified demands, and mandates speaking adjudication orders that directly address taxpayer replies. (CBIC Circular No. 258/04/2026-GST dated 26 October 2026) https://taxguru.in/goods-and-service-tax/order-speak-fair-hearings-adjudication-cbic-circular-no-258-04-2026-gst.html
 - CHANGE [gst] Input Tax Credit for financial years 2017-18 to 2020-21 is retrospectively regularized if the relevant GSTR-3B returns were filed by 30 November 2021. (Section 16(5) of the CGST Act via Finance (No. 2) Act, 2024) https://taxguru.in/goods-and-service-tax/section-16-5-applies-late-gstr-3b-returns-filed-extended-deadline-karnataka-hc.html
+
+## 2026-12-13
+- read 1 new pages; confirmed changes: 0; scripts retired: 0
+
