@@ -1,10 +1,10 @@
 name: best-time
-# 12 Dec: JUDGMENT DAY. Sunday 10:00 IST (after the 06:41 weekly review). No posts, no script writing: the free AIs sit as a
-# council (factory/council.py), debate the week and vote; passed motions are carried out, minutes go to bank/COUNCIL_LOG.md and Discord.
+# 14 Dec (owner): best posting hour from ALL reels since the first post (factory/best_time.py). Runs 27 Dec 10:00 IST,
+# the day before test 2 (old + new data together), and on demand. Sets EXP_TIME in the worker and redeploys.
 on:
   schedule: [{ cron: "29 4 27 12 *" }]
   workflow_dispatch: {}
-concurrency: { group: bank-writers, cancel-in-progress: false }
+concurrency: { group: best-time, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
 jobs:
   besttime:
