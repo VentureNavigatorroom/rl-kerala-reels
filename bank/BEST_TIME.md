@@ -24,3 +24,18 @@ Each reel's reach is compared with the median of the reels posted the same day. 
 | 23:00 | 30 | 1.52x | 363 | 2.1 | (too few reels)
 
 Chosen: 21:10 (was 21:10).
+
+## Best days (for test 3)
+Each day with 20+ reels, compared with the median day of the same week.
+
+| Day | Days in data | Reach vs same week |
+|---|---|---|
+| Fri | 4 | 1.15x | **chosen**
+| Sat | 3 | 1.13x | **chosen**
+| Sun | 3 | 1.02x | **chosen**
+| Wed | 3 | 1.00x | **chosen**
+| Thu | 3 | 1.00x |
+| Tue | 3 | 0.92x |
+| Mon | 3 | 0.90x |
+
+Test 3 posting days: Wed, Fri, Sat, Sun.

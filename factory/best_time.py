@@ -3,7 +3,8 @@ before the second test do this again with the new and old data together").
 Uses every reel ever posted with reach numbers (from the first post, 12 Nov). Each reel is compared with the other reels
 posted the SAME day (reach / that day's median), so a strong or weak day doesn't decide the hour. An hour needs at least
 MIN_N reels to be chosen. The winner is written into the worker (EXP_TIME) and to bank/BEST_TIME.md with the full table,
-and Discord is told. Runs now, and on 27 Dec before test 2 (workflow best-time.yml); can be run any time."""
+and Discord is told. Runs on 27 Dec before test 2 and on 10 Jan before tests 3-4 (workflow best-time.yml); can be run any time.
+It also picks the 4 best days of the week for test 3."""
 import os, re, sys, json, statistics as S, collections, urllib.request, datetime
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import ROOT
@@ -33,10 +34,28 @@ def main():
           f"Each reel's reach is compared with the median of the reels posted the same day. Hours need {MIN_N}+ reels.\n\n"
           f"| Hour (IST) | Reels | Reach vs same day | Median reach | Shares+saves |\n|---|---|---|---|---|\n{tab}\n\n"
           f"Chosen: {best[0]:02d}:10 (was {old_h:02d}:10).\n")
+    # 14 Dec (owner): the data also picks the DAYS for test 3 (1 reel on 4 days of 11-17 Jan). Each normal day (20+ reels) is
+    # compared with the median day of its own week, so growth over the weeks doesn't favour later days.
+    dd = {k: (S.median(v), len(v), datetime.date.fromisoformat(k)) for k, v in day.items() if len(v) >= 20}
+    wk = collections.defaultdict(list)
+    for k, (m, n, dt) in dd.items(): wk[dt.isocalendar()[:2]].append(m)
+    wmed = {w: S.median(v) for w, v in wk.items() if len(v) >= 3}
+    dow = collections.defaultdict(list)
+    for k, (m, n, dt) in dd.items():
+        w = dt.isocalendar()[:2]
+        if w in wmed: dow[dt.weekday()].append(m / wmed[w])
+    NAMES = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"]
+    drows = sorted(((d_, len(v), S.median(v)) for d_, v in dow.items()), key=lambda r: -r[2])
+    best4 = sorted(r[0] for r in drows[:4]) if len(drows) >= 4 else [0, 2, 4, 6]
+    js = [(d_ + 1) % 7 for d_ in best4]   # Python Mon=0 -> JS Sun=0
+    w = open(wp).read(); w = re.sub(r"const EXP3_DAYS = \[[^\]]*\];", f"const EXP3_DAYS = {json.dumps(js)};", w, count=1); open(wp, "w").write(w)
+    md += ("\n## Best days (for test 3)\nEach day with 20+ reels, compared with the median day of the same week.\n\n| Day | Days in data | Reach vs same week |\n|---|---|---|\n" +
+           "\n".join(f"| {NAMES[d_]} | {n} | {r:.2f}x |{' **chosen**' if d_ in best4 else ''}" for d_, n, r in drows) +
+           f"\n\nTest 3 posting days: {', '.join(NAMES[d_] for d_ in best4)}.\n")
     open(f"{ROOT}/bank/BEST_TIME.md", "w").write(md); print(md)
     top = sorted(ok, key=lambda r: -r[2])[:3]
     msg = (f"⏰ Best posting hour from {len(P)} reels ({first} to {last}): **{best[0]:02d}:10** "
-           f"({'unchanged' if best[0] == old_h else f'changed from {old_h:02d}:10'}). Top hours: " + ", ".join(f"{h:02d}:00 {r:.2f}x ({n} reels)" for h, n, r, _, _ in top) + ". Table: bank/BEST_TIME.md")
+           f"({'unchanged' if best[0] == old_h else f'changed from {old_h:02d}:10'}). Top hours: " + ", ".join(f"{h:02d}:00 {r:.2f}x ({n} reels)" for h, n, r, _, _ in top) + ". Test 3 days: " + ", ".join(NAMES[d_] for d_ in best4) + ". Table: bank/BEST_TIME.md")
     try:
         from discord_send import send
         send(msg)

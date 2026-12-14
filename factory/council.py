@@ -32,7 +32,7 @@ B = "https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev"; UA = {"U
 LOG, ORDERS = f"{ROOT}/bank/COUNCIL_LOG.md", f"{ROOT}/bank/COUNCIL_ORDERS.md"
 TODAY = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
 FLOOR, STEP = 0.01, 0.005
-TESTS = [("2026-12-14", "2026-12-20", lambda d: (d - datetime.date(2026, 12, 14)).days % 2 == 0), ("2026-12-28", "2027-01-03", lambda d: True)]   # same as EXPERIMENTS in the worker
+TESTS = [("2026-12-14", "2026-12-20", lambda d: (d - datetime.date(2026, 12, 14)).days % 2 == 0), ("2026-12-28", "2027-01-03", lambda d: True), ("2027-01-11", "2027-01-24", lambda d: True)]   # same as EXPERIMENTS in the worker
 def is_test(d): return any(a <= str(d) <= b and f(d) for a, b, f in TESTS if f)
 def judgment_day(d):
     """owner, 12 Dec: once a month. The first Sunday of the month that is not a test day (December: 13 Dec). Same rule as JUDGMENT in the worker."""

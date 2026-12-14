@@ -326,7 +326,12 @@ const NEWS_SLOTS = 4;
 const EXPERIMENTS = [
   { id: "alt-days", from: "2026-12-14", to: "2026-12-20", on: d => ((Date.parse(d) - Date.parse("2026-12-14")) / 864e5) % 2 === 0 },
   { id: "one-a-day", from: "2026-12-28", to: "2027-01-03", on: d => true },
+  // 14 Dec (owner): the two tests again after a normal week, but the DAYS and the HOUR are picked from all data since the first post
+  // (factory/best_time.py sets EXP3_DAYS and EXP_TIME on 10 Jan). Test 3 posts on the 4 best weekdays, test 4 every day.
+  { id: "alt-days-data", from: "2027-01-11", to: "2027-01-17", on: d => EXP3_DAYS.includes(new Date(d + "T12:00:00Z").getUTCDay()) },
+  { id: "one-a-day-data", from: "2027-01-18", to: "2027-01-24", on: d => true },
 ];
+const EXP3_DAYS = [3, 5, 6, 0];   // 0 = Sunday ... 6 = Saturday; replaced from data on 10 Jan
 const EXP_TOPICS = ["pay", "team", "staff", "jobsafe", "intern", "price", "acc", "hire"], EXP_TIME = [21, 10];
 const expFor = d => { const e = EXPERIMENTS.find(x => d >= x.from && d <= x.to); return e ? { id: e.id, post: e.on(d) } : null; };
 // 12 Dec (owner): JUDGMENT DAY. One Sunday a month the page rests: nothing is posted (reels, carousels, posters,
@@ -363,7 +368,7 @@ async function reelMaxPlan(env, day) {
     const has = t => (m0.items || []).some(i => !i.posted && (i.qa === 2 || i.qa === true) && !pd[i.id] && topicOf(i) === t && !SPECIAL.includes(i.theme));
     const order = EXP_TOPICS.map((_, k) => EXP_TOPICS[(n0 + k) % EXP_TOPICS.length]); const t = order.find(has) || "co";
     const P = { mode: "experiment", exp: ex.id, exp_post: ex.post, exp_topic: t, plan: { [t]: { reel: ex.post ? 1 : 0, carousel: 0, story: 0, poster: 0, tip: 0 } }, news: 1, total: ex.post ? 1 : 0 };
-    await kvPut(env, ck, P); await log(env, `experiment ${ex.id} ${day}: ${ex.post ? "one " + t + " reel at 21:10" : "no reel today"}`); return P;
+    await kvPut(env, ck, P); await log(env, `experiment ${ex.id} ${day}: ${ex.post ? "one " + t + ` reel at ${EXP_TIME[0]}:${String(EXP_TIME[1]).padStart(2, "0")}` : "no reel today"}`); return P;
   }
   let total = 0; for (const [d, n] of REEL_RAMP) if (day >= d) total = n;
   // 29 Nov night: size the day from Instagram's REAL limit (content_publishing_limit quota_total: 50 since 28 Nov, was 100).
@@ -2682,7 +2687,7 @@ async function dashData(env) {
   return { at: Date.now(), leads, fu: Object.entries(fu).map(([id, e]) => ({ id, kind: e.kind, at: e.at || null })),
     feed: await kv(env, "feed", []), dmstats: await kv(env, "dmstats", null), report: (parts[parts.length - 1] || "").slice(0, 6000), experiments: (await raw("bank/EXPERIMENTS.md")).slice(0, 8000),
     stats: { followers, posts_today: Object.values(posted).filter(p => IST(new Date(p.t)).toISOString().slice(0, 10) === day).length,
-      exp: ex ? `${ex.id === "alt-days" ? "1 reel on alternate days (14-20 Dec)" : "1 reel a day (28 Dec-3 Jan)"}: ${ex.post ? "reel at 9:10 PM today" : "no reel today"}` : "" } };
+      exp: ex ? `${{ "alt-days": "1 reel on alternate days (14-20 Dec)", "one-a-day": "1 reel a day (28 Dec-3 Jan)", "alt-days-data": "1 reel on the 4 best days (11-17 Jan)", "one-a-day-data": "1 reel a day at the best hour (18-24 Jan)" }[ex.id]}: ${ex.post ? `reel at ${EXP_TIME[0]}:${String(EXP_TIME[1]).padStart(2, "0")} today` : "no reel today"}` : "" } };
 }
 async function notYetReminders(env) {   // 10 Dec: after "Not yet", remind the owner every 3 h (09:00-21:00) until the lead is updated
   const h = IST().getUTCHours(); if (h < 9 || h >= 21) return;

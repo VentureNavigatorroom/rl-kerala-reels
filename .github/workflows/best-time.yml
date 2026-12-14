@@ -2,7 +2,7 @@ name: best-time
 # 14 Dec (owner): best posting hour from ALL reels since the first post (factory/best_time.py). Runs 27 Dec 10:00 IST,
 # the day before test 2 (old + new data together), and on demand. Sets EXP_TIME in the worker and redeploys.
 on:
-  schedule: [{ cron: "29 4 27 12 *" }]
+  schedule: [{ cron: "29 4 27 12 *" }, { cron: "29 4 10 1 *" }]   # before test 2, and before tests 3-4
   workflow_dispatch: {}
 concurrency: { group: best-time, cancel-in-progress: false }
 permissions: { contents: write, actions: write }

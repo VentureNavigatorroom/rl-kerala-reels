@@ -11,11 +11,12 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 B = os.environ.get("WORKER_URL", "https://rl-kerala-autopilot.venturenavigatorworkshop.workers.dev")
 PERIODS = [("Baseline (normal)", "2026-12-07", "2026-12-13"), ("TEST 1: 1 reel, alternate days", "2026-12-14", "2026-12-20"),
            ("Normal week", "2026-12-21", "2026-12-27"), ("TEST 2: 1 reel every day", "2026-12-28", "2027-01-03"),
-           ("Normal after", "2027-01-04", "2027-01-10")]
+           ("Normal after", "2027-01-04", "2027-01-10"), ("TEST 3: 1 reel on the 4 best days (data)", "2027-01-11", "2027-01-17"),
+           ("TEST 4: 1 reel every day at the best hour (data)", "2027-01-18", "2027-01-24"), ("Normal after tests 3-4", "2027-01-25", "2027-01-31")]
 
 def run():
     today = datetime.date.today().isoformat()
-    if not ("2026-12-14" <= today <= "2027-01-14"): return "experiments: not running today"
+    if not ("2026-12-14" <= today <= "2027-02-04"): return "experiments: not running today"
     ins = json.load(urllib.request.urlopen(urllib.request.Request(B + "/public/insights", headers={"User-Agent": "Mozilla/5.0"}), timeout=90))
     posts = ins.get("posts", [])
     days = [json.loads(l) for l in open(f"{ROOT}/ops/logs/daily.jsonl") if l.strip()]
