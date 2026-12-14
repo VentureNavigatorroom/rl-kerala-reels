@@ -72,6 +72,16 @@ def main():
             if good: have[s["id"]] = {"hook": h2.replace("\\n", "\n"), "line0": n2, "was": {"hook": s["hook"], "line0": l0}}; fixed += 1
             else: failed += 1
         json.dump(have, open(OUT, "w"), ensure_ascii=False, indent=1)
+    # 14 Dec: a new hook must pass the same cover rules as any hook (check_bank), or it is dropped (the clearer first line stays).
+    # Before this, 4 new hooks broke check_bank and stopped the reel factory.
+    import subprocess
+    for _ in range(4):
+        r = subprocess.run([sys.executable, f"{ROOT}/factory/check_bank.py"], capture_output=True, text=True).stdout
+        ids = re.findall(r"- (\w+): hook", r) + re.findall(r"nearly repeats (\w+)", r)
+        bad = {m for m in ids if m in have and have[m].get("hook")}
+        if not bad: break
+        for k in bad: have[k].pop("hook", None); print("hook dropped (cover rules):", k)
+        json.dump(have, open(OUT, "w"), ensure_ascii=False, indent=1)
     msg = f"🎯 Clear openings: checked {okc + fixed + failed} unposted reels. {okc} already clear, {fixed} openings rewritten to name the subject, {failed} could not be fixed safely (left for the next run). {len(todo) - okc - fixed} still to check."
     print(msg)
     try:

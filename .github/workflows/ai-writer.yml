@@ -64,7 +64,7 @@ jobs:
           git add bank ops/ai_usage.json || true
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "ai-writer: $(git diff --cached --name-only | grep -c batch_ai) new batch files"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
       - name: tell Discord if it failed
         if: failure()
         env: { HOOK: "${{ secrets.DISCORD_WEBHOOK }}" }

@@ -21,7 +21,7 @@ PROVIDERS = {
     "cohere":     ("COHERE_API_KEY", "https://api.cohere.ai/compatibility/v1", "command-a-03-2025", {}),
     "sambanova":  ("SAMBANOVA_API_KEY", "https://api.sambanova.ai/v1", "Meta-Llama-3.3-70B-Instruct", {}),
 }
-DEFAULT_ORDER = ["openrouter", "gemini", "groq", "mistral", "nvidia", "zai", "sambanova", "cohere", "xai", "cloudflare"]
+DEFAULT_ORDER = ["openrouter", "gemini", "groq", "nvidia", "zai", "sambanova", "cohere", "xai", "cloudflare"]
 USAGE = os.environ.get("AI_USAGE_FILE", "ai_usage.json")
 DAILY_CAP = int(os.environ.get("AI_DAILY_CAP", "400"))   # calls per provider per day, a safety net under free limits
 
@@ -74,7 +74,7 @@ def _openrouter_free(key):
 
 def _call(name, messages, json_mode, max_tokens, temperature, timeout):
     env, base, model, hdr = PROVIDERS[name]
-    key = os.environ[env]
+    key = os.environ[env].strip()   # 14 Dec: a key saved with a trailing newline broke Cloudflare ("Invalid header value")
     model = os.environ.get(name.upper() + "_MODEL", model)
     base = base.replace("{CF_ACCOUNT_ID}", os.environ.get("CF_ACCOUNT_ID", ""))
     models = _openrouter_free(key) if model == "auto:free" else _auto_models(name, base, key, hdr) if model == "auto" else [m.strip() for m in model.split(",")]

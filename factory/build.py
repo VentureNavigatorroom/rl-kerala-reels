@@ -42,7 +42,9 @@ def load_bank():
         if s["id"] in out: continue
         c = CL.get(s["id"])
         if c and (c.get("line0") or c.get("hook")):
-            s = dict(s); s["hook"] = c.get("hook") or s["hook"]; s["clar"] = 1
+            s = dict(s); s["clar"] = 1
+            h = c.get("hook")
+            if h and all(len(l) <= 38 for l in h.split("\n")) and all(len(w) <= 15 for w in h.split()): s["hook"] = h   # a hook that won't fit the cover keeps the old one
             if c.get("line0") and s.get("lines"):
                 L = list(s["lines"]); x = L[0]
                 L[0] = (tuple(x[:-1]) + (c["line0"],)) if isinstance(x, (list, tuple)) else (c["line0"] if isinstance(x, str) else x)

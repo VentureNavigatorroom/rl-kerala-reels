@@ -22,7 +22,7 @@ jobs:
       SAMBANOVA_API_KEY: ${{ secrets.SAMBANOVA_API_KEY }}
       COHERE_API_KEY: ${{ secrets.COHERE_API_KEY }}
       XAI_API_KEY: ${{ secrets.XAI_API_KEY }}
-      AI_ORDER: gemini,groq,openrouter,mistral,sambanova,nvidia,zai,cohere,xai,cloudflare
+      AI_ORDER: gemini,groq,openrouter,sambanova,nvidia,zai,cohere,xai,cloudflare
       DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
       OPS_KEY: ${{ secrets.OPS_KEY }}
       AI_USAGE_FILE: /tmp/ai_usage.json
