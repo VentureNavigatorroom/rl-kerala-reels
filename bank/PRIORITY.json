@@ -2,6 +2,9 @@
  "month": "last 30 days",
  "pace": 10,
  "behind": [
+  "iec",
+  "gtm",
+  "val",
   "gst",
   "inv",
   "sui",
@@ -39,10 +42,7 @@
   "inc",
   "team",
   "co",
-  "val",
-  "pay",
-  "gtm",
-  "iec"
+  "pay"
  ],
  "leads": {
   "co": 2,
@@ -86,5 +86,10 @@
   "intern": 0,
   "team": 1,
   "jobsafe": 0
- }
+ },
+ "focus_today": [
+  "iec",
+  "gtm",
+  "val"
+ ]
 }
