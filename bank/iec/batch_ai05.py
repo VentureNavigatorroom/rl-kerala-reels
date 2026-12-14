@@ -1,0 +1,30 @@
+# iec: written by a free AI (gemini / gemini-3.5-flash) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('ied240', 'first_exporter', 'B', 'office', 'IEC ഒരു തവണ എടുത്താൽ\nആയുഷ്കാലം മുഴുവൻ മതിയോ?', [('A', 'wide', 'രാഹുലേ, സാധനങ്ങൾ വിദേശത്തേക്ക് അയക്കാൻ എടുത്ത IEC അടുത്ത വർഷം മാറ്റി എടുക്കണോ?'), ('V', 'V', 'നേഹ, ഇല്ല, ഒരു PAN കാർഡിന് ഒരു IEC മാത്രമേ ഉള്ളൂ. ഇത് കാലഹരണപ്പെടില്ല.'), ('A', 'A', 'പക്ഷേ എല്ലാ വർഷവും ഏപ്രിൽ മുതൽ ജൂൺ വരെ ഓൺലൈനായി അപ്ഡേറ്റ് ചെയ്യണം.'), ('V', 'wide', 'അപ്ഡേറ്റ് ചെയ്തില്ലെങ്കിൽ കോഡ് ഡിആക്ടിവേറ്റ് ആകും. ശ്രദ്ധിക്കുക.')],
+ 'IEC വർഷം തോറും അപ്ഡേറ്റ് ചെയ്യൂ.\nകയറ്റുമതി മുടങ്ങാതിരിക്കട്ടെ.', topics.CTAS['iec'][0], theme='faq',
+ cap_ml='നിങ്ങളുടെ ബിസിനസ്സ് PAN ഉപയോഗിച്ച് എടുത്ത IEC ആയുഷ്കാലത്തേക്ക് സാധുവാണ്. എന്നാൽ എല്ലാ വർഷവും ഏപ്രിൽ മുതൽ ജൂൺ വരെയുള്ള മാസങ്ങളിൽ ഇത് DGFT പോർട്ടലിൽ അപ്ഡേറ്റ് ചെയ്യണം. അല്ലാത്തപക്ഷം കോഡ് പ്രവർത്തനരഹിതമാകും. വിദേശത്തേക്ക് സാധനങ്ങൾ അയക്കുന്ന സുഹൃത്തുക്കൾക്ക് ഇത് അറിയാമോ?',
+ cap_en='Your Import Export Code (IEC) linked to your business PAN never expires, but it must be updated online between April and June every year on the DGFT portal. Failure to update will result in deactivation. Do your friends exporting goods know this rule?',
+ cap_mg='Ningalude business PAN upayogichu edutha IEC aayushkalathekku sadhuvannu. Ennal ella varshavum April muthal June vareyulla masangalil ithu DGFT portalil update cheyyanam. Alathapaksham code inactive aakum. Videshethekku sadhanangal ayakunna suhruthukalkku ithu ariyamyo?')
+
+duo('ied243', 'spice_trade', 'A', 'home', 'വ്യക്തിഗത ആവശ്യത്തിന് സാധനം വരുത്താൻ\nIEC വേണമെന്നുണ്ടോ?', [('A', 'wide', 'അരുണേ, വിദേശത്ത് നിന്ന് സ്വന്തം ആവശ്യത്തിന് കുറച്ച് തുണി വരുത്താൻ IEC വേണമെന്നാണോ?'), ('V', 'V', 'സ്നേഹേ, ഇല്ല, വ്യക്തിഗത ആവശ്യങ്ങൾക്കായി സാധനങ്ങൾ വാങ്ങുമ്പോൾ IEC ആവശ്യമില്ല.'), ('A', 'A', 'കച്ചവട ആവശ്യത്തിന് മാത്രം DGFT നൽകുന്ന 10 അക്ക കോഡ് എടുത്താൽ മതി.'), ('V', 'wide', 'വ്യക്തിഗത സാധനങ്ങൾക്ക് കസ്റ്റംസ് നിയമങ്ങൾ വേറെയാണ്, കോഡ് വേണ്ട.')],
+ 'സ്വന്തം ആവശ്യത്തിന് ഐഇസി വേണ്ട.\nകച്ചവടത്തിന് മാത്രം എടുക്കൂ.', topics.CTAS['iec'][0], theme='crm',
+ cap_ml='വിദേശത്ത് നിന്ന് സ്വന്തം ആവശ്യത്തിനായി സാധനങ്ങൾ വരുത്തുമ്പോൾ Import Export Code (IEC) ആവശ്യമില്ല. ബിസിനസ്സ് ആവശ്യങ്ങൾക്കായി സാധനങ്ങൾ കയറ്റുമതി ചെയ്യാനോ ഇറക്കുമതി ചെയ്യാനോ മാത്രമാണ് PAN ബന്ധിപ്പിച്ച ഈ 10 അക്ക കോഡ് വേണ്ടത്. വിദേശത്ത് നിന്ന് സാധനം ഓർഡർ ചെയ്യുന്ന കൂട്ടുകാർക്ക് ഇത് ഷെയർ ചെയ്യൂ.',
+ cap_en='You do not need an Import Export Code (IEC) for importing goods strictly for personal use. The 10-digit code issued by DGFT is meant solely for commercial import and export activities. Share this with friends ordering items from abroad.',
+ cap_mg='Videshatthu ninnum swantham aavashyathinayi sadhanangal varuthumbol IEC aavashyamilla. Business aavashyangalkayi sadhanangal irakkumathi cheyyano kayattumathi cheyyano mathramannu ee code vendathu. Videshatthu ninnum sadhanam order cheyyunna koottukarkku ithu share cheyyu.')
+
+duo('ied244', 'handicraft_export', 'A', 'metro', 'കൈவினைப்பொருட்கள் വിദേശത്തേക്ക് യക്കാൻ\nവേറെ IEC എടുക്കണോ?', [('A', 'wide', 'കിരണേ, മസാല വിറ്റിരുന്ന സ്ഥാപനം ഇനി കരകൗശല വസ്തുക്കൾ അയക്കുമ്പോൾ പുതിയ IEC വേണോ?'), ('V', 'V', 'അഞ്ജലീ, ഇല്ല, ഒരു ബിസിനസ്സ് PAN കാർഡിന് ഒരു IEC മാത്രമേ അനുവദിക്കൂ.'), ('A', 'A', 'അത് ഉപയോഗിച്ച് ഏത് തരം സാധനങ്ങളും നിയമപരമായി കയറ്റുമതി ചെയ്യാം.'), ('V', 'wide', 'വ്യത്യസ്ത ഉൽപ്പന്നങ്ങൾക്ക് വേറെ വേറെ കോഡ് എടുക്കേണ്ടതില്ല.')],
+ 'ഒരു PAN-ന് ഒരു IEC മതി.\nഏത് സാധനവും അയക്കാം.', topics.CTAS['iec'][1], theme='faq',
+ cap_ml='ഒരു സ്ഥാപനത്തിന്റെ PAN കാർഡിൽ ഒരു IEC മാത്രമേ ലഭിക്കുകയുള്ളൂ. ഈ ഒരൊറ്റ കോഡ് ഉപയോഗിച്ച് നിങ്ങൾക്ക് വിവിധ തരം ഉൽപ്പന്നങ്ങൾ വിദേശത്തേക്ക് കയറ്റുമതി ചെയ്യാനോ ഇറക്കുമതി ചെയ്യാനോ സാധിക്കും. പുതിയ ബിസിനസ്സ് തുടങ്ങുന്ന നിങ്ങളുടെ സുഹൃത്തിന് ഈ വിവരങ്ങൾ ഷെയർ ചെയ്യൂ.',
+ cap_en='Only one Import Export Code (IEC) is issued per business PAN. You can use the same IEC to import or export multiple types of goods without applying for separate codes. Share this helpful rule with a friend expanding their product line.',
+ cap_mg='Oru business PAN cardil oru IEC mathramae labhiku. Ee orotta code upayogichu ningalkku vividha tharam productukal videshethekku kayattumathi cheyano irakkumathi cheyano sadhikkum. Puthiya business thudangunna ningalude suhruthinu ee vivarangal share cheyyu.')
+
+duo('iet245', 'first_import', 'A', 'classroom', '3 കാര്യങ്ങൾ:\nഇറക്കുമതി ചെയ്യും മുൻപ് അറിയാൻ', [('A', 'wide', 'ആദർശേ, വിദേശത്ത് നിന്ന് തുണി ഇറക്കുമതി ചെയ്യുമ്പോൾ എന്തൊക്കെ മുൻകൂട്ടി നോക്കണം?'), ('V', 'V', 'നിമ്മീ, ആദ്യം ശരിയായ HS കോഡും വരുന്ന കസ്റ്റംസ് ഡ്യൂട്ടിയും കണക്കാക്കണം.'), ('A', 'A', 'തുണിത്തരങ്ങൾക്ക് BIS ക്വാളിറ്റി ഉത്തരവുകൾ ബാധകമാണോ എന്ന് പരിശോധിക്കുക.'), ('V', 'wide', 'നികുതി ക്രെഡിറ്റ് ലഭിക്കാൻ കമ്പനിക്ക് GST രജിസ്ട്രേഷൻ ഉണ്ടായിരിക്കണം.')],
+ 'ഇറക്കുമതി ഓർഡറിന് മുൻപ്\nചെലവും നിയമവും പഠിക്കൂ.', topics.CTAS['iec'][0], theme='tip',
+ cap_ml='വിദേശത്ത് നിന്ന് സാധനങ്ങൾ ഇറക്കുമതി ചെയ്യുന്നതിന് മുൻപ് ഈ 3 കാര്യങ്ങൾ നിർബന്ധമായും ശ്രദ്ധിക്കുക: 1. ശരിയായ HS കോഡ് കണ്ടുപിടിച്ച് നികുതി തുക കണക്കാക്കുക, 2. BIS ക്വാളിറ്റി നിയന്ത്രണങ്ങൾ പരിശോധിക്കുക, 3. IGST ക്രെഡിറ്റ് ലഭിക്കാൻ GST രജിസ്ട്രേഷൻ ഉറപ്പാക്കുക. ഇറക്കുമതി ചെയ്യാൻ ആഗ്രഹിക്കുന്നവർക്ക് ഈ ടിപ്പുകൾ ഉപകാരപ്പെടുമോ?',
+ cap_en='3 essential steps before placing an import order: 1. Identify the correct HS code and calculate landed costs, 2. Check if BIS Quality Control Orders apply, and 3. Ensure GST registration to claim IGST credit. Are you planning your first import?',
+ cap_mg='Videshatthu ninnum sadhanangal irakkumathi cheyyunnathinu munpu ee 3 karyangal sredhikkuka: 1. Hariyaya HS code kandupidichu tax kanakkakkuka, 2. BIS quality rules parisodhikkuka, 3. IGST credit labhikkan GST registration urappakkuka. Irakkumathi cheyyan aagrahikunnavarkku ee tippukal upakarapadumo?')
+
