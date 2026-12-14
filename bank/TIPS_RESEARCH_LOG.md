@@ -30,3 +30,11 @@
 - REJECTED: Keep GST and business records for the statutory retention period instead of discarding old files. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/15690?view_type=browse
 - REJECTED: For a private limited company, file the annual return and financial statements within the Companies Act timelines. (the page does not clearly state it) https://doi.org/10.1177/1050651915620233
 - REJECTED: Put a written dispute-resolution clause in commercial contracts before a disagreement arises. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/1978?view_type=browse
+
+## 2026-12-14 (gemini)
+- REJECTED: Respond to sales enquiries within an hour to drastically improve your chances of qualifying the lead. (the page does not clearly state it) https://hbr.org/2011/03/the-short-life-of-online-sales-leads
+- REJECTED: Validate market demand by talking to real customers before building your product or stocking up. (the page does not clearly state it) https://www.cbinsights.com/research/startup-failure-reasons-top/
+- REJECTED: Monitor your cash weekly and maintain a cash buffer since running out is a primary cause of business failure. (the page does not clearly state it) https://www.jpmorganchase.com/institute/research/small-business/cash-flow-cash-buffering-small-business-dashboard
+- REJECTED: Focus on customer retention because a small increase can significantly boost your overall profits. (no trusted page or paper was found for it) https://hbr.org/2014/10/value-of-keeping-the-right-customers
+- REJECTED: Leverage legal timelines for Udyam-registered micro and small suppliers to ensure timely payments. (no trusted page or paper was found for it) https://msme.gov.in/acts-rules
+- REJECTED: Always put your payment terms in writing to establish clear payment periods and secure proof for disputes. (the page does not clearly state it) https://doi.org/10.2307/1229286
