@@ -4,7 +4,7 @@
  "behind": [
   "iec",
   "gtm",
-  "val",
+  "pay",
   "gst",
   "inv",
   "sui",
@@ -42,7 +42,7 @@
   "inc",
   "team",
   "co",
-  "pay"
+  "val"
  ],
  "leads": {
   "co": 2,
@@ -90,6 +90,6 @@
  "focus_today": [
   "iec",
   "gtm",
-  "val"
+  "pay"
  ]
 }
