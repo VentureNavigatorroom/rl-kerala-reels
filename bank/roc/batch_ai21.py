@@ -4,15 +4,27 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('rcd135', 'dormant_company', 'A', 'office', 'ബിസിനസ് ഇല്ലെങ്കിലും ROC ഫയലിംഗ് വേണോ?', [('A', 'wide', 'രാഹുലേ, കമ്പനി തുടങ്ങി, പക്ഷേ ഈ വർഷം ഒരു ഓർഡറും വന്നില്ല.'), ('V', 'V', 'നേഹ, പിന്നെ എന്തിനാണ് ബാങ്ക് അക്കൗണ്ടും ഫയലിംഗും ഒക്കെ?'), ('A', 'A', 'ബാലൻസ് ഷീറ്റ് ഇല്ലെങ്കിലും കമ്പനിയുടെ റിട്ടേൺ നൽകണം.'), ('V', 'wide', 'പ്രവർത്തിച്ചില്ലെങ്കിലും വാർഷിക ഫയലിംഗ് മുടക്കരുത്.')],
- 'ബിസിനസ് പൂജ്യമാണെങ്കിലും\nഫയലിംഗ് മുടങ്ങരുത്', topics.CTAS['roc'][0], theme='faq',
- cap_ml='ബിസിനസ് നടക്കാത്ത കമ്പനികൾക്കും വാർഷിക റിട്ടേണുകൾ നൽകേണ്ടതുണ്ട്. ഇത് ഒഴിവാക്കാൻ കഴിയാത്ത ഒരു നിയമപരമായ ബാധ്യതയാണ്.\nനിങ്ങളുടെ കമ്പനിയുടെ ഫയലിംഗ് സ്റ്റാറ്റസ് എന്താണ്?',
- cap_en="Companies with zero business activity still need to file their annual returns with the Registrar of Companies. This is a mandatory compliance requirement.\nIs your company's filing up to date?",
- cap_mg='ബിസിനസ് നടക്കാത്ത കമ്പനികൾക്കും വാർഷിക ഫയലിംഗ് ഉണ്ട്. നിങ്ങളുടെ കമ്പനിയുടെ ഫയലിംഗ് സ്റ്റാറ്റസ് എന്താണ്?')
+duo('rcd135', 'dormant_company', 'B', 'office', 'ഈ വർഷം ബിസിനസ് ഒന്നും ചെയ്തില്ല,\nപിന്നെ എന്തിനാണ് ROC ഫയലിംഗ്?', [('A', 'wide', 'രാഹുലേ, ബിസിനസ് ഇല്ലെങ്കിലും കമ്പനിയുടെ കണക്കുകൾ നൽകണം.'), ('V', 'V', 'നേഹ, രജിസ്ട്രേഷൻ എടുത്താൽ പിന്നെ ഫയലിംഗ് നിർബന്ധമാണ്.'), ('A', 'A', 'പ്രവർത്തിച്ചില്ലെങ്കിലും വാർഷിക വിവരങ്ങൾ നൽകണം.'), ('V', 'wide', 'മറന്നാൽ വലിയ പിഴ വരാൻ സാധ്യതയുണ്ട്.')],
+ 'ബിസിനസ് ഇല്ലാതിരുന്നാലും\nഫയലിംഗ് മുടക്കരുത്.', topics.CTAS['roc'][0], theme='faq',
+ cap_ml='ബിസിനസ് നടന്നിട്ടില്ലെങ്കിലും കമ്പനിയുടെ വാർഷിക ഫയലിംഗ് ഒഴിവാക്കാൻ പറ്റില്ല. നിയമപ്രകാരം എല്ലാ കമ്പനികളും ഇത് ചെയ്യേണ്ടതുണ്ട്.',
+ cap_en="Even if your company has no business activity, annual ROC filing is mandatory. Don't skip it.",
+ cap_mg='Business illengilum company-ude annual filing mudakkaruthu. നിയമപ്രകാരം ഇത് വളരെ പ്രധാനമാണ്.')
 
-desk('rck003', 'new_company_roc', 'A', 'കമ്പനി രജിസ്റ്റർ ചെയ്തു.\nആദ്യ 6 മാസം മറക്കുന്ന 2 ROC കാര്യം', [('W', 'wide', 'സത്യം പറ, കമ്പനിയുടെ ROC ഫയലിംഗ് വൈകിയാൽ പെട്ടുപോകുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ നീ തന്നെ പിഴ ഒടുക്കേണ്ടി വരും.'), ('W', 'close', 'അതെയോ? എന്തൊക്കെയാണ് ശ്രദ്ധിക്കേണ്ടത്?'), ('K', 'panel:docs', 'ധന്യ കമ്പനി തുടങ്ങി. INC-20A 180 ദിവസത്തിൽ കൊടുത്തു.'), ('K', 'panel:tick', 'അവൾ 30 ദിവസത്തിനുള്ളിൽ ആദ്യ ആഡിറ്ററെയും നിയമിച്ചു.'), ('W', 'think:calendar', 'ഞാനും ഇത് സമയത്ത് ചെയ്യേണ്ടേ?'), ('K', 'panel:clock', 'INC-20A 180 ദിവസത്തിനകം ഫയൽ ചെയ്യണം.'), ('K', 'panel:docs', '30 ദിവസത്തിനകം ആഡിറ്ററെയും നിയമിക്കണം.'), ('W', 'gag:shake', 'ദൈവമേ, ഡേറ്റ് തെറ്റിയാൽ പിന്നെ തീർന്നു!'), ('K', 'react:laugh', 'സാരമില്ല, തീയതികൾ കൃത്യമായി നോക്കുക.'), ('W', 'close', 'ശരി, ഞാൻ നോക്കിക്കോളാം.')],
- 'ആദ്യ 6 മാസം\nശ്രദ്ധിക്കുക', topics.CTAS['roc'][1], example='ധന്യ', theme='new', opener='certificate',
- cap_ml='കമ്പനി രജിസ്റ്റർ ചെയ്താൽ INC-20A 180 ദിവസത്തിൽ കൊടുക്കണം. 30 ദിവസം കൊണ്ട് ആഡിറ്റർ നിയമിക്കണം. നിങ്ങളുടെ കമ്പനി വൈകിയില്ലേ?',
- cap_en='After company registration, file INC-20A within 180 days. Appoint first auditor within 30 days. Did you miss these initial ROC deadlines?',
- cap_mg='After company registration, file INC-20A within 180 days. Appoint first auditor within 30 days. Did you miss these initial ROC deadlines?')
+duo('rcd136', 'new_company_roc', 'A', 'metro', 'കമ്പനി തുടങ്ങി 180 ദിവസത്തിനുള്ളിൽ\nഈ കാര്യം ചെയ്തില്ലെങ്കിൽ പണി കിട്ടും', [('A', 'wide', 'കിരണേ, പുതിയ കമ്പനികൾ തുടക്കത്തിൽ ചെയ്യുന്ന വലിയ തെറ്റാണിത്.'), ('V', 'V', 'അഞ്ജലീ, അത് എന്താണെന്ന് പലർക്കും കൃത്യമായി അറിയില്ല.'), ('A', 'A', 'കമ്പനി തുടങ്ങി ആദ്യ മാസങ്ങളിൽ തന്നെ INC-20A നൽകണം.'), ('V', 'wide', 'ഓഹരി തുക അടച്ചതിന്റെ രേഖകൾ കൃത്യമായി സമർപ്പിക്കണം.')],
+ 'തുടക്കത്തിലെ വീഴ്ചകൾ\nകമ്പനിയെ ബാധിക്കും.', topics.CTAS['roc'][1], theme='new',
+ cap_ml='പുതിയ കമ്പനി രജിസ്റ്റർ ചെയ്തു കഴിഞ്ഞാൽ നിശ്ചിത ദിവസത്തിനുള്ളിൽ ചെയ്യേണ്ട ഒരു പ്രധാന കാര്യമാണിത്.',
+ cap_en='New companies must complete specific compliance steps within the first few months of incorporation.',
+ cap_mg='Puthiya company thudangiyal kooti cheyyenda oru mukhyamaya karyam ithaanu.')
+
+duo('rcd138', 'llp_owner', 'B', 'library', 'LLP ആണ്, കമ്പനി അല്ല,\nപിന്നെ എന്തിനാണ് രണ്ട് ഫയലിംഗ്?', [('A', 'wide', 'അനൂപേ, എൽഎൽപി ഉടമകൾ പലപ്പോഴും തെറ്റിദ്ധരിക്കുന്ന കാര്യമാണിത്.'), ('V', 'V', 'ഗ്രീഷ്മേ, ഫോം 11-ഉം ഫോം 8-ഉം കൃത്യമായി നൽകേണ്ടതുണ്ട്.'), ('A', 'A', 'ബിസിനസ് നടന്നില്ലെങ്കിലും ഈ റിട്ടേണുകൾ നൽകണം.'), ('V', 'wide', 'നിയമപ്രകാരം ഇത് രണ്ടും നിർബന്ധമാണ്.')],
+ 'എൽഎൽപികൾക്കും ഉണ്ട്\nവാർഷിക ഫയലിംഗുകൾ.', topics.CTAS['roc'][1], theme='faq',
+ cap_ml='ലിമിറ്റഡ് ലയബിലിറ്റി പാർട്ണർഷിപ്പ് സ്ഥാപനങ്ങൾക്ക് ബാധകമായ പ്രധാന വാർഷിക ഫയലിംഗുകൾ എന്തൊക്കെയാണെന്ന് നോക്കാം.',
+ cap_en='Learn about the mandatory annual filings required for LLP businesses.',
+ cap_mg='LLP business nadathunnavar ariyillaatha chila mukhyamaya filing விவரങ്ങൾ.')
+
+duo('rcd139', 'late_filer', 'A', 'classroom', 'മൂന്ന് വർഷം ഫയലിംഗ് മുടങ്ങിയാൽ\nകമ്പനി പൂട്ടാൻ നോക്കിക്കോ', [('A', 'wide', 'ആദർശേ, തുടർച്ചയായി കണക്കുകൾ നൽകാത്ത കമ്പനികൾക്കെതിരെ കർശന നടപടിയുണ്ടാകും.'), ('V', 'V', 'നിമ്മീ, ഡയറക്ടർമാരെ അയോഗ്യരാക്കാൻ സാധ്യതയുണ്ട്.'), ('A', 'A', 'കമ്പനിയുടെ പേര് രജിസ്ട്രിയിൽ നിന്ന് നീക്കം ചെയ്യാം.'), ('V', 'wide', 'ഇത്തരം സാഹചര്യം ഒഴിവാക്കാൻ വർഷം തോറും ഫയൽ ചെയ്യുക.')],
+ 'തുടർച്ചയായ വീഴ്ചകൾ\nകമ്പനിയെ ഇല്ലാതാക്കാം.', topics.CTAS['roc'][1], theme='new',
+ cap_ml='കമ്പനിയുടെ വാർഷിക ഫയലിംഗ് വർഷങ്ങളോളം മുടങ്ങിയാൽ ഉണ്ടാകുന്ന ഗുരുതരമായ പ്രത്യാഘാതങ്ങൾ.',
+ cap_en='Severe consequences of neglecting company compliance filings for three consecutive years.',
+ cap_mg='Moonnu varsham filing mudakkiyaal varunna aabathukal.')
 
