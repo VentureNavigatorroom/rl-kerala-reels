@@ -130,14 +130,14 @@
   "day": "2026-12-12"
  },
  "jmk002": {
-  "h": "636b46127a56",
+  "h": "9169194ddcb7",
   "ok": true,
   "why": "",
   "by": [
    "gemini",
    "groq"
   ],
-  "day": "2026-12-12"
+  "day": "2026-12-16"
  },
  "jsk001": {
   "h": "d4e14fd7b3fb",
@@ -428,5 +428,105 @@
    "groq"
   ],
   "day": "2026-12-14"
+ },
+ "gk005": {
+  "h": "c8294022fe4c",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "gk006": {
+  "h": "19dd6a7032fd",
+  "ok": false,
+  "why": "groq: unsupported: If you don't have GST registration, the business will not be",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "vk005": {
+  "h": "76732427afdb",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "vk006": {
+  "h": "dfadc41f3dc7",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "vk007": {
+  "h": "5ea3fc01d1a8",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "tmk008": {
+  "h": "e53b2f3aa608",
+  "ok": false,
+  "why": "gemini: unsupported: 45 classes",
+  "by": [
+   "gemini",
+   "zai"
+  ],
+  "day": "2026-12-16"
+ },
+ "rck002": {
+  "h": "f351ee200e52",
+  "ok": false,
+  "why": "gemini: unsupported: LLP-യുടെ ROC ഫയലിംഗ് വൈകിയാൽ കമ്പനി പൂട്ടേണ്ടി വരുമോ? ഇല്ല.",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "fpk004": {
+  "h": "6df3fe64513b",
+  "ok": false,
+  "why": "gemini: unsupported: വരുമാന ഡ്രൈവറുകളും ചെലവുകളും വ്യക്തമായ എഴുതിയ അസംപ്ഷനുകളുടെ ",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-16"
+ },
+ "dpk006": {
+  "h": "ffc1c2631baf",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "zai"
+  ],
+  "day": "2026-12-16"
+ },
+ "dpk007": {
+  "h": "c6ead25c0a60",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "zai"
+  ],
+  "day": "2026-12-16"
  }
 }
