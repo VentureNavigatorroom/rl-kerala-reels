@@ -35,3 +35,9 @@
 ## 2026-12-15
 - read 1 new pages; confirmed changes: 0; scripts retired: 0
 
+
+## 2026-12-16
+- read 2 new pages; confirmed changes: 2; scripts retired: 0
+
+- CHANGE [gst] Voluntary cancellation of GST registration is automatically processed electronically via FORM GST REG-38 if all required returns up to the cancellation date are filed and all outstanding tax liabilities are paid. (Notification No. 08/2026-Central Tax dated 25 November 2026) https://taxguru.in/goods-and-service-tax/automatic-gst-registration-cancellation-rule-20-stock-reversal-final-return.html
+- CHANGE [gst] With effect from 1 January 2027, registered persons whose aggregate turnover exceeds ₹5 crore must also report inward supplies from unregistered persons under RCM and import of services to the Invoice Registration Portal for an IRN. (Notification No. 04/2026-Central Tax dated 26.10.2026) https://taxguru.in/goods-and-service-tax/gst-invoicing-impact-notification-no-04-2026-central-tax-dated-26-10-2026.html
