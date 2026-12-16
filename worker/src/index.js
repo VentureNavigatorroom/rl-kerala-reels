@@ -1885,6 +1885,7 @@ async function handleWebhook(env, body) {
           await log(env, `${fk} DM from @${meta.username || uid}: answered and sent to owner`); continue;
         }
       }
+      let answerTo = null;
       if (meta.pending_kw && KW_TOPIC[meta.pending_kw]) meta.topic = KW_TOPIC[meta.pending_kw];
       else if (!meta.legal) {
         const txt = ev.message.text.trim(); const isMenu = TOPIC_MENU.some(m => txt.toLowerCase().startsWith(m.toLowerCase())); const isBtn = BTN.test(txt) && !isMenu;   // menu words ('GST venam') still choose a topic
@@ -1899,7 +1900,15 @@ async function handleWebhook(env, body) {
           if (meta.topic) { meta.topics = [...new Set([...(meta.topics || []), meta.topic])]; meta.switched = { from: meta.topic, t: Date.now() }; }
           await log(env, `DM topic ${meta.topic || "(none)"} -> ${dt} for @${meta.username || uid}`); meta.topic = dt;
         }
-        if (!dt && meta.topic && prevIn && Date.now() - prevIn > 72 * 3600e3) { meta.topics = [...new Set([...(meta.topics || []), meta.topic])]; delete meta.topic; delete meta.menu_asked; }   // back after 3+ days with a plain hello: ask afresh
+        // 16 Dec (Mr.Butler): after our check-ins he swiped to reply "4" to "How many co-founders are you?". The question was 3
+        // messages back (check-ins came after it), so it was taken as a new hello and the context was lost. A short reply, or a
+        // swipe-reply, to our last real question keeps the conversation going, however long ago it was.
+        const lastQ = [...thread].reverse().filter(m => m.role === "assistant" && !/^\[/.test(m.content)).slice(0, 6).find(m => /\?\s*$/.test(m.content.trim()) && !/tap the button|choose|what do you need|എന്താണ് ഞങ്ങൾ/i.test(m.content));
+        const answersOurQ = !!(lastQ && !dt && (meta.topic || meta.topics?.length) && (ev.message.reply_to || realWords(txt).length <= 4));
+        if (answersOurQ && !meta.topic) { meta.topic = meta.topics[meta.topics.length - 1]; delete meta.menu_asked; }   // the topic had been cleared by the 3-day rule: bring it back
+        if (answersOurQ) answerTo = lastQ.content;
+        if (answersOurQ) await log(env, `@${meta.username || uid} answered our earlier question ("${lastQ.content.slice(-60)}"): conversation continues`);
+        if (!dt && meta.topic && !answersOurQ && prevIn && Date.now() - prevIn > 72 * 3600e3) { meta.topics = [...new Set([...(meta.topics || []), meta.topic])]; delete meta.topic; delete meta.menu_asked; }   // back after 3+ days with a plain hello: ask afresh
         if (!meta.topic && !meta.menu_asked) {   // a plain "hi": ask what they need instead of guessing company registration
           meta.menu_asked = true; await kvPut(env, `m:${uid}`, meta);
           const hi = /^something else$/i.test(txt) ? "Sure! Tell us in a line what you need help with, and we'll take it from there." : lang === "ml" ? "ഹായ്! 👋 rejectionlist.kerala-ലേക്ക് message ചെയ്തതിന് നന്ദി. എന്താണ് ഞങ്ങൾ സഹായിക്കേണ്ടത്?" : "Hi! 👋 Thanks for messaging rejectionlist.kerala. What can we help you with?";
@@ -1948,7 +1957,9 @@ async function handleWebhook(env, body) {
           meta.served_kw = { ...(meta.served_kw || {}), [meta.pending_kw]: Date.now() }; delete meta.pending_kw; meta.follow_asks = 0; meta.served = true;
         }
         await kvPut(env, `m:${uid}`, meta);
-      } else { await kvPut(env, `m:${uid}`, meta); const pl = (await kv(env, "leads", {}))[uid]; reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
+      } else { await kvPut(env, `m:${uid}`, meta); const pl = (await kv(env, "leads", {}))[uid];
+        if (answerTo) { const lu = [...thread].reverse().find(m => m.role === "user"); if (lu) lu.content += `\n[This is their answer to your earlier question: "${answerTo.slice(-200)}". Carry on from there; don't greet them again.]`; }
+        reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
