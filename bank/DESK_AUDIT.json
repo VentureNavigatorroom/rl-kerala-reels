@@ -70,14 +70,14 @@
   "day": "2026-12-12"
  },
  "ctk004": {
-  "h": "ff35d1f71d63",
-  "ok": true,
-  "why": "",
+  "h": "49a080540fca",
+  "ok": false,
+  "why": "openrouter: answer disagrees with FACTS W asks whether giving shares only verbally causes a problem in the company's sha",
   "by": [
-   "gemini",
+   "openrouter",
    "groq"
   ],
-  "day": "2026-12-12"
+  "day": "2026-12-17"
  },
  "esk006": {
   "h": "e39af45bac2e",
@@ -528,5 +528,55 @@
    "zai"
   ],
   "day": "2026-12-16"
+ },
+ "vk008": {
+  "h": "db449285689a",
+  "ok": false,
+  "why": "groq: unsupported: Anoop converted the company to a private limited company fir; Anoop accepted investment via private placement",
+  "by": [
+   "groq",
+   "zai"
+  ],
+  "day": "2026-12-17"
+ },
+ "ack006": {
+  "h": "c814482e3fc2",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "groq"
+  ],
+  "day": "2026-12-17"
+ },
+ "ack007": {
+  "h": "5d304e5727fb",
+  "ok": false,
+  "why": "openrouter: unsupported: Caption (magnifier): Filing returns properly avoids penaltie | groq: unsupported: The portal blocks GST return if it is delayed; GST returns must be filed on time | groq: answer disagrees with FACTS ",
+  "by": [
+   "openrouter",
+   "groq"
+  ],
+  "day": "2026-12-17"
+ },
+ "ack008": {
+  "h": "876f1aa617f6",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "groq"
+  ],
+  "day": "2026-12-17"
+ },
+ "dpk008": {
+  "h": "fa466b993222",
+  "ok": true,
+  "why": "",
+  "by": [
+   "groq",
+   "zai"
+  ],
+  "day": "2026-12-17"
  }
 }
