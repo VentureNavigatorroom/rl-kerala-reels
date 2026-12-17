@@ -1,0 +1,244 @@
+{
+ "jday": "2026-12-13",
+ "runs": 1,
+ "started": "2026-12-17 18:44 UTC",
+ "stage": "conclude",
+ "speeches": {
+  "Growth": [
+   "gemini",
+   "Our best performing topic 'co' leads with 213 reels reaching 68,604 and 272 shares+saves, while formats like list/- and carousel/- completely fail with zero reach (e.g., k033 and ndt001 at 0 reach). Meanwhile, 'jobsafe' reels like jsd004 achieved the highest single reach of 3,026 with 60 shares and 35 saves. We must strictly abandon zero-reach carousels and lists to protect watch time and slot allocation."
+  ],
+  "Leads": [
+   "gemini",
+   "As the LEADS seat, my only metric is money and phone numbers, and right now our reach is not converting into enough calls. Over the last 30 days, topics like 'co' brought 68,604 reach but only 2 leads, while 'iec' brought 34,258 reach and 3 leads. We are sitting at 6 leads vs 8 last week, and zero reported meetings against our monthly target of Rs 1 lakh revenue. Reach without phone numbers or closed deals is worthless."
+  ],
+  "Craft": [
+   "gemini",
+   "In the last 30 days, top-performing content formats like duo3d in petrolpump reached 957 average views, while generic carousels and shoutouts hit 0 reach. Our best reel (jsd004) hit 3026 reach with an 11-second watch time, leveraging dramatic narrative dialogue instead of flat lists. Meanwhile, lead generation remains slow with zero leads from our top-reaching topics like jobsafe (68604 total reach, 0 leads). We must shift focus toward story-driven dialogues in grounded Malayalam settings to convert reach into actual business calls."
+  ],
+  "Guardian": [
+   "gemini",
+   "As Guardian, I review our trust and safety posture. With 37 DM conversations analyzed and specific friction points noted around phone numbers and follow-ups, we must maintain accuracy and privacy. Notably, the best posts like jsd004 reached 3026 with 60 shares, while flat listicles like k033 reached 0. We must ensure absolute factual correctness on recent GST rule changes such as Notification No. 08/2026-Central Tax and avoid any automated compliance overreaches."
+  ],
+  "Skeptic": [
+   "zai",
+   "The evidence shows alarming performance declines in our recent experiment. TEST 1 (1 reel every alternate day) resulted in catastrophic reach drop from 228,709 to just 1,069 - a 99.5% decrease. Follower growth slowed from +314 to only +3. Meanwhile, 13 topics still have 0 leads despite being produced multiple times. The data clearly shows our dramatic dialogue approach works (best posts all use this), yet we're still producing listicles that get 0 reach."
+  ]
+ },
+ "motions": [
+  {
+   "type": "PRIORITY",
+   "topics": [
+    "jobsafe",
+    "co",
+    "pay"
+   ],
+   "by": "Growth"
+  },
+  {
+   "type": "PRIORITY",
+   "topics": [
+    "iec",
+    "pay",
+    "co"
+   ],
+   "why": "These topics have proven they can generate leads based on the evidence where iec brought 3 and pay/co brought 2 leads each. Writers must focus here to drive phone number submissions.",
+   "evidence": "iec brought 3 leads across 75 reels with 34,258 reach; co brought 2 leads across 213 reels with 68,604 reach; pay brought 2 leads across 32 reels with 27,460 reach.",
+   "measure": "Next month's council will check if prioritized topics generate at least 10 total leads combined.",
+   "by": "Leads",
+   "n": 1
+  },
+  {
+   "type": "ASK_OWNER",
+   "text": "Can we update the bot flow to immediately provide a direct WhatsApp chat link or remove the forced Instagram follow requirement, given that users drop off when asked for phone numbers or overloaded with check-ins?",
+   "why": "DM insights show users drop off primarily when asked to share phone numbers or when forced to follow before receiving checklists.",
+   "evidence": "DM insights from 37 conversations state that users drop off when asked to share their phone number or when overloaded with automated check-ins.",
+   "measure": "Next month's council will track if lead conversion rate from DMs improves by at least 15% after adjusting the bot friction points.",
+   "by": "Leads",
+   "n": 2
+  },
+  {
+   "type": "ORDER",
+   "text": "Ensure all script writers strictly verify current GST, KSUM, and labour code rules against official notifications before drafting, avoiding any outdated advice.",
+   "why": "Protecting trust and compliance accuracy is essential to prevent misleading business owners in Kerala.",
+   "evidence": "Recent rule changes on GST (Notification No. 08/2026-Central Tax) require precise adherence.",
+   "measure": "Zero factual compliance errors flagged in script reviews next month.",
+   "by": "Guardian",
+   "n": 3
+  },
+  {
+   "type": "BAN",
+   "text": "carousel/- and list/- formats that consistently show 0 reach",
+   "why": "These formats have repeatedly demonstrated 0 reach in our worst posts, wasting production resources",
+   "evidence": "Worst 8 posts all have 0 reach, with formats including carousel/- and list/-",
+   "measure": "Reduction in posts using these formats to 0% of total output",
+   "by": "Skeptic",
+   "n": 4
+  }
+ ],
+ "debate": {
+  "Growth": [
+   [
+    1,
+    "support",
+    "Focusing on iec (3 leads), pay (2 leads), and co (2 leads) aligns production with actual phone number submissions from the evidence."
+   ],
+   [
+    2,
+    "support",
+    "DM insights from 37 conversations show drop-offs happen when forcing phone numbers or follows; removing friction will protect growth."
+   ],
+   [
+    3,
+    "support",
+    "Guardian's emphasis on accurate compliance ensures trust while reaching our target of Rs 1 lakh monthly revenue."
+   ],
+   [
+    4,
+    "support",
+    "The evidence proves carousel/- and list/- formats yield 0 reach and waste slots; stopping them immediately protects watch time and growth."
+   ]
+  ],
+  "Leads": [
+   [
+    1,
+    "support",
+    "We must prioritize 'iec' (3 leads, 34,258 reach), 'pay' (2 leads, 27,460 reach), and 'co' (2 leads, 68,604 reach) because my only metric is phone numbers toward our Rs 1 lakh target."
+   ],
+   [
+    2,
+    "support",
+    "Out of 37 DM conversations, users drop off when forced to share phone numbers or follow pages; removing this friction is vital to collect leads."
+   ],
+   [
+    3,
+    "support",
+    "Factual accuracy ensures business owners trust us when giving their phone numbers for compliance consultations."
+   ],
+   [
+    4,
+    "support",
+    "Formats like carousel/- and list/- hit 0 reach (e.g., k033, ndt001) and waste resources that should be spent generating leads."
+   ]
+  ],
+  "Craft": [
+   [
+    1,
+    "support",
+    "Focusing on iec, pay, and co makes sense as they actually brought leads (iec: 3 leads, co: 2 leads, pay: 2 leads) out of our 6 leads last week."
+   ],
+   [
+    2,
+    "support",
+    "DM insights from 37 conversations show users drop off when forced to follow or share numbers, so removing this friction will improve lead conversion."
+   ],
+   [
+    3,
+    "support",
+    "With new notifications like Notification No. 08/2026-Central Tax, strict script verification is crucial to prevent compliance errors."
+   ],
+   [
+    4,
+    "support",
+    "Formats like carousel/- and list/- hit absolute zero reach in our worst posts (e.g., k033 and ndt001) and must be stopped to protect watch time."
+   ]
+  ],
+  "Skeptic": [
+   [
+    1,
+    "oppose",
+    "While these topics have generated some leads, the sample sizes are small and conversion rates are very low (especially 'co' which required 213 reels for just 2 leads). We need more evidence before prioritizing these topics."
+   ],
+   [
+    2,
+    "oppose",
+    "The sample size of 37 conversations is too small to make major changes to the bot flow. The 15% improvement target seems arbitrary without baseline data, and user hesitation to share phone numbers might be normal behavior."
+   ],
+   [
+    3,
+    "support",
+    "Ensuring accuracy in compliance information is crucial for maintaining trust. The evidence shows recent GST rule changes that require precise adherence, so verifying content against official notifications is a prudent measure."
+   ],
+   [
+    4,
+    "support",
+    "The evidence clearly demonstrates that carousel and list formats consistently show 0 reach across multiple posts. Eliminating these formats would prevent wasting production resources on content that doesn't perform."
+   ]
+  ]
+ },
+ "votes": {
+  "Craft": {
+   "1": "yes",
+   "2": "yes",
+   "3": "yes",
+   "4": "yes"
+  },
+  "Skeptic": {
+   "1": "no",
+   "2": "no",
+   "3": "yes",
+   "4": "yes"
+  }
+ },
+ "vetoes": {},
+ "tries": {
+  "statements": 1,
+  "debate": 1,
+  "vote": 1
+ },
+ "ev": "TOPICS, last 30 days (topic: reels / total reach / leads / keyword comments / shares+saves):\nco: 213 / 68604 / 2 / 12 / 272\ngst: 95 / 48086 / 0 / 4 / 263\nfssai: 85 / 40750 / 0 / 5 / 254\ntm: 79 / 35492 / 0 / 2 / 128\nud: 89 / 35029 / 1 / 4 / 154\niec: 75 / 34258 / 3 / 12 / 189\nteam: 29 / 29023 / 1 / 3 / 141\nacc: 48 / 28033 / 0 / 4 / 202\nsui: 91 / 27945 / 0 / 0 / 91\npay: 32 / 27460 / 2 / 7 / 219\nhire: 32 / 24313 / 0 / 1 / 91\nroc: 71 / 23874 / 0 / 2 / 119\nstaff: 30 / 23489 / 0 / 3 / 108\nprice: 33 / 23420 / 0 / 2 / 84\ninv: 89 / 22843 / 0 / 1 / 92\nsk: 89 / 22512 / 1 / 5 / 75\nnda: 69 / 22356 / 0 / 3 / 84\ncfa: 68 / 20549 / 1 / 6 / 100\nval: 69 / 20060 / 2 / 2 / 89\nintern: 28 / 20015 / 0 / 4 / 76\njobsafe: 18 / 18915 / 0 / 1 / 252\nb2b: 32 / 18914 / 0 / 1 / 87\ngtm: 28 / 16217 / 2 / 6 / 85\nnri: 37 / 15325 / 0 / 1 / 67\nkl: 32 / 14826 / 0 / 1 / 137\nfp: 67 / 14440 / 0 / 1 / 41\nclause: 32 / 14437 / 0 / 0 / 67\ndpr: 34 / 12780 / 0 / 0 / 48\nlean: 28 / 12084 / 0 / 0 / 19\ndeck: 32 / 11708 / 0 / 3 / 37\ncontract: 29 / 11176 / 0 / 0 / 27\nsweat: 32 / 10566 / 0 / 0 / 53\nweb: 26 / 10352 / 0 / 2 / 18\nesop: 27 / 9798 / 1 / 3 / 36\nfundfit: 20 / 8740 / 0 / 1 / 56\ninc: 31 / 7428 / 1 / 2 / 32\ncap: 28 / 6765 / 0 / 1 / 27\nraise: 23 / 6007 / 0 / 0 / 20\nidea: 20 / 5995 / 0 / 0 / 14\npg: 27 / 5776 / 0 / 0 / 100\ndr: 23 / 5680 / 0 / 0 / 36\nhacks: 2 / 543 / 0 / 0 / 5\n\nBEST 8 POSTS OF THE MONTH:\njsd004 [jobsafe, duo3d/metro] reach 3026, watch 11 s, shares 60, saves 35, DMs 0, leads 0, keyword comments 0\njsd008 [jobsafe, duo3d/handloom] reach 1575, watch 10.8 s, shares 21, saves 5, DMs 0, leads 0, keyword comments 0\njsx02 [jobsafe, toon/office] reach 1560, watch 8.3 s, shares 30, saves 19, DMs 0, leads 0, keyword comments 0\npyd011 [pay, duo3d/bank] reach 1524, watch 10.1 s, shares 3, saves 13, DMs 0, leads 0, keyword comments 1\nbzx07 [b2b, toon/office] reach 1472, watch 12.4 s, shares 2, saves 6, DMs 0, leads 0, keyword comments 0\nndd029 [nda, duo3d/fishmarket] reach 1431, watch 12.2 s, shares 0, saves 0, DMs 1, leads 0, keyword comments 1\njsd002 [jobsafe, duo3d/metro] reach 1421, watch 9.1 s, shares 6, saves 8, DMs 0, leads 0, keyword comments 0\npyd010 [pay, duo3d/hospital] reach 1372, watch 8.4 s, shares 7, saves 11, DMs 0, leads 0, keyword comments 0\n\nWORST 8 POSTS OF THE MONTH:\nk033 [co, carousel/-] reach 0, watch None s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\nk031 [co, carousel/-] reach 0, watch None s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\nndt001 [nda, list/-] reach 0, watch 0 s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\nfpt001 [fp, list/-] reach 0, watch 3.8 s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\nsw20261129_1 [co, shoutout/-] reach None, watch None s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\nsw20261206_1 [co, shoutout/-] reach None, watch None s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\nst202611 [co, shoutout/-] reach None, watch None s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\njsd009 [jobsafe, duo3d/library] reach None, watch None s, shares 0, saves 0, DMs 0, leads 0, keyword comments 0\n\nBY FORMAT (format: posts / average reach): chat/-: 81 / 125, duo3d/salon: 28 / 481, carousel/-: 14 / 0, duo3d/cafe: 32 / 476, duo3d/busstop: 15 / 743, duo3d/bakery: 33 / 521, list/-: 173 / 107, duo3d/homestay: 17 / 739, duo3d/ferry: 19 / 440, duo3d/mall: 22 / 336, duo3d/airport: 21 / 382, duo3d/gulfroom: 29 / 363, duo3d/courier: 32 / 671, duo3d/library: 87 / 327, duo3d/hotellobby: 26 / 428, duo3d/tailor: 29 / 553, duo3d/akshaya: 32 / 283, duo3d/munnar: 12 / 423, duo3d/shop: 23 / 491, duo3d/weddinghall: 30 / 609, duo3d/gym: 54 / 495, duo3d/autostand: 18 / 606, duo3d/photocopy: 29 / 420, duo3d/railway: 22 / 381, duo3d/rooftop: 59 / 420, duo3d/home: 13 / 408, duo3d/mobileshop: 30 / 457, duo3d/bank: 32 / 444, duo3d/metro: 105 / 424, duo3d/pharmacy: 25 / 380, duo3d/hostel: 24 / 346, duo3d/thattukada: 19 / 703, duo3d/gulf: 9 / 485, duo3d/petrolpump: 13 / 957, duo3d/classroom: 62 / 364, duo3d/juiceshop: 18 / 605, duo3d/farm: 18 / 406, duo3d/canteen: 26 / 663, duo3d/teashop: 4 / 374, duo3d/gulfoffice: 24 / 328, duo3d/office: 8 / 316, duo3d/balcony: 24 / 338, duo3d/hospital: 48 / 323, duo3d/textile: 28 / 620, duo3d/handloom: 22 / 544, duo3d/garage: 31 / 659, duo3d/veranda: 26 / 482, duo3d/beach: 40 / 332, duo3d/fishmarket: 21 / 599, duo3d/rubber: 16 / 604, duo3d/foodcourt: 24 / 475, duo3d/kitchen: 32 / 376, toon/office: 137 / 405, duo3d/park: 18 / 436, toon/teashop: 25 / 462, toon/busstop: 9 / 191, toon/home: 47 / 460, toon/road: 5 / 355, toon/shop: 89 / 550, toon/classroom: 2 / 128, shoutout/-: 3 / 0, desk/desk:veranda: 1 / 411, desk/desk:textile: 1 / 422, desk/desk:clinic: 1 / 144, desk/desk:cabin: 1 / 1141, desk/desk:rooftop: 1 / 1058, desk/desk:shop: 2 / 120, desk/desk:studio: 1 / 118, desk/desk:sitting: 2 / 188, desk/desk:kitchen: 3 / 281, desk/desk:restaurant: 1 / 146, desk/desk:gulfflat: 2 / 221, desk/desk:bakery: 2 / 292, desk/desk:library: 2 / 138, desk/desk:chaistall: 2 / 266, desk/desk:garden: 1 / 123, desk/desk:travel: 1 / 366, desk/desk:homeoffice: 2 / 500, desk/desk:cowork: 1 / 1014, desk/desk:hostel: 1 / 415\n\nDAY BY DAY (date: leads / keyword comments / median reach / followers):\n2026-11-21: 0 / 3 / 106 / None\n2026-11-22: 0 / 0 / 112 / None\n2026-11-23: 1 / 3 / 116 / None\n2026-11-24: 0 / 5 / 120 / None\n2026-11-25: 0 / 8 / 145 / None\n2026-11-26: 1 / 7 / 123 / None\n2026-11-27: 1 / 5 / 317 / None\n2026-11-28: 1 / 6 / 147 / None\n2026-11-29: 1 / 3 / 131 / None\n2026-11-30: 1 / 5 / 158 / None\n2026-12-01: 2 / 7 / 155 / None\n2026-12-02: 1 / 3 / 134 / None\n2026-12-03: 1 / 0 / None / None\n2026-12-04: 1 / 0 / None / None\n2026-12-05: 1 / 0 / 157 / 726\n2026-12-06: 0 / 0 / 171 / 786\n2026-12-07: 0 / 0 / 239 / 881\n2026-12-08: 2 / 0 / 329 / 951\n2026-12-09: 2 / 0 / 401 / 995\n2026-12-10: 0 / 0 / 438 / 1041\n2026-12-11: 0 / 6 / 375 / 1079\n2026-12-12: 0 / 9 / 288 / 1097\n2026-12-13: 0 / 6 / 228 / 1100\n2026-12-14: 0 / 6 / 227 / 1101\n2026-12-15: 0 / 0 / 232 / 1102\n2026-12-16: 0 / 0 / 243 / 1103\n2026-12-17: 0 / 0 / 250 / 1103\n\nWEEKLY REVIEW (this morning):\neads 6 vs 8; keyword comments 38 vs 35\nTop topics: jobsafe (1123/reel, 0 leads), team (1021/reel, 1 leads), pay (987/reel, 1 leads), hire (911/reel, 0 leads), staff (868/reel, 0 leads)\nWeakest: sui, inc, inv\nBest reels: jsd004 3026, jsd008 1575, jsx02 1560, pyd011 1524, bzx07 1472\nShare changes: sui → jobsafe, inc → team\nDay by day (date: leads / keyword comments / median reach / watch / followers): 12-07: 0/0/239/6.06/881  12-08: 2/0/329/6.01/951  12-09: 2/0/401/6.14/995  12-10: 0/0/438/6.36/1041  12-11: 0/6/375/6.39/1079  12-12: 0/9/288/5.9/1097  12-13: 0/6/228/5.89/1100\nTarget 10 leads/topic in 30 days. Met: none yet. Behind (41): gst 0, inv 0, sui 0, tm 0, roc 0, fssai 0, nda 0, cfa 0, fp 0, pg 0, web 0, acc 0\nWhy best beat worst: Best videos leverage dramatic dialogue and relatable real-world business scenarios, whereas worst videos rely on flat listicles, form codes, and abstract legal advice.\nNew writing rules: Frame hooks around specific narrative conflicts like employee exits, co-founder disputes, or sudden compliance panics.; Use direct, emotional conversational Malayalam quotes as the opening line.; Set the scene in grounded everyday locations like shops, auto stands, teashops, or local offices.\nStories (design: posts, reach, replies, follows, leads): name 1, 0, 3, 0, 0; test 1, 0, 0, 0, 0\nDM insights from 37 conversations. Top questions: What documents are needed to register a company? | Which business registration type suits my business (Pvt Ltd, LLP, or OPC)? | How does KSUM (Kerala Startup Mission) Unique ID benefit my startup?\nWhere people go quiet: Users drop off primarily when asked to share their phone number or when overloaded with automated check-in follow-ups after receiving the requested guide/checklist.\nBot suggestions: Stop repeating automated check-in messages immediately after a user says 'Stop', 'Not now', or asks to communicate only via chat. | Support direct WhatsApp chat links or handle international/Gulf phone numbers seamlessly without triggering rigid call-time prompts. | Reduce the friction of forcing an Instagram follow before providing basic checklists or requested information.\nMeeting learnings: 0 report(s) so far (need 2+)\n\n\nTARGET / PRIORITY:\n\"val\",\n  \"pay\"\n ],\n \"leads\": {\n  \"co\": 2,\n  \"gst\": 0,\n  \"inv\": 0,\n  \"sui\": 0,\n  \"sk\": 1,\n  \"ud\": 1,\n  \"tm\": 0,\n  \"roc\": 0,\n  \"fssai\": 0,\n  \"iec\": 3,\n  \"nda\": 0,\n  \"cfa\": 0,\n  \"fp\": 0,\n  \"val\": 2,\n  \"pg\": 0,\n  \"web\": 0,\n  \"acc\": 0,\n  \"kl\": 0,\n  \"nri\": 0,\n  \"pay\": 2,\n  \"dr\": 0,\n  \"idea\": 0,\n  \"dpr\": 0,\n  \"deck\": 0,\n  \"cap\": 0,\n  \"esop\": 1,\n  \"contract\": 0,\n  \"inc\": 1,\n  \"clause\": 0,\n  \"sweat\": 0,\n  \"staff\": 0,\n  \"raise\": 0,\n  \"fundfit\": 0,\n  \"gtm\": 2,\n  \"lean\": 0,\n  \"price\": 0,\n  \"b2b\": 0,\n  \"hire\": 0,\n  \"intern\": 0,\n  \"team\": 1,\n  \"jobsafe\": 0\n },\n \"focus_today\": [\n  \"co\",\n  \"iec\",\n  \"gtm\"\n ]\n}\n\nDM THEMES:\ned an LLP and IEC to export local spices to Europe but needs guidance on grant schemes.\n- An IT service agency owner in Kochi with 12 staff members realizes none of their employees have written appointment letters.\n- A sole entrepreneur in Palakkad wants to launch an e-commerce brand but is confused between choosing an OPC or a Private Limited company.\n- A manufacturing unit owner in Kollam faces a sudden employee resignation and asks about legal timelines for final salary settlements.\n\nCONTENT IDEAS:\n- Pvt Ltd vs LLP vs OPC: Which one should Kerala founders choose?\n- Complete checklist of documents needed for company registration in Kerala\n- How to get KSUM Unique ID and apply for startup grants in Kerala\n- Is your staff appointment letter legal? 5 mandatory clauses under Indian Labour Codes\n- Exporting from Kerala to Gulf: Step-by-step guide to IEC registration\n- When do you actually need GST for an online business?\n- Employee Exits: The 2-day full and final settlement rule explained\n- POSH compliance in Kerala: Do small businesses with 10+ employees really need it?\n\nBOT SUGGESTIONS (for the Thursday Claude check; never applied automatically):\n- Stop repeating automated check-in messages immediately after a user says 'Stop', 'Not now', or asks to communicate only via chat.\n- Support direct WhatsApp chat links or handle international/Gulf phone numbers seamlessly without triggering rigid call-time prompts.\n- Reduce the friction of forcing an Instagram follow before providing basic checklists or requested information.\n- Clearly clarify early in the conversation that the initial review call/chat consultation is completely free of cost.\n- Improve voice message processing to smoothly acknowledge or transcribe user audio inputs instead of throwing immediate error messages.\n\n\nFOLLOWER REQUESTS:\n# Topics followers asked for (the writer uses these as angles for the matching topics)\n- 8 Dec 2026 (team, hire, staff, pay): \"Make the HR process systematic\" for a growing business. Angles: one simple HR system instead of ad-hoc steps; a written appointment letter for everyone; one employee file per person; leave and attendance rules in writing; a fixed monthly payroll day with PF / ESIC dates on a calendar; onboarding and exit checklists; POSH committee and its yearly report; who in the team owns HR. Practical checklists, no sales.\n- (done: thx05 reel) 9 Dec 2026 (staff, team): \"Is one year of service needed before an employer gives an experience letter?\" A reel on experience / relieving letters: when an employee can ask for one, what it should contain, and what to do if the employer refuses. Only state rules you are sure of.\n\n\nRULE CHANGES:\n026-12-12 [gst] Input Tax Credit for financial years 2017-18 to 2020-21 is retrospectively regularized if the relevant GSTR-3B returns were filed by 30 November 2021. (Section 16(5) of the CGST Act via Finance (No. 2) Act, 2024; https://taxguru.in/goods-and-service-tax/section-16-5-applies-late-gstr-3b-returns-filed-extended-deadline-karnataka-hc.html)\n- 2026-12-16 [gst] Voluntary cancellation of GST registration is automatically processed electronically via FORM GST REG-38 if all required returns up to the cancellation date are filed and all outstanding tax liabilities are paid. (Notification No. 08/2026-Central Tax dated 25 November 2026; https://taxguru.in/goods-and-service-tax/automatic-gst-registration-cancellation-rule-20-stock-reversal-final-return.html)\n- 2026-12-16 [gst] With effect from 1 January 2027, registered persons whose aggregate turnover exceeds ₹5 crore must also report inward supplies from unregistered persons under RCM and import of services to the Invoice Registration Portal for an IRN. (Notification No. 04/2026-Central Tax dated 26.10.2026; https://taxguru.in/goods-and-service-tax/gst-invoicing-impact-notification-no-04-2026-central-tax-dated-26-10-2026.html)\n\nGUIDE UPGRADE LOG:\nERVIEW: kept old guide (zai: If you have 20 or more employees → EPF compliance becomes ma)\n- APPRENTICE: kept old guide (length/forbidden (1421))\n- POSH: upgraded (1065 chars)\n- EXIT: kept old guide (length/forbidden (1229))\n- PRICING: upgraded (1484 chars)\n- MOU: upgraded (1943 chars)\n- GTM: upgraded (2041 chars)\n- LEAN: upgraded (1431 chars)\n- ACCOUNTS: upgraded (1203 chars)\n- PRAVASI: kept old guide (length/forbidden (1576))\n- NORKA: kept old guide (length/forbidden (969))\n- ESIC: kept old guide (groq: ESIC registration and monthly deposits are mandatory for est)\n- PAYROLL: kept old guide (needs 2 different checkers)\n- PROJECTREPORT: upgraded (1428 chars)\n- DPR: upgraded (1618 chars)\n- PITCHDECK: kept old guide (needs 2 different checkers)\n- DECK: upgraded (1486 chars)\n- CAPTABLE: upgraded (1533 chars)\n- SHARES: upgraded (1382 chars)\n- ESOP: kept old guide (needs 2 different checkers)\n- OPTIONS: upgraded (1676 chars)\n- CONTRACT: upgraded (1660 chars)\n- VENDOR: upgraded (1357 chars)\n\n\nPOSTING EXPERIMENTS:\n--|---|---|---|---|---|\n| Baseline (normal) | 2026-12-07 → 2026-12-13 | 489 (487) | 228,709 | 257 | 4.9 | 1432 | 95 | 1233 | 32 | 76 | 4 | 786 → 1100 | 44.9 |\n| TEST 1: 1 reel, alternate days | 2026-12-14 → 2026-12-20 | 2 (1) | 1,069 | 1,069 | 6 | 5 | 0 | 5 | 0 | 0 | 0 | 1100 → 1103 | 0.8 |\n| Normal week | 2026-12-21 → 2026-12-27 | not started | | | | | | | | | | | |\n| TEST 2: 1 reel every day | 2026-12-28 → 2027-01-03 | not started | | | | | | | | | | | |\n| Normal after | 2027-01-04 → 2027-01-10 | not started | | | | | | | | | | | |\n| TEST 3: 1 reel on the 4 best days (data) | 2027-01-11 → 2027-01-17 | not started | | | | | | | | | | | |\n| TEST 4: 1 reel every day at the best hour (data) | 2027-01-18 → 2027-01-24 | not started | | | | | | | | | | | |\n| Normal after tests 3-4 | 2027-01-25 → 2027-01-31 | not started | | | | | | | | | | | |\n\nHow to read it: 'Total reach' shows what the account loses or keeps with far fewer posts; 'Reach per post' shows whether each reel does better when it is alone; 'Followers/day' is the growth comparison. Test reels: 21:10 IST, 3D two-person format, best-reach topics rotated, no trial reels, nothing else posted except thank-you / correction reels.\n\n\nCURRENT LESSONS:\n# Lessons 2026-12-13 (weekly_review, gemini)\nDO:\n- Frame hooks around specific narrative conflicts like employee exits, co-founder disputes, or sudden compliance panics.\n- Use direct, emotional conversational Malayalam quotes as the opening line.\n- Set the scene in grounded everyday locations like shops, auto stands, teashops, or local offices.\n- Focus hooks on immediate operational anxieties such as salary delays, PF deductions, or losing business equity.\n- Script short punchy questions that directly challenge a common business owner assumption.\n- Maintain character-driven dialogues rather than impersonal announcements.\nAVOID:\n- Avoid generic listicle hooks, checklists, or numbered tip titles.\n- Avoid using legal jargon, form numbers, or regulatory codes in the hook.\n- Avoid vague chat-style prompts that lack clear dramatic tension or context.\n- Avoid dry, purely informative compliance warnings without human characters.\n- Avoid abstract hypothetical scenarios that lack concrete everyday Malayali business settings.\n\n\nCONTENT REQUESTS FROM COMMENTS/DMS:\n- 1.5 cr nu mukalil?\n\nLAST MONTH'S COUNCIL (judge these decisions against their measures):\nnone: this is the first council",
+ "table": [
+  {
+   "type": "PRIORITY",
+   "topics": [
+    "iec",
+    "pay",
+    "co"
+   ],
+   "why": "These topics have proven they can generate leads based on the evidence where iec brought 3 and pay/co brought 2 leads each. Writers must focus here to drive phone number submissions.",
+   "evidence": "iec brought 3 leads across 75 reels with 34,258 reach; co brought 2 leads across 213 reels with 68,604 reach; pay brought 2 leads across 32 reels with 27,460 reach.",
+   "measure": "Next month's council will check if prioritized topics generate at least 10 total leads combined.",
+   "by": "Leads",
+   "n": 1
+  },
+  {
+   "type": "ASK_OWNER",
+   "text": "Can we update the bot flow to immediately provide a direct WhatsApp chat link or remove the forced Instagram follow requirement, given that users drop off when asked for phone numbers or overloaded with check-ins?",
+   "why": "DM insights show users drop off primarily when asked to share phone numbers or when forced to follow before receiving checklists.",
+   "evidence": "DM insights from 37 conversations state that users drop off when asked to share their phone number or when overloaded with automated check-ins.",
+   "measure": "Next month's council will track if lead conversion rate from DMs improves by at least 15% after adjusting the bot friction points.",
+   "by": "Leads",
+   "n": 2
+  },
+  {
+   "type": "ORDER",
+   "text": "Ensure all script writers strictly verify current GST, KSUM, and labour code rules against official notifications before drafting, avoiding any outdated advice.",
+   "why": "Protecting trust and compliance accuracy is essential to prevent misleading business owners in Kerala.",
+   "evidence": "Recent rule changes on GST (Notification No. 08/2026-Central Tax) require precise adherence.",
+   "measure": "Zero factual compliance errors flagged in script reviews next month.",
+   "by": "Guardian",
+   "n": 3
+  },
+  {
+   "type": "BAN",
+   "text": "carousel/- and list/- formats that consistently show 0 reach",
+   "why": "These formats have repeatedly demonstrated 0 reach in our worst posts, wasting production resources",
+   "evidence": "Worst 8 posts all have 0 reach, with formats including carousel/- and list/-",
+   "measure": "Reduction in posts using these formats to 0% of total output",
+   "by": "Skeptic",
+   "n": 4
+  }
+ ],
+ "struck": [
+  {
+   "type": "PRIORITY",
+   "topics": [
+    "jobsafe",
+    "co",
+    "pay"
+   ],
+   "by": "Growth"
+  }
+ ],
+ "done": true
+}
