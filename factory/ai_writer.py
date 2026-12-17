@@ -376,7 +376,9 @@ def main():
         except Exception: pass
         # 10 Dec: ...but a topic about to run dry (under 3 days of scripts) comes before everything: with ~8 topics per run and
         # 40 'behind' topics, cap / esop / hacks reached 0 scripts while gst / tm / fssai were written every run
-        dry = [t for d, t in rw if d < 3 and t in order]
+        # 17 Dec (weekly check): threshold 3 -> 7 days. The 'behind' topics had 18-48 days of scripts while 20 topics had under
+        # 7, among them the best-reach ones (intern, hire, team, jobsafe, staff); driest first, then the behind topics
+        dry = [t for d, t in rw if d < 7 and t in order]
         order = dry + [t for t in order if t not in dry]
     written, files, log = 0, [], []
     for t in order:

@@ -188,6 +188,12 @@ def execute(passed):
     return done
 
 def main():
+    global TODAY
+    # 17 Dec (weekly check): the 13 Dec run was started by GitHub 15 h late (00:48 IST Monday) and skipped itself, so the
+    # December council never met. A run on the Monday after a Judgment Day that has no minutes yet holds that council.
+    y = TODAY - datetime.timedelta(days=1)
+    if not judgment_day(TODAY) and judgment_day(y) and f"Judgment Day {y}" not in (open(LOG).read() if os.path.exists(LOG) else ""):
+        print(f"late run: holding the council of {y}"); TODAY = y
     if not judgment_day(TODAY) and not os.environ.get("FORCE_COUNCIL"): print(f"{TODAY} is not Judgment Day (first non-test Sunday of the month)"); return
     ev = evidence(); seats = seat_providers()
     if not seats or not seats[0][1]: print("no AI available"); return
