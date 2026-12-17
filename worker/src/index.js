@@ -1699,6 +1699,9 @@ async function handleWebhook(env, body) {
       if (audio) {   // voice message: its words become their message text ("🎤 " marks it in the thread)
         const uid = ev.sender.id; const m0 = await kv(env, `m:${uid}`, { first: Date.now(), sources: [] }); let said = "";
         try { said = await transcribe(env, audio.payload.url, m0.lang === "en" ? "en" : m0.lang ? "ml" : null); } catch (e) { await log(env, `voice message from ${uid} failed: ${String(e.message).slice(0, 80)}`); }
+        // 17 Dec (DM insights: people got the "couldn't hear it" reply too quickly): one more try with the language left to
+        // the model (people often speak English to a Malayalam chat or the other way round) before asking them to type
+        if (!realWords(said).length) { try { said = await transcribe(env, audio.payload.url, null); } catch (e) { await log(env, `voice message retry from ${uid} failed: ${String(e.message).slice(0, 80)}`); } }
         if (realWords(said).length) { ev.message.text = "🎤 " + said.slice(0, 1500); await log(env, `voice message transcribed (${said.length} chars) from @${m0.username || uid}`); }
         else {   // can't hear it: ask once (per 10 min) in their language and tell the owner to listen
           const th = await kv(env, `t:${uid}`, []);
