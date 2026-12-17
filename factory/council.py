@@ -187,87 +187,183 @@ def execute(passed):
         open(ORDERS, "w").write("")   # last week's orders expire
     return done
 
+# 18 Dec (owner): "the council must never skip; if it takes long let it take longer, continue after a break or the next day,
+# but reach a decision before the week is over". So:
+#  - Any run (Sunday schedule, the 3-hourly catch-up schedule, a self-restart, a manual run) first looks for a PENDING council:
+#    the latest Judgment Day of the last 7 days that has no minutes yet (minutes of a later council also count).
+#  - Every step is saved to bank/COUNCIL_STATE.json right after each AI answer (the workflow commits it even when the run
+#    fails or times out), so the next run continues exactly where the last one stopped. The evidence is frozen on the first run.
+#  - A run stops itself after COUNCIL_BUDGET_MIN minutes (default 300; GitHub's hard job limit is 360) and the workflow
+#    starts the next run after a 10-minute break. Seats that failed are asked again in the next run.
+#  - Deadline: from day 5 after Judgment Day the council stops waiting for absent seats and decides with the seats it has
+#    (majority of the votes cast, at least 2 yes); on day 6 it must conclude: whatever is decided is executed, and if no
+#    AI answered at all the minutes record "no changes this month" and the owner is told on Discord.
+STATE = f"{ROOT}/bank/COUNCIL_STATE.json"
+BUDGET = float(os.environ.get("COUNCIL_BUDGET_MIN", "300")) * 60
+T0 = time.time()
+class OutOfTime(Exception): pass
+
+def held(d):
+    """minutes exist for Judgment Day d or for any later council"""
+    log = open(LOG).read() if os.path.exists(LOG) else ""
+    return any(x >= str(d) for x in re.findall(r"^## Judgment Day (\d{4}-\d{2}-\d{2})", log, re.M))
+
+def pending(today):
+    for k in range(0, 7):
+        d = today - datetime.timedelta(days=k)
+        if judgment_day(d): return None if held(d) else d
+    return None
+
+def load_state(jday):
+    try:
+        st = json.load(open(STATE))
+        if st.get("jday") == str(jday) and not st.get("done"): return st
+    except Exception: pass
+    return {"jday": str(jday), "runs": 0, "started": time.strftime("%Y-%m-%d %H:%M UTC", time.gmtime()), "stage": "statements",
+            "speeches": {}, "motions": [], "debate": {}, "votes": {}, "vetoes": {}, "tries": {}}
+
+def save(st):
+    json.dump(st, open(STATE, "w"), ensure_ascii=False, indent=1)
+
+def out(**kw):   # tells the workflow whether another run is needed
+    f = os.environ.get("GITHUB_OUTPUT")
+    if f:
+        with open(f, "a") as h:
+            for k, v in kw.items(): h.write(f"{k}={v}\n")
+
 def main():
     global TODAY
-    # 17 Dec (weekly check): the 13 Dec run was started by GitHub 15 h late (00:48 IST Monday) and skipped itself, so the
-    # December council never met. A run on the Monday after a Judgment Day that has no minutes yet holds that council.
-    y = TODAY - datetime.timedelta(days=1)
-    if not judgment_day(TODAY) and judgment_day(y) and f"Judgment Day {y}" not in (open(LOG).read() if os.path.exists(LOG) else ""):
-        print(f"late run: holding the council of {y}"); TODAY = y
-    if not judgment_day(TODAY) and not os.environ.get("FORCE_COUNCIL"): print(f"{TODAY} is not Judgment Day (first non-test Sunday of the month)"); return
-    ev = evidence(); seats = seat_providers()
-    if not seats or not seats[0][1]: print("no AI available"); return
+    jday = pending(TODAY)
+    if not jday and os.environ.get("FORCE_COUNCIL"):   # owner's manual run: continue an unfinished forced council, else hold one today
+        try:
+            st0 = json.load(open(STATE)); jday = datetime.date.fromisoformat(st0["jday"]) if not st0.get("done") else TODAY
+        except Exception: jday = TODAY
+        if held(jday) and jday == TODAY: print(f"a council was already held on {jday}"); out(more="false"); return
+    if not jday: print(f"{TODAY}: no council pending (last 7 days)"); out(more="false"); return
+    age = (TODAY - jday).days
+    relaxed, final = age >= 5, age >= 6
+    TODAY = jday
+    st = load_state(jday); st["runs"] += 1; save(st)
+    print(f"council of Judgment Day {jday}: run {st['runs']}, stage {st['stage']}, day {age} of 6" + (" (FINAL: must conclude)" if final else " (deadline mode)" if relaxed else ""), flush=True)
+    if "ev" not in st: st["ev"] = evidence(); save(st)
+    ev = st["ev"]
+    seats = seat_providers()
+    try:
+        finish = run_stages(st, ev, seats, relaxed, final)
+    except OutOfTime:
+        save(st); print(f"time budget used: saved at stage {st['stage']}; the next run continues", flush=True); out(more="true"); return
+    if not finish:
+        save(st); print(f"stage {st['stage']} still has absent seats; the next run asks them again", flush=True); out(more="true"); return
+    conclude(st, seats)
+    st["done"] = True; save(st); out(more="false")
+
+def tick():
+    if time.time() - T0 > BUDGET: raise OutOfTime()
+
+def stage_done(st, stage, answered, seats, relaxed):
+    """a stage is complete when every seat answered; seats that keep failing are let go after 3 runs or in deadline mode"""
+    st["tries"][stage] = st["tries"].get(stage, 0) + 1
+    if len(answered) == len(seats): return True
+    if relaxed or st["tries"][stage] >= 3: return bool(answered)
+    return False
+
+def run_stages(st, ev, seats, relaxed, final):
+    if not seats or not seats[0][1]:
+        if final: st["stage"] = "conclude"; st["no_ai"] = True; return True
+        print("no AI available right now", flush=True); return False
     print(f"council of {len(seats)}: " + ", ".join(f"{s[0]}={p}" for s, p in seats), flush=True)
-    # 1. opening statements + motions
-    motions, speeches = [], []
-    for (name, job), prov in seats:
-        o, used = ask(prov, f"{job}\n{RULES}\n{MOTION_SPEC}", f"EVIDENCE:\n{ev}\n\nGive your opening statement: 3-5 lines of analysis from your seat (exact numbers), then table at most 2 motions. "
-                      'Return JSON {"statement":"...","motions":[...]}')
-        if not o: speeches.append((name, prov, "(absent)")); continue
-        speeches.append((name, used, str(o.get("statement", ""))[:900]))
-        for m in (o.get("motions") or [])[:2]:
-            if isinstance(m, dict) and valid(m): m["by"] = name; motions.append(m)
-    # 2. evidence check + de-duplication
-    seen, table, struck = set(), [], []
-    for m in motions:
-        key = (m["type"], json.dumps({k: v for k, v in m.items() if k in ("from", "to", "topics", "keyword")}, sort_keys=True), str(m.get("text", ""))[:40].lower())
-        if key in seen: continue
-        seen.add(key)
-        if m["type"] != "ASK_OWNER" and not evidence_ok(m, ev): struck.append(m); continue
-        table.append(m)
-    for k, m in enumerate(table, 1): m["n"] = k
-    print(f"{len(table)} motion(s) on the table, {len(struck)} struck for numbers not in the evidence", flush=True)
+    if st["stage"] == "statements":   # 1. opening statements + motions
+        for (name, job), prov in seats:
+            if name in st["speeches"]: continue
+            tick()
+            o, used = ask(prov, f"{job}\n{RULES}\n{MOTION_SPEC}", f"EVIDENCE:\n{ev}\n\nGive your opening statement: 3-5 lines of analysis from your seat (exact numbers), then table at most 2 motions. "
+                          'Return JSON {"statement":"...","motions":[...]}')
+            if not o: continue
+            st["speeches"][name] = [used, str(o.get("statement", ""))[:900]]
+            for m in (o.get("motions") or [])[:2]:
+                if isinstance(m, dict) and valid(m): m["by"] = name; st["motions"].append(m)
+            save(st)
+        if not (stage_done(st, "statements", st["speeches"], seats, relaxed) or final): return False
+        # 2. evidence check + de-duplication (code, instant)
+        seen, table, struck = set(), [], []
+        for m in st["motions"]:
+            key = (m["type"], json.dumps({k: v for k, v in m.items() if k in ("from", "to", "topics", "keyword")}, sort_keys=True), str(m.get("text", ""))[:40].lower())
+            if key in seen: continue
+            seen.add(key)
+            if m["type"] != "ASK_OWNER" and not evidence_ok(m, ev): struck.append(m); continue
+            table.append(m)
+        for k, m in enumerate(table, 1): m["n"] = k
+        st["table"], st["struck"] = table, struck; st["stage"] = "debate" if table else "conclude"; save(st)
+        print(f"{len(table)} motion(s) on the table, {len(struck)} struck for numbers not in the evidence", flush=True)
+    table = st.get("table", [])
     listing = "\n".join(f"#{m['n']} ({m['by']}) {label(m)} | why: {m.get('why','')} | evidence: {m.get('evidence','')} | measure: {m.get('measure','')}" for m in table)
-    st = "\n".join(f"{n} ({p}): {s}" for n, p, s in speeches)
-    # 3. debate
-    debate = []
-    if table:
+    stxt = "\n".join(f"{n} ({p}): {s}" for n, (p, s) in st["speeches"].items())
+    if st["stage"] == "debate":   # 3. debate
         for (name, job), prov in seats:
-            o, _ = ask(prov, f"{job}\n{RULES}", f"EVIDENCE:\n{ev}\n\nOPENING STATEMENTS:\n{st}\n\nMOTIONS:\n{listing}\n\nArgue for or against EVERY motion from your seat, 1-2 lines each, with numbers. "
+            if name in st["debate"]: continue
+            tick()
+            o, _ = ask(prov, f"{job}\n{RULES}", f"EVIDENCE:\n{ev}\n\nOPENING STATEMENTS:\n{stxt}\n\nMOTIONS:\n{listing}\n\nArgue for or against EVERY motion from your seat, 1-2 lines each, with numbers. "
                         'Return JSON {"positions":[{"motion":1,"stance":"support|oppose","argument":"..."}]}')
-            for x in (o or {}).get("positions", []) or []:
-                if isinstance(x, dict): debate.append((name, x.get("motion"), x.get("stance"), str(x.get("argument", ""))[:300]))
-    dtxt = "\n".join(f"{n} on #{mn}: {s} - {a}" for n, mn, s, a in debate)
-    # 4. vote
-    votes = collections.defaultdict(dict); vetoes = {}
-    if table:
+            if not o: continue
+            st["debate"][name] = [[x.get("motion"), x.get("stance"), str(x.get("argument", ""))[:300]] for x in (o.get("positions") or []) if isinstance(x, dict)]
+            save(st)
+        if not (stage_done(st, "debate", st["debate"], seats, relaxed) or final): return False
+        st["stage"] = "vote"; save(st)
+    if st["stage"] == "vote":   # 4. vote
+        dtxt = "\n".join(f"{n} on #{mn}: {s} - {a}" for n, xs in st["debate"].items() for mn, s, a in xs)
         for (name, job), prov in seats:
+            if name in st["votes"]: continue
+            tick()
             extra = ' You may also veto: "veto":[{"motion":n,"reason":"..."}] (fact or risk grounds only).' if name == "Guardian" else ""
             o, _ = ask(prov, f"{job}\n{RULES}", f"MOTIONS:\n{listing}\n\nDEBATE:\n{dtxt}\n\nNow vote yes or no on every motion, after weighing the debate.{extra} "
                         'Return JSON {"votes":[{"motion":1,"vote":"yes|no"}]' + (',"veto":[]' if name == "Guardian" else "") + "}", tokens=1200)
-            for v in (o or {}).get("votes", []) or []:
-                if isinstance(v, dict) and str(v.get("vote", "")).lower() in ("yes", "no"): votes[v.get("motion")][name] = v["vote"].lower()
+            if not o: continue
+            st["votes"][name] = {str(v.get("motion")).lstrip("#"): v["vote"].lower() for v in (o.get("votes") or []) if isinstance(v, dict) and str(v.get("vote", "")).lower() in ("yes", "no")}
             if name == "Guardian":
-                for v in (o or {}).get("veto", []) or []:
-                    if isinstance(v, dict): vetoes[v.get("motion")] = str(v.get("reason", ""))[:200]
+                for v in (o.get("veto") or []):
+                    if isinstance(v, dict): st["vetoes"][str(v.get("motion")).lstrip("#")] = str(v.get("reason", ""))[:200]
+            save(st)
+        if not (stage_done(st, "vote", st["votes"], seats, relaxed) or final): return False
+        st["stage"] = "conclude"; save(st)
+    return True
+
+def conclude(st, seats):
+    table, struck = st.get("table", []), st.get("struck", [])
+    relaxed = (TODAY_REAL() - TODAY).days >= 5
     passed, results = [], []
     for m in table:
-        vs = votes.get(m["n"], {}); yes = sum(1 for x in vs.values() if x == "yes"); n = len(vs)
-        ok = n >= 3 and yes >= 3 and yes * 2 > n and m["n"] not in vetoes
-        why = f"{yes}/{n} yes" + (f", VETO: {vetoes[m['n']]}" if m["n"] in vetoes else "")
+        vs = {name: v[str(m["n"])] for name, v in st["votes"].items() if str(m["n"]) in v}
+        yes = sum(1 for x in vs.values() if x == "yes"); n = len(vs)
+        # normal: at least 3 votes and 3 yes; deadline mode (absent seats let go): majority of the votes cast and at least 2 yes
+        ok = (n >= 3 and yes >= 3 and yes * 2 > n) or (relaxed and n >= 2 and yes >= 2 and yes * 2 > n)
+        ok = ok and str(m["n"]) not in st["vetoes"]
+        why = f"{yes}/{n} yes" + (f", VETO: {st['vetoes'][str(m['n'])]}" if str(m["n"]) in st["vetoes"] else "")
         results.append((m, ok, why))
         if ok and len(passed) < 6: passed.append(m)
-    # 5. execute
-    done = execute(passed)
+    done = execute(passed)   # 5. execute
     asks = [m for m in passed if m["type"] == "ASK_OWNER"]
-    # minutes
-    try:
-        o, _ = ask(seats[0][1], "You are the council's clerk. Plain English for a busy business owner.",
-                   f"STATEMENTS:\n{st}\n\nRESULTS:\n" + "\n".join(f"#{m['n']} {label(m)}: {'PASSED' if ok else 'REJECTED'} ({w})" for m, ok, w in results) +
-                   '\n\nWrite 4-6 lines: what the council saw this week, what it decided and why, and the main disagreement. Return JSON {"summary":"..."}', tokens=800)
-        summary = str((o or {}).get("summary", "")).strip()
-    except Exception: summary = ""
-    lines = [f"\n## Judgment Day {TODAY}", f"Seats: " + ", ".join(f"{n} ({p})" for n, p, _ in speeches), "", summary, "", "### Statements"] + [f"- **{n}**: {s}" for n, _, s in speeches]
+    speeches = [(n, p, s) for n, (p, s) in st["speeches"].items()] + [(name, None, "(absent)") for (name, _), _ in seats if name not in st["speeches"]]
+    stxt = "\n".join(f"{n} ({p}): {s}" for n, p, s in speeches)
+    summary = ""
+    if not st.get("no_ai") and seats and seats[0][1]:
+        try:
+            o, _ = ask(seats[0][1], "You are the council's clerk. Plain English for a busy business owner.",
+                       f"STATEMENTS:\n{stxt}\n\nRESULTS:\n" + "\n".join(f"#{m['n']} {label(m)}: {'PASSED' if ok else 'REJECTED'} ({w})" for m, ok, w in results) +
+                       '\n\nWrite 4-6 lines: what the council saw this month, what it decided and why, and the main disagreement. Return JSON {"summary":"..."}', tokens=800)
+            summary = str((o or {}).get("summary", "")).strip()
+        except Exception: summary = ""
+    if st.get("no_ai"): summary = "No AI provider answered for 6 days, so the council could not debate. Decision: no changes this month; everything stays as it is."
+    late = f"Held {st['started']} to {time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime())} in {st['runs']} run(s)" + (f" (Judgment Day was {TODAY})" if TODAY_REAL() != TODAY else "")
+    lines = [f"\n## Judgment Day {TODAY}", late, f"Seats: " + ", ".join(f"{n} ({p or 'absent'})" for n, p, _ in speeches), "", summary, "", "### Statements"] + [f"- **{n}**: {s}" for n, _, s in speeches]
     lines += ["", "### Motions"]
-    k = 0
     for m, ok, w in results:
         res = "PASSED" if ok else "REJECTED"
         if ok and m in passed: res += f" → {done[passed.index(m)]}"
         lines.append(f"- #{m['n']} {label(m)} — {res} ({w}). Measure: {m.get('measure', '')}")
     if struck: lines.append("- Struck (numbers not in the evidence): " + "; ".join(label(m) for m in struck))
     with open(LOG, "a") as f: f.write("\n".join(lines) + "\n")
-    msg = f"⚖️ **Judgment Day {TODAY}: the AI council met** ({len(speeches)} seats, {len(table)} motions)\n" + (summary + "\n\n" if summary else "")
-    msg += "\n".join(f"{'✅' if ok else '❌'} {label(m)[:160]} ({w})" for m, ok, w in results) or "No motion survived the evidence check."
+    msg = f"⚖️ **Judgment Day {TODAY}: the AI council met** ({sum(1 for x in speeches if x[1])} of {len(speeches)} seats, {len(table)} motions; {st['runs']} run(s))\n" + (summary + "\n\n" if summary else "")
+    msg += "\n".join(f"{'✅' if ok else '❌'} {label(m)[:160]} ({w})" for m, ok, w in results) or ("" if st.get("no_ai") else "No motion survived the evidence check: no changes this month.")
     if asks: msg += "\n\n🙋 **The council needs your decision:**\n" + "\n".join("• " + m["text"] for m in asks)
     msg += "\n\nFull minutes: bank/COUNCIL_LOG.md"
     print(msg)
@@ -275,6 +371,9 @@ def main():
         from discord_send import send
         send(msg[:1990])
     except Exception as e: print("discord:", e)
+
+def TODAY_REAL():
+    return (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).date()
 
 if __name__ == "__main__":
     main()
