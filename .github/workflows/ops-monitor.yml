@@ -25,6 +25,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
+      - run: pip install -q pillow numpy   # 17 Dec: lessons refresh (W.learn) imports numpy; it was skipped every day since 15 Dec
       - run: python factory/ops_monitor.py
       - run: python factory/experiment_report.py || true   # 10 Dec: posting-frequency tests (14 Dec - 14 Jan)
       - name: save report to git

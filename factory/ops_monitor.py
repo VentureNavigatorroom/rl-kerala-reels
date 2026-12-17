@@ -91,6 +91,31 @@ def performance(posts, ts, now, notes, issues):
     out.append("Done automatically: " + ("; ".join(acts) if acts else "nothing needed"))
     return out
 
+def quiet_days(now):
+    """Posting tests (factory/experiment_report.PERIODS, TEST rows) and the monthly Judgment Day (worker JUDGMENT: the first
+    Sunday of a month that is not a test day; 13 Dec in December) post 0-1 reels a day on purpose. Returns a short reason
+    if today or yesterday (IST) is such a day, else ''."""
+    try:
+        from experiment_report import PERIODS
+    except Exception: PERIODS = []
+    tests = [(n, a, b) for n, a, b in PERIODS if n.startswith("TEST")]
+    def test(d): return next((n for n, a, b in tests if a <= d <= b), None)
+    def judgment(dd):
+        d = dd.isoformat()
+        if d < "2026-12-13" or dd.weekday() != 6 or test(d): return False
+        if d[:7] == "2026-12": return d == "2026-12-13"
+        for k in (7, 14, 21, 28):
+            e = dd - datetime.timedelta(days=k)
+            if e.month != dd.month: break
+            if not test(e.isoformat()): return False
+        return True
+    today = (datetime.datetime.utcfromtimestamp(now) + datetime.timedelta(hours=5, minutes=30)).date()
+    for dd in (today, today - datetime.timedelta(days=1)):
+        t = test(dd.isoformat())
+        if t: return f"{t} ({dd.isoformat()})"
+        if judgment(dd): return f"Judgment Day, no posts ({dd.isoformat()})"
+    return ""
+
 def main():
     issues, notes = [], []
     now = time.time(); day = 86400
@@ -101,7 +126,11 @@ def main():
     last = [p for p in posts if now - ts(p) < day]
     kinds = collections.Counter(p.get("kind") for p in last)
     notes.append(f"Posts in the last 24 h: {len(last)} ({', '.join(f'{k} {v}' for k, v in kinds.most_common())})")
-    if len(last) < 30: issues.append(f"only {len(last)} posts in the last 24 h (expected 40+)")
+    quiet = quiet_days(now)   # 17 Dec: posting tests / Judgment Day post 0-1 reels a day by design; don't flag that as a fault
+    if quiet:
+        notes.append("Low posting is planned (not a fault): " + quiet)
+        if not [p for p in posts if now - ts(p) < 2 * day]: issues.append("posting test running, but no reel at all in the last 48 h")
+    elif len(last) < 30: issues.append(f"only {len(last)} posts in the last 24 h (expected 40+)")
     judged = [p for p in posts if 2.5 * day < now - ts(p) < 5.5 * day and p.get("reach") is not None]
     if judged:
         r = sorted(p["reach"] or 0 for p in judged); w = [p["avg_watch_s"] for p in judged if p.get("avg_watch_s")]
