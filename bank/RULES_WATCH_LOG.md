@@ -45,3 +45,10 @@
 ## 2026-12-16
 - read 3 new pages; confirmed changes: 0; scripts retired: 0
 
+
+## 2026-12-17
+- read 7 new pages; confirmed changes: 3; scripts retired: 0
+
+- CHANGE [iec] For a MOOWR warehouse licensed under section 65 of the Customs Act, the list of goods given in the permission application is only indicative: inputs, consumables, spares and capital goods needed for the approved operations may be imported into the warehouse without separate approval, provided their particulars are intimated to the bond officer before import and accounted for in the prescribed MOOWR records and returns (goods unrelated to the approved operations are not covered). (CBIC Circular No. 57/2026-Customs dated 15 December 2026) https://taxguru.in/custom-duty/cbic-clarifies-moowr-import-permissions-india-uk-ceta-origin-validity-2.html
+- CHANGE [iec] A warehouse permitted to do operations under section 65 does not need a space certificate, either for receiving goods from a customs station or for transfer of goods from another warehouse. (CBIC Circular No. 57/2026-Customs dated 15 December 2026) https://taxguru.in/custom-duty/cbic-clarifies-moowr-import-permissions-india-uk-ceta-origin-validity-2.html
+- CHANGE [iec] Under the India-UK CETA, an Origin Declaration that was valid at the time of importation and filed with the warehousing bill of entry stays acceptable for all ex-bond clearances within the permitted warehousing period, and the preferential duty rate in force on the date of each ex-bond bill of entry applies (other CETA conditions still to be met). (CBIC Circular No. 57/2026-Customs dated 15 December 2026 (modifying para 8.1(ii) of Circular No. 33/2026-Customs dated 13 July 2026)) https://taxguru.in/custom-duty/cbic-clarifies-moowr-import-permissions-india-uk-ceta-origin-validity-2.html
