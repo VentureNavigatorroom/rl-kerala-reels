@@ -1856,8 +1856,11 @@ async function handleWebhook(env, body) {
         const g = meta.lang === "ml" && GUIDES_ML[rk] ? GUIDES_ML[rk].replace(/^ഇതാ!?/, "ഇതാ വീണ്ടും!") : KEYWORD_REPLY[rk]; if (KW_TOPIC[rk] && TOPICS[KW_TOPIC[rk]]) meta.topic = KW_TOPIC[rk]; if (g) { const out = g.replace(/^Here you go!/, "Here it is again!"); thread.push({ role: "assistant", content: out }); await kvPut(env, `m:${uid}`, meta); await kvPut(env, key, thread); await sendDM(env, uid, out, NEXT[KW_TOPIC[rk]] || NEXT_BUTTONS); await log(env, `guide ${rk} resent on request to @${meta.username || uid}`); continue; }
       }
       if (!meta.pending_kw) {   // keyword typed straight into DMs or as a story reply (contact stories ask for this)
-        const lastQ = /\?\s*$/.test(([...thread].reverse().find(m => m.role === "assistant")?.content || "").trim());
-        const short = realWords(ev.message.text).length <= 2 && !(lastQ && realWords(ev.message.text).length > 1);   // answers like "home food business" must not trigger the FOOD guide mid-chat; 8 Dec: "Online marketing" answering the bot's question sent the company-types guide
+        // 17 Dec (Mr.Butler): "Private ltd" answered "Is the company registered yet (private limited, LLP or not yet)?" but a check-in
+        // came after the question, so it was read as a keyword and he got the START guide. Any of our last 6 bot messages asking
+        // a real question counts, and a swipe-reply to our message is never a keyword.
+        const lastQ = [...thread].reverse().filter(m => m.role === "assistant" && !/^\[/.test(m.content)).slice(0, 6).some(m => /\?\s*$/.test(m.content.trim()) && !/tap the button|choose|what do you need|എന്താണ് ഞങ്ങൾ/i.test(m.content));
+        const short = !ev.message.reply_to && realWords(ev.message.text).length <= 2 && !lastQ;   // while our question is open, even "LLP" is an answer, not a keyword   // answers like "home food business" must not trigger the FOOD guide mid-chat; 8 Dec: "Online marketing" answering the bot's question sent the company-types guide
         const dk = short ? ((await uniqueKw(env, ev.message.text))?.base || matchKeyword(ev.message.text)) : null;
         if (dk && meta.served_kw?.[dk] && Date.now() - meta.served_kw[dk] < 7 * 864e5) {   // already sent: don't send the same guide twice
           const again = alreadySent(lang); meta.resend_kw = dk;
