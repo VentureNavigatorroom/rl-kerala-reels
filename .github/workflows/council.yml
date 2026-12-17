@@ -3,7 +3,9 @@ name: judgment-day-council
 # council (factory/council.py), debate the week and vote; passed motions are carried out, minutes go to bank/COUNCIL_LOG.md and Discord.
 on:
   schedule: [{ cron: "29 4 * * 0" }]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      force: { description: "hold the council today even if it is not Judgment Day (owner's call)", default: "false" }
 concurrency: { group: bank-writers, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
 jobs:
@@ -28,6 +30,7 @@ jobs:
       AI_USAGE_FILE: /tmp/ai_usage.json
       MSG: "Judgment Day council: minutes and decisions"
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      FORCE_COUNCIL: ${{ github.event.inputs.force == 'true' && '1' || '' }}   # 18 Dec: owner asked to hold December's missed council now
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
