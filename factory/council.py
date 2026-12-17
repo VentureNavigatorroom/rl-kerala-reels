@@ -195,9 +195,10 @@ def execute(passed):
 #    fails or times out), so the next run continues exactly where the last one stopped. The evidence is frozen on the first run.
 #  - A run stops itself after COUNCIL_BUDGET_MIN minutes (default 300; GitHub's hard job limit is 360) and the workflow
 #    starts the next run after a 10-minute break. Seats that failed are asked again in the next run.
-#  - Deadline: from day 5 after Judgment Day the council stops waiting for absent seats and decides with the seats it has
-#    (majority of the votes cast, at least 2 yes); on day 6 it must conclude: whatever is decided is executed, and if no
-#    AI answered at all the minutes record "no changes this month" and the owner is told on Discord.
+#  - Inside a run, absent seats are asked again up to 4 times, 2.5 min apart. A stage moves on without a seat only when at
+#    least 3 seats answered (quorum) and the stage was tried in 3 runs or it is day 5+. A motion passes with 3+ votes, 3+ yes
+#    and a majority. Day 6 is final: the council concludes with whatever it has (fewer than 3 voters: majority with 2+ yes),
+#    and if no AI answered at all the minutes record "no changes this month" and the owner is told on Discord.
 STATE = f"{ROOT}/bank/COUNCIL_STATE.json"
 BUDGET = float(os.environ.get("COUNCIL_BUDGET_MIN", "300")) * 60
 T0 = time.time()
@@ -260,12 +261,27 @@ def main():
 def tick():
     if time.time() - T0 > BUDGET: raise OutOfTime()
 
-def stage_done(st, stage, answered, seats, relaxed):
-    """a stage is complete when every seat answered; seats that keep failing are let go after 3 runs or in deadline mode"""
+QUORUM = 3
+def stage_done(st, stage, answered, seats, relaxed, final=False):
+    """a stage is complete when every seat answered. Seats that keep failing are let go only when at least 3 seats (the
+    quorum) answered AND (3 runs tried that stage, or deadline mode from day 5). On the final day any answer is enough."""
     st["tries"][stage] = st["tries"].get(stage, 0) + 1
     if len(answered) == len(seats): return True
-    if relaxed or st["tries"][stage] >= 3: return bool(answered)
+    if final: return True
+    if (relaxed or st["tries"][stage] >= 3) and len(answered) >= QUORUM: return True
     return False
+
+ROUNDS, PAUSE = 4, 150   # 18 Dec: inside one run, absent seats are asked again up to 4 times, 2.5 min apart (rate limits clear)
+def rounds(seats, have, ask_seat):
+    """ask every seat that has not answered yet; repeat for absent seats after a pause, within the time budget"""
+    for r in range(ROUNDS):
+        todo = [(sj, p) for sj, p in seats if sj[0] not in have]
+        if not todo: return
+        if r:
+            if time.time() - T0 + PAUSE > BUDGET: raise OutOfTime()
+            print(f"  {len(todo)} seat(s) absent; asking again in {PAUSE} s", flush=True); time.sleep(PAUSE)
+        for (name, job), prov in todo:
+            tick(); ask_seat(name, job, prov)
 
 def run_stages(st, ev, seats, relaxed, final):
     if not seats or not seats[0][1]:
@@ -273,17 +289,16 @@ def run_stages(st, ev, seats, relaxed, final):
         print("no AI available right now", flush=True); return False
     print(f"council of {len(seats)}: " + ", ".join(f"{s[0]}={p}" for s, p in seats), flush=True)
     if st["stage"] == "statements":   # 1. opening statements + motions
-        for (name, job), prov in seats:
-            if name in st["speeches"]: continue
-            tick()
+        def seat_statement(name, job, prov):
             o, used = ask(prov, f"{job}\n{RULES}\n{MOTION_SPEC}", f"EVIDENCE:\n{ev}\n\nGive your opening statement: 3-5 lines of analysis from your seat (exact numbers), then table at most 2 motions. "
                           'Return JSON {"statement":"...","motions":[...]}')
-            if not o: continue
+            if not o: return
             st["speeches"][name] = [used, str(o.get("statement", ""))[:900]]
             for m in (o.get("motions") or [])[:2]:
                 if isinstance(m, dict) and valid(m): m["by"] = name; st["motions"].append(m)
             save(st)
-        if not (stage_done(st, "statements", st["speeches"], seats, relaxed) or final): return False
+        rounds(seats, st["speeches"], seat_statement)
+        if not stage_done(st, "statements", st["speeches"], seats, relaxed, final): return False
         # 2. evidence check + de-duplication (code, instant)
         seen, table, struck = set(), [], []
         for m in st["motions"]:
@@ -299,31 +314,30 @@ def run_stages(st, ev, seats, relaxed, final):
     listing = "\n".join(f"#{m['n']} ({m['by']}) {label(m)} | why: {m.get('why','')} | evidence: {m.get('evidence','')} | measure: {m.get('measure','')}" for m in table)
     stxt = "\n".join(f"{n} ({p}): {s}" for n, (p, s) in st["speeches"].items())
     if st["stage"] == "debate":   # 3. debate
-        for (name, job), prov in seats:
-            if name in st["debate"]: continue
-            tick()
+        def seat_debate(name, job, prov):
             o, _ = ask(prov, f"{job}\n{RULES}", f"EVIDENCE:\n{ev}\n\nOPENING STATEMENTS:\n{stxt}\n\nMOTIONS:\n{listing}\n\nArgue for or against EVERY motion from your seat, 1-2 lines each, with numbers. "
                         'Return JSON {"positions":[{"motion":1,"stance":"support|oppose","argument":"..."}]}')
-            if not o: continue
+            if not o: return
             st["debate"][name] = [[x.get("motion"), x.get("stance"), str(x.get("argument", ""))[:300]] for x in (o.get("positions") or []) if isinstance(x, dict)]
             save(st)
-        if not (stage_done(st, "debate", st["debate"], seats, relaxed) or final): return False
+        rounds(seats, st["debate"], seat_debate)
+        if not stage_done(st, "debate", st["debate"], seats, relaxed, final): return False
         st["stage"] = "vote"; save(st)
     if st["stage"] == "vote":   # 4. vote
         dtxt = "\n".join(f"{n} on #{mn}: {s} - {a}" for n, xs in st["debate"].items() for mn, s, a in xs)
-        for (name, job), prov in seats:
-            if name in st["votes"]: continue
-            tick()
+        def seat_vote(name, job, prov):
             extra = ' You may also veto: "veto":[{"motion":n,"reason":"..."}] (fact or risk grounds only).' if name == "Guardian" else ""
             o, _ = ask(prov, f"{job}\n{RULES}", f"MOTIONS:\n{listing}\n\nDEBATE:\n{dtxt}\n\nNow vote yes or no on every motion, after weighing the debate.{extra} "
                         'Return JSON {"votes":[{"motion":1,"vote":"yes|no"}]' + (',"veto":[]' if name == "Guardian" else "") + "}", tokens=1200)
-            if not o: continue
+            v_ok = o and any(isinstance(v, dict) and str(v.get("vote", "")).lower() in ("yes", "no") for v in (o.get("votes") or []))
+            if not v_ok: return   # an answer without a single valid vote counts as absent
             st["votes"][name] = {str(v.get("motion")).lstrip("#"): v["vote"].lower() for v in (o.get("votes") or []) if isinstance(v, dict) and str(v.get("vote", "")).lower() in ("yes", "no")}
             if name == "Guardian":
                 for v in (o.get("veto") or []):
                     if isinstance(v, dict): st["vetoes"][str(v.get("motion")).lstrip("#")] = str(v.get("reason", ""))[:200]
             save(st)
-        if not (stage_done(st, "vote", st["votes"], seats, relaxed) or final): return False
+        rounds(seats, st["votes"], seat_vote)
+        if not stage_done(st, "vote", st["votes"], seats, relaxed, final): return False
         st["stage"] = "conclude"; save(st)
     return True
 
@@ -335,7 +349,9 @@ def conclude(st, seats):
         vs = {name: v[str(m["n"])] for name, v in st["votes"].items() if str(m["n"]) in v}
         yes = sum(1 for x in vs.values() if x == "yes"); n = len(vs)
         # normal: at least 3 votes and 3 yes; deadline mode (absent seats let go): majority of the votes cast and at least 2 yes
-        ok = (n >= 3 and yes >= 3 and yes * 2 > n) or (relaxed and n >= 2 and yes >= 2 and yes * 2 > n)
+        # normal: at least 3 votes, at least 3 yes and a majority. Only when the final day came with fewer than 3 voters:
+        # a majority of the votes cast with at least 2 yes (1 voter alone never passes anything)
+        ok = (n >= 3 and yes >= 3 and yes * 2 > n) or (relaxed and n < 3 and yes >= 2 and yes * 2 > n)
         ok = ok and str(m["n"]) not in st["vetoes"]
         why = f"{yes}/{n} yes" + (f", VETO: {st['vetoes'][str(m['n'])]}" if str(m["n"]) in st["vetoes"] else "")
         results.append((m, ok, why))
