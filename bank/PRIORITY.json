@@ -2,9 +2,6 @@
  "month": "last 30 days",
  "pace": 10,
  "behind": [
-  "co",
-  "iec",
-  "gtm",
   "gst",
   "inv",
   "sui",
@@ -12,7 +9,6 @@
   "roc",
   "fssai",
   "nda",
-  "cfa",
   "fp",
   "pg",
   "web",
@@ -38,11 +34,15 @@
   "jobsafe",
   "sk",
   "ud",
+  "cfa",
   "esop",
   "inc",
   "team",
+  "co",
   "val",
-  "pay"
+  "pay",
+  "gtm",
+  "iec"
  ],
  "leads": {
   "co": 2,
@@ -56,7 +56,7 @@
   "fssai": 0,
   "iec": 3,
   "nda": 0,
-  "cfa": 0,
+  "cfa": 1,
   "fp": 0,
   "val": 2,
   "pg": 0,
@@ -86,10 +86,5 @@
   "intern": 0,
   "team": 1,
   "jobsafe": 0
- },
- "focus_today": [
-  "co",
-  "iec",
-  "gtm"
- ]
+ }
 }
