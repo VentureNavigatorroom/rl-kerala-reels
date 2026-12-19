@@ -57,3 +57,7 @@
 - read 10 new pages; confirmed changes: 1; scripts retired: 0
 
 - CHANGE [iec] Anti-dumping duty on Chinese Hydrofluorocarbon (HFC) Component R-32 (tariff item 2903 42 00) has been extended for five years by Notification No. 37/2026-Customs (ADD), with producer-specific rates ranging from USD 1,171.78 to USD 1,344.60 per MT and a residual rate of USD 1,519.70 per MT. (Notification No. 37/2026-Customs (ADD) dated 17th December 2026) https://taxguru.in/custom-duty/india-extends-anti-dumping-duty-chinese-hfc-32-extended-years.html
+
+## 2026-12-19
+- read 1 new pages; confirmed changes: 0; scripts retired: 0
+
