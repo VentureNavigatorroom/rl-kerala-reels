@@ -40,14 +40,14 @@
   "day": "2026-12-12"
  },
  "ack005": {
-  "h": "0d21c0b90e34",
+  "h": "d2704f5090c0",
   "ok": true,
   "why": "",
   "by": [
    "gemini",
    "groq"
   ],
-  "day": "2026-12-12"
+  "day": "2026-12-19"
  },
  "pyk002": {
   "h": "1946d2fcb5c4",
@@ -120,14 +120,14 @@
   "day": "2026-12-12"
  },
  "jmk001": {
-  "h": "3907971b6e57",
+  "h": "e2291b0341f6",
   "ok": true,
   "why": "",
   "by": [
    "gemini",
-   "groq"
+   "nvidia"
   ],
-  "day": "2026-12-12"
+  "day": "2026-12-19"
  },
  "jmk002": {
   "h": "9169194ddcb7",
@@ -400,14 +400,14 @@
   "day": "2026-12-13"
  },
  "hkk003": {
-  "h": "8b5e671e1ca5",
-  "ok": true,
-  "why": "",
+  "h": "8f52ad93fbcb",
+  "ok": false,
+  "why": "nvidia: unsupported: Keeping old customers is easier than acquiring new ones",
   "by": [
    "gemini",
-   "zai"
+   "nvidia"
   ],
-  "day": "2026-12-14"
+  "day": "2026-12-19"
  },
  "hkk004": {
   "h": "935d9eaf896e",
@@ -578,5 +578,235 @@
    "zai"
   ],
   "day": "2026-12-17"
+ },
+ "gk007": {
+  "h": "b170aa9187df",
+  "ok": false,
+  "why": "groq: answer disagrees with FACTS ",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "gk008": {
+  "h": "72cf4a370ba6",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "uk005": {
+  "h": "cd348807cb96",
+  "ok": false,
+  "why": "groq: unsupported: Pvt Ltd or LLP must be the entity type. | groq: answer disagrees with FACTS ",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "uk006": {
+  "h": "9715b7b0dfed",
+  "ok": false,
+  "why": "groq: unsupported: Without DPIIT registration, you don't have to shut down your",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "uk007": {
+  "h": "d8d7b411c807",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek001": {
+  "h": "5ebe71cdbb1d",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek003": {
+  "h": "5d36f7760d72",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek004": {
+  "h": "3d6a9475a238",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek005": {
+  "h": "7f2dc7505227",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek007": {
+  "h": "784de2357793",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek008": {
+  "h": "ba3317f91ebe",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "iek009": {
+  "h": "4df5cb8eec50",
+  "ok": false,
+  "why": "groq: unsupported: If deactivated, goods will get stuck at customs.",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "ndk006": {
+  "h": "f3d4da8a3540",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "cfk003": {
+  "h": "463f3801db61",
+  "ok": false,
+  "why": "nvidia: unsupported: No — the business does not have to be shut down if the co-fo",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "cfk004": {
+  "h": "6caafa0c70fc",
+  "ok": false,
+  "why": "nvidia: unsupported: No — the code does not leave with him, but you must check wh",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "esk002": {
+  "h": "2adaf25278c4",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "esk003": {
+  "h": "78293135a368",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "esk004": {
+  "h": "f0bd6c583f6a",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-19"
+ },
+ "rzk001": {
+  "h": "d8754f728c22",
+  "ok": false,
+  "why": "nvidia: unsupported: SEBI laws will have to be followed in that case",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "jmk004": {
+  "h": "077a151f4e18",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "pzk001": {
+  "h": "deee21b88693",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "ixk001": {
+  "h": "33dc5642415a",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
+ },
+ "hkk005": {
+  "h": "21260d3a8ea6",
+  "ok": false,
+  "why": "nvidia: unsupported: It is good legally (as well as for accounting checks); Opening a separate account is the best way",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-19"
  }
 }
