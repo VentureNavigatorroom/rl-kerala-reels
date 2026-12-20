@@ -86,3 +86,5 @@ One line per watcher run: date, what was checked, tier, what was written or why 
 - 2026-12-18 (free-AI news watch): 30 official items checked; nothing relevant
 
 - 2026-12-19 (free-AI news watch): 30 official items checked; nothing relevant
+
+- 2026-12-20 (free-AI news watch): 21 official items checked; web: draft rejected by reviewer (https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2351978)
