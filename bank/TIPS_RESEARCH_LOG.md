@@ -38,3 +38,11 @@
 - REJECTED: Focus on customer retention because a small increase can significantly boost your overall profits. (no trusted page or paper was found for it) https://hbr.org/2014/10/value-of-keeping-the-right-customers
 - REJECTED: Leverage legal timelines for Udyam-registered micro and small suppliers to ensure timely payments. (no trusted page or paper was found for it) https://msme.gov.in/acts-rules
 - REJECTED: Always put your payment terms in writing to establish clear payment periods and secure proof for disputes. (the page does not clearly state it) https://doi.org/10.2307/1229286
+
+## 2026-12-21 (gemini)
+- REJECTED: Respond to sales leads within an hour to drastically improve your chances of qualifying them. (the page does not clearly state it) https://hbr.org/2011/03/the-short-life-of-online-sales-leads
+- REJECTED: Validate demand with real users before investing time and capital into building products or inventory. (the page does not clearly state it) https://www.cbinsights.com/research/startup-failure-reasons-top/
+- REJECTED: Monitor weekly cash flow and maintain an adequate liquid reserve to survive unexpected downturns. (the page does not clearly state it) https://www.jpmorganchase.com/institute/research/small-business/cash-flow-cash-buffering-from-micro-data-to-small-business-net-worth
+- ADDED: Focus on customer retention strategies, as keeping existing buyers can significantly boost overall profitability. — Bain & Company / Harvard Business Review https://hbr.org/2014/10/the-value-of-keeping-the-right-customers
+- REJECTED: Register your enterprise on Udyam to leverage statutory payment timelines and protections against delayed dues. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/1548
+- REJECTED: Maintain a dedicated business bank account to keep operational records transparent for audits and credit. (the page does not clearly state it) https://www.rbi.org.in/
