@@ -1,1 +1,1 @@
-{"day": "2026-12-21", "calls": {"gemini": 216, "groq": 78, "nvidia": 59, "cloudflare": 49, "zai": 9}, "fails": {"openrouter": 366, "groq": 92, "nvidia": 51, "zai": 60, "gemini": 24, "cloudflare": 18}}
+{"day": "2026-12-21", "calls": {"gemini": 223, "groq": 84, "nvidia": 60, "cloudflare": 49, "zai": 10}, "fails": {"openrouter": 389, "groq": 102, "nvidia": 62, "zai": 70, "gemini": 38, "cloudflare": 28}}
