@@ -4,7 +4,7 @@
  "behind": [
   "gst",
   "iec",
-  "gtm",
+  "co",
   "inv",
   "sui",
   "tm",
@@ -32,7 +32,6 @@
   "price",
   "b2b",
   "hire",
-  "intern",
   "jobsafe",
   "hacks",
   "sk",
@@ -40,10 +39,11 @@
   "cfa",
   "esop",
   "inc",
+  "intern",
   "team",
-  "co",
   "val",
-  "pay"
+  "pay",
+  "gtm"
  ],
  "leads": {
   "co": 2,
@@ -84,7 +84,7 @@
   "price": 0,
   "b2b": 0,
   "hire": 0,
-  "intern": 0,
+  "intern": 1,
   "team": 1,
   "jobsafe": 0,
   "hacks": 0
@@ -92,6 +92,6 @@
  "focus_today": [
   "gst",
   "iec",
-  "gtm"
+  "co"
  ]
 }
