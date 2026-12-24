@@ -1,29 +1,20 @@
-# hire: written by a free AI (openrouter / google/gemma-4-26b-a4b-it:free) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+# hire: written by a free AI (gemini / gemini-3.5-flash-lite) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
 import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('hxd052', 'first_employee', 'B', 'office', 'ആദ്യത്തെ സ്റ്റാഫിനെ എടുക്കുമ്പോൾ\nശ്രദ്ധിക്കേണ്ട കാര്യങ്ങൾ', [('A', 'wide', 'രാഹുലേ, ആദ്യത്തെ സ്റ്റാഫിനെ എടുക്കുമ്പോൾ റോൾ കൃത്യമായി എഴുതിയിട്ടുണ്ടോ?'), ('V', 'V', 'നേഹ, എന്താണ് റോൾ എന്ന് ചോദിച്ചാൽ?'), ('A', 'A', 'ചെയ്യേണ്ട ജോലികൾ, സമയം, ശമ്പളം, ആർക്ക് റിപ്പോർട്ട് ചെയ്യണം എന്നത് കൃത്യമായിരിക്കണം.'), ('V', 'wide', 'ജോലി കൃത്യമായി പ്ലാൻ ചെയ്യുക.')],
- 'കൃത്യമായ പ്ലാനിംഗ്\nനല്ല സ്റ്റാഫിനെ നൽകും', topics.CTAS['hire'][0], theme='new',
- cap_ml='ആദ്യത്തെ സ്റ്റാഫിനെ എടുക്കുന്നത് വലിയൊരു ഉത്തരവാദിത്തമാണ്. ജോലികളും ഉത്തരവാദിത്തങ്ങളും മുൻകൂട്ടി തീരുമാനിക്കുക. നിങ്ങൾ എങ്ങനെയാണ് സ്റ്റാഫിനെ തിരഞ്ഞെടുക്കുന്നത്?',
- cap_en='Hiring your first employee is a big responsibility. Define roles and responsibilities clearly beforehand. How do you choose your staff?',
- cap_mg='Aadyathe staffine edukkumbol role krithyamayi ezhuthi undo? Ningal enganeya staffine thiranjedukkunnu?')
+toon('hxx10', 'shop_staff', 'B', {'A': 'നിഖിൽ', 'B': 'അപ്പൂപ്പൻ', 'C': 'ആര്യ'}, 'പത്താമത്തെ സ്റ്റാഫ്.\nESIC ഉം POSH കമ്മിറ്റിയും?', [('A', 'പത്ത് ജീവനക്കാരായി, അപ്പൂപ്പാ. ESIC ഉം POSH കമ്മിറ്റിയും വേണോ?'), ('B', 'പത്തോ അതിൽ കൂടുതലോ ആൾ ഉണ്ടെങ്കിൽ ESIC വേണം — ജീവനക്കാരുടെ ഇൻഷുറൻസ്.'), ('A', 'പിന്നെ POSH കമ്മിറ്റി എന്തിനാ?'), ('B', 'POSH — ഓഫീസിലെ ലൈംഗിക പീഡന പരാതി കേൾക്കാൻ ഒരു ഇന്റേണൽ കമ്മിറ്റി.')],
+ {'title': 'പത്ത് ജീവനക്കാർ ആയാൽ', 'rows': [('എണ്ണം', 'പത്തോ അതിൽ കൂടുതലോ'), ('ഇൻഷുറൻസ്', 'ESIC വേണം'), ('പരാതി', 'POSH ഇന്റേണൽ കമ്മിറ്റി')], 'total': ('ഓർക്കണം', 'രണ്ടും ഒരുമിച്ച് വേണം')},
+ ['പത്തോ അതിൽ കൂടുതലോ ജീവനക്കാർ ഉണ്ടെങ്കിൽ ESIC വേണം.', 'അതേ കണക്കിൽ POSH ഇന്റേണൽ കമ്മിറ്റിയും വേണം.'],
+ 'പത്ത് ജീവനക്കാരിൽ ESIC ഉം\nPOSH കമ്മിറ്റിയും ഉണ്ടാകണം.', topics.CTAS['hire'][0], mentor='B', series='നിഖിലിന്റെ ആദ്യ സ്റ്റാഫ്', ep=10, next='ഇരുപതാമത്തെ ആൾ ജോയിൻ ചെയ്താൽ?', scene='office', theme='new',
+ cap_ml='നിഖിലിന്റെ ആദ്യ സ്റ്റാഫ്, എപ്പിസോഡ് 10: നിഖിലിന്റെ പത്താമത്തെ ജീവനക്കാരൻ ജോയിൻ ചെയ്തു. പത്തോ അതിൽ കൂടുതലോ ജീവനക്കാർ ഉണ്ടെങ്കിൽ ESIC ഇൻഷുറൻസും POSH ഇന്റേണൽ കമ്മിറ്റിയും വേണം എന്നാണ് അപ്പൂപ്പൻ പറയുന്നത്. നിങ്ങളുടെ കടയിൽ എത്ര ജീവനക്കാർ ഉണ്ട്? അടുത്ത എപ്പിസോഡ് നഷ്ടപ്പെടാതിരിക്കാൻ ഫോളോ ചെയ്തോളൂ.',
+ cap_en="Nikhil's First Staff, episode 10: Nikhil's tenth employee joins. Appoopan explains that once there are ten or more employees, ESIC insurance and a POSH internal committee are needed. How many people work in your shop or office? Follow so you don't miss the next episode.",
+ cap_mg="Nikhil's First Staff, episode 10: Nikhil-nte pathaamathe staff join cheythu. Patho athil kooduthalo jeevanakkar aanenkil ESIC insurance-um POSH internal committee-um venam ennanu Appoopan parayunnathu. Ningalude kadayil ethra staff undu? Next episode miss aakathirikkan follow cheyyu.")
 
-duo('hxd053', 'hiring_mistake', 'A', 'metro', 'ഇന്റർവ്യൂവിൽ ചോദിക്കേണ്ട\nആ ഒരു ചോദ്യം', [('A', 'wide', 'കിരണേ, ഇന്റർവ്യൂവിൽ അവർ എന്ത് ചെയ്യും എന്ന് മാത്രം ചോദിച്ചാൽ പോരല്ലോ?'), ('V', 'V', 'അഞ്ജലീ, അതെന്താ മാറ്റം?'), ('A', 'A', 'അവർ മുൻപ് എന്ത് ചെയ്തു എന്ന് ചോദിക്കുകയും ഒരു ചെറിയ ടാസ്ക് നൽകുകയും വേണം.'), ('V', 'wide', 'ചെയ്തു എന്ന് പറയുന്നതാണ് പ്രധാനം.')],
- 'അറിവിനേക്കാൾ പ്രധാനം\nചെയ്തു എന്ന് തെളിയിക്കൽ', topics.CTAS['hire'][1], theme='faq',
- cap_ml='കണ്ടെത്തുന്ന ഉദ്യോഗാർത്ഥിക്ക് ജോലി അറിയാമെന്ന് എങ്ങനെ ഉറപ്പിക്കാം? അവർ ചെയ്ത കാര്യങ്ങളെക്കുറിച്ച് ചോദിക്കുക. നിങ്ങൾ ഇന്റർവ്യൂവിൽ എന്താണ് ചോദിക്കാറുള്ളത്?',
- cap_en='How to ensure a candidate actually knows the job? Ask about what they have done. What do you ask in interviews?',
- cap_mg='Interviewil avar enthu cheyyum ennu mathram chodichal pore. Avar munpu enthu cheythu ennu chodikkuka.')
+desk('hxk001', 'first_employee', 'A', 'സ്റ്റാഫിന് നിയമന ഉത്തരവ്\nനൽകിയില്ലെങ്കിൽ പിഴയോ?', [('W', 'wide', 'സത്യം പറ, പുതിയ സ്റ്റാഫിന് നിയമന ഉത്തരവ് നൽകിയില്ലെങ്കിൽ എനിക്ക് പിഴ കിട്ടുമോ?'), ('K', 'react:shock', 'പിഴയല്ല കാര്യം. ലേബർ കോഡ് പ്രകാരം ഓരോ ജീവനക്കാരനും നിയമന ഉത്തരവ് വേണം.'), ('W', 'close', 'അവൾക്ക് ജോലി പരിചയം ഉണ്ടല്ലോ, പിന്നെ എന്തിനാ ലെറ്റർ?'), ('K', 'panel:docs', 'അമല ജോലി തുടങ്ങും മുൻപ് അവളുടെ ജോലി വിവരണം, സമയം, ശമ്പളം എഴുതിയ നിയമന ഉത്തരവ് വാങ്ങി.'), ('K', 'panel:tick', 'ലേബർ കോഡ് പ്രകാരം എല്ലാ ജീവനക്കാർക്കും നിയമന ഉത്തരവ് നിർബന്ധമാണ്.'), ('W', 'think:office', 'ഇത് കമ്പനിക്കും സ്റ്റാഫിനും സുരക്ഷിതമല്ലേ എന്ന് തോന്നും.'), ('K', 'panel:docs', 'ജോലി എഴുതുമ്പോൾ ചുമതല, നൈപുണ്യം, സമയം, സ്ഥലം, ശമ്പളം, റിപ്പോർട്ടിംഗ് വ്യക്തമാക്കണം.'), ('K', 'panel:shield', 'വേതനത്തിന്റെ 50 ശതമാനത്തിൽ കൂടുതൽ അലവൻസ് വേതനത്തോടൊപ്പം ചേർക്കണം.'), ('W', 'gag:papers', 'അയ്യോ, ഇത്രയും കാര്യങ്ങൾ ഞാൻ എങ്ങനെ ഓർക്കും!'), ('K', 'react:laugh', 'സാരമില്ല, നിയമങ്ങൾ പാലിച്ചാൽ ബിസിനസ് സുഗമമായി മുന്നോട്ട് കൊണ്ടുപോകാം.')],
+ 'നിയമന ഉത്തരവ് നൽകൂ\nബിസിനസ് സുരക്ഷിതം', topics.CTAS['hire'][1], example='അമല', theme='faq', opener='notice',
+ cap_ml='പുതിയ ജീവനക്കാർക്ക് നിയമന ഉത്തരവ് നൽകണം. വേതനത്തിന്റെ 50 ശതമാനത്തിൽ കൂടുതൽ അലവൻസ് വേതനത്തോടൊപ്പം ചേർക്കണം. നിങ്ങളുടെ ബിസിനസിൽ ഇത് പാലിക്കുന്നുണ്ടോ?',
+ cap_en='Every employee needs an appointment letter under the Labour Codes. Allowances above 50% of pay are added back to wages. Is your business following this?',
+ cap_mg='പുതിയ ജീവനക്കാർക്ക് നിയമന ഉത്തരവ് നൽകണം. വേതനത്തിന്റെ 50 ശതമാനത്തിൽ കൂടുതൽ അലവൻസ് വേതനത്തോടൊപ്പം ചേർക്കണം. നിങ്ങളുടെ ബിസിനസിൽ ഇത് പാലിക്കുന്നുണ്ടോ?')
 
-duo('hxd054', 'fixed_term', 'B', 'classroom', 'കോൺട്രാക്ട് സ്റ്റാഫിന്\nശമ്പളം കുറയ്ക്കാം?', [('A', 'wide', 'ആദർശേ, ഫിക്സഡ് ടേം സ്റ്റാഫിന് ശമ്പളത്തിൽ വ്യത്യാസം വരുത്താമോ?'), ('V', 'V', 'നിമ്മീ, അത് നിയമപരമാണോ?'), ('A', 'A', 'അല്ല, ശമ്പളത്തിലും മറ്റ് ആനുകൂല്യങ്ങളിലും തുല്യത ഉണ്ടായിരിക്കണം.'), ('V', 'wide', 'നിയമം എല്ലാവർക്കും തുല്യമാണ്.')],
- 'തസ്തികയിലുള്ളവർക്ക്\nതുല്യമായ ആനുകൂല്യങ്ങൾ', topics.CTAS['hire'][1], theme='faq',
- cap_ml='ഫിക്സഡ് ടേം എംപ്ലോയർമാരുടെ കാര്യത്തിൽ നിയമം പറയുന്നത് തുല്യതയെക്കുറിച്ചാണ്. ശമ്പളത്തിൽ വിവേചനം പാടില്ല. നിങ്ങളുടെ സ്ഥാപനത്തിൽ ഇത് ശ്രദ്ധിക്കാറുണ്ടോ?',
- cap_en='The law mandates parity for fixed-term employees. There should be no discrimination in wages. Do you follow this in your organization?',
- cap_mg='Fixed-term staffinu salaryil vyathyasam varuthunnathu nallathalla. Equality nirbandhamanu.')
-
-duo('hxd055', 'shop_staff', 'B', 'gym', 'സ്റ്റാഫിനെ എടുക്കുമ്പോൾ\nഈ തെറ്റ് ചെയ്യരുത്', [('A', 'wide', 'ജസ്റ്റിനേ, പരസ്യം നൽകുമ്പോൾ ലിംഗവിവേചനം കാണിക്കാറുണ്ടോ?'), ('V', 'V', 'റിയാ, അത് പ്രശ്നമാകില്ലേ?'), ('A', 'A', 'ആണോ പെണ്ണാണോ എന്ന് നോക്കി നിയമനം നടത്തുന്നത് നിയമവിരുദ്ധമാണ്.'), ('V', 'wide', 'നിയമം എല്ലാവർക്കും തുല്യമാണ്.')],
- 'നിയമങ്ങൾ പാലിക്കുക\nവിവേചനം ഒഴിവാക്കുക', topics.CTAS['hire'][1], theme='faq',
- cap_ml='നിയമപ്രകാരം ജോലിക്ക് ആളുകളെ എടുക്കുമ്പോൾ ലിംഗഭേദമില്ലാതെ എല്ലാവർക്കും തുല്യ അവസരം നൽകണം. വിവേചനം ഒഴിവാക്കുക. നിങ്ങൾ ശ്രദ്ധിക്കാറുണ്ടോ?',
- cap_en='Legally, recruitment must be free from gender discrimination. Provide equal opportunities to all. Do you keep this in mind?',
- cap_mg='Recruitmentil gender discrimination varutharuthu. Ellavarkkum samana avasaram nalkuka.')
