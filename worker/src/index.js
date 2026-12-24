@@ -315,7 +315,8 @@ const topicOf = x => (x && TOPICS[x.topic]) ? x.topic : "co";
 // When the topics together ask for more, posters go first, then carousels (down to 1 per topic, new topics first),
 // then reels of the new topics; company registration's reels are never cut.
 const DAILY_CAP = 96;
-const STORY_TIMES = [[8, 10], [13, 5], [18, 10], [20, 15], [22, 10]];   // story logic picks teaser / tip / quiz / contact by hour
+const STORY_TIMES = [[8, 10], [13, 5], [18, 10], [20, 15], [22, 10]];
+const DAY_STORIES = [[8, 10, 0], [10, 30, 1], [13, 5, 2], [16, 30, 3], [19, 30, 3], [21, 15, 0]];   // [hour, minute, topic index]; the quiz at 16:30 and its answer at 19:30 share a topic   // story logic picks teaser / tip / quiz / contact by hour
 async function stageNow(env, day, topic = "co") {
   const ST = TOPICS[topic].stages, sfx = topic === "co" ? "" : "_" + topic;
   const f = await env.STATE.get("stage_force" + sfx); if (f !== null && ST[+f]) return { i: +f, ...ST[+f] };
@@ -426,7 +427,12 @@ function slotsFor(P) {   // P = planDay result (or one stage, old style). Feed p
   if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [12, 20, "news", "co"]];   // the news slot only takes thanks / corrections on test days
   if (!P.plan) P = { plan: { co: P } };
   const out = [];
-  for (const [t, p] of Object.entries(P.plan)) STORY_TIMES.slice(0, p.story).forEach(([h, m]) => { const x = h * 60 + m + TOPICS[t].storyShift; out.push([Math.floor(x / 60), x % 60, "story", t]); });
+  // 25 Dec (owner: "number of stories and times, you decide"): every topic posted up to 3 stories a day (over 100 stories a day
+  // across the page, far too many to watch). Now 6 a day for the whole page, topics in turn: 08:10 new-reel teaser, 10:30 tip,
+  // 13:05 lead story (reply the keyword), 16:30 topic question or quiz, 19:30 quiz answer or suggestion box / offer, 21:15
+  // suggestion box / Navigator Room / development offer (9 PM is our best hour).
+  const live = Object.keys(P.plan).filter(t => TOPICS[t]), dn = Math.floor(Date.now() / 864e5);
+  if (live.length) DAY_STORIES.forEach(([h, m, k]) => out.push([h, m, "story", live[(dn * 4 + k) % live.length]]));
   const feed = [];   // each post gets a position in its own topic+type series; merging by position interleaves everything evenly
   for (const [t, p] of Object.entries(P.plan)) for (const k of ["reel", "carousel", "poster", "tip"]) for (let j = 0; j < (p[k] || 0); j++) feed.push({ pos: k === "tip" ? 0.3 + 0.4 * ((Object.keys(P.plan).indexOf(t) + 0.5) / Object.keys(P.plan).length) : (j + 0.5) / p[k], k, t });
   for (let j = 0; j < (P.news || 0); j++) feed.push({ pos: (j + 0.5) / P.news, k: "news", t: "co" });
