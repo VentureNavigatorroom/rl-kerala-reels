@@ -101,6 +101,12 @@ def dm_insights():
     except Exception as e: return [f"DM insights: skipped ({str(e)[:120]})"]
 
 def main():
+    if os.environ.get("DM_ONLY"):   # 24 Dec: manual run that only refreshes the DM insights (e.g. after a missed review)
+        print("\n".join(dm_insights())); return
+    if os.environ.get("SKIP_IF_DONE"):   # 24 Dec: Sunday-afternoon / Monday catch-up runs end at once if this week's review exists
+        try: done = any(0 <= (datetime.date.today() - datetime.date.fromisoformat(d)).days < 2 for d in re.findall(r"^## Weekly review (\d{4}-\d\d-\d\d)", open(f"{ROOT}/bank/INSIGHTS.md").read(), re.M))
+        except Exception: done = False
+        if done: print("this week's review already ran; nothing to do"); return
     ins = json.load(urllib.request.urlopen(urllib.request.Request(B + "/public/insights", headers=UA), timeout=60)); posts = ins.get("posts", [])
     posts = posts + (ins.get("stories") or [])   # 10 Dec: test / reply stories come as their own list
     now = time.time(); day = 86400

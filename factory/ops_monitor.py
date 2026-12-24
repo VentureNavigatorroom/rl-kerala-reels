@@ -189,6 +189,9 @@ def main():
             import re as _re
             bad = [l for l in lg if l[:16] >= cut and not _re.search(r"inbox poll sees|inbox poll: \d+ new", l) and _re.search(r"\bERROR\b|\bfailed\b|\bcrash|rate limit|action blocked|\bspam\b", l)]
             if len(bad) >= 5: issues.append(f"{len(bad)} error lines in the worker log, e.g. {bad[0][:160]}")
+            # 24 Dec (weekly check): the voice clips (wired 5 Dec) were never seen being delivered; count them from the log (no names)
+            vsent = sum(1 for l in lg if _re.search(r"\bvoice \S+ sent to\b", l)); vskip = sum(1 for l in lg if _re.search(r"\bvoice \S+ skipped\b", l))
+            notes.append(f"Voice clips in the worker log: {vsent} sent, {vskip} skipped (night, limits or heard all)")
             f = get(B + "/ops/graph", {"x-ops-key": key, "Content-Type": "application/json"}, json.dumps({"ig": True, "path": "me", "params": {"fields": "followers_count"}}).encode())
             notes.append(f"Followers: {f.get('followers_count')}")
             # 10 Dec: ₹1 lakh/month tracker + lead funnel by reel (owner marks outcomes on the lead page from the Discord alert)

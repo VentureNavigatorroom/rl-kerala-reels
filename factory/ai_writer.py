@@ -156,6 +156,19 @@ def review(t, scripts, writer):
     for i, why in sorted(bad.items()): print(f"[writer] {t}: reviewer ({prov}) rejected #{i}: {str(why)[:160]}")
     return [s for i, s in enumerate(scripts) if i not in bad]
 
+def fit_lines(text, lim, maxl=3):
+    """24 Dec (weekly check): 15 of 25 scripts in a run were dropped by check_bank only because a hook line was over 38 characters
+    (Malayalam letters count long; '7 words' often is 40-60). Re-break the SAME words into lines of at most lim characters; the
+    wording never changes. Left as it was when the lines already fit, a single word is longer than lim, or it needs > maxl lines."""
+    text = str(text or "").strip()
+    if all(len(l) <= lim for l in text.split("\n")): return text
+    out = []
+    for w in text.replace("\n", " ").split():
+        if len(w) > lim: return text
+        if out and len(out[-1]) + 1 + len(w) <= lim: out[-1] += " " + w
+        else: out.append(w)
+    return "\n".join(out) if len(out) <= maxl else text
+
 def render(t, sc, i):
     p = PREFIX.get(t, t[:2]); theme = sc["theme"] if sc["theme"] in ("crm", "faq", "new", "tip") else "faq"
     sid = f"{p}{'t' if theme == 'tip' else 'd'}{i:03d}"
@@ -388,6 +401,9 @@ def main():
         try: scripts, prov, model = ask(t, a.per_call, last + 1)
         except Exception as e: print(f"[writer] {t}: {e}"); log.append(f"{t}: failed ({str(e)[:120]})"); continue
         scripts = review(t, scripts, prov)
+        for sc in scripts:   # 24 Dec: hook / end lines that are too long are re-broken (same words), not thrown away by check_bank
+            try: sc["hook"] = fit_lines(sc.get("hook"), 36); sc["end"] = fit_lines(sc.get("end"), 30)
+            except Exception: pass
         body, ids, i = [], [], last + 1
         for sc in scripts:
             try: sid, code = render(t, sc, i); body.append(code); ids.append(sid); i += 1
@@ -399,6 +415,7 @@ def main():
                 stem, mx = toon_id(t, last)
                 for k, ep in enumerate(eps[:2]):
                     try:
+                        ep["hook"] = fit_lines(ep.get("hook"), 36); ep["end"] = fit_lines(ep.get("end"), 30)
                         sid = f"{stem}{mx + 1 + k:02d}"
                         rv = review(t, [{"hook": ep["hook"], "lines": [b for _, b in ep["lines"]], "end": ep["end"], "cap_ml": ep["cap_ml"], "cap_en": ep["cap_en"], "cap_mg": ep["cap_mg"]}], tprov)
                         if not rv: continue

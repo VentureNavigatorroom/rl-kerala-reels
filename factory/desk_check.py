@@ -44,9 +44,12 @@ def check(facts, scripts, avoid=None):
         try: rs, prov = _one(p, facts, body)
         except Exception as e: print(f"[desk_check] {p} failed: {str(e)[:100]}"); continue
         done += 1; seen = set()
-        for r in rs:
+        for k, r in enumerate(rs):
+            if not isinstance(r, dict): continue
             try: i = int(r.get("i"))
-            except Exception: continue
+            except Exception:   # 24 Dec: Workers AI often leaves out "i" (every desk script then failed with "no verdict"); use the position when the count matches
+                if len(rs) != len(scripts): continue
+                i = k
             if not 0 <= i < len(scripts): continue
             seen.add(i); res[i][2].append(prov)
             bad = [c.get("claim", "")[:60] for c in r.get("claims") or [] if not quote_ok(str(c.get("quote", "")), facts)]

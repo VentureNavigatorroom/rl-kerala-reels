@@ -1,10 +1,15 @@
 name: weekly-review
 # 4 Dec: weekly growth review without Claude (replaces the Claude weekly task). Sunday 06:41 IST.
 # Moves posting share from the weakest to the strongest topics, writes bank/INSIGHTS.md, redeploys the worker, tells Discord.
+# 24 Dec (weekly check): the 20 Dec review never ran. GitHub started it 5 h late, it waited in the shared bank-writers queue behind a
+# writer run and was cancelled when the next writer run joined the queue (a newer pending run replaces an older pending one).
+# Now: its own queue (like the council), plus catch-up runs on Sunday afternoon and Monday that end at once if this week's review exists.
 on:
-  schedule: [{ cron: "11 1 * * 0" }]
-  workflow_dispatch: {}
-concurrency: { group: bank-writers, cancel-in-progress: false }
+  schedule: [{ cron: "11 1 * * 0" }, { cron: "41 9 * * 0" }, { cron: "41 3 * * 1" }]
+  workflow_dispatch:
+    inputs:
+      dm_only: { description: "only refresh bank/DM_INSIGHTS.md (no share changes, no review)", default: "false" }
+concurrency: { group: weekly-review, cancel-in-progress: false }
 permissions: { contents: write, actions: write }
 jobs:
   review:
@@ -30,6 +35,9 @@ jobs:
         with: { python-version: "3.12" }
       - run: pip install -q pillow numpy
       - run: python factory/weekly_review.py
+        env:
+          SKIP_IF_DONE: ${{ github.event_name == 'schedule' && '1' || '' }}
+          DM_ONLY: ${{ github.event.inputs.dm_only == 'true' && '1' || '' }}
       - name: commit
         if: always()
         run: |
@@ -37,7 +45,7 @@ jobs:
           git add -A bank ops/logs factory/topics.py worker/src/index.js || true
           git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
           git commit -m "$MSG"
-          for i in 1 2 3; do git pull --rebase -q && git push -q && break; sleep 10; done
+          for i in 1 2 3; do git pull --rebase -X theirs -q && git push -q && break; git rebase --abort 2>/dev/null; sleep 10; done
       - name: redeploy the worker if shares changed
         run: |
           git diff HEAD~1 --name-only 2>/dev/null | grep -q "worker/src/index.js" && gh workflow run deploy-worker.yml || echo "no worker change"
