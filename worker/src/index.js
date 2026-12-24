@@ -1817,6 +1817,11 @@ async function handleWebhook(env, body) {
         if (sp?.story_kind === "ask" && ev.message.text) { const cr = await kv(env, "content_requests", []); cr.push({ u: meta.username || uid, text: ev.message.text.slice(0, 300), t: IST().toISOString().slice(0, 16), from: "story" }); await kvPut(env, "content_requests", cr.slice(-200));
           await discord(env, `💡 Suggestion from @${meta.username || uid} (story): ${ev.message.text.slice(0, 200)}`).catch(() => {}); ev.message.text = `[Replying to our "suggest a topic for our next reel" story] ${ev.message.text}`; }
         else if (sp?.story_kind === "engage" && sp.topic && !meta.topic) meta.topic = sp.topic;
+        if (sp?.story_kind === "job" || /^\s*job\s*$/i.test(ev.message.text || "")) {
+          await discord(env, `🧑‍💼 Job lead from @${meta.username || uid}: ${String(ev.message.text || "(reaction)").slice(0, 300)}\nReply to them yourself on Instagram.`, true).catch(() => {});
+          const jr = "നന്ദി! 🙏 Shaazamaan നേരിട്ട് നിങ്ങൾക്ക് മറുപടി തരും. ജോലിയുടെ വിവരങ്ങൾ (കമ്പനി, റോൾ, സ്ഥലം) ഇവിടെ ഇട്ടാൽ മതി.";
+          thread.push({ role: "user", content: ev.message.text || "" }, { role: "assistant", content: jr }); await kvPut(env, key, thread); await kvPut(env, `m:${uid}`, meta); await sendDM(env, uid, jr, []); continue;
+        }
       }
       if (ev.message.reply_to?.story?.id) { const sk = `srep:${ev.message.reply_to.story.id}`; await env.STATE.put(sk, String(+(await env.STATE.get(sk) || 0) + 1), { expirationTtl: 30 * 86400 }); meta.sources.push({ via: "story_reply", media: ev.message.reply_to.story.id, t: Date.now() }); if (!meta.topic) meta.topic = await itemTopic(env, await mediaToItem(env, ev.message.reply_to.story.id)); }
       if (!meta.sources.length) meta.sources.push({ via: "dm", t: Date.now() });
@@ -2295,6 +2300,18 @@ async function postKind(env, what, topic = "co") {
 // 5 Dec: one-off TEST STORY (owner asked): a reply-bait story ("reply START"), posted once at the hour most followers are online.
 // Replies arrive as DMs and go through the normal keyword bot (START = company-type guide). After ~23 h its numbers go to Discord.
 const TEST_STORY = { id: "test_start_1205", day: "2026-12-05", url: "https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/ops/stories/test_start_2026-12.jpg" };
+// 25 Dec (owner): one-time personal story: the person behind the page, Shaazamaan Shaji, is open to a new job.
+// Posted once on the next cron after deploy. Replies to it, or "JOB" in DMs, go to the owner on Discord.
+async function jobStory(env) {
+  if (await env.STATE.get("jobstory:2026-12-25")) return;
+  await env.STATE.put("jobstory:2026-12-25", "posting", { expirationTtl: 3600 });
+  const c = await graph(env, `${env.IG_USER_ID}/media`, { media_type: "STORIES", image_url: "https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/assets/stories/job_shaazamaan.jpg" });
+  await waitReady(env, c.id); const pub = await graph(env, `${env.IG_USER_ID}/media_publish`, { creation_id: c.id });
+  const posted = await kv(env, "posted", {}); posted.job_story = { media: pub.id, t: Date.now(), topic: "co", kind: "story", segment: null, story_kind: "job" }; await kvPut(env, "posted", posted);
+  await env.STATE.put("jobstory:2026-12-25", "done");
+  await log(env, "job story posted"); await discord(env, "🧑‍💼 Your job story is live on @rejectionlist.kerala (24 h). Replies and 'JOB' DMs will come here.").catch(() => {});
+}
+
 async function testStory(env) {
   const ts = TEST_STORY, k = "teststory:" + ts.id, now = Date.now(), ist = IST(), day = ist.toISOString().slice(0, 10);
   let st = await kv(env, k, null);
@@ -2480,6 +2497,7 @@ export default {
     if (IST().getUTCDay() === 0 && h === 9 && mi === 41 && !(await env.STATE.get(`shoutplan:${day}`))) { await env.STATE.put(`shoutplan:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPlan(env).catch(e => log(env, `shout plan: ${e.message}`))); }
     const jday = JUDGMENT(day);
     if (jday && h === 8 && mi === 2 && !(await env.STATE.get(`jday:${day}`))) { await env.STATE.put(`jday:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(log(env, "⚖️ Judgment Day: no posts today, the AI council meets at 10:00")); }
+    ctx.waitUntil(jobStory(env).catch(e => log(env, `ERROR job story: ${e.message}`)));
     if (!jday) ctx.waitUntil(testStory(env).catch(e => log(env, `ERROR test story: ${String(e.message).slice(0, 90)}`)));
     if (!jday) ctx.waitUntil(replyStories(env).catch(e => log(env, `ERROR reply stories: ${String(e.message).slice(0, 90)}`)));
     ctx.waitUntil(voiceSend(env).catch(e => log(env, `ERROR voice send: ${String(e.message).slice(0, 90)}`)));
