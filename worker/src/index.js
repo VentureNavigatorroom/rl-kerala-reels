@@ -31,6 +31,20 @@ const LOW_REACH = { carousel: 2, story: 3 };
 // Each entry fills TOPICS, keywords, DM bot, fallback questions, buttons, keyword replies and lead fields below.
 const Q_END = ["Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).", "What time suits you best for the call? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
 const NEWT = {
+  // 25 Dec (owner): two of our own offers. These are the only places a price may be said (the owner set these prices).
+  room: { label: "NAVIGATOR ROOM WAITLIST", noun: "the Rejection List Navigator Room waitlist", shift: 120, price_ok: true,
+    about: "is launching the Rejection List Navigator Room: one online room where a founder keeps every company document ready for investors, banks and grants, with a checklist of what is missing and reminders for every compliance deadline",
+    facts: "PRICE (you may say this, the owner set it): the basic plan will be Rs 199 per month. It is not launched yet: it launches as soon as at least 50 people have joined the waitlist. Joining the waitlist is free and needs name, business type, phone number, email and a yes that they are willing to pay Rs 199 a month when it launches. Referral: after joining, each person gets a personal code; when someone they refer joins the waitlist using that code, the person who referred them gets the first 2 months free. Never promise a launch date, features beyond the description, or anything else free.",
+    qs: ["Your name, and what kind of business you run (or plan to)?", "Your email address?", "At launch the basic plan is Rs 199 a month. Are you willing to pay that when it launches? (yes / no)", "Did someone refer you? If yes, send their code (or say no)"],
+    goal: "Collect for the waitlist, one at a time: 1) name and business type, 2) phone number, 3) email, 4) a clear yes that they will pay Rs 199 a month at launch, 5) a referral code if someone referred them. When you have them all, thank them; the system then sends their own referral code.",
+    next: ["Join the waitlist", "What will it do?", "How does referral work?"],
+    kws: { ROOM: ["Want early access to the Rejection List Navigator Room (Rs 199/month at launch)?", "Here you go! 🚪 Rejection List Navigator Room\n\nOne online room for your company: every document ready for investors, banks and grants, a checklist of what is missing, and reminders before every compliance deadline.\n\n💰 Basic plan: Rs 199 per month\n🚀 We launch as soon as 50 people join the waitlist\n🎁 Refer a friend who joins: you get the first 2 months free\n\nJoining the waitlist is free. To join, send your name and what business you run."] } },
+  dev: { label: "DEVELOPMENT (MONTHLY)", noun: "app, website or software development on a monthly plan", shift: 121, price_ok: true,
+    about: "builds apps, websites and software for founders on a monthly plan: Rs 10,000 per month for the duration of the development, built by people who understand business, so founders don't sink a big upfront amount into development and keep money for marketing",
+    facts: "PRICE (you may say this, the owner set it): Rs 10,000 per month for the total duration of the development; no big upfront payment. How long it takes depends on what is being built, and our team estimates it after a call. We build with the business in mind (what the customer needs, what to launch first, what can wait), so founders spend less on development and more on marketing and sales. Never promise a delivery date, a total cost or features before the call.",
+    qs: ["What do you want to build: an app, a website, software for your business, or something else?", "What stage is it at: just an idea, designs ready, or something already built that needs fixing?", "Who will use it, and what is the one thing it must do first?", "When do you want to launch?"],
+    next: ["Talk to our team", "How does monthly pricing work?", "What can you build?"],
+    kws: { BUILD: ["Want to build your app or website on a monthly plan instead of one big payment?", "Here you go! 🛠️ Build on a monthly plan\n\nMost founders spend a big amount upfront on development and then have nothing left for marketing.\n\nWe build your app, website or software for Rs 10,000 per month, only for the duration of the development. And because we understand business, we build what customers need first, so you launch sooner and spend more on marketing.\n\nWhat do you want to build?"] } },
   jobsafe: { label: "SAFE JOBS (OFFER LETTERS & PF)", noun: "fair offer letters, PF and job agreements (for employers and employees)", shift: 114,
     about: "helps both sides of a job get it right: employers learn what happens when offer letters, PF, allowances or bonds are done wrongly, and job seekers learn how to check an offer, PF deposits and agreement terms so they are not misled; no blame on any company or person",
     facts: "Every employee must get an appointment letter (Labour Codes, from 21 Nov 2025); read it before joining: role, pay and its split, hours, probation, notice, bond or penalty clauses. Allowances above 50% of pay are added back to 'wages', so very low basic pay with large allowances doesn't reduce PF or gratuity the way it used to. An employer that deducts PF must deposit it; employees can check deposits in their EPFO passbook using their UAN, and complaints can be raised on EPFO's grievance portal (EPFiGMS). A clause stopping someone from joining a competitor after leaving is generally void in India; a training bond is usually enforceable only for a reasonable amount linked to real training cost, not as a penalty. Wages due on exit must be paid within two working days (Code on Wages). Red flags in job offers: being asked to pay a 'registration', 'training' or 'security' fee to get a job, an offer with no company details you can verify, pressure to sign the same day, or keeping original certificates without a written receipt. Employers who do these things wrongly face disputes, PF recovery with interest and damages, and lost trust. Never name or accuse any company or person; never give final legal advice (labour-law professional); never state our fee.",
@@ -640,10 +654,13 @@ async function postStory(env, topic = "co") {
   const pendingAnswer = others.find(s => s.after);
   // 25 Dec (owner): evening = suggestion box ("ask", any topic; 9 PM is our best hour), afternoon = a topic question ("engage")
   // on alternate days, quiz on the others. Contact cards are only a fallback now.
-  const asks = (m.stories || []).filter(x => x.kind === "ask" && !done[x.id]);
-  const evenDay = Math.floor(Date.now() / 864e5) % 2 === 0;
-  const want = hour < 14 ? "tip" : hour < 19 ? (evenDay ? "engage" : "quiz") : "ask";
-  let s = hour < 9 ? teasers[0] : (pendingAnswer || (want === "ask" ? asks[0] : null) || others.find(x => x.kind === want) || others.find(x => x.kind === (want === "engage" ? "quiz" : "tip")) || others[0] || teasers[0]);
+  // 25 Dec (owner, second message): a lead story at midday (reply the keyword -> guide in DM), and the evening slot takes
+  // turns: suggestion box / Navigator Room waitlist / monthly development offer.
+  const dayN = Math.floor(Date.now() / 864e5), evenDay = dayN % 2 === 0;
+  const glob = k => (m.stories || []).filter(x => x.kind === k && !done[x.id]);
+  const offers = glob("offer"), eve = [glob("ask")[0], offers.find(x => x.src?.startsWith("o0")), offers.find(x => x.src?.startsWith("o1"))];
+  const want = hour < 11 ? "tip" : hour < 14 ? "contact" : hour < 19 ? (evenDay ? "engage" : "quiz") : "evening";
+  let s = hour < 9 ? teasers[0] : (pendingAnswer || (want === "evening" ? (eve[dayN % 3] || eve.find(Boolean)) : null) || others.find(x => x.kind === want) || others.find(x => x.kind === (want === "engage" ? "quiz" : "tip")) || others[0] || teasers[0]);
   if (!s) { await log(env, `NO STORY STOCK (${topic})`); await alertOnce(env, "nostory_" + topic, `⚠️ [${TOPICS[topic].label}] Story library is empty. Nothing to post. Check the factory on GitHub.`); return; }
   const c = await graph(env, `${env.IG_USER_ID}/media`, { media_type: "STORIES", image_url: `${env.LIB_BASE}/${s.image}` });
   await waitReady(env, c.id);
@@ -894,12 +911,39 @@ const FALLBACK_UD = [
   "What time suits you best for the call? (If you live outside India, please mention the country.)",
   "Thank you! 🙏 Our team will call you shortly.",
 ];
+
+// 25 Dec (owner): Navigator Room waitlist. Rs 199/month basic plan, launch at 50. Each member gets a code; a friend who joins
+// with it gives the referrer the first 2 months free. Stored in KV "waitlist" (uid -> entry).
+const WL_TARGET = 50;
+async function waitlistStep(env, uid, meta, thread) {
+  const all = thread.filter(m => m.role === "user").map(m => m.content).join("\n");
+  const w = meta.wl || {};
+  const em = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/); if (em) w.email = em[0];
+  const ph = (all.replace(/[\s-]/g, "").match(/(?:\+?91|\+?9[67]\d)?[6-9]\d{9}/) || [])[0]; if (ph) w.phone = ph;
+  const last = thread.filter(m => m.role === "user").slice(-1)[0]?.content || "";
+  const askedPay = (thread.filter(m => m.role === "assistant").slice(-1)[0]?.content || "").match(/199/);
+  if (askedPay && /\b(yes|yeah|ok|okay|sure|ready|ഉവ്വ്|ശരി|തയ്യാർ|ready aanu)\b/i.test(last)) w.pay = true;
+  if (askedPay && /^\s*(no|illa|ഇല്ല)\b/i.test(last)) w.pay = false;
+  const rc = all.toUpperCase().match(/\bRL-?([A-Z0-9]{4})\b/); if (rc) w.ref = "RL-" + rc[1];
+  meta.wl = w;
+  if (!(w.email && w.phone && w.pay === true)) return null;
+  const L = await kv(env, "waitlist", {});
+  if (L[uid]) return null;
+  let code; do { code = "RL-" + Math.random().toString(36).slice(2, 6).toUpperCase(); } while (Object.values(L).some(x => x.code === code));
+  const ent = { u: meta.username || uid, phone: w.phone, email: w.email, about: (all.split("\n")[0] || "").replace(/[\w.+-]+@[\w-]+\.[\w.]+|\+?\d[\d\s-]{8,}\d/g, "").replace(/\bRL-?[A-Z0-9]{4}\b/gi, "").replace(/\bcode\b/gi, "").trim().slice(0, 120), code, ref: w.ref || null, t: IST().toISOString().slice(0, 16), free_months: 0 };
+  let refBy = null;
+  if (ent.ref) { const r = Object.entries(L).find(([, x]) => x.code === ent.ref); if (r && r[0] !== uid) { r[1].free_months = 2; (r[1].referred = r[1].referred || []).push(ent.u); refBy = r[1].u; } else ent.ref = null; }
+  L[uid] = ent; await kvPut(env, "waitlist", L);
+  const n = Object.keys(L).length;
+  await discord(env, `🚪 Waitlist #${n}/${WL_TARGET}: @${ent.u} (${ent.about.slice(0, 60)}), will pay Rs 199/month.${refBy ? ` Referred by @${refBy}, who now gets 2 months free.` : ""}`, n === WL_TARGET).catch(() => {});
+  if (n === WL_TARGET) await discord(env, `🎉 The Navigator Room waitlist reached ${WL_TARGET}. Time to launch!`, true).catch(() => {});
+  return `You're on the waitlist! 🎉 You're number ${n}. We launch as soon as ${WL_TARGET} people join.\n\nYour code: ${code}\nShare it with a friend: when they join the waitlist with your code (they send "ROOM" to us and then your code), you get the first 2 months free. 🎁`;
+}
 const botFor = c => `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that ${c.about} (and also company registration, GST and other business registrations and agreements).
 ${RULES_COMMON}
-General facts you may use: ${c.facts}
+General facts you may use: ${c.facts}${c.price_ok ? "\nEXCEPTION TO THE PRICE RULE: for this offer you MUST state the prices written in the facts when relevant (our own prices, set by the owner). Every other price rule still applies." : ""}
 Goal: qualify the lead by asking, one at a time:
-${c.qs.map((q, i) => `${i + 1}) ${q}`).join(" ")} 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).
-When you have all six, thank them and say a team member will call. Output only the reply text.`;
+${c.goal || (c.qs.map((q, i) => `${i + 1}) ${q}`).join(" ") + " 5) their phone number, 6) the best time to call and, if they live outside India, the country (one question).\nWhen you have all six, thank them and say a team member will call.")} Output only the reply text.`;
 const BOT = { ...Object.fromEntries(Object.entries(NEWT).map(([t, c]) => [t, () => ({ sys: botFor(c), fq: [...c.qs, ...Q_END] })])), ud: () => ({ sys: BOT_UD, fq: FALLBACK_UD }), co: () => ({ sys: BOT_SYSTEM, fq: FALLBACK_Q }), gst: () => ({ sys: BOT_GST, fq: FALLBACK_GST }), inv: () => ({ sys: BOT_INV, fq: FALLBACK_INV }), sui: () => ({ sys: BOT_SUI, fq: FALLBACK_SUI }), sk: () => ({ sys: BOT_SK, fq: FALLBACK_SK }),
   legal: () => ({ sys: BOT_LEGAL, fq: ["Sorry to hear what you're going through 🙏 Our team works with lawyers and can connect you with one to look at your case. Could you share a phone number so our team or the lawyer can call you?", Q_END[1], Q_END[2]] }) };
 // ---- reply in the person's language (owner, 27 Nov: a Malayalam-script writer got English replies) ----
@@ -1980,14 +2024,16 @@ async function handleWebhook(env, body) {
         }
         await kvPut(env, `m:${uid}`, meta);
       } else { await kvPut(env, `m:${uid}`, meta); const pl = (await kv(env, "leads", {}))[uid];
+        if (meta.topic === "room") { try { const wr = await waitlistStep(env, uid, meta, thread); if (wr) { meta.wl_done = true; meta.wl_msg = wr; } } catch (e) { await log(env, `ERROR waitlist: ${e.message}`); } }
         if (answerTo) { const lu = [...thread].reverse().find(m => m.role === "user"); if (lu) lu.content += `\n[This is their answer to your earlier question: "${answerTo.slice(-200)}". Carry on from there; don't greet them again.]`; }
+        if (meta.wl_msg) { reply = meta.wl_msg; delete meta.wl_msg; } else
         reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
       let flowDone = false;
       const uMsgs = thread.filter(m => m.role === "user"); const pIdx = uMsgs.findIndex(m => /\d{10}/.test(m.content.replace(/\D/g, "")));
-      if (pIdx >= 0 || thread.length >= 12) {
+      if ((pIdx >= 0 || thread.length >= 12) && topic !== "room") {   // 25 Dec: waitlist sign-ups are not call leads (no "did our team call you?")
         const lead = await extractLead(env, thread, meta.legal ? "legal" : topic);
         if (lead) {
           const leads = await kv(env, "leads", {}); const prev = leads[uid];
