@@ -56,11 +56,11 @@ def story(s, frame, out):
 
 
 # ---------- standalone Stories (tip / quiz / answer / contact) ----------
-STORY_BG = {"tip": (13, 27, 48), "quiz": (34, 110, 84), "answer": (34, 110, 84), "contact": (204, 92, 52)}
+STORY_BG = {"tip": (13, 27, 48), "quiz": (34, 110, 84), "answer": (34, 110, 84), "contact": (204, 92, 52), "ask": (88, 52, 160), "engage": (20, 110, 140)}
 def story_card(t, out, part=None):
     kind = "answer" if part == "answer" else t["kind"]
     im = Image.new("RGBA", (W, H), STORY_BG[kind] + (255,)); d = ImageDraw.Draw(im)
-    label = {"tip": "ഇന്നത്തെ ടിപ്പ്", "quiz": "ക്വിസ്", "answer": "ഉത്തരം", "contact": "ഞങ്ങളോട് ചോദിക്കൂ"}[kind]
+    label = {"tip": "ഇന്നത്തെ ടിപ്പ്", "quiz": "ക്വിസ്", "answer": "ഉത്തരം", "contact": "ഞങ്ങളോട് ചോദിക്കൂ", "ask": "നിങ്ങളുടെ നിർദ്ദേശം", "engage": "നിങ്ങളോട് ഒരു ചോദ്യം"}[kind]
     lw = int(tlen(label, 46)) + 60; pill = rrect(lw, 88, 44, (255, 222, 70, 255)); tdraw(ImageDraw.Draw(pill), 30, 62, label, 46, (20, 24, 34))
     paste(im, pill, (W - lw) // 2, 420)
     if kind == "tip":
@@ -74,6 +74,15 @@ def story_card(t, out, part=None):
         a = fit_block(t["a"], 88, (255, 222, 70), 940, 300); paste(im, a, (W - a.width) // 2, 600)
         b = fit_block(t["why"], 56, (235, 245, 238), 920, 500, wt=600); paste(im, b, (W - b.width) // 2, 640 + a.height)
         foot = "ഇതുപോലുള്ള ടിപ്സിന് ഫോളോ ചെയ്യൂ"
+    elif kind in ("ask", "engage"):   # 25 Dec: suggestion box / topic question; people answer by replying to the story
+        a = fit_block(t["line"] if kind == "ask" else t["q"], 78, (255, 255, 255), 940, 520)
+        b = fit_block(t["hint"], 48, (230, 230, 245), 900, 260, wt=600)
+        kw = "ഈ story-ക്ക് reply ചെയ്യൂ"; pw = int(tlen(kw, 54)) + 100
+        p2 = rrect(pw, 136, 68, (255, 255, 255, 255)); tdraw(ImageDraw.Draw(p2), 50, 90, kw, 54, STORY_BG[kind])
+        y = 560; paste(im, a, (W - a.width) // 2, y); y += a.height + 40
+        paste(im, b, (W - b.width) // 2, y); y += b.height + 60
+        paste(im, p2, (W - pw) // 2, y)
+        foot = "നല്ല നിർദ്ദേശങ്ങൾ reels ആയി വരും" if kind == "ask" else "ഞങ്ങൾ മെസ്സേജിൽ മറുപടി തരും"
     else:
         a = fit_block(t["line"], 80, (255, 255, 255), 940, 520); paste(im, a, (W - a.width) // 2, 600)
         kw = f"{t['kw']} എന്ന് റിപ്ലൈ ചെയ്യൂ"; pw = int(tlen(kw, 56)) + 100

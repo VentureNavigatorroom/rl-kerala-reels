@@ -122,7 +122,7 @@ def build_stories(man, target):
     tgt = per_topic(target)
     stock = {tp: sum(1 for x in man["stories"] if not x.get("posted") and x.get("src") and topic_of(x) == tp) for tp in tgt}
     for t in [t for t in load_stories() if t["id"] not in made]:
-        if stock[topic_of(t)] >= tgt[topic_of(t)]: continue
+        if stock[topic_of(t)] >= tgt[topic_of(t)] and t["kind"] not in ("ask", "engage"): continue   # 25 Dec: suggestion / question cards are always made
         parts = ["q", "answer"] if t["kind"] == "quiz" else [None]
         for p in parts:
             sid = f"s_{t['id']}" + ("_a" if p == "answer" else "")

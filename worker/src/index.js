@@ -638,7 +638,12 @@ async function postStory(env, topic = "co") {
   const others = all.filter(s => !s.reel);
   const hour = IST().getUTCHours();
   const pendingAnswer = others.find(s => s.after);
-  let s = hour < 9 ? teasers[0] : (pendingAnswer || others.find(x => x.kind === (hour < 14 ? "tip" : hour < 19 ? "quiz" : "contact")) || others[0] || teasers[0]);
+  // 25 Dec (owner): evening = suggestion box ("ask", any topic; 9 PM is our best hour), afternoon = a topic question ("engage")
+  // on alternate days, quiz on the others. Contact cards are only a fallback now.
+  const asks = (m.stories || []).filter(x => x.kind === "ask" && !done[x.id]);
+  const evenDay = Math.floor(Date.now() / 864e5) % 2 === 0;
+  const want = hour < 14 ? "tip" : hour < 19 ? (evenDay ? "engage" : "quiz") : "ask";
+  let s = hour < 9 ? teasers[0] : (pendingAnswer || (want === "ask" ? asks[0] : null) || others.find(x => x.kind === want) || others.find(x => x.kind === (want === "engage" ? "quiz" : "tip")) || others[0] || teasers[0]);
   if (!s) { await log(env, `NO STORY STOCK (${topic})`); await alertOnce(env, "nostory_" + topic, `⚠️ [${TOPICS[topic].label}] Story library is empty. Nothing to post. Check the factory on GitHub.`); return; }
   const c = await graph(env, `${env.IG_USER_ID}/media`, { media_type: "STORIES", image_url: `${env.LIB_BASE}/${s.image}` });
   await waitReady(env, c.id);
@@ -1806,6 +1811,12 @@ async function handleWebhook(env, body) {
         else if (/\b(remove me|no tag|untag|don'?t tag)\b/i.test(tx)) { await shoutNote(env, un, uid, { yes: false, asked: true, removed: Date.now() }); sr = "Done, you won't be tagged or named again. 🙏"; }
         else if (/^welcome[.!🙏 ]*$/i.test(tx)) { const r0 = (await kv(env, "shout", {}))[(un || "").toLowerCase()]; sr = r0?.yes ? "You're already on our welcome list 🙌" : SHOUT_Q; if (!r0?.yes) await shoutNote(env, un, uid, { asked: true }); }
         if (sr) { await kvPut(env, `m:${uid}`, meta); thread.push({ role: "user", content: tx }, { role: "assistant", content: sr }); await kvPut(env, key, thread); await sendDM(env, uid, sr, sr === SHOUT_Q ? SHOUT_BTN : []); continue; }
+      }
+      if (ev.message.reply_to?.story?.id) {   // 25 Dec: a reply to a suggestion-box story is saved for the script writers
+        const sp = Object.values(await kv(env, "posted", {})).find(p => p.media === ev.message.reply_to.story.id);
+        if (sp?.story_kind === "ask" && ev.message.text) { const cr = await kv(env, "content_requests", []); cr.push({ u: meta.username || uid, text: ev.message.text.slice(0, 300), t: IST().toISOString().slice(0, 16), from: "story" }); await kvPut(env, "content_requests", cr.slice(-200));
+          await discord(env, `💡 Suggestion from @${meta.username || uid} (story): ${ev.message.text.slice(0, 200)}`).catch(() => {}); ev.message.text = `[Replying to our "suggest a topic for our next reel" story] ${ev.message.text}`; }
+        else if (sp?.story_kind === "engage" && sp.topic && !meta.topic) meta.topic = sp.topic;
       }
       if (ev.message.reply_to?.story?.id) { const sk = `srep:${ev.message.reply_to.story.id}`; await env.STATE.put(sk, String(+(await env.STATE.get(sk) || 0) + 1), { expirationTtl: 30 * 86400 }); meta.sources.push({ via: "story_reply", media: ev.message.reply_to.story.id, t: Date.now() }); if (!meta.topic) meta.topic = await itemTopic(env, await mediaToItem(env, ev.message.reply_to.story.id)); }
       if (!meta.sources.length) meta.sources.push({ via: "dm", t: Date.now() });
