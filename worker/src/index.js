@@ -48,7 +48,7 @@ const NEWT = {
   // 25 Dec (owner): two of our own offers. These are the only places a price may be said (the owner set these prices).
   room: { label: "NAVIGATOR ROOM WAITLIST", noun: "the Rejection List Navigator Room waitlist", shift: 120, price_ok: true,
     about: "is launching the Rejection List Navigator Room: one online room where a founder keeps every company document ready for investors, banks and grants, with a checklist of what is missing and reminders for every compliance deadline",
-    facts: "PRICE (you may say this, the owner set it): the basic plan will be Rs 199 per month. It is not launched yet: it launches as soon as at least 50 people have joined the waitlist. Joining the waitlist is free and needs name, business type, phone number, email and a yes that they are willing to pay Rs 199 a month when it launches. Referral: after joining, each person gets a personal code; when someone they refer joins the waitlist using that code, the person who referred them gets the first 2 months free. Never promise a launch date, features beyond the description, or anything else free.",
+    facts: "PRICE (you may say this, the owner set it): the basic plan will be Rs 199 per month. It is not launched yet: it launches as soon as at least 50 people have joined the waitlist. Joining the waitlist is free and needs name, business type, phone number, email and a yes that they are willing to pay Rs 199 a month when it launches. Referral: after joining, each person gets a personal code (like RL-4F07) and a ready-to-forward invite. To use it: the friend sends 'ROOM' to @rejectionlist.kerala, and when asked if someone referred them, sends the code; once the friend finishes joining, the person who shared the code gets the first 2 months free. Each new member gets their own code too, so they can refer others. If someone asks for their code again, tell them it is in the message we sent when they joined. Never promise a launch date, features beyond the description, or anything else free.",
     qs: ["Your name, and what kind of business you run (or plan to)?", "Your email address?", "At launch the basic plan is Rs 199 a month. Are you willing to pay that when it launches? (yes / no)", "Did someone refer you? If yes, send their code (or say no)"],
     goal: "Collect for the waitlist, one at a time: 1) name and business type, 2) phone number, 3) email, 4) a clear yes that they will pay Rs 199 a month at launch, 5) a referral code if someone referred them. When you have them all, thank them; the system then sends their own referral code.",
     next: ["Join the waitlist", "What will it do?", "How does referral work?"],
@@ -957,7 +957,8 @@ async function waitlistStep(env, uid, meta, thread) {
   const n = Object.keys(L).length;
   await discord(env, `🚪 Waitlist #${n}/${WL_TARGET}: @${ent.u} (${ent.about.slice(0, 60)}), will pay Rs 199/month.${refBy ? ` Referred by @${refBy}, who now gets 2 months free.` : ""}`, n === WL_TARGET).catch(() => {});
   if (n === WL_TARGET) await discord(env, `🎉 The Navigator Room waitlist reached ${WL_TARGET}. Time to launch!`, true).catch(() => {});
-  return `You're on the waitlist! 🎉 You're number ${n}. We launch as soon as ${WL_TARGET} people join.\n\nYour code: ${code}\nShare it with a friend: when they join the waitlist with your code (they send "ROOM" to us and then your code), you get the first 2 months free. 🎁`;
+  return [`You're on the waitlist! 🎉 You're number ${n}. We launch as soon as ${WL_TARGET} people join.\n\n🎁 Your referral code: ${code}\n\nHow it works:\n1️⃣ Send the message below to a friend who runs (or plans) a business\n2️⃣ They message "ROOM" to @rejectionlist.kerala on Instagram\n3️⃣ When our bot asks if someone referred them, they send your code ${code}\n4️⃣ As soon as they finish joining, you get the first 2 months free. Every friend can do the same with their own code.\n\n👇 Forward this:`,
+    `Hi! I joined the waitlist for the Rejection List Navigator Room: one online room to keep all your company documents ready for investors, banks and grants, with reminders before every compliance deadline. Basic plan Rs 199/month when it launches.\n\nJoin free: send "ROOM" to @rejectionlist.kerala on Instagram, and when they ask if someone referred you, send my code ${code} 🙌`];
 }
 const botFor = c => `You reply to Instagram DMs for rejectionlist.kerala, a team in Kerala, India that ${c.about} (and also company registration, GST and other business registrations and agreements).
 ${RULES_COMMON}
@@ -2044,13 +2045,14 @@ async function handleWebhook(env, body) {
         }
         await kvPut(env, `m:${uid}`, meta);
       } else { await kvPut(env, `m:${uid}`, meta); const pl = (await kv(env, "leads", {}))[uid];
-        if (meta.topic === "room") { try { const wr = await waitlistStep(env, uid, meta, thread); if (wr) { meta.wl_done = true; meta.wl_msg = wr; } } catch (e) { await log(env, `ERROR waitlist: ${e.message}`); } }
+        if (meta.topic === "room") { try { const wr = await waitlistStep(env, uid, meta, thread); if (wr) { meta.wl_done = true; meta.wl_msg = wr[0]; meta.wl_fwd = wr[1]; } } catch (e) { await log(env, `ERROR waitlist: ${e.message}`); } }
         if (answerTo) { const lu = [...thread].reverse().find(m => m.role === "user"); if (lu) lu.content += `\n[This is their answer to your earlier question: "${answerTo.slice(-200)}". Carry on from there; don't greet them again.]`; }
         if (meta.wl_msg) { reply = meta.wl_msg; delete meta.wl_msg; } else
         reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
+      if (meta.wl_fwd) { await sendDM(env, uid, meta.wl_fwd, []); thread.push({ role: "assistant", content: meta.wl_fwd }); delete meta.wl_fwd; await kvPut(env, key, thread); await kvPut(env, `m:${uid}`, meta); }   // 25 Dec: a ready-to-forward invite with their code
       let flowDone = false;
       const uMsgs = thread.filter(m => m.role === "user"); const pIdx = uMsgs.findIndex(m => /\d{10}/.test(m.content.replace(/\D/g, "")));
       if ((pIdx >= 0 || thread.length >= 12) && topic !== "room") {   // 25 Dec: waitlist sign-ups are not call leads (no "did our team call you?")
