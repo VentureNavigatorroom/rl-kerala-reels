@@ -77,10 +77,11 @@ def main():
     import subprocess
     for _ in range(4):
         r = subprocess.run([sys.executable, f"{ROOT}/factory/check_bank.py"], capture_output=True, text=True).stdout
-        ids = re.findall(r"- (\w+): hook", r) + re.findall(r"nearly repeats (\w+)", r)
-        bad = {m for m in ids if m in have and have[m].get("hook")}
-        if not bad: break
-        for k in bad: have[k].pop("hook", None); print("hook dropped (cover rules):", k)
+        hb = {m for m in re.findall(r"- (\w+): hook", r) + re.findall(r"nearly repeats (\w+)", r) if m in have and have[m].get("hook")}
+        lb = {m for m in re.findall(r"^ - (\w+): ", r, re.M) if m in have and have[m].get("line0") and m not in hb}   # 24 Dec: a rewritten first line broke a script rule (d1011: speaker named herself)
+        if not hb and not lb: break
+        for k in hb: have[k].pop("hook", None); print("hook dropped (cover rules):", k)
+        for k in lb: have[k] = {"skip": 1, "why": "rewrite failed check_bank"}; print("rewrite dropped (script rules):", k)
         json.dump(have, open(OUT, "w"), ensure_ascii=False, indent=1)
     msg = f"🎯 Clear openings: checked {okc + fixed + failed} unposted reels. {okc} already clear, {fixed} openings rewritten to name the subject, {failed} could not be fixed safely (left for the next run). {len(todo) - okc - fixed} still to check."
     print(msg)

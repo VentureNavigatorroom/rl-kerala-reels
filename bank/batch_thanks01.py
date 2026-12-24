@@ -96,3 +96,20 @@ toon("thx08", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ�
  cap_en="Thank you again @joppnh_2255! A GST return blocked after 3 years isn't always the end: on the GST portal, go to Services → Returns → Application for Unbarring Returns. The officer decides, so approval isn't guaranteed. Best is still to file pending returns before 3 years. Got a tip? Comment it.",
  cap_ml="വീണ്ടും നന്ദി @joppnh_2255! മൂന്ന് വർഷം കഴിഞ്ഞ് block ആയ GST റിട്ടേണിന് ഒരു വഴി ഉണ്ട്: GST portal-ൽ Services → Returns → Application for Unbarring Returns. Officer ആണ് തീരുമാനിക്കുന്നത്, അതുകൊണ്ട് ഉറപ്പില്ല. ഏറ്റവും നല്ലത് മൂന്ന് വർഷത്തിനു മുമ്പ് pending റിട്ടേൺ file ചെയ്യുന്നതാണ്. നിങ്ങൾക്കും tip ഉണ്ടോ? Comment ചെയ്യൂ.",
  cap_mg="Veendum nanni @joppnh_2255! Moonnu varsham kazhinju block aaya GST return-inu oru vazhi und: GST portal-il Services → Returns → Application for Unbarring Returns. Officer aanu theerumanikkunnathu, athukondu urappilla. Ettavum nallathu moonnu varshathinu munpu pending return file cheyyunnathaanu. Ningalkkum tip undo? Comment cheyyoo.")
+
+# 24 Dec: @as_h_if commented "PMEGP loan new application edukkunillalo" under a PMEGP reel. He is right: the PMEGP 2.0 portal
+# says fresh applications are presently unavailable until the scheme's continuation (with revised guidelines) is approved
+# (seen 27 Nov, 5 Dec, 17 Dec 2026). Correction + thanks; unposted PMEGP "how to apply" reels are held (OUTDATED.json).
+toon("thx09", "solo", "B", {"A": "വിഷ്ണു", "B": "അപ്പൂപ്പൻ"}, "PMEGP-ക്ക്\nഇപ്പോൾ അപേക്ഷ\nകൊടുക്കാമോ?", [
+ ("A", "അപ്പൂപ്പാ, PMEGP ലോണിനെക്കുറിച്ച് ഒരു തിരുത്ത്. ആഷിഫ് comment-ൽ ചൂണ്ടിക്കാട്ടി. നന്ദി ആഷിഫ്!"),
+ ("B", "ശരിയാണ്. PMEGP portal ഇപ്പോൾ പുതിയ അപേക്ഷ എടുക്കുന്നില്ല."),
+ ("A", "അപ്പോൾ scheme നിർത്തിയോ?"),
+ ("B", "ഇല്ല. Scheme തുടരാനുള്ള പുതിയ അനുമതി വരണം. അത് വന്നാൽ portal വീണ്ടും തുറക്കും."),
+ ("A", "അതുവരെ എന്ത് ചെയ്യാം?"),
+ ("B", "Project report ഇപ്പോഴേ തയ്യാറാക്കി വെക്കാം. പെട്ടെന്ന് ലോൺ വേണമെങ്കിൽ Mudra പോലുള്ള വഴികൾ ബാങ്കിൽ ചോദിക്കാം.")],
+ dict(title="PMEGP ഇപ്പോൾ", rows=[("പുതിയ അപേക്ഷ", "ഇപ്പോൾ എടുക്കുന്നില്ല"), ("Scheme", "പുതിയ അനുമതി കാത്തിരിക്കുന്നു"), ("ഇപ്പോൾ ചെയ്യാം", "Project report തയ്യാറാക്കാം")]),
+ ["PMEGP portal വീണ്ടും തുറക്കുമ്പോൾ ഞങ്ങൾ പറയാം.", "തെറ്റ് കണ്ടാൽ comment-ൽ പറയൂ, ഞങ്ങൾ തിരുത്തും."],
+ "തിരുത്തിയതിന്\nനന്ദി!", CTA_START, mentor="B", series="വിഷ്ണുവിന്റെ കട", scene="office", theme="correction", corrects="pvd019", as_of="2026-12-17", source="https://pmegp.msme.gov.in/",
+ cap_en="Thank you @as_h_if for pointing this out! Right now the PMEGP portal is not taking fresh applications: it says new applications will open once the scheme's continuation, with revised guidelines, is approved. The scheme hasn't been scrapped. Meanwhile you can get your project report ready, and if you need a loan sooner, ask your bank about other options such as Mudra. Spotted something wrong in our reels? Tell us in the comments and we'll correct it.",
+ cap_ml="ചൂണ്ടിക്കാട്ടിയതിന് നന്ദി @as_h_if! ഇപ്പോൾ PMEGP portal പുതിയ അപേക്ഷ എടുക്കുന്നില്ല. Scheme തുടരാനുള്ള പുതിയ അനുമതി വന്നാൽ അപേക്ഷ വീണ്ടും തുറക്കും എന്നാണ് portal പറയുന്നത്. Scheme നിർത്തിയിട്ടില്ല. അതുവരെ project report തയ്യാറാക്കി വെക്കാം; പെട്ടെന്ന് ലോൺ വേണമെങ്കിൽ Mudra പോലുള്ള വഴികൾ ബാങ്കിൽ ചോദിക്കാം. ഞങ്ങളുടെ reel-ൽ തെറ്റ് കണ്ടാൽ comment-ൽ പറയൂ, ഞങ്ങൾ തിരുത്തും.",
+ cap_mg="Choondikkaattiyathinu nanni @as_h_if! Ippol PMEGP portal puthiya apeksha edukkunnilla. Scheme thudaraanulla puthiya anumathi vannaal apeksha veendum thurakkum ennaanu portal parayunnathu. Scheme nirthiyittilla. Athuvare project report thayyaaraakki vekkaam; pettennu loan venamenkil Mudra polulla vazhikal bankil chodikkaam. Njangalude reel-il thettu kandaal comment-il parayoo, njangal thiruthum.")
