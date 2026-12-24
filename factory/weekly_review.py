@@ -81,7 +81,11 @@ def dm_insights():
     key = os.environ.get("OPS_KEY")
     if not key: return ["DM insights: skipped (no OPS_KEY)"]
     try:
-        d = json.load(urllib.request.urlopen(urllib.request.Request(B + "/ops/dmdigest?days=8", headers={**UA, "x-ops-key": key}), timeout=90))
+        d = None
+        for dd in (8, 4, 2):   # 24 Dec: days=8 answered HTTP 500 (worker hardened too); a shorter window still gives the week's lessons
+            try: d = json.load(urllib.request.urlopen(urllib.request.Request(B + f"/ops/dmdigest?days={dd}", headers={**UA, "x-ops-key": key}), timeout=90)); break
+            except Exception as e: print(f"dmdigest days={dd} failed: {e}")
+        if d is None: raise RuntimeError("dmdigest failed for 8, 4 and 2 days")
         items = d.get("items", [])
         if len(items) < 3: return [f"DM insights: only {len(items)} conversations this week, nothing to learn yet"]
         txt = "\n\n".join(f"#{k+1} via {','.join(c['via'])} topic {c['topic']} keywords {','.join(c['kw'])} {'GAVE NUMBER' if c['lead'] else 'no number'}\n" + "\n".join(f"{t['r']}: {t['c']}" for t in c["turns"]) for k, c in enumerate(items))[:60000]

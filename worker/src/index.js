@@ -2384,19 +2384,22 @@ function anon(t, names) {
   return x.slice(0, 500);
 }
 async function dmDigest(env, days = 8) {
-  const cut = Date.now() - days * 86400e3, out = []; let cursor, seen = 0;
+  const cut = Date.now() - days * 86400e3, out = []; let cursor, seen = 0, bad = 0;
   do {
     const L = await env.STATE.list({ prefix: "m:", cursor }); cursor = L.list_complete ? null : L.cursor;
     for (const k of L.keys) {
       if (seen >= +(env.DMD_SCAN || 250) || out.length >= 80) { cursor = null; break; } seen++;
-      const meta = await kv(env, k.name, null); if (!meta) continue;
-      const nums = JSON.stringify(meta).match(/\b1[78]\d{11}\b/g) || []; if (!nums.some(n => +n >= cut)) continue;
-      const th = await kv(env, `t:${k.name.slice(2)}`, []); if (!th.length) continue;
-      const names = [meta.name, meta.username, meta.full_name].filter(Boolean).flatMap(n => [n, ...String(n).split(/\s+/)]);
-      out.push({ via: [...new Set((meta.sources || []).map(s => s.via))].slice(0, 4), topic: meta.topic || null, kw: Object.keys(meta.served_kw || {}).slice(0, 5), lead: !!(meta.phone || meta.lead || meta.number), turns: th.slice(-30).map(m => ({ r: m.role === "user" ? "user" : "bot", c: anon(m.content, names) })) });
+      try {   // 24 Dec (weekly check): /ops/dmdigest?days=8 answered HTTP 500, so the weekly DM insights stopped; one odd record no longer breaks the digest
+        const meta = await kv(env, k.name, null); if (!meta || typeof meta !== "object") continue;
+        const nums = JSON.stringify(meta).match(/\b1[78]\d{11}\b/g) || []; if (!nums.some(n => +n >= cut)) continue;
+        const th = await kv(env, `t:${k.name.slice(2)}`, []); if (!Array.isArray(th) || !th.length) continue;
+        const names = [meta.name, meta.username, meta.full_name].filter(Boolean).flatMap(n => [String(n), ...String(n).split(/\s+/)]);
+        const src = Array.isArray(meta.sources) ? meta.sources : [];
+        out.push({ via: [...new Set(src.map(s => s && s.via).filter(Boolean))].slice(0, 4), topic: meta.topic || null, kw: Object.keys(meta.served_kw || {}).slice(0, 5), lead: !!(meta.phone || meta.lead || meta.number), turns: th.slice(-30).filter(m => m && typeof m === "object").map(m => ({ r: m.role === "user" ? "user" : "bot", c: anon(typeof m.content === "string" ? m.content : JSON.stringify(m.content ?? ""), names) })) });
+      } catch (e) { bad++; }
     }
   } while (cursor);
-  return { days, conversations: out.length, scanned: seen, items: out };
+  return { days, conversations: out.length, scanned: seen, skipped_bad: bad, items: out };
 }
 
 // ---------------- entry points ----------------
