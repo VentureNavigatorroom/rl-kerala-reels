@@ -16,9 +16,4 @@ duo('gt216', 'trader', 'B', 'metro', '3 കാര്യം: ജി.എസ്.ട
  cap_en='What are the penalties and interest charges for delayed GST registration or late return filing? Avoid costly compliance mistakes by staying updated. Comment GST below.',
  cap_mg='GST rules palikkathirikkanam enkil enthellam penalty varum? Mistakes ozhivakkanulla vazhikal enthellam? GST ennu comment cheyyoo.')
 
-desk('gk006', 'online_seller', 'A', 'ഓൺലൈൻ ജി.എസ്.ടി രജിസ്ട്രേഷൻ വേണോ?', [('W', 'wide', 'ജി.എസ്.ടി രജിസ്ട്രേഷൻ ഇല്ലെങ്കിൽ ബിസിനസ് പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ നീ നിയമങ്ങൾ കൃത്യമായി അറിഞ്ഞിരിക്കണം.'), ('W', 'close', 'ഓൺലൈൻ വിൽപ്പനയ്ക്ക് ഇത് ബാധകമാണോ?'), ('K', 'panel:shop', 'നിമ്മി കേരളത്തിന് ഉള്ളിൽ മാത്രമാണ് വിൽപ്പന നടത്തിയത്.'), ('K', 'panel:tick', 'മാർക്കറ്റ്\u200cപ്ലേസ് വഴി പാൻ അടിസ്ഥാനത്തിലുള്ള എൻറോൾമെന്റ് എടുത്തു.'), ('W', 'think:phone', 'അപ്പോൾ കേരളത്തിന് പുറത്തേക്ക് വിൽക്കാതിരുന്നാൽ മതിയോ?'), ('K', 'panel:search', 'ചരക്കുകൾക്ക് നാற்பത് ലക്ഷം വരെ പരിധി ബാധകമാണ്.'), ('K', 'panel:shield', 'അതുകൊണ്ട് കേരളത്തിൽ മാത്രം വിൽക്കുമ്പോൾ ഇത് സഹായകരമാണ്.'), ('W', 'gag:papers', 'ഇത് വളരെ എളുപ്പമാണല്ലോ!'), ('K', 'react:laugh', 'നിയമങ്ങൾ അറിഞ്ഞു പ്രവർത്തിക്കുക.'), ('W', 'close', 'ഇനി കാര്യങ്ങൾ വ്യക്തമാണ്!')],
- 'കേരളത്തിൽ മാത്രം വിൽപ്പന\nപാൻ എൻറോൾമെന്റ് മതി', topics.CTAS['gst'][0], example='നിമ്മി', theme='faq', opener='laptop',
- cap_ml='കേരളത്തിൽ മാത്രം വിൽക്കുമ്പോൾ പാൻ എൻറോൾമെന്റ് മതി. ജി.എസ്.ടി രജിസ്ട്രേഷൻ നിയമങ്ങൾ എന്തൊക്കെയാണ്?',
- cap_en='Selling online in Kerala? Know the PAN enrolment rules for marketplaces.',
- cap_mg='കേരളത്തിൽ മാത്രം വിൽക്കുമ്പോൾ ജി.എസ്.ടി വേണോ?')
 

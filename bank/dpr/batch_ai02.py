@@ -4,11 +4,6 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('dpd223', 'pmegp_dpr', 'A', 'home', 'സബ്സിഡി ലോണിന്\nഫോം മാത്രം മതിയോ?', [('A', 'wide', 'അരുണേ, PMEGP വഴി ലോണിന് അപേക്ഷിച്ചു. പക്ഷെ റിപ്പോർട്ട് ശരിയല്ലെന്ന് പറഞ്ഞു.'), ('V', 'V', 'സ്നേഹേ, അതിലെ അക്കങ്ങൾ തമ്മിൽ ചേരുന്നില്ലേ? പ്രൊജക്ട് കോസ്റ്റ് നോക്കിയോ?'), ('A', 'A', 'മെഷീനും വർക്കിംഗ് ക്യാപിറ്റലും കൂട്ടി എഴുതിയതിൽ തെറ്റുപറ്റി കാണും.'), ('V', 'wide', 'PMEGP പോർട്ടലിൽ അപ്\u200cലോഡ് ചെയ്യാൻ കൃത്യമായ റിപ്പോർട്ട് തന്നെ വേണം.')],
- 'അക്കങ്ങൾ തമ്മിൽ\nപൊരുത്തപ്പെടണം', topics.CTAS['dpr'][0], theme='crm',
- cap_ml='PMEGP അപേക്ഷകളിൽ ഏറ്റവും കൂടുതൽ ചോദ്യങ്ങൾ വരുന്നത് പ്രൊജക്ട് റിപ്പോർട്ടിലെ പിഴവുകൾ കാരണമാണ്. മെഷീൻ ചിലവും പ്രവർത്തന മൂലധനവും കൃത്യമായി രേഖപ്പെടുത്തണം. നിങ്ങൾ അപേക്ഷിച്ചോ?',
- cap_en='Common mistakes in PMEGP applications happen in the project report. Ensure project cost and working capital numbers match perfectly. Are you applying for this scheme?',
- cap_mg='PMEGP apekshayil mukhya prashnam project reportile pizhavaanu. Numbers ellam thammil match aakanam. Ningal apply cheytho?')
 
 duo('dpd224', 'working_capital', 'A', 'metro', 'സിസി ലോണിന്\nഎന്തിനാണ് ഈ\nCMA ഡാറ്റ?', [('A', 'wide', 'കിരണേ, കടയിലേക്ക് സ്റ്റോക്ക് എടുക്കാൻ ലോൺ ചോദിച്ചപ്പോൾ ബാങ്ക് CMA ഡാറ്റ ചോദിച്ചു.'), ('V', 'V', 'അഞ്ജലീ, അത് വലിയ ലോണുകൾക്കും വർക്കിംഗ് ക്യാപിറ്റലിനും ചോദിക്കുന്നതാണ്.'), ('A', 'A', 'ഇതിൽ കഴിഞ്ഞ കൊല്ലത്തെ കണക്കും വരും കൊല്ലത്തെ പ്ലാനും വേണം.'), ('V', 'wide', 'സാധാരണയായി ഒരു CA ആണ് ഈ കണക്കുകൾ സാക്ഷ്യപ്പെടുത്തുന്നത്.')],
  'വർക്കിംഗ് ക്യാപിറ്റലിന്\nCMA ഡാറ്റ', topics.CTAS['dpr'][1], theme='new',

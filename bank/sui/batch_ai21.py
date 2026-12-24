@@ -16,8 +16,3 @@ duo('ud165', 'traditional_innovator', 'A', 'library', 'പത്ത് വർഷ
  cap_en='Ten years after incorporation, standard startup recognition is no longer applicable unless it is deep tech. How old is your business?',
  cap_mg='പത്ത് വർഷം കഴിഞ്ഞ കമ്പനിക്ക് DPIIT കിട്ടുമോ? ഡീപ് ടെക് അല്ലാത്ത കമ്പനികൾക്ക് ഈ കാലാവധി ബാധകമാണ്. നിങ്ങളുടെ സംരംഭത്തിന് എത്ര വർഷമായി?')
 
-desk('uk004', 'tech_founder', 'A', 'DPIIT കിട്ടുമോ?', [('W', 'wide', 'DPIIT അംഗീകാരം കിട്ടുമോ? സത്യം പറ, എന്റെ ബിസിനസ് പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ പ്രൊപ്രൈറ്റർഷിപ്പിന് കിട്ടില്ല.'), ('W', 'close', 'പിന്നെ എങ്ങനെയാണ് അംഗീകാരം കിട്ടുക?'), ('K', 'panel:office', 'ഷബ്ന പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനിയാക്കി മാറ്റി.'), ('K', 'panel:tick', 'അങ്ങനെയാണ് അവൾ അംഗീകാരം നേടിയത്.'), ('W', 'think:docs', 'അപ്പൊ എനിക്കും കമ്പനി രജിസ്റ്റർ ചെയ്യേണ്ടി വരുമോ?'), ('K', 'panel:scale', 'പത്ത് വർഷത്തിൽ താഴെ പ്രായമുള്ള സ്ഥാപനമാകണം.'), ('K', 'panel:growth', 'ടേൺഓവർ ഇരുന്നൂറ് കോടിയിൽ താഴെയായിരിക്കണം.'), ('W', 'gag:papers', 'ഈ വ്യവസ്ഥകൾ പാലിച്ചാൽ മതിയോ സുഹൃത്തേ?'), ('K', 'react:laugh', 'തീർച്ചയായും, ഇന്നൊവേഷൻ കൂടി വേണം.'), ('W', 'close', 'ശരി, ഞാൻ ഉടൻ തന്നെ മാറ്റങ്ങൾ വരുത്താം.')],
- 'വ്യവസ്ഥകൾ അറിഞ്ഞ്\nമുന്നോട്ട് പോകൂ', topics.CTAS['sui'][1], example='ഷബ്ന', theme='new', opener='rejected',
- cap_ml='DPIIT അംഗീകാരം കിട്ടുമോ എന്നറിയാം. നിബന്ധനകൾ മനസ്സിലാക്കൂ.',
- cap_en='Can proprietorship get DPIIT recognition? Know the rules.',
- cap_mg='dpiit rules for businesses')

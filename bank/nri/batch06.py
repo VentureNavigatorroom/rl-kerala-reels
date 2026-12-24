@@ -18,16 +18,6 @@ duo("pvd018", "nri_investing", "B", "gulfroom", "ഇക്കാക്കയു�
  cap_mg="FC-GPR enthaanu? Videshathu thaamasikkunna oraalkku Indian company share koduthaal, athu RBI-ye ariyikkunna form. FEMA (videsha naanya niyamam) prakaaram, share koduthu 30 divasathinakam. Gulf-il ulla aarenkilum ningalude company-il share eduthittundo?")
 
 # faq (explainer): "What is PMEGP?" a returnee hears the name at an Akshaya centre
-duo("pvd019", "gulf_returnee", "B", "akshaya", "\"PMEGP-ക്ക് നോക്ക്\"\nഎല്ലാവരും പറയുന്നു.\nഅതെന്താ?", [
- ("V","wide","സുധേച്ചീ, ബഹ്‌റൈനിൽ നിന്ന് വന്നതേ ഉള്ളൂ. എല്ലാവരും PMEGP-ക്ക് നോക്ക് എന്ന് പറയുന്നു. അതെന്താ?"),
- ("A","A","രമേശേ, പുതിയ സംരംഭം തുടങ്ങുന്നവർക്ക് ബാങ്ക് ലോണും അതിനോടൊപ്പം മാർജിൻ മണി സബ്സിഡിയും ഉള്ള കേന്ദ്ര പദ്ധതി. KVIC ആണ് നോഡൽ ഏജൻസി."),
- ("V","V","അപ്പോ ലോൺ ഉറപ്പല്ലേ?"),
- ("A","A","അല്ല. ലോൺ തീരുമാനിക്കുന്നത് ബാങ്കാ. പുതിയ യൂണിറ്റിന് മാത്രം, സ്വന്തം വിഹിതവും വേണം. ഇപ്പോഴത്തെ ഗൈഡ്‌ലൈൻ നോക്കണം."),
- ("V","wide","പദ്ധതിയുടെ പേര് സർക്കാരിന്റേത്. തീരുമാനം ബാങ്കിന്റേത്.")],
- "PMEGP: ബാങ്ക് ലോൺ +\nസബ്സിഡി, തീരുമാനം ബാങ്കിന്", CTA_NORKA, theme="faq",
- cap_ml="PMEGP എന്താണ്? പുതിയ സംരംഭങ്ങൾക്ക് ബാങ്ക് ലോണും മാർജിൻ മണി സബ്സിഡിയും ഉള്ള കേന്ദ്ര പദ്ധതി (Prime Minister's Employment Generation Programme), KVIC നോഡൽ ഏജൻസി. പുതിയ യൂണിറ്റുകൾക്ക് മാത്രം, സ്വന്തം വിഹിതം വേണം, ലോൺ ബാങ്ക് തീരുമാനിക്കും. ഇപ്പോഴത്തെ ഗൈഡ്‌ലൈൻ നോക്കിയോ?",
- cap_en="What is PMEGP? The Prime Minister's Employment Generation Programme: a bank loan with a margin-money subsidy for new units, with KVIC as the nodal agency. New units only, your own share is needed, and the bank decides the loan. Have you read the live guidelines?",
- cap_mg="PMEGP enthaanu? Puthiya samrambhangalkku bank loan-um margin money subsidy-um ulla kendra padhathi (Prime Minister's Employment Generation Programme), KVIC nodal agency. Puthiya unit-ukalkku maathram, swantham vihitham venam, loan bank theerumaanikkum. Ippozhathe guideline nokkiyo?")
 
 # faq: a husband already has a PMEGP unit; the wife plans a second one; one person per family (self + spouse)
 duo("pvd020", "family_business_nri", "B", "kitchen", "ഭർത്താവിന്\nPMEGP യൂണിറ്റ് ഉണ്ട്.\nഭാര്യയ്ക്കും ഒന്ന്?", [

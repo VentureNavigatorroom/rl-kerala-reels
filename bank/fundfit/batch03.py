@@ -83,17 +83,6 @@ duo('ffd017', 'profitable_shop', 'B', 'gym', '"ഇ.എം.ഐ വേണ്ട,\n
  cap_mg='EMI (loan-inte maasa thavana) loan adachu theernnaal avasaanikkum. Partner-kko investor-kko kodukkunna laabhavihitham avar ullidatholam thudarum. Laabhamulla business-il athu palishayekkaal koodaam. Randum kanakkittu nokkiyittundo?')
 
 # explainer: PMEGP mainly for new units
-duo('ffd018', 'returnee_expand', 'A', 'hospital', 'പി.എം.ഇ.ജി.പി\nഎന്ന് കേട്ടു.\nഅത് എന്താ?', [
- ('V', 'V', 'ആതിരേ, ബന്ധു പറഞ്ഞു പി.എം.ഇ.ജി.പി എടുക്കാൻ. അത് എന്താ?'),
- ('A', 'A', 'മനോജേ, പ്രധാനമന്ത്രിയുടെ തൊഴിൽ പദ്ധതി: സബ്സിഡിയോടുകൂടിയ ലോൺ പദ്ധതി, പ്രധാനമായും പുതിയ യൂണിറ്റുകൾക്ക്.'),
- ('V', 'V', 'എന്റെ ഇപ്പോഴുള്ള ഫാർമസി വലുതാക്കാൻ പറ്റുമോ?'),
- ('A', 'A', 'അതിന് മുമ്പ് യോഗ്യത ഉറപ്പാക്ക്. പദ്ധതി ഉറപ്പിച്ച് പ്ലാൻ ചെയ്യരുത്; അനുമതി ബാങ്കിന്റേതാണ്.'),
- ('V', 'wide', 'ആദ്യം യോഗ്യത, പിന്നെ പ്ലാൻ.'),
- ('A', 'wide', 'അതെ.')],
- 'ആദ്യം യോഗ്യത,\nപിന്നെ പ്ലാൻ', CF, theme='faq',
- cap_ml='പി.എം.ഇ.ജി.പി (പ്രധാനമന്ത്രിയുടെ തൊഴിൽ സൃഷ്ടി പദ്ധതി) പ്രധാനമായും പുതിയ യൂണിറ്റുകൾക്കുള്ള സബ്സിഡിയോടുകൂടിയ ലോൺ പദ്ധതിയാണ്. നിലവിലുള്ള ബിസിനസ് വലുതാക്കാൻ ഇത് ഉറപ്പിച്ച് പ്ലാൻ ചെയ്യും മുമ്പ് യോഗ്യത പരിശോധിക്കുക. നിങ്ങളുടേത് പുതിയ യൂണിറ്റാണോ?',
- cap_en="PMEGP (Prime Minister's Employment Generation Programme) is a loan-with-subsidy scheme mainly for new units. Check eligibility before planning an expansion on it. Is yours a new unit?",
- cap_mg='PMEGP (Pradhaanamanthriyude thozhil srushti paddhathi) pradhaanamaayum puthiya unit-ukalkkulla subsidy-odukoodiya loan paddhathiyaanu. Nilavilulla business valuthaakkaan ithu urappichu plan cheyyum mumbu yogyatha parishodhikkuka. Ningaludethu puthiya unit aano?')
 
 # mistake: rate looks high so equity
 duo('ffd019', 'profitable_shop', 'B', 'beach', 'പലിശ കൂടുതലാണ്.\nഅതുകൊണ്ട്\nഇൻവെസ്റ്റർ മതി', [

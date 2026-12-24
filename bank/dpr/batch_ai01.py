@@ -9,11 +9,6 @@ duo('dpd217', 'mudra_dpr', 'A', 'library', 'എല്ലാ ബാങ്ക് �
  cap_en="There is no single format for project reports across all banks and schemes. Always follow the lender's or scheme's checklist first. Have you prepared your business project report?",
  cap_mg='Ella bank loans-num ore project report format alla. Bank guidelines anusarichu tayarakkanam. Ningalude DPR tayarayo?')
 
-duo('dpd218', 'pmegp_dpr', 'A', 'rooftop', 'PMEGP അപേക്ഷയ്ക്ക്\nപ്രോജക്ട് റിപ്പോർട്ട് നിർബന്ധമാണോ?', [('A', 'wide', 'ശ്യാമേ, PMEGP സ്കീമിൽ അപേക്ഷിക്കുമ്പോൾ റിപ്പോർട്ട് വേണ്ടിവരുമോ?'), ('V', 'V', 'ആര്യേ, അതെ PMEGP അപേക്ഷകൾക്ക് പ്രോജക്ട് റിപ്പോർട്ട് നിർബന്ധമാണ്.'), ('A', 'A', 'അതിൽ എന്തൊക്കെയാണ് ഉൾപ്പെടുത്തേണ്ടത്?'), ('V', 'wide', 'യൂണിറ്റിന്റെ ചെലവും സാമ്പത്തിക സഹായത്തിന്റെ വിവരങ്ങളും വേണം.')],
- 'PMEGP അപേക്ഷയ്ക്ക്\nDPR നിർബന്ധമാണ്', topics.CTAS['dpr'][1], theme='new',
- cap_ml='PMEGP സ്കീമിന് അപേക്ഷിക്കുമ്പോൾ വ്യക്തമായ പ്രോജക്ട് റിപ്പോർട്ട് ആവശ്യമാണ്. ബിസിനസ് വിവരങ്ങളും മൊത്തം സാമ്പത്തിക കണക്കുകളും ഇതിൽ നൽകണം. സംശയങ്ങൾക്ക് കമന്റ് ചെയ്യുക. നിങ്ങൾ PMEGP അപേക്ഷ നൽകിയിട്ടുണ്ടോ?',
- cap_en='A detailed project report is essential for PMEGP applications. It outlines the project cost, means of finance, and promoter background. Are you applying for PMEGP?',
- cap_mg='PMEGP scheme-nu അപേക്ഷിക്കുമ്പോൾ project report nirbandhamanu. Project cost details clear ayi kodukkanam. PMEGP-kku apply cheythitto?')
 
 duo('dpd220', 'term_loan', 'B', 'beach', 'ബാങ്ക് തിരിച്ചടവ് ശേഷി\nഎങ്ങനെയാണ് കണക്കാക്കുന്നത്?', [('A', 'wide', 'നിഖിലേ, ലോൺ തിരിച്ചടക്കാൻ ബിസിനസിന് കഴിയുമോ എന്ന് ബാങ്ക് എങ്ങനെ അറിയും?'), ('V', 'V', 'ദിവ്യേ, റിപ്പോർട്ടിലെ DSCR നോക്കിയാണ് ബാങ്കുകൾ ഇത് വിലയിരുത്തുന്നത്.'), ('A', 'A', 'അതിന് ലാഭക്ഷമതയുടെ കണക്കുകൾ മാത്രം മതിയോ?'), ('V', 'wide', 'വരും വർഷങ്ങളിലെ വിൽപ്പനയും ചെലവും കൃത്യമായി കാണിക്കണം.')],
  'കൃത്യമായ DSCR\nബാങ്ക് ലോണിന് പ്രധാനം', topics.CTAS['dpr'][0], theme='faq',

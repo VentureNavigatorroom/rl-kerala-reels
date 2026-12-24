@@ -22,9 +22,4 @@ duo('ied297', 'service_export', 'B', 'hospital', 'സേവന കയറ്റ�
  cap_en='When should you get an IEC for service exports? Share this with others.',
  cap_mg='Service export cheyyumbol eppozhaanu IEC vendaathu? Share with friends.')
 
-desk('iek009', 'first_exporter', 'A', 'IEC കോഡ് ഇല്ലെങ്കിൽ\nബിസിനസ് പൂട്ടേണ്ടി വരുമോ?', [('W', 'wide', 'സത്യം പറ, IEC കോഡ് ഇല്ലാതെ ബിസിനസ് പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ സാധനങ്ങൾ അയക്കാൻ ഈ കോഡ് നിർബന്ധമാണ്.'), ('W', 'close', 'എന്റെ ബിസിനസ് പാൻ കാർഡ് ഇതിന് ഉപയോഗിക്കാമോ?'), ('K', 'panel:bank', 'പാനുമായി ബന്ധിപ്പിച്ചാണ് DGFT ഈ കോഡ് നൽകുന്നത്.'), ('K', 'panel:certificate', 'ആഷിക് തന്റെ ബിസിനസ് തുടങ്ങിയപ്പോൾ ആദ്യം ഇത് എടുത്തു.'), ('W', 'think:calendar', 'ഇത് ഒരിക്കൽ എടുത്താൽ പിന്നെ പുതുക്കേണ്ടി വരില്ലേ?'), ('K', 'panel:phone', 'എല്ലാ വർഷവും ഏപ്രിൽ മുതൽ ജൂൺ വരെ അപ്ഡേറ്റ് ചെയ്യണം.'), ('K', 'panel:warning', 'അല്ലെങ്കിൽ നിന്റെ കോഡ് അവർ ഡിആക്ടിവേറ്റ് ചെയ്യും.'), ('W', 'gag:papers', 'അയ്യോ, അപ്പോൾ കസ്റ്റംസിൽ സാധനങ്ങൾ കുടുങ്ങുമല്ലോ!'), ('K', 'react:laugh', 'ഓൺലൈനായി ഇത് എളുപ്പത്തിൽ ചെയ്തു തീർക്കാവുന്നതേയുള്ളൂ.'), ('W', 'close', 'ശരി, ഞാൻ ഇപ്പോൾ തന്നെ ഇത് പരിശോധിക്കാം.')],
- 'IEC അപ്ഡേറ്റ് ചെയ്യുക\nബിസിനസ് വളർത്താം', topics.CTAS['iec'][1], example='ആഷിക്', theme='faq', opener='docs',
- cap_ml='വിദേശത്തേക്ക് സാധനങ്ങൾ അയക്കാൻ IEC നിർബന്ധമാണ്. ബിസിനസ് പാനുമായി ബന്ധിപ്പിച്ചാണ് ഇത് നൽകുന്നത്. എല്ലാ വർഷവും ഏപ്രിൽ മുതൽ ജൂൺ വരെ ഇത് നിർബന്ധമായും ഓൺലൈൻ വഴി അപ്ഡേറ്റ് ചെയ്യണം. ഇല്ലെങ്കിൽ കോഡ് റദ്ദാകും.',
- cap_en='Is IEC mandatory for exports? It is linked to your PAN and must be updated online every year between April and June. Failure to update will lead to deactivation. Have you updated yours yet?',
- cap_mg='വിദേശത്തേക്ക് കയറ്റുമതി ചെയ്യാൻ IEC എടുക്കുന്നത് എങ്ങനെയെന്ന് അറിയാമോ?')
 

@@ -28,9 +28,4 @@ duo('rct117', 'late_filer', 'B', 'office', '3 കാര്യം:\nകമ്പ�
  cap_en='Three tips to make company filing smooth and penalty-free. Keep track.\nComment ROC.',
  cap_mg='Company filing eluppamakkan moonu karyangal shraddikkuka. Krithyatha palikkuka.\nROC enn comment cheyoo.')
 
-desk('rck001', 'dormant_company', 'A', 'ബിസിനസ് ഇല്ല.\nപിന്നെന്തിന് ഫയലിംഗ്?', [('W', 'wide', 'സത്യം പറ, റോസ്മേരിയുടെ കമ്പനിയിൽ ഈ വർഷം ഇടപാടുകൾ ഒന്നും ഇല്ല. പിന്നെ ഞാൻ ആർ ഒ സി ഫയലിംഗ് ചെയ്യേണ്ടി വരുമോ?'), ('K', 'react:mouth', 'തീർച്ചയായും ചെയ്യണം. പക്ഷേ അത് നീ തന്നെ ശ്രദ്ധയോടെ ചെയ്യണം.'), ('W', 'close', 'ബിസിനസ് നടക്കാത്ത കമ്പനിക്ക് റിട്ടേൺ വേണോ?'), ('K', 'panel:laptop', 'അവൾ പൂജ്യം ഇടപാടാണെങ്കിലും കൃത്യമായി എ ജി എം നടത്തി.'), ('K', 'panel:docs', 'പിന്നെ ഓഡിറ്റ് ചെയ്ത കണക്കുകളും വാർഷിക റിട്ടേണും സമർപ്പിച്ചു.'), ('W', 'think:warning', 'ഇത് ചെയ്യാതിരുന്നാൽ എന്താണ് സംഭവിക്കുക?'), ('K', 'panel:notice', 'തുടർച്ചയായി 3 വർഷം ഫയലിംഗ് മുടങ്ങിയാൽ കമ്പനി പിരിച്ചുവിടും.'), ('K', 'panel:cross', 'കൂടാതെ ഡയറക്ടർമാർക്ക് 5 വർഷത്തേക്ക് വിലക്കും വരും.'), ('W', 'gag:shake', 'ഇത് വലിയ പണിയാണല്ലോ!'), ('K', 'wide', 'ബിസിനസ് ഇല്ലെങ്കിലും നിയമപരമായ കണക്കുകൾ നൽകണം.'), ('W', 'close', 'ഞാൻ ഉടൻ തന്നെ റിട്ടേൺ ഫയൽ ചെയ്യാം.')],
- 'ഇടപാടുകൾ ഇല്ലെങ്കിലും\nറിട്ടേൺ നിർബന്ധം', topics.CTAS['roc'][0], example='റോസ്മേരി', theme='faq', opener='calendar',
- cap_ml='ഇടപാടുകൾ ഇല്ലെങ്കിലും കമ്പനികൾ വാർഷിക ഫയലിംഗ് മുടക്കരുത്.',
- cap_en='Dormant companies must still complete annual ROC filings.',
- cap_mg='ഇടപാടുകൾ ഇല്ലെങ്കിലും കമ്പനിയുടെ വാർഷിക ഫയലിംഗ് ചെയ്യേണ്ടതാണ്.')
 

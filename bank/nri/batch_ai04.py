@@ -16,11 +16,6 @@ duo('pvd115', 'nri_investing', 'B', 'library', 'ഗൾഫിലെ സുഹൃ�
  cap_en='When non-residents invest in your company, you must follow FEMA regulations. Forms like FC-GPR must be filed within 30 days of issuing shares. Comment PRAVASI for help.',
  cap_mg='Videshathullavar nattile companyil invest cheyyumbol FEMA rules palikkanam. FC-GPR poleyulla formukal samayathinu file cheyyanam. Kooduthal ariyan PRAVASI ennu comment cheyyoo.')
 
-duo('pvd116', 'family_business_nri', 'B', 'home', 'ഗൾഫിലുള്ള ഇക്കയ്ക്ക് വേണ്ടി\nനാട്ടിൽ ബിസിനസ് തുടങ്ങാമോ?', [('A', 'wide', 'അരുണേ, ഇക്ക ഇപ്പോഴും ദുബായിലാണ്, പുള്ളിയുടെ പേരിൽ ഇവിടെ PMEGP ലോൺ എടുക്കാൻ പറ്റുമോ?'), ('V', 'V', 'സ്നേഹേ, പറ്റില്ല, ലോൺ എടുക്കുന്ന ആൾക്ക് പതിനെട്ട് വയസ്സ് തികയണം, നാട്ടിൽ ഉണ്ടായിരിക്കണം.'), ('A', 'A', 'അപ്പോൾ പുള്ളി വന്നാലോ? എട്ടാം ക്ലാസ് പാസായ സർട്ടിഫിക്കറ്റും കയ്യിലുണ്ട്.'), ('V', 'wide', 'പുതിയ യൂണിറ്റ് തുടങ്ങാൻ പത്ത് ലക്ഷത്തിന് മുകളിൽ ലോൺ വേണമെങ്കിൽ എട്ടാം ക്ലാസ് നിർബന്ധമാണ്.')],
- 'നാട്ടിൽ നിൽക്കുന്നവർക്ക്\nമാത്രമേ ഈ ലോൺ', topics.CTAS['nri'][0], theme='crm',
- cap_ml='PMEGP ലോൺ എടുക്കാൻ അപേക്ഷകൻ നാട്ടിൽ ഉണ്ടായിരിക്കണം. വിദ്യാഭ്യാസ യോഗ്യതയും പ്രായവും ഇതിൽ പ്രധാനമാണ്. നിങ്ങളുടെ ബിസിനസ് പ്ലാൻ അനുസരിച്ച് ബാങ്കാണ് ലോൺ തീരുമാനിക്കുന്നത്. ഈ വീഡിയോ പ്രവാസിയായ ആ സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
- cap_en='The applicant must be present in India to apply for a PMEGP loan. Education and age criteria apply based on the project cost. Send this video to a friend in the Gulf.',
- cap_mg='PMEGP loan edukkan apekshakan nattil undayirikkanam. Vidyabhyasa yogyathayum prayavum ellam bank nokkum. Ee video pravasiyaya aa suhruthinu ayachu kodukkoo.')
 
 duo('pvd117', 'mudra_repeat', 'B', 'metro', 'മുദ്ര ലോൺ അടച്ചുതീർത്തു\nഇനി 20 ലക്ഷം കിട്ടുമോ?', [('A', 'wide', 'കിരണേ, ഞാൻ അഞ്ച് ലക്ഷത്തിന്റെ മുദ്ര ലോൺ അടച്ചുതീർത്തു, ഇനി പത്ത് ലക്ഷത്തിന് മുകളിൽ കിട്ടുമോ?'), ('V', 'V', 'അഞ്ജലീ, തരുൺ ലോൺ കൃത്യമായി അടച്ചുതീർത്തവർക്ക് തരുൺ പ്ലസ് വഴി ഇരുപത് ലക്ഷം വരെ കിട്ടാം.'), ('A', 'A', 'സബ്സിഡി ഉണ്ടാവുമോ? അതോ വെറും ലോൺ മാത്രമാണോ?'), ('V', 'wide', 'ഇത് ബാങ്ക് നൽകുന്ന ലോൺ ആണ്, സബ്സിഡി ഉണ്ടാവില്ല, ബാങ്കിന്റെ നിബന്ധനകൾ പാലിക്കണം.')],
  'പഴയ ലോൺ അടച്ചാൽ\nഅടുത്ത ഘട്ടം', topics.CTAS['nri'][0], theme='faq',
@@ -34,8 +29,3 @@ duo('pvd118', 'nri_investing', 'A', 'rooftop', 'ഷെയറുകൾ കൈമ�
  cap_en='Filing FC-TRS is mandatory when transferring shares to or from a non-resident. Delays can lead to penalties under FEMA. Comment PRAVASI for guidance.',
  cap_mg='Company share pravasikalkko videshikalkko kaimarumpol FC-TRS file cheyyanam. Ithu vaikiyal RBI rules anusarichu prashnamakum. Ariyan PRAVASI ennu comment cheyyoo.')
 
-duo('pvt119', 'returnee_loan', 'B', 'classroom', 'PMEGP ലോൺ എടുക്കാൻ\nശ്രദ്ധിക്കേണ്ട 3 കാര്യങ്ങൾ', [('A', 'wide', 'ആദർശേ, നാട്ടിൽ ബിസിനസ് തുടങ്ങാൻ PMEGP ലോൺ നോക്കുന്നുണ്ട്, എന്തൊക്കെ ശ്രദ്ധിക്കണം?'), ('V', 'V', 'നിമ്മീ, ഒന്ന്, പുതിയ യൂണിറ്റുകൾക്ക് മാത്രമേ ലോൺ കിട്ടൂ, നിലവിലുള്ള ബിസിനസിന് പറ്റില്ല.'), ('A', 'A', 'രണ്ട്, കുടുംബത്തിൽ ഒരാൾക്ക് മാത്രമേ ഈ ആനുകൂല്യം ലഭിക്കുകയുള്ളൂ.'), ('V', 'wide', 'മൂന്ന്, പത്ത് ലക്ഷത്തിന് മുകളിലുള്ള മാനുഫാക്ചറിംഗ് യൂണിറ്റിന് എട്ടാം ക്ലാസ് പാസായിരിക്കണം.')],
- 'പുതിയ ബിസിനസിന്\nഈ സ്കീം നോക്കാം', topics.CTAS['nri'][0], theme='tip',
- cap_ml='PMEGP ലോൺ എടുക്കുന്നതിന് മുൻപ് ശ്രദ്ധിക്കേണ്ട നിബന്ധനകൾ ഇവയാണ്. പുതിയ സംരംഭങ്ങൾ തുടങ്ങുന്നവർക്ക് ഇത് വലിയ സഹായമാകും. സംശയങ്ങൾക്ക് PRAVASI എന്ന് കമന്റ് ചെയ്യൂ.',
- cap_en='Keep these PMEGP rules in mind before applying for a loan. It is meant for new units and has specific education criteria. Comment PRAVASI for the full checklist.',
- cap_mg='PMEGP loan edukkan ee 3 karyangal sradhikkanam. Puthiya business thudangunnavarkku ithu upakarapedum. Samshyangalkku PRAVASI ennu comment cheyyoo.')

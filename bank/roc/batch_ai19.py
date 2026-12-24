@@ -46,9 +46,4 @@ duo('rct130', 'new_company_roc', 'B', 'beach', '3 കാര്യങ്ങൾ:\n
  cap_en='3 essential ROC steps for new companies: Appoint 1st auditor in 30 days, file INC-20A in 180 days, and hold AGM by 30 September. Comment below to stay compliant.',
  cap_mg='Puthiya company thudangiyal 30 divasathinakam auditor, 180 divasathinakam INC-20A, September 30-nu munpu AGM cheyyanam. Kooduthal ariyan comment cheyyu.')
 
-desk('rck002', 'llp_owner', 'A', 'LLP ഫയലിംഗ് വൈകിയാൽ\nഅപകടമാണോ?', [('W', 'wide', 'LLP-യുടെ ROC ഫയലിംഗ് വൈകിയാൽ കമ്പനി പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ പൂജ്യം വരുമാനമുള്ള LLP ആണെങ്കിലും നീ കുടുങ്ങും.'), ('W', 'close', 'ഒരു കച്ചവടവും നടന്നില്ലെങ്കിൽ പിന്നെ എന്താണ് സമർപ്പിക്കേണ്ടത്?'), ('K', 'panel:shop', 'ടീന ഇതുപോലെ ബിസിനസ്സ് ഇല്ലാത്ത LLP ഫയൽ ചെയ്യാതെ വച്ചിരുന്നു.'), ('K', 'panel:notice', 'എട്ട് മാസം കഴിഞ്ഞപ്പോൾ അവൾക്ക് വലിയ നോട്ടീസ് വന്നു.'), ('W', 'think:calendar', 'ബിസിനസ്സ് തുടങ്ങുമ്പോൾ മാത്രം ഫയൽ ചെയ്താൽ പോരേ?'), ('K', 'panel:docs', 'മേയ് 30-ന് മുമ്പ് ഫോം 11-ഉം ഒക്ടോബർ 30-ന് മുമ്പ് ഫോം 8-ഉം നൽകണം.'), ('K', 'panel:tick', 'പ്രവർത്തനം ഇല്ലെങ്കിലും ഈ രണ്ട് ഫോമുകളും നിർബന്ധമായി നൽകണം.'), ('W', 'gag:shake', 'എന്റെ ദൈവമേ, തീയതികൾ എല്ലാം കലണ്ടറിൽ കുറിച്ചു വെക്കട്ടെ!'), ('K', 'react:smile', 'സമയത്ത് കാര്യങ്ങൾ ചെയ്താൽ നിന്റെ ബിസിനസ്സ് സുരക്ഷിതമായിരിക്കും.')],
- 'LLP വരുമാനം പൂജ്യമായാലും\nഫയലിംഗ് മുടക്കരുത്', topics.CTAS['roc'][1], example='ടീന', theme='crm', opener='calendar',
- cap_ml='LLP ആണെങ്കിൽ ബിസിനസ്സ് ഒന്നും നടന്നിട്ടില്ലെങ്കിലും ആനുവൽ ഫയലിംഗ് നിർബന്ധമാണ്. ഫോം 11 മേയ് 30-നും ഫോം 8 ഒക്ടോബർ 30-നും മുമ്പ് നൽകണം. നിങ്ങളുടെ LLP ഫയലിംഗ് കൃത്യമാണോ?',
- cap_en='For an LLP, annual filing is mandatory even with zero turnover. Form 11 is due by 30 May and Form 8 by 30 October. Have you submitted your LLP forms on time?',
- cap_mg='LLP ആണെങ്കിൽ ബിസിനസ്സ് ഒന്നും നടന്നിട്ടില്ലെങ്കിലും ആനുവൽ ഫയലിംഗ് നിർബന്ധമാണ്. ഫോം 11 മേയ് 30-നും ഫോം 8 ഒക്ടോബർ 30-നും മുമ്പ് നൽകണം. നിങ്ങളുടെ LLP ഫയലിംഗ് കൃത്യമാണോ?')
 

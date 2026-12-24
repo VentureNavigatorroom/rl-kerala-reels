@@ -28,9 +28,4 @@ duo('ud177', 'grant_seeker', 'A', 'home', 'ആർക്കൊക്കെയാ�
  cap_en='Send this video to your friends who are planning to start a new business. Share it with your entrepreneur friend.',
  cap_mg='Puthiyതായി business thudangan agrahikkunna friends-inu ee video ayachu kodukku. Startup thudangunna frind-inu.')
 
-desk('uk006', 'grant_seeker', 'A', 'സ്റ്റാർട്ടപ്പ് ഇന്ത്യ\nഡി.പി.ഐ.ഐ.ടി.\nരജിസ്ട്രേഷൻ വേണോ?', [('W', 'wide', 'ഡി.പി.ഐ.ഐ.ടി. രജിസ്ട്രേഷൻ ഇല്ലാതെ സ്റ്റാർട്ടപ്പ് ബിസിനസ് പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ പുതിയ ഉൽപ്പന്നമോ സേവനമോ മെച്ചപ്പെടുത്തലോ നീ തന്നെ തെളിയിക്കണം.'), ('W', 'close', 'പ്രൊപ്രൈറ്റർഷിപ്പിന് ഇത് കിട്ടുമോ?'), ('K', 'panel:docs', 'കാവ്യ ചെയ്തത് പോലെ പ്രൊപ്രൈറ്റർഷിപ്പിന് ഡി.പി.ഐ.ഐ.ടി. അംഗീകാരം കിട്ടില്ല.'), ('K', 'panel:clock', 'സംരംഭം തുടങ്ങി പത്ത് വർഷത്തിന് താഴെയായിരിക്കണം.'), ('W', 'think:scale', 'ടേൺഓവർ പരിധി എത്രയാണ്?'), ('K', 'panel:cross', 'ഏതെങ്കിലും വർഷം ടേൺഓവർ ഇരൂനൂറ് കോടി കവിയാൻ പാടില്ല.'), ('K', 'panel:tick', 'പേറ്റൻ്റ് ഫയലിംഗിൽ എൺപത് ശതമാനം ഇളവ് ലഭിക്കും.'), ('W', 'gag:papers', 'ഈ പേപ്പർ വർക്കുകൾ കണ്ട് തല പെരുത്തു!'), ('K', 'react:laugh', 'നിയമങ്ങൾ കൃത്യമായി അറിഞ്ഞാൽ ടെൻഷൻ കുറയ്ക്കാം.')],
- 'ഡി.പി.ഐ.ഐ.ടി. അംഗീകാരം\nശരിയായ വഴിക്ക് നേടാം', topics.CTAS['sui'][1], example='കാവ്യ', theme='faq', opener='certificate',
- cap_ml='ഡി.പി.ഐ.ഐ.ടി. അംഗീകാരത്തിന് എന്തൊക്കെ മാനദണ്ഡങ്ങളാണെന്ന് നോക്കാം. പ്രൈവറ്റ് ലിമിറ്റഡ് അല്ലെങ്കിൽ എൽ.എൽ.പി. കമ്പനികൾക്ക് ഇത് ലഭിക്കും. ടേൺഓവർ പരിധിയും മറ്റ് നിബന്ധനകളും അറിഞ്ഞിരിക്കുക.',
- cap_en='Understand the criteria for DPIIT recognition under Startup India. Private limited companies, LLPs, and registered partnerships are eligible with proper innovation focus.',
- cap_mg='startup recognition requirements')
 

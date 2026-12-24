@@ -10,11 +10,6 @@ duo('pvd140', 'gulf_returnee', 'A', 'beach', 'രണ്ട് വർഷം വ�
  cap_en='Keralites who returned for good after at least 2 years abroad can apply for NDPREM loans through partner banks. Interest subsidies are available for timely repayment. Want to know more?',
  cap_mg='Randu varshamengilum videshath joli cheyth thirichu vannavarkku NDPREM vazhi loan edukkaam. Bankukal vazhiyaanu ithu nalkunnath. Kooduthal ariyanamo?')
 
-duo('pvd141', 'returnee_loan', 'B', 'office', 'PMEGP ലോണും NORKA\nസബ്സിഡിയും ഒന്നിച്ച്\nകിട്ടുമോ?', [('A', 'wide', 'രാഹുലേ, പുതിയ കട തുടങ്ങാൻ PMEGP ലോണും NORKA സബ്സിഡിയും ഒന്നിച്ച് കിട്ടുമോ?'), ('V', 'V', 'നേഹ, ഇല്ല, ഒരു ബിസിനസ് യൂണിറ്റിന് ഒരു സർക്കാർ സബ്സിഡി മാത്രമേ കിട്ടുകയുള്ളൂ.'), ('A', 'A', 'അതായത് PMEGP എടുത്താൽ പിന്നെ മറ്റൊരു സ്കീമിൽ നിന്ന് ആനുകൂല്യം കിട്ടില്ല.'), ('V', 'wide', 'ഏത് സ്കീമാണ് നിങ്ങളുടെ ബിസിനസിന് ലാഭകരം എന്ന് ആദ്യം തന്നെ നോക്കണം.')],
- 'ഒരു ബിസിനസിന്\nഒരു സബ്സിഡി മാത്രം', topics.CTAS['nri'][1], theme='crm',
- cap_ml='പുതിയ ബിസിനസ് തുടങ്ങുമ്പോൾ പലർക്കുമുള്ള സംശയമാണിത്. ഒരു യൂണിറ്റിന് ഒരു സർക്കാർ സബ്സിഡി മാത്രമേ ലഭിക്കൂ. ഏതാണ് നിങ്ങൾക്ക് അനുയോജ്യം എന്ന് പരിശോധിക്കൂ.',
- cap_en='You cannot claim two government subsidies for the same business unit. Choose between PMEGP or other schemes like NDPREM based on your project needs. Do you have questions?',
- cap_mg='Oru business unitinu oru sarkar subsidy mathrame kittu. PMEGP nallathano atho NORKA aano ennu aadyame theerumanikkuka. Ningalkku samshayam undo?')
 
 duo('pvd142', 'nri_investing', 'B', 'rooftop', 'വിദേശത്തുള്ള സുഹൃത്ത്\nനിങ്ങളുടെ കമ്പനിയിൽ\nപണം മുടക്കിയാൽ', [('A', 'wide', 'ശ്യാമേ, നാട്ടിലെ കമ്പനിയിൽ ഷെയർ കൊടുത്ത് വിദേശത്ത് നിന്ന് ഫണ്ട് വാങ്ങിയാൽ RBI അറിയിക്കണോ?'), ('V', 'V', 'ആര്യേ, അതെ, FC-GPR എന്ന ഫോം വഴി ഷെയർ ഇഷ്യൂ ചെയ്ത് 30 ദിവസത്തിനുള്ളിൽ അറിയിക്കണം.'), ('A', 'A', 'ഇതൊക്കെ ചെയ്യാതിരുന്നാൽ പിന്നീട് വലിയ പിഴ അടയ്ക്കേണ്ടി വരുമെന്ന് കേട്ടിട്ടുണ്ട്.'), ('V', 'wide', 'FEMA നിയമങ്ങൾ കൃത്യമായി പാലിച്ചില്ലെങ്കിൽ കമ്പനിയുടെ ഭാവിയിൽ അത് തടസ്സമാകും.')],
  'വിദേശ ഫണ്ട് കിട്ടിയാൽ\nFC-GPR മറക്കരുത്', topics.CTAS['nri'][0], theme='new',

@@ -16,8 +16,3 @@ duo('ffd029', 'direct_import', 'A', 'metro', 'ചൈനയിൽ നിന്ന
  cap_en='Importing stock directly seems profitable. But you cannot do it without an IEC. Customs duty and other rules must be considered. Does your product require an IEC?',
  cap_mg='Puraththuninndu neeridht stock koduvraattum laabakaramaneennna thonnam. Ennaale IEC illaathay ith cheyyaan saadhya mall. Customs dutyum mattiyum niyamangalum kannakiledukkanna. Ningalude product-in IEC vendathanam?')
 
-duo('ffd030', 'returnee_expand', 'A', 'beach', 'ഗൾഫിൽ നിന്ന് തിരിച്ചുവന്നു.\nബിസിനസ് തുടങ്ങാൻ ഏത് ഷെമ?\nനോർക്ക മാത്രമല്ല.', [('A', 'wide', 'നിഖിലേ, ഗൾഫിൽ നിന്ന് വന്നു. കൊല്ലത്തിൽ ബിസിനസ് തുടങ്ങാം.'), ('V', 'V', 'ദിവ്യേ, ഏത് ഷെമ ഉപയോഗിക്കാം? നോർക്ക മാത്രമാണോ?'), ('A', 'A', 'നോർക്കയ്ക്ക് സ്വന്തം നിയമങ്ങൾ ഉണ്ട്. പി.എം.ഇ.ജി.പി പുതിയ യൂണിറ്റുകൾക്കാണ്.'), ('V', 'wide', 'നിങ്ങളുടെ യോഗ്യത പരിശോധിച്ച് ശരിയായ ഷെമ തിരഞ്ഞെടുക്കൂ.')],
- 'യോഗ്യത പരിശോധിക്കൂ.\nശരിയായ ഷെമ തിരഞ്ഞെടുക്കൂ.', topics.CTAS['fundfit'][1], theme='crm',
- cap_ml='ഗൾഫിൽ നിന്ന് മലയാളത്തിലേക്ക് തിരിച്ചുവരുന്നവർക്കു വേണ്ടി നിരവധി സർക്കാർ ഷെമുകൾ ഉണ്ട്. നോർക്കയ്ക്ക് സ്വന്തം നിയമങ്ങളുണ്ട്. പി.എം.ഇ.ജി.പി പ്രധാനമായും പുതിയ യൂണിറ്റുകൾക്കാണ്. നിങ്ങളുടെ ബിസിനസ് അനുയോജ്യമാണോ എന്നറിയാം.',
- cap_en='There are many government schemes for returnees from the Gulf. Norka has its own specific rules. PMEGP is mainly for new units. Find out if your business qualifies for any of these.',
- cap_mg='Gulf-il ninnu Malayalam-ilekk thirichuvarnessukku vendhi niravadhi sarkara scheme-kal undu. Norka-ku savntham niyamangal undu. PMEGP pradhanaayam puthiya unit-kk aanu. Ningalude business anujoyamaanonam enna ariyaam.')

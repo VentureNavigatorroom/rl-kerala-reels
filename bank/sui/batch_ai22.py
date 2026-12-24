@@ -28,8 +28,3 @@ duo('ud171', 'tech_founder', 'A', 'office', 'ടേൺഓവർ പരിധി 
  cap_en='Annual turnover must not exceed the specified limit to maintain startup status. Recent notifications have updated these thresholds. Is your startup within the eligible limit?',
  cap_mg='Company-ude annual turnover limit kavadaruthu. Puthiya notification anusarichu ithil mattangal vanthundu.')
 
-desk('uk005', 'tech_founder', 'A', 'DPIIT രജിസ്ട്രേഷൻ\nഇന്നൊവേഷൻ വേണോ?', [('W', 'wide', 'എന്റെ ആപ്പിന് വലിയ ഇന്നൊവേഷൻ ഇല്ല. DPIIT കിട്ടില്ലേ?'), ('K', 'react:shock', 'ഇല്ല. നിലവിലുള്ള സർവീസിൽ വലിയ മാറ്റം കൊണ്ടുവരണമെന്ന് മാത്രം.'), ('W', 'close', 'ഹേമ വെബ്സൈറ്റ് തുടങ്ങിയത് പോലെയാണോ?'), ('K', 'wide', 'ഹേമ സർവീസ് വേഗത്തിലാക്കി. സ്കെയിലബിൾ മോഡൽ ഉണ്ടെന്ന് തെളിയിച്ചു.'), ('K', 'panel:certificate', 'Pvt Ltd അല്ലെങ്കിൽ LLP ആയിരിക്കണം. പത്ത് വർഷത്തിനുള്ളിലായിരിക്കണം.'), ('K', 'panel:calendar', 'ടേൺഓവർ ഇരുനൂറ് കോടി കടക്കരുത്. സ്കെയിലബിൾ ആയിരിക്കണം.'), ('W', 'gag:papers', 'ഇത്രയും നിബന്ധനകൾ! ഞാൻ അറിഞ്ഞില്ല.'), ('K', 'react:laugh', 'പ്ലാൻ കൃത്യമായി ഉണ്ടെങ്കിൽ പ്രോസസ് എളുപ്പമാണ്. ധൈര്യമായി തുടങ്ങൂ.'), ('W', 'close', 'ശരി, ഞാൻ നാളെ തന്നെ അപേക്ഷിക്കാം.')],
- 'സ്കെയിലബിൾ ആയാൽ\nDPIIT എളുപ്പമാണ്', topics.CTAS['sui'][0], example='ഹേമ', theme='new', opener='idea',
- cap_ml='DPIIT അംഗീകാരം ലഭിക്കാൻ Pvt Ltd അല്ലെങ്കിൽ LLP ആയിരിക്കണം. ഇരുനൂറ് കോടി കടക്കാത്ത സ്കെയിലബിൾ മോഡൽ വേണം. നിങ്ങളുടെ ബിസിനസ് യോഗ്യമാണോ?',
- cap_en='DPIIT recognition requires Pvt Ltd or LLP status and a scalable model. Turnover must be under 200 crore. Is your startup eligible?',
- cap_mg='DPIIT recognition requires Pvt Ltd or LLP status. Turnover must be under 200 crore. Is your startup eligible?')

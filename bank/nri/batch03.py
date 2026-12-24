@@ -18,16 +18,6 @@ duo("pvd007", "family_business_nri", "B", "thattukada", "തട്ടുകട �
  cap_mg="Ippol nadakkunna kada valuthaakkaan PMEGP nokkunnundo? PMEGP puthiya unit-ukalkkaanu; nilavilulla unit-ukalkkum mattoru sarkkaar subsidy kittiya unit-ukalkkum arhathayilla. Loan bank aanu theerumaanikkunnathu; ippozhathe nibandhanakal nokku. Ningalude business puthiyathaano, nilavilullathaano?")
 
 # crm (returnee planning a village unit, invented): a woman weaver in a village; special category rural rate, own share 5%
-duo("pvd008", "gulf_returnee", "B", "handloom", "ഗ്രാമത്തിൽ\nകൈത്തറി യൂണിറ്റ്.\nസ്വന്തം പങ്ക് എത്ര?", [
- ("A","wide","കുമാറേ, ഷാർജയിലെ ജോലി വിട്ടു. ഗ്രാമത്തിൽ ഒരു കൈത്തറി യൂണിറ്റ് തുടങ്ങണം. PMEGP-യിൽ എന്റെ പങ്ക് എത്ര വേണം?"),
- ("V","V","ലീലേ, സ്ത്രീകൾ പ്രത്യേക വിഭാഗത്തിലാണ്. സ്വന്തം പങ്ക് പ്രോജക്റ്റിന്റെ 5%. ജനറൽ വിഭാഗത്തിന് 10%."),
- ("A","A","സബ്സിഡിയോ? അതും ഗ്രാമമാണോ നഗരമാണോ എന്ന് നോക്കിയാണോ?"),
- ("V","V","അതെ, പ്രത്യേക വിഭാഗത്തിന് ഗ്രാമത്തിൽ 35%, നഗരത്തിൽ 25%. പക്ഷേ ലോൺ ബാങ്ക് അനുവദിച്ചാൽ മാത്രം."),
- ("A","wide","അർഹത നോക്കി, പങ്ക് ഒരുക്കി, പിന്നെ അപേക്ഷ.")],
- "സ്വന്തം പങ്ക് ആദ്യം\nഒരുക്കൂ", CTA_PRAVASI, theme="crm",
- cap_ml="PMEGP-യിൽ സ്വന്തം പങ്ക്: ജനറൽ വിഭാഗം പ്രോജക്റ്റിന്റെ 10%, സ്ത്രീകൾ ഉൾപ്പെടെ പ്രത്യേക വിഭാഗങ്ങൾ 5%. മാർജിൻ മണി സബ്സിഡി ജനറൽ 15% (നഗരം) / 25% (ഗ്രാമം), പ്രത്യേക വിഭാഗം 25% / 35%. ലോൺ ബാങ്കാണ് അനുവദിക്കുന്നത്; സബ്സിഡി ഉറപ്പല്ല. ഇപ്പോഴത്തെ ഗൈഡ്‌ലൈൻ നോക്കൂ. നിങ്ങളുടെ യൂണിറ്റ് ഗ്രാമത്തിലാണോ നഗരത്തിലാണോ?",
- cap_en="A woman back from Sharjah plans a handloom unit in her village. Under PMEGP, own contribution is 10% of project cost for the general category and 5% for special categories, women included. Margin-money subsidy: general 15% urban / 25% rural, special 25% / 35%. The bank sanctions the loan, so nothing is certain; check the current guidelines. Is your unit rural or urban?",
- cap_mg="PMEGP-yil swantham panku: general category project-inte 10%, sthreekal ulppede special categories 5%. Margin money subsidy general 15% (nagaram) / 25% (graamam), special 25% / 35%. Loan bank aanu anuvadikkunnathu; subsidy urappalla. Ippozhathe guidelines nokku. Ningalude unit graamathilaano nagarathilaano?")
 
 # new: a returnee who already got a NORKA subsidy for the same unit plans PMEGP subsidy on top
 duo("pvd009", "returnee_loan", "B", "veranda", "ഒരു യൂണിറ്റിന്\nരണ്ട് സബ്സിഡി\nഎന്നാ കണക്ക്", [

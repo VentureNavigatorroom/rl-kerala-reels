@@ -18,16 +18,6 @@ duo("pvd010", "gulf_returnee", "B", "rubber", "15 ലക്ഷത്തിന്
  cap_mg="Gulf-il ninnu vannu PMEGP-yil valiya nirmaana unit plan cheyyunnundo? 10 lakh-inu mukalilulla nirmaana project-inu (service-inu 5 lakh-inu mukalil) ettaam class pass venam. Live guideline nokku, loan bank-inte theerumaanamaanu. Ningalude project ethrayudethaanu?")
 
 # faq: a Kuwait returnee wants the PMEGP unit in his 17-year-old son's name; the applicant must be 18+
-duo("pvd011", "family_business_nri", "B", "home", "\"യൂണിറ്റ് മോന്റെ\nപേരിൽ ആക്കാം\"\nമോന് 17 വയസ്സ്", [
- ("V","wide","സ്നേഹേ, കുവൈത്തിൽ നിന്ന് വന്ന സ്ഥിതിക്ക് PMEGP യൂണിറ്റ് മോന്റെ പേരിൽ എടുക്കാം. അവന്റെ ഭാവിക്ക് നല്ലതല്ലേ?"),
- ("A","A","അരുണേട്ടാ, അവന് 17 വയസ്സേ ആയിട്ടുള്ളൂ. PMEGP-യിൽ അപേക്ഷകന് 18 വയസ്സ് കഴിയണം."),
- ("V","V","അപ്പോ അടുത്ത വർഷം വരെ കാക്കണോ?"),
- ("A","A","ആരുടെ പേരിൽ, ആര് നടത്തും എന്ന് ഒന്നിച്ച് ആലോചിക്കാം. ലൈവ് ഗൈഡ്‌ലൈൻ നോക്കി ഉറപ്പാക്ക്. ലോൺ തീരുമാനം ബാങ്കിന്റേത്."),
- ("V","wide","ഭാവി അവന്റേതാണ്, പക്ഷേ ഒപ്പിടാൻ 18 വേണം.")],
- "PMEGP അപേക്ഷകന്\n18 വയസ്സ് കഴിയണം", CTA_PRAVASI, theme="faq",
- cap_ml="PMEGP യൂണിറ്റ് മക്കളുടെ പേരിൽ എടുക്കാൻ പ്ലാനുണ്ടോ? അപേക്ഷകന് 18 വയസ്സ് കഴിയണം. ആര് നടത്തും എന്ന് ആദ്യം തീരുമാനിക്കൂ, ലൈവ് ഗൈഡ്‌ലൈൻ നോക്കൂ. ലോൺ ബാങ്കിന്റെ തീരുമാനമാണ്. യൂണിറ്റ് ആരുടെ പേരിലാണ് പ്ലാൻ?",
- cap_en="Planning to put a PMEGP unit in your child's name? The applicant must be at least 18. Decide first who will actually run it and check the live guidelines; the bank decides the loan. Whose name is your unit planned in?",
- cap_mg="PMEGP unit makkalude peril edukkaan plan undo? Apekshakanu 18 vayassu kazhiyanam. Aaru nadathum ennu aadyam theerumaanikku, live guideline nokku. Loan bank-inte theerumaanamaanu. Unit aarude perilaanu plan?")
 
 # faq: a Qatar gym trainer wants a 30 lakh gym fully under PMEGP; the subsidy cap for service / business projects is 20 lakh
 duo("pvd012", "gulf_returnee", "B", "gym", "30 ലക്ഷത്തിന്റെ ജിം.\nമുഴുവനും PMEGP-യിൽ\nഎന്ന് സ്വപ്നം", [

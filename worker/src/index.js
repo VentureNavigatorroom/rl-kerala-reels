@@ -1078,7 +1078,7 @@ async function meetLearn() {
 async function factUpdates(env, topic) {
   try {
     if (!_upd || Date.now() - _upd.t > 36e5) { const r = await fetch("https://raw.githubusercontent.com/VentureNavigatorroom/rl-kerala-reels/main/bank/FACT_UPDATES.md", { signal: AbortSignal.timeout(4000) }); if (r.ok) _upd = { t: Date.now(), x: await r.text() }; }
-    const L = (_upd?.x || "").split("\n").filter(l => l.includes(`[${topic}]`));
+    const L = (_upd?.x || "").split("\n").filter(l => l.includes(`[${topic}]`) || l.includes("[all]"));   // 24 Dec: [all] = every topic (PMEGP pause)
     return L.length ? "\nLATEST OFFICIAL CHANGES (these override anything above that they contradict):\n" + L.slice(-8).join("\n") : "";
   } catch (e) { return ""; }
 }
