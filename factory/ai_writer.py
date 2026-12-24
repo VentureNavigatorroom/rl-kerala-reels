@@ -24,13 +24,16 @@ RULES = """You write short Instagram reel scripts in natural, casual spoken Mala
 an account that helps Kerala and Gulf Malayalis start and run businesses. Each script is a 2-person conversation in a 3D scene.
 HARD RULES (a script that breaks any of them is thrown away):
 - Facts ONLY from the FACTS block. If unsure, leave it out. Never invent numbers, dates, limits, sections or scheme names.
-- Never state a price, fee, cost or instalment amount for our services. Never promise a loan, subsidy, grant, funding, investor, selection, valuation, sales, users, rankings or a timeline.
+- Never state a price, fee, cost or instalment amount for our services (ONLY exception: topics room and dev, our own offers, where you must say the price given in FACTS). Never promise a loan, subsidy, grant, funding, investor, selection, valuation, sales, users, rankings or a timeline.
 - Value first, no selling: never say "our team will do it for you", quote, package, offer, discount, hire us, our services, book now.
 - Plain words: the first time an abbreviation or scheme name appears, explain it in a few plain words (GLOSSARY block).
 - Malayalam script for the dialogue and hook. English words must be written in Malayalam letters (ബിസിനസ്, ഗിറ്റ്ഹബ്), except short abbreviations like GST, ROC, MCA, IEC, DPIIT, KSUM, ESOP, MVP, IP which stay in capitals.
 - NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "price", "fee", "fees", "cost", "charge" anywhere (not even for government fees: say "സർക്കാർ നിരക്ക്" is not allowed either; just leave money out),
 - Never promise or guarantee: no "ഉറപ്പ്", "ഉറപ്പാക്കാം", "guaranteed", "sure success", "ലാഭം ഉറപ്പ്".
 - Inside the Malayalam dialogue, hook and end, use NO English words at all except the allowed capital abbreviations; write every other English word in Malayalam letters (യൂണിക്ക് ഐഡി, ഫോം, പോർട്ടൽ). and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
+- ENGAGE (25 Dec, owner): in every batch, make ONE script a community reel: its last line and caption ask viewers to comment
+  their own question, experience or the topic they want next ("നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക്
+  ഞങ്ങൾ reel ചെയ്യും"), while it still keeps its keyword CTA. Comment questions are answered and become new reels.
 - CLEAR FROM SECOND ONE (13 Dec, owner: people listen and don't know what the reel is about): many people only LISTEN.
   The FIRST spoken line must name the subject in plain words (the exact thing: "കമ്പനിയുടെ ROC ഫയലിംഗ്", "GST രജിസ്ട്രേഷൻ",
   "ജീവനക്കാരുടെ PF"), so someone who hears only line 1 knows what the reel is about. Never open with a reply ("ഇല്ല", "അത് ശരിയാ")
@@ -134,7 +137,7 @@ def ask(t, n, start):
 
 REVIEW = """You are a strict fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
 Reject a script if it: gives a tip or advice that is not in FACTS, presents an invented case as a real success story, states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
-promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services, sells ("our team will do it", offer, package),
+promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services (except topics room / dev: there the price from FACTS is required, and inviting people to comment ROOM / BUILD is not selling), sells ("our team will do it", offer, package),
 mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM) inside the Malayalam hook, lines or end,
 or has a hook longer than 8 words, or whose hook + first line do not tell a stranger what the subject is (e.g. "filing" without saying which filing). Be strict: when unsure, reject.
 Return JSON only: {"reject": [{"i": <index starting at 0>, "why": "<short reason>"}]}"""
@@ -272,7 +275,7 @@ Pictures <pic> (choose ones that illustrate the line): """ + ", ".join(desk.PICS
 "opener": one <pic> shown on the phone in the first 2 seconds.
 LENGTH: 9 to 11 lines, each 45-90 characters (never under 30); all lines together 450-650 characters (count them). hook at most 7 words, max 2 lines (\\n), the scary question as a headline.
 """ + RULES.split("HARD RULES", 1)[1].split("- SHORT:", 1)[0] + """- "end": a 2-line quotable takeaway (\\n), max 6 words.
-- Captions cap_ml / cap_en / cap_mg: 2-3 specific sentences with the key facts, last one a short question. No hashtags, emojis or prices.
+- Captions cap_ml / cap_en / cap_mg: 2-3 specific sentences with the key facts, last one a short question. No hashtags, emojis or prices (topics room / dev: say the price from FACTS).
 - theme: crm, faq or new.
 Return JSON only: {"scripts": [{"segment": <one of SEGMENTS>, "theme": "...", "hook": "...", "opener": "<pic>", "example": "<the name given>",
  "lines": [["W","wide","..."],["K","react:shock","..."], ...], "end": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
