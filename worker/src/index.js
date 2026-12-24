@@ -1276,7 +1276,7 @@ async function voiceSend(env) {   // every minute
     if (ok) {
       const lang = meta.lang === "ml" || meta.lang === "mg" ? "ml" : "en", heard = Object.fromEntries(Object.entries(vs.heard || {}).filter(([, t]) => now - t < 90 * 86400e3));   // after 90 days a version may be heard again
       // versions A/B/C of this clip (owner can record extra wording); never one this person has heard before
-      const names = (await env.STATE.list({ prefix: `voice:${x.clip}_${lang}` })).keys.map(k => k.name.slice(6));
+      const names = await voiceNames(env, `${x.clip}_${lang}`);
       const vers = {}; for (const n of names) { const m = n.match(/_(ml|en)(?:_([b-z]))?(_final)?$/); if (!m) continue; const v = m[2] || "a"; if (!vers[v] || m[3]) vers[v] = n; }
       const fresh = Object.keys(vers).filter(v => !heard[`${x.clip}:${v}`] || test);
       if (!fresh.length) { await log(env, `voice ${x.clip} skipped for @${meta.username || x.uid} (heard every version)`); await kvPut(env, `vs:${x.uid}`, vs); continue; }
@@ -2383,6 +2383,15 @@ function anon(t, names) {
   for (const n of names) if (n && n.length > 2) x = x.split(n).join("[name]");
   return x.slice(0, 500);
 }
+// 24 Dec (weekly check): this worker is on the Workers Free plan, where KV allows 1,000 list() calls a DAY. The DM watchdog listed
+// every minute (1,440 a day), so from the evening on every list() failed: voice notes, DM stats and the weekly DM digest broke.
+// Voice clip names are now cached for 6 h (fallback: the recorded _final clip), the watchdog lists every 5 min, DM stats hourly.
+const _vn = {};
+async function voiceNames(env, stem) {
+  const c = _vn[stem]; if (c && Date.now() - c.t < 6 * 3600e3) return c.n;
+  try { const n = (await env.STATE.list({ prefix: `voice:${stem}` })).keys.map(k => k.name.slice(6)); _vn[stem] = { t: Date.now(), n }; return n; }
+  catch (e) { return c ? c.n : [`${stem}_final`]; }
+}
 async function dmDigest(env, days = 8) {
   const cut = Date.now() - days * 86400e3, out = []; let cursor, seen = 0, bad = 0;
   do {
@@ -2465,13 +2474,13 @@ export default {
     ctx.waitUntil(voiceSend(env).catch(e => log(env, `ERROR voice send: ${String(e.message).slice(0, 90)}`)));
     if (mi % 15 === 12) ctx.waitUntil(notYetReminders(env).catch(e => log(env, `ERROR not-yet reminders: ${String(e.message).slice(0, 90)}`)));
     if (mi % 15 === 11) ctx.waitUntil(teamCalledCheck(env).catch(e => log(env, `ERROR team-called check: ${String(e.message).slice(0, 90)}`)));
-    if (mi % 20 === 13) ctx.waitUntil(dmStats(env).catch(e => log(env, `ERROR dm stats: ${String(e.message).slice(0, 90)}`)));   // 10 Dec: every 20 min (was skipped by the snapshot minute)
+    if (mi === 13) ctx.waitUntil(dmStats(env).catch(e => log(env, `ERROR dm stats: ${String(e.message).slice(0, 90)}`)));   // 10 Dec: every 20 min (was skipped by the snapshot minute); 24 Dec: hourly again (KV list() budget, see voiceNames)
     if (mi % 10 === 4) ctx.waitUntil(leadReminders(env).catch(e => log(env, `ERROR lead reminders: ${String(e.message).slice(0, 90)}`)));
     if (h === 10 && mi === 7 && !(await env.STATE.get(`leadstale:${day}`))) { await env.STATE.put(`leadstale:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(leadStaleDigest(env).catch(e => log(env, `ERROR stale leads: ${String(e.message).slice(0, 90)}`))); }
     if (!jday && h === 12 && mi === 47 && !(await env.STATE.get(`shoutpost:${day}`))) { await env.STATE.put(`shoutpost:${day}`, "1", { expirationTtl: 172800 }); ctx.waitUntil(shoutPost(env).catch(e => log(env, `shout post: ${e.message}`))); }
     if (!snapRun && await env.STATE.get("poll_inbox")) ctx.waitUntil((async () => {   // backup route, off while Meta delivers DMs by webhook                                    // check the inbox every 10 s so replies feel instant
       try {   // 9 Dec watchdog: a person's message got no reply within 3 min (AI timeout, crash, anything): tell the owner
-        const L = await env.STATE.list({ prefix: "pend:" });
+        const L = mi % 5 === 0 ? await env.STATE.list({ prefix: "pend:" }) : { keys: [] };   // 24 Dec: every 5 min (KV list() budget, see voiceNames)
         for (const k of L.keys) { const p = await kv(env, k.name, null); if (!p || Date.now() - p.t < 3 * 6e4) continue; const uid = k.name.slice(5), m = await kv(env, `m:${uid}`, {});
           await env.STATE.delete(k.name); if (m.no_nudge && m.ended && m.ended > p.t - 6e4) continue;
           await discord(env, `⚠️ No reply sent to @${m.username || uid} for 3+ min. Their message: "${p.x}". Please reply in the Instagram app (or send me a screenshot).`); await log(env, `watchdog: unanswered DM from ${uid}`); }
