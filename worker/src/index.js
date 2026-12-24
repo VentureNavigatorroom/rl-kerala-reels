@@ -2379,7 +2379,7 @@ async function replyStories(env) {
 
 // ---- DM digest (5 Dec): anonymised conversations of the last N days, for the weekly AI review (learning from real questions) ----
 function anon(t, names) {
-  let x = String(t || "").replace(/https?:\/\/\S+/g, "[link]").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/@[\w.]{2,}/g, "[handle]").replace(/\+?\d[\d\s-]{5,}\d/g, "[number]");
+  let x = String(t || "").slice(0, 2000).replace(/https?:\/\/\S+/g, "[link]").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g, "[email]").replace(/@[\w.]{2,}/g, "[handle]").replace(/\+?\d[\d\s-]{5,}\d/g, "[number]");
   for (const n of names) if (n && n.length > 2) x = x.split(n).join("[name]");
   return x.slice(0, 500);
 }
@@ -2553,7 +2553,7 @@ export default {
     if (u.pathname.startsWith("/ops/")) {
       const role = await opsOk(env, req.headers.get("x-ops-key"));
       if (!role || (role === "monitor" && !(await monitorAllowed(req, u)))) return new Response("no", { status: 403 });
-      if (u.pathname === "/ops/dmdigest") { try { return json(await dmDigest(env, +(u.searchParams.get("days") || 8))); } catch (e) { await log(env, `ERROR dmdigest: ${String(e?.message || e).slice(0, 160)}`); return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 300) }), { status: 500, headers: { "content-type": "application/json" } }); } }   // 24 Dec: say why
+      if (u.pathname === "/ops/dmdigest") { try { return json(await dmDigest(env, +(u.searchParams.get("days") || 8))); } catch (e) { try { await log(env, `ERROR dmdigest: ${String(e?.message || e).slice(0, 160)}`); } catch (_) {} return new Response(JSON.stringify({ error: String(e?.message || e).slice(0, 300) }), { status: 500, headers: { "content-type": "application/json" } }); } }   // 24 Dec: say why
       if (u.pathname === "/ops/leads") { const L = await kv(env, "leads", {}); if (role === "owner") return json(L);
         return json(Object.fromEntries(Object.entries(L).map(([id, l]) => [id, { has_phone: !!l.phone, language: l.language || "", intent: l.intent, alerted: !!l.alerted, source_item: l.source_item || null, source_keyword: l.source_keyword || null, phone_at: l.phone_at || null, topic: l.topic || null, status: l.status || "new", amount: l.status === "closed" ? (l.amount || 0) : 0, closed_month: l.closed_month || null, t: l.t || null, meetings: (l.meetings || []).map(m => ({ outcome: m.outcome, needs: m.needs, objections: m.objections, next: m.next })) }]))); }   // 10 Dec: outcome fields (no personal data) for the ₹1 lakh tracker
       if (u.pathname === "/ops/insights") {
