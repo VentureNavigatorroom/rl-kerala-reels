@@ -72,7 +72,7 @@ def _openrouter_free(key):
     free = [m for m in data if m.get("id", "").endswith(":free")]
     pref = ["deepseek", "qwen", "llama-3.3", "gemma", "mistral"]
     free.sort(key=lambda m: (next((i for i, p in enumerate(pref) if p in m["id"]), 99), -(m.get("context_length") or 0)))
-    _or_free = [m["id"] for m in free[:3]]
+    _or_free = [m["id"] for m in free[:6]]   # 24 Dec: more fallbacks; the first free model is often rate-limited upstream
     return _or_free
 
 def _call(name, messages, json_mode, max_tokens, temperature, timeout):
@@ -110,6 +110,12 @@ def parse_json(txt):
     t = txt.strip()
     if t.startswith("```"): t = t.split("\n", 1)[1].rsplit("```", 1)[0]
     a, b = t.find("{"), t.rfind("}")
+    if t.find("[") != -1 and (a == -1 or t.find("[") < a):   # 24 Dec: Gemini sometimes answers with a bare list of scripts
+        l, r = t.find("["), t.rfind("]")
+        try:
+            v = json.loads(t[l:r + 1])
+            if isinstance(v, list): return {"scripts": v, "items": v, "results": v}
+        except Exception: pass
     return json.loads(t[a:b + 1])
 
 def chat(messages, json_mode=True, max_tokens=6000, temperature=0.8, timeout=180, validate=None, only=None):
