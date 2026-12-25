@@ -30,7 +30,7 @@ HARD RULES (a script that breaks any of them is thrown away):
 - Malayalam script for the dialogue and hook. English words must be written in Malayalam letters (ബിസിനസ്, ഗിറ്റ്ഹബ്), except short abbreviations like GST, ROC, MCA, IEC, DPIIT, KSUM, ESOP, MVP, IP which stay in capitals.
 - NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "price", "fee", "fees", "cost", "charge" anywhere (not even for government fees: say "സർക്കാർ നിരക്ക്" is not allowed either; just leave money out),
 - Never promise or guarantee: no "ഉറപ്പ്", "ഉറപ്പാക്കാം", "guaranteed", "sure success", "ലാഭം ഉറപ്പ്".
-- Inside the Malayalam dialogue, hook and end, use NO English words at all except the allowed capital abbreviations; write every other English word in Malayalam letters (യൂണിക്ക് ഐഡി, ഫോം, പോർട്ടൽ). and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
+- Inside the Malayalam dialogue, hook and end, use NO English words at all except the allowed capital abbreviations and the post's comment keyword in capitals (e.g. BUILD, ROOM, FOODKIT); write every other English word in Malayalam letters (യൂണിക്ക് ഐഡി, ഫോം, പോർട്ടൽ). and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
 - ENGAGE (25 Dec, owner): in every batch, make ONE script a community reel: its last line and caption ask viewers to comment
   their own question, experience or the topic they want next ("നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക്
   ഞങ്ങൾ reel ചെയ്യും"), while it still keeps its keyword CTA. Comment questions are answered and become new reels.
@@ -132,13 +132,13 @@ def ask(t, n, start):
         for x in s:
             for k in ("segment", "scene", "theme", "hook", "lines", "end", "cap_ml", "cap_en", "cap_mg"):
                 if k not in x: raise ValueError("missing " + k)
-    out, prov, model = ai_router.chat([{"role": "system", "content": RULES}, {"role": "user", "content": user}], validate=ok)
+    out, prov, model = ai_router.chat([{"role": "system", "content": RULES}, {"role": "user", "content": user}], validate=ok, max_tokens=10000)   # 25 Dec: Malayalam scripts were cut off at 6000 tokens (non-JSON)
     return out["scripts"], prov, model
 
 REVIEW = """You are a strict fact and rules checker for short Malayalam business reels. For each script, compare every claim with the FACTS block.
 Reject a script if it: gives a tip or advice that is not in FACTS, presents an invented case as a real success story, states anything not supported by FACTS (requirements, eligibility, numbers, dates, deadlines, schemes, sections), adds conditions FACTS doesn't give,
 promises a result (loan, grant, funding, selection, registration approval, sales), mentions any price or fee for our services (except topics room / dev: there the price from FACTS is required, and inviting people to comment ROOM / BUILD is not selling), sells ("our team will do it", offer, package),
-mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM) inside the Malayalam hook, lines or end,
+mentions fee/fees/price/cost/charge (or ഫീസ്/വില) in any field, uses "ഉറപ്പ്"-style guarantees, has English words (other than capital abbreviations like GST, ROC, KSUM, and the comment keyword in capitals such as BUILD, ROOM, FOODKIT, which is allowed) inside the Malayalam hook, lines or end,
 or has a hook longer than 8 words, or whose hook + first line do not tell a stranger what the subject is (e.g. "filing" without saying which filing). Be strict: when unsure, reject.
 Return JSON only: {"reject": [{"i": <index starting at 0>, "why": "<short reason>"}]}"""
 

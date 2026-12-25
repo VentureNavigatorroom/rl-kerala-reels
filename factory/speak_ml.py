@@ -58,6 +58,8 @@ def numbers(text):
 
 # English words people write in Latin letters, as a Malayali says them. Keys are matched case-insensitively.
 SAY = {
+    "build": "ബിൽഡ്", "room": "റൂം", "navigator": "നാവിഗേറ്റർ", "waitlist": "വെയിറ്റ്‌ലിസ്റ്റ്", "foodkit": "ഫുഡ് കിറ്റ്", "shopkit": "ഷോപ്പ് കിറ്റ്", "onlinekit": "ഓൺലൈൻ കിറ്റ്", "techkit": "ടെക് കിറ്റ്", "exportkit": "എക്സ്പോർട്ട് കിറ്റ്", "clinickit": "ക്ലിനിക് കിറ്റ്", "makekit": "മേക്ക് കിറ്റ്", "agencykit": "ഏജൻസി കിറ്റ്",   # 25 Dec: new keywords
+
     "project": "പ്രോജക്ട്", "report": "റിപ്പോർട്ട്", "mudra": "മുദ്ര", "scheme": "സ്കീം", "comment": "കമന്റ്",   # 24 Dec thx09
    "returns": "റിട്ടേൺസ്", "unbarring": "അൺബാറിങ്", "for": "ഫോർ", "option": "ഓപ്ഷൻ", "pending": "പെൻഡിങ്", "portal": "പോർട്ടൽ", "list": "ലിസ്റ്റ്", "officer": "ഓഫീസർ", "register": "രജിസ്റ്റർ", "circular": "സർക്കുലർ", "address": "അഡ്രസ്", "experience": "എക്സ്പീരിയൻസ്", "owner": "ഓണർ", "rent": "റെന്റ്", "tip": "ടിപ്പ്", "accept": "അക്സെപ്റ്റ്", "agreement": "എഗ്രിമെന്റ്", "application": "ആപ്ലിക്കേഷൻ", "bill": "ബിൽ", "consent": "കൺസെന്റ്", "dates": "ഡേറ്റ്സ്", "electricity": "ഇലക്ട്രിസിറ്റി", "follower": "ഫോളോവർ", "officers": "ഓഫീസർമാർ", "phone": "ഫോൺ", "policy": "പോളിസി", "proof": "പ്രൂഫ്", "property": "പ്രോപ്പർട്ടി", "receipt": "റെസീറ്റ്", "role": "റോൾ", "safe": "സേഫ്", "tax": "ടാക്സ്", "water": "വാട്ടർ", "systematic": "സിസ്റ്റമാറ്റിക്", "appointment": "അപ്പോയിന്റ്മെന്റ്", "letter": "ലെറ്റർ", "file": "ഫയൽ", "leave": "ലീവ്", "attendance": "അറ്റൻഡൻസ്", "calendar": "കലണ്ടർ", "fixed": "ഫിക്സഡ്", "series": "സീരീസ്", "foscos": "ഫോസ്കോസ്", "mou": "എം ഓ യു", 
     "pvt": "പ്രൈവറ്റ്", "ltd": "ലിമിറ്റഡ്", "private": "പ്രൈവറ്റ്", "limited": "ലിമിറ്റഡ്", "bank": "ബാങ്ക്", "insurance": "ഇൻഷുറൻസ്",
