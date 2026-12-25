@@ -441,6 +441,7 @@ def main():
             except Exception as e: print(f"[writer] {t}: desk failed ({str(e)[:120]})")
         path = f"{ROOT}/{topics.DIRS[t]}/batch_ai{fno + 1:02d}.py"
         head = f"# {t}: written by a free AI ({prov} / {model}) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.\n" + HDR + "\n"
+        os.makedirs(os.path.dirname(path), exist_ok=True)   # 25 Dec: new topic folders (room, dev, kit) were empty, so git never created them
         open(path, "w").write(head + "".join(body)); files.append((path, ids, prov))
         written += len(ids); print(f"[writer] {t}: {len(ids)} scripts from {prov} -> {os.path.relpath(path, ROOT)}")
     # gate: drop every script check_bank complains about (errors name an id, or a file:line inside a script), then re-check
