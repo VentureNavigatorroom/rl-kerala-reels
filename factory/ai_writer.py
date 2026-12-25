@@ -412,7 +412,7 @@ def main():
             try: sid, code = render(t, sc, i); body.append(code); ids.append(sid); i += 1
             except Exception as e: print(f"[writer] {t}: dropped one ({e})")
         if not body: continue
-        if toon_due(t):
+        if toon_due(t) and t not in ("room", "dev", "kit"):   # 25 Dec: no cartoon series for our offer topics (crashed with None)
             try:
                 eps, tprov, tmodel, last = ask_toon(t, 2)
                 stem, mx = toon_id(t, last)
@@ -431,7 +431,7 @@ def main():
                 dsc = fix_desk(t, dsc, dprov)
                 # 10 Dec: desk scripts are long, so two different AIs must back every claim with a real FACTS quote (factory/desk_check.py)
                 import desk_check
-                res = desk_check.check(facts(t), [{"hook": d["hook"], "lines": [x[2] for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 3], "end": d["end"], "cap_ml": d["cap_ml"], "cap_en": d["cap_en"], "cap_mg": d["cap_mg"]} for d in dsc], avoid=dprov)
+                res = desk_check.check(own_offer=t in ("room", "dev", "kit"), facts=facts(t), scripts=[{"hook": d["hook"], "lines": [x[2] for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 3], "end": d["end"], "cap_ml": d["cap_ml"], "cap_en": d["cap_en"], "cap_mg": d["cap_mg"]} for d in dsc], avoid=dprov)
                 for d, (ok_, why, by) in zip(dsc, res):
                     if not ok_: print(f"[writer] {t}: desk script rejected by the strict check: {why[:250]}")
                 dp, dn = desk_num(t)

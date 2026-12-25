@@ -33,7 +33,7 @@ def _one(provider, facts, body):
                                   only=[provider], max_tokens=6000, temperature=0.1, validate=lambda o: o["results"])
     return out["results"], prov
 
-def check(facts, scripts, avoid=None):
+def check(facts, scripts, avoid=None, own_offer=False):
     """scripts: dicts with hook, lines (texts), end, cap_ml, cap_en, cap_mg. Returns [(ok, why, reviewers)] per script.
     Needs two different providers (not 'avoid', the writer, when possible); with fewer, every script fails (kept out, not guessed)."""
     provs = [p for p in ai_router.available() if p != avoid] + ([avoid] if avoid in ai_router.available() else [])
@@ -55,7 +55,7 @@ def check(facts, scripts, avoid=None):
             bad = [c.get("claim", "")[:60] for c in r.get("claims") or [] if not quote_ok(str(c.get("quote", "")), facts)]
             if bad: res[i][0] = False; res[i][1].append(f"{prov}: unsupported: " + "; ".join(bad[:3]))
             if r.get("wrong_answer"): res[i][0] = False; res[i][1].append(f"{prov}: answer disagrees with FACTS {str(r.get('note', ''))[:80]}")
-            if r.get("selling"): res[i][0] = False; res[i][1].append(f"{prov}: selling or promise")
+            if r.get("selling") and not own_offer: res[i][0] = False; res[i][1].append(f"{prov}: selling or promise")
         for i in range(len(scripts)):
             if i not in seen: res[i][0] = False; res[i][1].append(f"{prov}: no verdict")
     if done < 2:
