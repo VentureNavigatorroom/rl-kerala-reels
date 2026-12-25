@@ -1,38 +1,50 @@
-# inc: written by a free AI (gemini / gemini-3-flash-preview) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+# inc: written by a free AI (gemini / gemini-3.5-flash-lite) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
 import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('ibd046', 'incubator_offer', 'B', 'office', 'ഇൻകുബേറ്ററിൽ ഫ്രീയായി \nപണം കിട്ടുമോ?', [('A', 'wide', 'രാഹുലേ, ഇൻകുബേറ്ററിൽ കയറിയാൽ ഉടനെ പണം കിട്ടുമെന്നാണോ വിചാരിക്കുന്നത്?'), ('V', 'V', 'നേഹ, അല്ലേ? അവിടുന്ന് ഫണ്ട് തരുമെന്ന് കേട്ടിട്ടുണ്ടല്ലോ.'), ('A', 'A', 'പല ഇൻകുബേറ്ററുകളും പണമല്ല, പകരം ലാബ് സൗകര്യവും മെന്റർഷിപ്പും ആണ് തരുന്നത്.'), ('V', 'wide', 'പണത്തേക്കാൾ ഉപകാരം ഇത്തരം സൗകര്യങ്ങളാണ്.')],
- 'സൗകര്യങ്ങൾ നോക്കി \nതിരഞ്ഞെടുക്കൂ', topics.CTAS['inc'][0], theme='faq',
- cap_ml='ഇൻകുബേറ്റർ എന്നാൽ പണം തരുന്ന ഇടം മാത്രമല്ല. അവിടെ ലഭിക്കുന്ന ലാബ് സൗകര്യങ്ങളും ഇൻവെസ്റ്റർ കണക്ഷനുകളും ബിസിനസ് വളർത്താൻ സഹായിക്കും. നിങ്ങളുടെ ആവശ്യത്തിന് അനുയോജ്യമായ ഇൻകുബേറ്റർ തിരഞ്ഞെടുക്കുക.',
- cap_en="Incubation is more than just funding. Access to labs, mentors, and investor networks can be more valuable than cash. Choose an incubator based on your startup's specific needs.",
- cap_mg='Incubator ennal panam tharunna idam mathramalla. Ivide lab facilityum investor connects-um labhikkum. Ningalude business-inu cherunnath thiranjedukkuka.')
+duo('ibd046', 'incubator_offer', 'B', 'office', 'ഇൻകുബേറ്റർ ഓഫർ വന്നു.\nപക്ഷേ പണം തരുന്നില്ല!\nഎന്ത് ചെയ്യും?', [('A', 'wide', 'രാഹുലേ, ഇൻകുബേറ്റർ സെലക്ഷൻ കിട്ടി.'), ('V', 'V', 'നേഹ, പക്ഷേ അക്കൗണ്ടിൽ പണം ഒന്നും വന്നില്ലല്ലോ?'), ('A', 'A', 'പണമല്ല, വർക്ക്സ്പെയ്സും മെന്റർഷിപ്പുമാണ് ലഭിക്കുന്നത്.'), ('V', 'wide', 'ഇൻകുബേഷനും ഫണ്ടിംഗും രണ്ടാണ്.')],
+ 'ഫണ്ടല്ല പ്രധാനം,\nലഭിക്കുന്ന സൗകര്യങ്ങൾ നോക്കൂ.', topics.CTAS['inc'][0], theme='crm',
+ cap_ml='ഇൻകുബേറ്റർ എന്നാൽ ഫണ്ട് തരുന്ന ഇടം മാത്രമല്ല. വർക്ക്സ്പെയ്സും മെന്റർഷിപ്പും ആണ് അവിടെ പ്രധാനമായും കിട്ടുന്നത്. നിങ്ങളുടെ സംശയം കമന്റ് ചെയ്യൂ.',
+ cap_en='Incubation is not funding. Most incubators give workspace and mentors, not cash. Drop your questions in comments.',
+ cap_mg='ഇൻകുബേറ്റർ എന്നാൽ ഫണ്ട് തരുന്ന ഇടം മാത്രമല്ല. വർക്ക്സ്പെയ്സും മെന്റർഷിപ്പും ആണ് ലഭിക്കുന്നത്. കമന്റ് ചെയ്യൂ.')
 
-duo('ibd048', 'grant_hunt', 'B', 'rooftop', 'ഗ്രാന്റ് പണം \nതിരികെ ചോദിക്കുമോ?', [('A', 'wide', 'ശ്യാമേ, ഗ്രാന്റ് കിട്ടിയ പണം മുഴുവൻ ചെലവാക്കിയില്ലെങ്കിൽ എന്ത് സംഭവിക്കും?'), ('V', 'V', 'ആര്യേ, പണി തീർന്നില്ലെങ്കിൽ അത് തിരിച്ചുകൊടുക്കേണ്ടി വരും.'), ('A', 'A', 'യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് കൊടുക്കുമ്പോൾ ബാക്കി പണം തിരികെ നൽകണം.'), ('V', 'wide', 'കൃത്യമായ പ്ലാനിംഗ് ഉണ്ടെങ്കിൽ ഇത് ഒഴിവാക്കാം.')],
- 'പണം കൃത്യമായി \nവിനിയോഗിക്കൂ', topics.CTAS['inc'][1], theme='crm',
- cap_ml='ഗ്രാന്റ് പണം കൃത്യമായ ലക്ഷ്യങ്ങൾക്കായി മാത്രം ഉപയോഗിക്കുക. ഉപയോഗിക്കാത്ത തുക സർക്കാരിലേക്ക് തിരികെ നൽകേണ്ടി വരും. എല്ലാ ചെലവുകൾക്കും കൃത്യമായ ബില്ലുകൾ സൂക്ഷിക്കുക.',
- cap_en='Unused grant money must be returned to the government. You need to submit a utilization certificate showing how the funds were spent. Always keep proper bills and plan your expenses.',
- cap_mg='Grant panam upayogikkathirunnal thirike nalkendi varum. Utilization certificate nalkumpol ellam krithyamayi kanikkanam. Bills ellam shariyakki veykku.')
+duo('ibd047', 'grant_hunt', 'A', 'library', 'അടൽ ഇൻകുബേഷൻ സെന്റർ ഗ്രാന്റ്.\nസ്റ്റാർട്ടപ്പിന് കിട്ടുമോ?', [('A', 'wide', 'അനൂപേ, അടൽ ഗ്രാന്റ് വാർത്ത കണ്ടു അപേക്ഷിച്ചു.'), ('V', 'V', 'ഗ്രീഷ്മേ, തുക നേരിട്ട് അക്കൗണ്ടിൽ എത്തുമോ?'), ('A', 'A', 'അല്ല, ആ ഗ്രാന്റ് കിട്ടുന്നത് ഇൻകുബേറ്ററിനാണ്.'), ('V', 'wide', 'സ്റ്റാർട്ടപ്പിന് നേരിട്ട് കിട്ടില്ല.')],
+ 'അടൽ ഗ്രാന്റ് പോകുത്\nഇൻകുബേറ്ററിലേക്കാണ്.', topics.CTAS['inc'][1], theme='faq',
+ cap_ml='അടൽ ഇൻകുബേഷൻ സെന്റർ ഗ്രാന്റ് നേരിട്ട് സ്റ്റാർട്ടപ്പിനല്ല കിട്ടുന്നത്, ഇൻകുബേറ്ററിനാണ്. കൂടുതൽ അറിയാൻ SCHEME എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Atal Incubation grants go to the incubator, not directly to the startup. Comment SCHEME to know more.',
+ cap_mg='അടൽ ഗ്രാന്റ് നേരിട്ട് സ്റ്റാർട്ടപ്പിനല്ല കിട്ടുന്നത്, ഇൻകുബേറ്ററിനാണ്. കൂടുതൽ അറിയാൻ SCHEME എന്ന് കമന്റ് ചെയ്യൂ.')
 
-duo('ibd049', 'incubator_offer', 'A', 'beach', 'ഇൻകുബേറ്റർ കരാറിൽ \nഇക്വിറ്റി ഉണ്ടോ?', [('A', 'wide', 'നിഖിലേ, ഇൻകുബേറ്ററിൽ കയറാൻ എഗ്രിമെന്റ് ഒപ്പിടുകയാണ്, ഇത് ശ്രദ്ധിക്കണോ?'), ('V', 'V', 'ദിവ്യേ, അതിലെ ഇക്വിറ്റി എത്ര ശതമാനമാണെന്ന് നോക്കിയോ?'), ('A', 'A', 'ചില ഇൻകുബേറ്ററുകൾ അവരുടെ സേവനത്തിന് പകരം കമ്പനിയുടെ ഓഹരി ചോദിക്കും.'), ('V', 'wide', 'വ്യവസ്ഥകൾ വായിച്ച ശേഷം മാത്രം ഒപ്പിടുക.')],
- 'എഗ്രിമെന്റ് \nശ്രദ്ധിക്കൂ', topics.CTAS['inc'][0], theme='new',
- cap_ml='ഇൻകുബേറ്റർ കരാറുകളിൽ ഒപ്പിടും മുൻപ് ഇക്വിറ്റി വ്യവസ്ഥകൾ ശ്രദ്ധിക്കുക. ചിലർ സേവനങ്ങൾക്ക് പകരമായി ഓഹരികൾ ചോദിക്കാറുണ്ട്. ഇത് ഭാവിയിൽ നിങ്ങളുടെ ഉടമസ്ഥാവകാശത്തെ ബാധിക്കും.',
- cap_en='Check the equity clause in your incubation agreement before signing. Some incubators take a percentage of shares in exchange for their services. This can affect your ownership in the long run.',
- cap_mg='Incubation agreement-il equity clause undo ennu nokkanam. Chila incubator-ukal share chodikkarundu. Ith bhayankaramayi sradhikkanam.')
+duo('ibd048', 'lab_hardware', 'A', 'rooftop', 'ബയോടെക് ഐഡിയ ഉണ്ട്.\nലാബ് എവിടെ കിട്ടും?', [('A', 'wide', 'ശ്യാമേ, ലാബ് ഇല്ലാത്തതിനാൽ ഉൽപ്പന്നം ഉണ്ടാക്കാൻ പറ്റുന്നില്ല.'), ('V', 'V', 'ആര്യേ, സർക്കാർ ഇൻകുബേറ്ററുകളിൽ ലാബ് ആക്സസ് ഉണ്ടോ?'), ('A', 'A', 'ബിരാഗ് ബയോനെസ്റ്റ് പോലുള്ള ഇടങ്ങളിൽ ലാബ് ലഭിക്കും.'), ('V', 'wide', 'ഫാബ് ലാബ് സൗകര്യങ്ങളും ഉപയോഗിക്കാം.')],
+ 'ലാബ് ഇല്ലെങ്കിലും\nഇൻകുബേറ്റർ വഴി ചെയ്യാം.', topics.CTAS['inc'][0], theme='new',
+ cap_ml='ബയോടെക് സ്റ്റാർട്ടപ്പുകൾക്ക് ബയോനെസ്റ്റ് ലാബുകളും ഫാബ് ലാബുകളും ഉപയോഗിക്കാം. ഇൻകുബേഷന് INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Biotech startups can use BioNEST and Fab Labs through incubators. Comment INCUBATION to learn more.',
+ cap_mg='ബയോടെക് സ്റ്റാർട്ടപ്പുകൾക്ക് ബയോനെസ്റ്റ് ലാബുകളും ഫാബ് ലാബുകളും ഉപയോഗിക്കാം. INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.')
 
-toon('ibx10', 'grant_received', 'B', {'A': 'ആതിര', 'B': 'അപ്പൂപ്പൻ', 'C': 'അമൽ'}, 'ഗ്രാന്റ് കിട്ടി! ഇനി റിപ്പോർട്ട്\nഎങ്ങനെ?', [('A', 'ഗ്രാന്റ് കിട്ടി കഴിഞ്ഞാൽ പിന്നെ എന്തൊക്കെ ചെയ്യണം അപ്പൂപ്പേ?'), ('B', 'മൈൽസ്റ്റോണുകൾ തീർക്കണം. യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് നൽകണം.'), ('A', 'യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് എന്നാൽ പണം എവിടെ ചെലവാക്കി എന്ന രേഖയല്ലേ?'), ('B', 'അതെ ആതിരേ, ബാക്കി പണം ഉണ്ടെങ്കിൽ തിരിച്ചു നൽകാനും മറക്കരുത്.')],
- {'title': 'ഗ്രാന്റിനു ശേഷം', 'rows': [('മൈൽസ്റ്റോൺ', 'പൂർത്തിയാക്കണം'), ('സർട്ടിഫിക്കറ്റ്', 'യൂട്ടിലൈസേഷൻ'), ('തുക', 'ബാക്കി തിരിച്ചു നൽകുക')], 'total': ('റിപ്പോർട്ട്', 'കൃത്യമായി നൽകുക')},
- ['മൈൽസ്റ്റോണുകൾ പൂർത്തിയാക്കുക.', 'യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് നൽകുക.'],
- 'ഗ്രാന്റ് കിട്ടിയാൽ മാത്രം\nപോരാ, റിപ്പോർട്ടുകൾ കൃത്യമായി\nനൽകണം.', topics.CTAS['inc'][1], mentor='B', series='ആതിരയുടെ ഇൻകുബേഷൻ യാത്ര', ep=10, next='അടുത്ത എപ്പിസോഡ്', scene='office', theme='faq',
- cap_ml='ആതിരയുടെ ഇൻകുബേഷൻ യാത്ര, എപ്പിസോഡ് 10: ഗ്രാന്റ് കിട്ടിയ ശേഷം ചെയ്യേണ്ട കാര്യങ്ങൾ. മൈൽസ്റ്റോണുകളും റിപ്പോർട്ടുകളും എങ്ങനെ കൈകാര്യം ചെയ്യാം എന്ന് നോക്കാം. SCHEME എന്ന് കമന്റ് ചെയ്യൂ!',
- cap_en="Athira's incubation journey, episode 10: What to do after receiving a grant. Learn about milestones and reports. Comment SCHEME!",
- cap_mg='Athirayude incubation yatra, episode 10: Grant kittiya sesham cheyyenda karyangal. Comment SCHEME!')
+duo('ibt049', 'grant_received', 'B', 'home', 'ഗ്രാന്റ് കിട്ടി.\nഈ മൂന്ന് കാര്യം ശ്രദ്ധിക്കൂ.', [('A', 'wide', 'അരുണേ, ഗ്രാന്റ് തുക അക്കൗണ്ടിൽ എത്തി.'), ('V', 'V', 'സ്നേഹേ, ഇനി ഇഷ്ടം പോലെ ചെലവാക്കാമോ?'), ('A', 'A', 'ഇല്ല, യുട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് നൽകണം.'), ('V', 'wide', 'ബാക്കി വന്ന തുക തിരികെ നൽകേണ്ടി വരും.')],
+ 'ഗ്രാന്റ് തുകയുടെ കണക്ക്\nകൃത്യമായി സൂക്ഷിക്കണം.', topics.CTAS['inc'][0], theme='tip',
+ cap_ml='ഗ്രാന്റ് തുക ലഭിച്ചാൽ യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റും കൃത്യമായ കണക്കുകളും സൂക്ഷിക്കണം. INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Got a grant? Keep utilisation certificates and clear records of every expense. Comment INCUBATION.',
+ cap_mg='ഗ്രാന്റ് തുക ലഭിച്ചാൽ യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റും കണക്കുകളും സൂക്ഷിക്കണം. INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.')
 
-desk('ibk001', 'incubator_offer', 'A', 'ഇൻകുബേറ്ററിൽ സീറ്റ് കിട്ടി.\nഇക്വിറ്റി കൊടുക്കണോ?', [('W', 'wide', 'ഇൻകുബേറ്റർ ഷെയർ ചോദിക്കുന്നു. ഞാൻ ഇത് ഒപ്പിടേണ്ടി വരുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ കരാറിലെ നിബന്ധനകൾ നീ തന്നെ വായിക്കണം.'), ('W', 'close', 'അവർ പണമൊന്നും തരുന്നില്ലല്ലോ, പിന്നെന്തിനാ ഷെയർ?'), ('K', 'panel:office', 'ഷബ്നയ്ക്ക് ലാബ് സൗകര്യങ്ങളും മെന്റർഷിപ്പും അവിടെ ലഭിക്കുന്നുണ്ട്.'), ('K', 'panel:handshake', 'സേവനങ്ങൾക്കായി ചിലർ ചെറിയൊരു ശതമാനം ഇക്വിറ്റി എടുക്കാറുണ്ട്.'), ('W', 'think:docs', 'അപ്പോൾ എന്റെ ഐഡിയയുടെ ഉടമസ്ഥാവകാശം അവർക്ക് പോകുമോ?'), ('K', 'panel:shield', 'ഇല്ല. IP അഥവാ ഐഡിയയുടെ അധികാരം നിനക്ക് തന്നെയായിരിക്കണം.'), ('K', 'panel:search', 'ലോക്ക്-ഇൻ കാലാവധിയും അടുത്ത റൗണ്ട് അവകാശങ്ങളും നോക്കണം.'), ('W', 'gag:papers', 'ഇത്രയും കാര്യങ്ങൾ പേപ്പറിൽ ഉണ്ടോ? ഞാൻ പേടിച്ചു പോയി!'), ('K', 'wide', 'അഗ്രിമെന്റ് വായിക്കണം. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ.'), ('W', 'close', 'ശരി, ഞാൻ ഇത് നന്നായി പരിശോധിക്കാം.')],
- 'ഇൻകുബേറ്റർ കരാറിലെ ഇക്വിറ്റി\nശ്രദ്ധിച്ച് മാത്രം ഒപ്പിടുക', topics.CTAS['inc'][1], example='ഷബ്ന', theme='new', opener='office',
- cap_ml='ഇൻകുബേറ്ററുകൾ സേവനങ്ങൾക്ക് ഇക്വിറ്റി ചോദിക്കാറുണ്ട്. കരാർ ഒപ്പിടും മുൻപ് IP ഉടമസ്ഥാവകാശം പരിശോധിക്കണം. നിങ്ങളുടെ സംശയങ്ങൾ കമന്റ് ചെയ്യൂ.',
- cap_en='Incubators may take equity for services. Always check IP ownership and exit terms before signing. Comment your questions below.',
- cap_mg='Incubation agreement-ൽ ശ്രദ്ധിക്കേണ്ട കാര്യങ്ങൾ. Equity, IP ownership എന്നിവ മനസ്സിലാക്കൂ. INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.')
+duo('ibd050', 'incubator_offer', 'B', 'metro', 'ഇൻകുബേറ്റർ കരാർ.\nഇക്വിറ്റി ചോദിച്ചാൽ എന്ത് ചെയ്യും?', [('A', 'wide', 'കിരണേ, ഇൻകുബേഷൻ സേവനത്തിന് കമ്പനി ഷെയർ ചോദിക്കുന്നു.'), ('V', 'V', 'അഞ്ജലീ, ഇത് നൽകുന്നത് സുരക്ഷിതമാണോ?'), ('A', 'A', 'കരാറിലെ ഇക്വിറ്റിയും ലോക്ക്-ഇൻ വ്യവസ്ഥകളും വായിക്കണം.'), ('V', 'wide', 'ഐപി അവകാശം സ്റ്റാർട്ടപ്പിൽ തന്നെ നിലനിർത്തണം.')],
+ 'കരാർ നന്നായി വായിച്ച ശേഷം\nമാത്രം ഒപ്പിടുക.', topics.CTAS['inc'][1], theme='faq',
+ cap_ml='ഇൻകുബേറ്റർ കരാറിൽ ഇക്വിറ്റിയും ഐപിയും സംബന്ധിച്ച വ്യവസ്ഥകൾ ശ്രദ്ധയോടെ വായിക്കുക. SCHEME എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Read the incubation agreement carefully regarding equity and IP ownership before signing. Comment SCHEME.',
+ cap_mg='ഇൻകുബേറ്റർ കരാറിൽ ഇക്വിറ്റിയും ഐപിയും സംബന്ധിച്ച വ്യവസ്ഥകൾ ശ്രദ്ധയോടെ വായിക്കുക. SCHEME എന്ന് കമന്റ് ചെയ്യൂ.')
+
+duo('ibd051', 'grant_hunt', 'A', 'office', 'സ്റ്റാർട്ടപ്പ് ഫണ്ട്.\nഇത് ഗ്രാന്റോ ലോണോ?', [('A', 'wide', 'രാഹുലേ, കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ സീഡ് ഫണ്ട് ലഭിച്ചു.'), ('V', 'V', 'നേഹ, ഇത് തിരിച്ചടക്കേണ്ട തുകയാണോ?'), ('A', 'A', 'അതൊരു സോഫ്റ്റ് ലോൺ ആണ്, ഗ്രാന്റല്ല.'), ('V', 'wide', 'വ്യവസ്ഥകൾ അറിഞ്ഞു മാത്രം വാങ്ങുക.')],
+ 'സീഡ് ഫണ്ട് ലോൺ ആണ്,\nഗ്രാന്റല്ല ഓർക്കുക.', topics.CTAS['inc'][0], theme='crm',
+ cap_ml='കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ സീഡ് ഫണ്ട് സോഫ്റ്റ് ലോൺ ആണ്. ഗ്രാന്റല്ല എന്ന കാര്യം ഓർക്കുക. INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='KSUM seed fund is a soft loan, not a grant. Keep this in mind before applying. Comment INCUBATION.',
+ cap_mg='കേരള സ്റ്റാർട്ടപ്പ് മിഷൻ സീഡ് ഫണ്ട് സോഫ്റ്റ് ലോൺ ആണ്. ഗ്രാന്റല്ല. INCUBATION എന്ന് കമന്റ് ചെയ്യൂ.')
+
+toon('ibx10', 'grant_received', 'B', {'A': 'ആതിര', 'B': 'അപ്പൂപ്പൻ', 'C': 'അമൽ'}, 'ഗ്രാന്റ് കിട്ടി!\nറിപ്പോർട്ടുകൾ നൽകണ്ടേ?\nഎങ്ങനെ ചെയ്യും?', [('A', 'അപ്പൂപ്പേ, ഗ്രാന്റ് കിട്ടി. ഇനി എന്തൊക്കെയാണ് ചെയ്യേണ്ടത്?'), ('B', 'ആതിരയേ, ഗ്രാന്റ് തുകയുടെ ട്രാഞ്ചുകൾ കിട്ടാൻ കൃത്യമായ യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് നൽകണം.'), ('A', 'സർട്ടിഫിക്കറ്റിനൊപ്പം വേറെ എന്തെങ്കിലും റിപ്പോർട്ടുകൾ സമർപ്പിക്കണോ?'), ('B', 'തീർച്ചയായും, ലക്ഷ്യങ്ങൾ പൂർത്തിയാക്കിയതിന്റെ പ്രോഗ്രസ് റിപ്പോർട്ടും നൽകണം.')],
+ {'title': 'ഗ്രാന്റിന് ശേഷം', 'rows': [('സർട്ടിഫിക്കറ്റ്', 'യൂട്ടിലൈസേഷൻ'), ('റിപ്പോർട്ട്', 'പ്രോഗ്രസ്'), ('ഫണ്ട്', 'ട്രാഞ്ചുകൾ')], 'total': ('പൂർത്തിയാക്കൽ', 'കൃത്യമായി')},
+ ['യൂട്ടിലൈസേഷൻ സർട്ടിഫിക്കറ്റ് നൽകുക.', 'പ്രോഗ്രസ് റിപ്പോർട്ടുകൾ സമർപ്പിക്കുക.'],
+ 'ഗ്രാന്റ് കിട്ടിയാൽ മാത്രം\nപോരാ, റിപ്പോർട്ടുകൾ കൃത്യമായി\nനൽകണം.', topics.CTAS['inc'][0], mentor='B', series='ആതിരയുടെ ഇൻകുബേഷൻ യാത്ര', ep=10, next='അടുത്ത ഘട്ടത്തിലേക്ക് കടക്കാം', scene='office', theme='faq',
+ cap_ml='ആതിരയുടെ ഇൻകുബേഷൻ യാത്ര, എപ്പിസോഡ് 10: ഗ്രാന്റ് കിട്ടിയ ശേഷമുള്ള റിപ്പോർട്ടുകളും പാലിക്കേണ്ട കാര്യങ്ങളും നമ്മൾ ചർച്ച ചെയ്യുന്നു. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും. അടുത്ത എപ്പിസോഡ് നഷ്ടപ്പെടാതിരിക്കാൻ ഫോളോ ചെയ്യൂ.',
+ cap_en='Athirayude Incubation Yathra, episode 10: After getting the grant, what reports and compliances are needed. What is your doubt? Comment below, we will make a reel for good questions. Follow so you do not miss the next episode.',
+ cap_mg='Athirayude Incubation Yathra, episode 10: Grant kittiya seshamulla reports. Ningalkkulla samshayam comment cheyyoo. Follow cheyyoo.')
 
