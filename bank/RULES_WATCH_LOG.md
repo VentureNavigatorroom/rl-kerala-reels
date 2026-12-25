@@ -81,3 +81,11 @@
 ## 2026-12-24
 - read 1 new pages; confirmed changes: 0; scripts retired: 0
 
+
+## 2026-12-25
+- read 10 new pages; confirmed changes: 4; scripts retired: 0
+
+- CHANGE [gst] The GST (Amendment) Bills 2026 propose major changes effective 1 April 2027, including removing the power of arrest under Section 69, waiving show cause notices for tax demands below Rs 10,000, and allowing ITC on outdoor catering, health insurance, and expired goods. (CGST, IGST and UTGST (Amendment) Bills, 2026 introduced on 21 December 2026) https://taxguru.in/goods-and-service-tax/gst-amendment-bills-2026-clause-wise-analysis-cgst-igst-utgst.html
+- CHANGE [iec] Anti-dumping duty has been imposed on Printed Circuit Board (PCB) tools originating in or exported from China, ranging from nil for a specific producer with a valid invoice declaration to 17% for other producers, under Notification No. 45/2026-Customs (ADD). (Notification No. 45/2026-Customs (ADD) dated 23rd December 2026) https://taxguru.in/custom-duty/customs-notification-45-2026-add-anti-dumping-duty-printed-circuit-board-tools.html
+- CHANGE [iec] Anti-dumping duty of USD 72 per 1,000 pieces has been imposed on mobile covers imported from China (excluding those made of Askin Aramid fibre and specific exempted producers) for five years. (Notification No. 42/2026-Customs (ADD) dated December 23, 2026) https://taxguru.in/custom-duty/customs-notification-no-42-2026-add-anti-dumping-duty-mobile-covers-china.html
+- CHANGE [iec] TEMPORARY: The anti-dumping duty on Decor Paper originating in or exported from China PR has been extended by three months from 26th March 2027 to 26th June 2027. (Notification No. 41/2026-Customs (ADD) dated 22nd December 2026) https://taxguru.in/custom-duty/anti-dumping-duty-decor-paper-china-pr-extended-26th-june-2027.html
