@@ -808,5 +808,65 @@
    "nvidia"
   ],
   "day": "2026-12-19"
+ },
+ "pzk002": {
+  "h": "f397b243fff8",
+  "ok": false,
+  "why": "groq: unsupported: Services should be priced based on result/value rather than ; If priced by hour, fast work gets lower amount; Price based on customer value",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-25"
+ },
+ "pzk003": {
+  "h": "00dbe167b0ba",
+  "ok": false,
+  "why": "groq: unsupported: Must calculate actual cost per product; Past discounts were loss; Offer only while maintaining profit",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-25"
+ },
+ "hxk001": {
+  "h": "1abb53e17e97",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-25"
+ },
+ "hxk002": {
+  "h": "9a84981a3bca",
+  "ok": false,
+  "why": "openrouter: unsupported: ശരിയായ രീതിയിൽ ആളെ എടുത്താൽ ബിസിനസ് വളരും.; ജീവനക്കാരെ നിയമിക്കുമ്പോൾ കൃത്യമായ നടപടിക്രമങ്ങൾ പാലിക്കുന്ന; Follow a structured hiring process to build a strong team.",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-25"
+ },
+ "ixk002": {
+  "h": "cf10e398218d",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-25"
+ },
+ "ixk003": {
+  "h": "04d836609b48",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-25"
  }
 }
