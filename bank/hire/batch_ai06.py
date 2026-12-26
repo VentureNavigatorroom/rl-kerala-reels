@@ -38,9 +38,4 @@ toon('hxx12', 'fixed_term', 'B', {'A': 'നിഖിൽ', 'B': 'അപ്പൂ�
  cap_en="Nikhil's First Staff, episode 12: Appuppan explains fixed-term employment parity and gratuity rules. Follow for more small business lessons.",
  cap_mg='Nikhilinte Aady Staff, episode 12: Fixed term niyamanam kurich Appuppan paranja paadangal. Follow cheyyoo aḍutha updatesinayi.')
 
-desk('hxk002', 'hiring_mistake', 'A', 'ജീവനക്കാരെ നിയമിക്കുമ്പോൾ\nആളെ കിട്ടുന്നില്ലേ?', [('W', 'wide', 'ജീവനക്കാരെ നിയമിക്കുമ്പോൾ ആളെ കിട്ടുന്നില്ലേ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ ഫിദ ചെയ്തതുപോലെ റിക്രൂട്ട്മെന്റ് പ്ലാൻ മാറ്റൂ.'), ('W', 'close', 'ജോബ് പോർട്ടലുകളിൽ നോക്കിയിട്ടും കാര്യമില്ലേ?'), ('K', 'panel:search', 'റിഫറൻസുകൾ വഴിയും ലിങ്ക്ഡ്ഇൻ വഴിയും ആളെ കണ്ടെത്തൂ.'), ('K', 'wide', 'എല്ലാവർക്കും ഒരേ ചോദ്യങ്ങളും ചെറിയ ടാസ്കും നൽകുക.'), ('W', 'think:phone', 'ഇന്റർവ്യൂവിൽ എന്ത് ചോദിക്കണം എന്ന് ആശയക്കുഴപ്പമാണോ?'), ('K', 'panel:tick', 'അവർ മുൻപ് ചെയ്ത ജോലിയെക്കുറിച്ച് വ്യക്തമായി ചോദിക്കുക.'), ('K', 'panel:certificate', 'നിയമപ്രകാരം എല്ലാവർക്കും അപ്പോയിന്റ്മെന്റ് ലെറ്റർ നൽകുക.'), ('W', 'gag:shake', 'പേപ്പറുകളും നടപടിക്രമങ്ങളും ഓർക്കുമ്പോൾ ടെൻഷനാകുന്നു!'), ('K', 'react:laugh', 'ശരിയായ രീതിയിൽ ആളെ എടുത്താൽ ബിസിനസ് വളരും.'), ('W', 'close', 'തീർച്ചയായും, ഇനിമുതൽ ഈ രീതി പിന്തുടരാം.')],
- 'കൃത്യമായ നിയമനം\nനല്ല ജീവനക്കാർ', topics.CTAS['hire'][1], example='ഫിദ', theme='faq', opener='warning',
- cap_ml='ജീവനക്കാരെ നിയമിക്കുമ്പോൾ കൃത്യമായ നടപടിക്രമങ്ങൾ പാലിക്കുന്നത് ബിസിനസിന് സഹായകരമാകും.',
- cap_en='Follow a structured hiring process to build a strong team.',
- cap_mg='ശരിയായ റിക്രൂട്ട്മെന്റ് രീതി.')
 

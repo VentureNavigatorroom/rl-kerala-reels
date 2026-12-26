@@ -10,11 +10,6 @@ duo('gd275', 'service_pro', 'B', 'library', 'സർവീസ് നൽകാൻ 
  cap_en='When should service providers take GST registration? Know the 20 lakh threshold limit. Comment GST.',
  cap_mg='Service business nadathunnavar eppozhanu GST edkkendathu? 20 lakh limit ariyan GST ennu comment cheyyoo.')
 
-duo('gd276', 'new_company', 'A', 'classroom', 'രജിസ്ട്രേഷൻ വൈകിയാൽ വലിയ പിഴ', [('A', 'wide', 'ആദർശേ, പുതിയ കമ്പനി തുടങ്ങി കുറച്ചു മാസങ്ങളായി.'), ('V', 'V', 'നിമ്മീ, ജി.എസ്.ടി എടുക്കാൻ വൈകിയാൽ പിഴ വരുമോ?'), ('A', 'A', 'നികുതിക്ക് പുറമെ പതിനായിരം രൂപയോ പത്ത് ശതമാനമോ പിഴ വരാം.'), ('V', 'wide', 'സമയം തെറ്റിക്കാതെ ജി.എസ്.ടി എടുക്കുന്നതാണ് നല്ലത്.')],
- 'വൈകരുത്\nകൃത്യമായി ചെയ്യുക', topics.CTAS['gst'][1], theme='faq',
- cap_ml='ജി.എസ്.ടി രജിസ്ട്രേഷൻ വൈകിയാൽ എന്തൊക്കെ പിഴകളാണ് വരുന്നത്? നിയമപരമായ ശിക്ഷാ നടപടികൾ അറിയാം. ലിമിറ്റ് എന്ന് കമന്റ് ചെയ്യൂ.',
- cap_en='What are the penalties for delayed GST registration? Know the rules. Comment LIMIT.',
- cap_mg='GST registration vaikiyal enthu penalty varum? Niyamangal ariyan limit ennu comment cheyyoo.')
 
 duo('gt277', 'online_seller', 'B', 'metro', '3 കാര്യം: ഓൺലൈൻ ജി.എസ്.ടി നിയമങ്ങൾ', [('A', 'wide', 'കിരണേ, ഓൺലൈൻ വഴി ഉൽപ്പന്നങ്ങൾ വിൽക്കുമ്പോൾ മൂന്ന് കാര്യങ്ങൾ അറിയണം.'), ('V', 'V', 'അഞ്ജലീ, ഇന്റർസ്റ്റേറ്റ് സപ്ലൈ ആണെങ്കിൽ ആദ്യ വിൽപ്പന മുതൽ ജി.എസ്.ടി വേണം.'), ('A', 'A', 'പാൻ എൻറോൾമെന്റ് സൗകര്യം ചില പ്ലാറ്റ്\u200cഫോമുകളിൽ ലഭ്യമാണ്.'), ('V', 'wide', 'നിയമങ്ങൾ കൃത്യമായി മനസ്സിലാക്കി മാത്രം മുന്നോട്ട് പോവുക.')],
  'മൂന്ന് കാര്യങ്ങൾ\nഓർമ്മയിൽ വെക്കുക', topics.CTAS['gst'][1], theme='tip',

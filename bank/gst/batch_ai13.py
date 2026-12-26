@@ -22,11 +22,6 @@ duo('gd164', 'new_company', 'B', 'library', 'കച്ചവടം ഇല്ല�
  cap_en='If you have a GST registration, filing nil returns is mandatory even in months with no sales. Otherwise, late fees will apply. Do you file your returns on time?',
  cap_mg='GST registration undenkil sales illatha masavum nil return file cheyyal nirbandham aanu. Allathepaksham late fee varum. Ningal krithyamayi file cheyyarundo?')
 
-duo('gd165', 'nri_business', 'A', 'beach', 'രജിസ്റ്റർ ചെയ്യാതെ വിറ്റാൽ\nപിഴ എത്ര വരും?', [('A', 'wide', 'നിഖിലേ, പരിധി കഴിഞ്ഞിട്ടും GST എടുത്തില്ലെങ്കിൽ എന്താണ് സംഭവിക്കുക?'), ('V', 'V', 'ദിവ്യേ, ടാക്സും അതിന്റെ 18 ശതമാനം പലിശയും കൂടാതെ പിഴയും അടയ്ക്കേണ്ടി വരും.'), ('A', 'A', 'പിഴ വലിയ തുക വരുമോ, ഏകദേശം എത്രയായിരിക്കും?'), ('V', 'wide', 'പതിനായിരം അല്ലെങ്കിൽ ടാക്സിന്റെ 10 ശതമാനം, ഇതിൽ വലുത് നൽകണം.')],
- 'ഈ വിവരം പ്രവാസിയായ\nസഹോദരന് അയക്കൂ', topics.CTAS['gst'][0], theme='faq',
- cap_ml='GST രജിസ്ട്രേഷൻ നിർബന്ധമായിട്ടും എടുക്കാതിരുന്നാൽ ടാക്സും പലിശയും കൂടാതെ പിഴയും ഒടുക്കേണ്ടി വരും. ബിസിനസ് തുടങ്ങാൻ പ്ലാൻ ചെയ്യുന്ന നിങ്ങളുടെ പ്രവാസിയായ സഹോദരന് ഈ വിവരം അയച്ചു കൊടുക്കൂ.',
- cap_en='Failure to register for GST when required leads to tax, interest, and penalties. Send this information to your brother in the Gulf who is planning to start a business.',
- cap_mg='GST registration nirbandhamayittum edukkathirunnal taxum interestum koodathe penalty varum. Business thudangan plan cheyyunna ningalude brotherinu idhu ayachu kodukkoo.')
 
 duo('gd166', 'trader', 'B', 'rooftop', 'അപ്രൂവൽ കിട്ടാൻ\n30 ദിവസം എടുക്കുമോ?', [('A', 'wide', 'ശ്യാമേ, ഞാൻ അപേക്ഷ നൽകിയിട്ട് ഒരാഴ്ചയായി, അപ്രൂവൽ കിട്ടാൻ വൈകുമോ?'), ('V', 'V', 'ആര്യേ, റിസ്ക് കുറഞ്ഞ അപേക്ഷകൾക്ക് മൂന്ന് പ്രവൃത്തി ദിവസത്തിനുള്ളിൽ ഓട്ടോ അപ്രൂവൽ കിട്ടും.'), ('A', 'A', 'എന്റെ കേസിൽ ഫിസിക്കൽ വെരിഫിക്കേഷൻ വേണമെന്ന് പറഞ്ഞാലോ?'), ('V', 'wide', 'സ്ഥലം നേരിട്ട് വന്ന് പരിശോധിക്കുന്നുണ്ടെങ്കിൽ 30 ദിവസം വരെ എടുത്തേക്കാം.')],
  'ഓട്ടോ അപ്രൂവൽ 3\nദിവസത്തിനുള്ളിൽ', topics.CTAS['gst'][1], theme='new',

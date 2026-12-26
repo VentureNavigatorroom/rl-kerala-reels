@@ -34,8 +34,3 @@ duo('gd254', 'service_pro', 'A', 'beach', 'വിൽപ്പനയില്ല�
  cap_en='Even during months with no sales or turnover, filing nil GSTR-3B returns is mandatory. Late filing attracts daily late fees. Do you file your returns on time every month?',
  cap_mg='Kachavadam allengil vilppana illatha maasangalilum GST nil return file cheyyendhadhanu. Vaikunna oro dhivasathinum late fee nalkendi varum. Ningal ella maasavum return krithyamayi file cheyyaarundo?')
 
-duo('gd255', 'trader', 'A', 'gym', 'GST എടുക്കാതിരുന്നാൽ\nവരാവുന്ന പിഴ', [('A', 'wide', 'ജസ്റ്റിനേ, സമയത്തിന് GST രജിസ്ട്രേഷൻ എടുത്തില്ലെങ്കിൽ എന്താണ് സംഭവിക്കുക?'), ('V', 'V', 'റിയാ, ബാധ്യതയുള്ള നികുതിയും പതിനെട്ട് ശതമാനം പലിശയും പിഴയും വരും.'), ('A', 'A', 'അടയ്ക്കാനുള്ള നികുതിയുടെ പത്ത് ശതമാനമോ നിർദ്ദിഷ്ട പിഴയോ നൽകേണ്ടിവരും.'), ('V', 'wide', 'കൃത്യസമയത്ത് രജിസ്ട്രേഷൻ എടുത്ത് പ്രശ്നങ്ങൾ ഒഴിവാക്കൂ.')],
- 'നിയമങ്ങൾ പാലിക്കാം\nസുരക്ഷിതരാകാം', topics.CTAS['gst'][0], theme='crm',
- cap_ml='നിയമപരമായി രജിസ്ട്രേഷൻ എടുക്കേണ്ട സമയത്ത് എടുത്തില്ലെങ്കിൽ നികുതിയും 18 ശതമാനം പലിശയും പിഴയും നൽകേണ്ടി വരും. നിർബന്ധിത പരിധി എത്തുമ്പോൾ തന്നെ രജിസ്റ്റർ ചെയ്യാൻ ശ്രദ്ധിക്കുക. നിങ്ങളുടെ ബിസിനസ്സ് രജിസ്ട്രേഷൻ പൂർത്തിയായതാണോ?',
- cap_en='Failing to register for GST when mandatory results in tax payment along with 18 percent interest and penalties. Ensure timely registration once turnover threshold is met. Is your business registration completed?',
- cap_mg='Niyama paramayi registration edukkenda samayathu eduthillengil nikuthiyum 18 percent palishayum pilayum nalkendi varum. Nirthandhitha paridhi ethumbol thanne register cheyyan shraddhikkuka. Ningalude business registration poorthiyayathano?')

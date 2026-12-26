@@ -40,9 +40,4 @@ duo('gd187', 'nri_business', 'B', 'rooftop', 'ഗൾഫിലുള്ളവർ�
  cap_en='NRIs starting a business in Kerala get a 40 lakh GST limit. Send this to a brother in the Gulf.',
  cap_mg='Nattil business thudangan thalparyamulla pravasikalkku ee information upakarappedum. Share it with them.')
 
-duo('gt188', 'trader', 'B', 'classroom', '3 കാര്യം: \nGST പിഴ \nഒഴിവാക്കാൻ ഇത് ശ്രദ്ധിക്കൂ', [('A', 'wide', 'ആദർശേ, രജിസ്ട്രേഷൻ എടുക്കേണ്ട സമയത്ത് എടുത്തില്ലെങ്കിൽ പിഴ എത്രയാണ്?'), ('V', 'V', 'നിമ്മീ, നികുതിയും പലിശയും കൂടാതെ 10,000 രൂപയോ ടാക്സിന്റെ 10 ശതമാനമോ വരാം.'), ('A', 'A', 'റിട്ടേൺ വൈകിയാലോ? അപ്പോഴും വലിയ തുക നൽകേണ്ടി വരുമോ?'), ('V', 'wide', 'നിൽ റിട്ടേൺ ആണെങ്കിൽ ദിവസം 20 രൂപയും മറ്റുള്ളവർക്ക് 50 രൂപയും വരും.')],
- 'പിഴ ഒഴിവാക്കാൻ \nകൃത്യസമയത്ത് ചെയ്യൂ', topics.CTAS['gst'][1], theme='tip',
- cap_ml='GST നിയമങ്ങൾ കൃത്യമായി പാലിച്ചാൽ പിഴ ഒഴിവാക്കാം. പ്രധാനപ്പെട്ട 3 കാര്യങ്ങൾ ഈ വീഡിയോയിൽ കാണാം. സംശയങ്ങൾ ചോദിക്കൂ.',
- cap_en='Avoid GST penalties by registering and filing on time. 10,000 rupees or 10% tax is the penalty for non-registration. Follow for tips.',
- cap_mg='GST penalty ozhivakkan ee 3 kaaryangal sradhikku. Doubt undenkil comment cheyyoo.')
 

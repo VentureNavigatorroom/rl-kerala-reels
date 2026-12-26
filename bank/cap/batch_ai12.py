@@ -34,8 +34,3 @@ duo('ctd171', 'messy_shares', 'A', 'office', 'ഡ്യൂ ഡിലിജൻസ
  cap_en='Prepare your company records for investor due diligence. Send this to a friend starting a business.',
  cap_mg='Investor varumbol records engane set cheyyam. Send this to your business partner.')
 
-desk('ctk004', 'pre_round', 'A', 'ഇൻവെസ്റ്റർ വരുമ്പോൾ\nകണക്ക് തെറ്റുമോ?', [('W', 'wide', 'സത്യം പറ, ഇൻവെസ്റ്റർ വരുമ്പോൾ എന്റെ കമ്പനിയുടെ ക്യാപ് ടേബിൾ പണി തരുമോ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ ക്യാപ് ടേബിളും കമ്പനിയുടെ രേഖകളും ഒത്തു നോക്കണം.'), ('W', 'close', 'എക്സൽ ഷീറ്റിൽ എല്ലാം കറക്റ്റ് അല്ലേ?'), ('K', 'panel:docs', 'കാവ്യ ചെയ്തത് എക്സൽ ഷീറ്റും രജിസ്റ്റർ ഓഫ് മെമ്പേഴ്സും ഒരേപോലെ സൂക്ഷിക്കുകയാണ്.'), ('K', 'panel:tick', 'ഓരോ ഷെയർ ഇഷ്യു ചെയ്യുമ്പോഴും ROC യിൽ ഫോം PAS-3 നൽകി.'), ('W', 'think:warning', 'ഇൻവെസ്റ്റർ ഡ്യൂ ഡിലീജൻസ് ചെയ്യുമ്പോൾ ഇത് നോക്കുമോ?'), ('K', 'panel:search', 'തീർച്ചയായും. ക്യാപ് ടേബിളും ROC ഫയലിംഗും തമ്മിൽ വ്യത്യാസം ഉണ്ടായാൽ അത് റെഡ് ഫ്ലാഗ് ആണ്.'), ('K', 'panel:scale', 'പുതിയ റൗണ്ടിന് മുമ്പ് രേഖകൾ കൃത്യമാണെന്ന് പരിശോധിക്കുക.'), ('W', 'gag:shake', 'അയ്യോ, ഞാൻ ഉടനെ രേഖകൾ ഒന്ന് കൂടി ചെക്ക് ചെയ്യാം!'), ('K', 'wide', 'ശരിയാണ്, കണക്കുകൾ കൃത്യമായാൽ ഇൻവെസ്റ്റർമാരുടെ പരിശോധന എളുപ്പമാകും.'), ('W', 'close', 'വളരെ നന്ദി, ഇത് വലിയൊരു ഉപകാരമായി.')],
- 'ക്യാപ് ടേബിൾ കൃത്യം.\nഇൻവെസ്റ്റർ ഹാപ്പി.', topics.CTAS['cap'][0], example='കാവ്യ', theme='faq', opener='laptop',
- cap_ml='കമ്പനിയുടെ ക്യാപ് ടേബിളും ROC രേഖകളും ഒത്തുപോകേണ്ടത് എങ്ങനെയെന്ന് നോക്കാം. ഇൻവെസ്റ്റർ ഡ്യൂ ഡിലീജൻസിന് ഇത് വളരെ പ്രധാനമാണ്. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്?',
- cap_en='Why cap table reconciliation with ROC records matters for your startup during investor due diligence. What is your biggest doubt about this?',
- cap_mg='സ്റ്റാർട്ടപ്പ് ഇൻവെസ്റ്റ്മെന്റും ക്യാപ് ടേബിളും തമ്മിലുള്ള ബന്ധം എന്താണ്?')
