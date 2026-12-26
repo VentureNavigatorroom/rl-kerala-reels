@@ -91,5 +91,13 @@ seed("ra1", "deck", "Could you share a phone number?");
 await dm("ra1", "If you have any deck to get an idea about what a deck should look like, please send the deck. Thank you");
 ok(/deal with that request first/.test(JSON.stringify(prompts[prompts.length - 1] || [])), "bot is told to deal with their request first");
 
+// 7. one "Follow ചെയ്തു ✅" tap delivered twice (message + postback copy, different ids and times) gets the guide ONCE (27 Dec, 2 real chats)
+store.set("m:fo1", JSON.stringify({ username: "fo1", topic: "acc", lang: "ml", pending_kw: "ACCOUNTS", follow_asks: 1, sources: [{ via: "comment", keyword: "ACCOUNTS", t: Date.now() - 600e3 }], last_in: Date.now() - 300e3, first: Date.now() - 900e3 }));
+store.set("t:fo1", JSON.stringify([{ role: "assistant", content: "Follow ചെയ്യൂ" }]));
+before = sent.length;
+await Promise.all([dm("fo1", "Follow ചെയ്തു ✅", { quick_reply: { payload: "F" } }), new Promise(r => setTimeout(r, 6500)).then(() => dm("fo1", "Follow ചെയ്തു ✅"))]);
+const guides = sent.slice(before).filter(s => /ഇതാ|Here you go/.test(s)).length;
+ok(guides <= 1, `one follow tap sent the guide ${guides} times`);
+
 if (fails.length) { console.error("DM test FAILED:\n - " + fails.join("\n - ")); process.exit(1); }
-console.log("DM test OK: burst = 1 reply, text preference, 'I will contact', topic kept on questions about us, answers not keywords");
+console.log("DM test OK: burst = 1 reply, text preference, 'I will contact', topic kept on questions about us, answers not keywords, one tap = one guide");

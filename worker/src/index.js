@@ -1105,15 +1105,18 @@ async function syncOwner(env, uid, thread) {
     await kvPut(env, `t:${uid}`, thread.slice(-60)); await log(env, `owner's typed message(s) picked up for ${uid}: ${add.length}`);
   } catch (e) { await log(env, `owner sync skipped: ${String(e.message).slice(0, 80)}`); }
 }
+// 27 Dec (DM check): a Malayalam reply said "ആ Nadത്തിക്ക" (English letters glued inside a Malayalam word = broken AI output).
+// Mixing English WORDS in Malayalam is fine ("GST file ചെയ്യാം"); letters joined to Malayalam letters in one word are not.
+const GLUED_ML = t => /[\u0D00-\u0D7F][a-z]|[a-z][\u0D00-\u0D7F]/.test(String(t).replace(/-/g, " "));
 async function botReply(env, thread, topic = "co", lang = "en", knownPhone = null) {   // topic "legal" = legal-help route
   const oi = thread.map(m => !!m.owner).lastIndexOf(true);   // 8 Dec: the owner typed in this chat: that message is the source of truth from here on
   const OWN = oi >= 0 ? "\nIMPORTANT: the assistant message '" + String(thread[oi].content).slice(0, 300).replace(/'/g, "") + "' was written by our team by hand. It corrects anything earlier: continue from it, follow its direction, and ignore earlier bot replies that it replaced or that went off-topic. Do not repeat earlier guides." : "";
   thread = thread.map(({ owner, ...m }) => m);
   const UPD = (await factUpdates(env, topic)) + (await meetLearn()) + (knownPhone ? `\nRETURNING PERSON: they talked to us before about another topic and already gave us their number (ending ${String(knownPhone).replace(/\D/g, "").slice(-4)}). Greet them warmly as someone we remember ("good to see you again"). Never ask for the number again: once you understand the new need, ask if our team can call them on the number ending ${String(knownPhone).replace(/\D/g, "").slice(-4)}, or whether they prefer another number. Never write the full number.` : "");
-  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD, thread)); if (g) return g; }
+  if (lang === "ml") { const g = noNumber(await geminiMl(env, BOT[topic]().sys + "\n" + LANG_LINE.ml + "\n" + ML_STYLE + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD, thread)); if (g && !GLUED_ML(g)) return g; if (g) await log(env, `garbled Malayalam reply dropped: ${g.slice(0, 80)}`); }
   try {
     const r = await env.AI.run("@cf/meta/llama-3.3-70b-instruct-fp8-fast", { messages: [{ role: "system", content: BOT[topic]().sys + "\n" + LANG_LINE[lang] + (lang === "ml" ? "\n" + ML_STYLE : "") + "\n" + DISCOVERY + "\n" + FACT_RULES + OWN + UPD }, ...thread.slice(-12).map(m => ({ role: m.role, content: m.content }))], max_tokens: lang === "ml" ? 450 : 220 });   // Malayalam script needs many more tokens per sentence
-    const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && BOOKISH_ML.test(t))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
+    const t = noNumber(wholeSentences((r.response || "").trim())); if (t && !(lang === "ml" && (BOOKISH_ML.test(t) || GLUED_ML(t)))) return t;   // stiff Malayalam: use the hand-written fallback instead   // 29 Nov: never send a cut-off reply
   } catch (e) { await log(env, `AI unavailable, using fallback: ${String(e.message).slice(0, 80)}`); }
   return fallbackReply(thread, topic, lang);
 }
@@ -2091,6 +2094,13 @@ async function handleWebhook(env, body) {
         if (answerTo) { const lu = [...thread].reverse().find(m => m.role === "user"); if (lu) lu.content += `\n[This is their answer to your earlier question: "${answerTo.slice(-200)}". Carry on from there; don't greet them again.]`; }
         if (meta.wl_msg) { reply = meta.wl_msg; delete meta.wl_msg; } else
         reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
+      {   // 27 Dec (DM check): two chats got the same guide twice for one "Follow ചെയ്തു" tap. Whatever the copy route, never send a
+          // reply identical to one this chat got in the last 3 minutes.
+        const fresh = await kv(env, key, []); const la = [...fresh].reverse().find(m => m.role === "assistant");
+        const rk = `last_reply:${uid}`; const prev = await kv(env, rk, null);
+        if ((la && la.content === reply && prev && prev.h === reply.length + ":" + reply.slice(0, 60) && Date.now() - prev.t < 180e3)) { await log(env, `same reply to ${uid} again within 3 min: not sent twice`); continue; }
+        await kvPut(env, rk, { h: reply.length + ":" + reply.slice(0, 60), t: Date.now() });
+      }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
       await kvPut(env, key, thread); await sendDM(env, uid, reply, buttons);
