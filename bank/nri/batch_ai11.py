@@ -1,48 +1,29 @@
-# nri: written by a free AI (gemini / gemini-3-flash-preview) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+# nri: written by a free AI (gemini / gemini-3.5-flash-lite) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
 import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('pvd151', 'gulf_returnee', 'A', 'beach', 'രണ്ട് വർഷം ഗൾഫിൽ\nജോലി ചെയ്ത് മടുത്തോ?', [('A', 'wide', 'നിഖിലേ, രണ്ട് വർഷം ഗൾഫിൽ ജോലി ചെയ്ത് മടങ്ങി വന്നവർക്ക് NORKA വഴി ലോൺ കിട്ടുമോ?'), ('V', 'V', 'ദിവ്യേ, അതിനായി NDPREM എന്നൊരു സ്കീം ഉണ്ട്. ബാങ്ക് വഴിയാണ് ലോൺ അനുവദിക്കുന്നത്.'), ('A', 'A', 'പരമാവധി മുപ്പത് ലക്ഷം വരെയാണ് ഇതിൽ ലോൺ ആയി കിട്ടാൻ സാധ്യതയുള്ളത്.'), ('V', 'wide', 'വിശദമായ പ്രോജക്ട് റിപ്പോർട്ട് തയ്യാറാക്കി ബാങ്കിനെ സമീപിക്കുകയാണ് വേണ്ടത്.')],
- 'മടങ്ങിവന്നവർക്ക് സ്വന്തം\nനാട്ടിൽ ബിസിനസ് തുടങ്ങാം', topics.CTAS['nri'][1], theme='faq',
- cap_ml='രണ്ട് വർഷമെങ്കിലും വിദേശത്ത് ജോലി ചെയ്ത് സ്ഥിരമായി മടങ്ങി വന്ന മലയാളികൾക്ക് NORKA NDPREM സ്കീം വഴി ബാങ്ക് ലോണിന് അപേക്ഷിക്കാം. നിങ്ങളുടെ ബിസിനസ് പ്ലാൻ കൃത്യമാണെങ്കിൽ ബാങ്ക് വഴി മുപ്പത് ലക്ഷം വരെ ലോൺ ലഭിക്കാൻ സാധ്യതയുണ്ട്. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.',
- cap_en='Keralites who returned for good after at least 2 years abroad can apply for bank loans through the NORKA NDPREM scheme. Loans up to 30 lakhs are possible based on your business plan and bank approval. What questions do you have about this? Comment below and we will make a reel for the best ones.',
- cap_mg='Randu varshamengilum videshath joli cheythu thirichu vanna malayalikalkku NORKA NDPREM scheme vazhi bank loanu apekshikkam. 30 lakh vare loan kittan sadhyatha undu. Ningalkku ithil enthu samshayam aanu? Comment cheyyu.')
+duo('pvd152', 'nri_investing', 'A', 'office', 'പ്രവാസി സുഹൃത്ത് നാട്ടിലെ കമ്പനിയിൽ\nഷെയർ എടുത്തോ?', [('A', 'wide', 'രാഹുലേ, വിദേശത്തുള്ള ഒരാൾക്ക് നാട്ടിലെ കമ്പനിയിൽ ഓഹരി നൽകിയോ?'), ('V', 'V', 'നേഹ, ഇൻവെസ്റ്റ്മെന്റ് വന്നതിന് ശേഷം ഫെമ ചട്ടങ്ങൾ പാലിക്കേണ്ടതുണ്ട്.'), ('A', 'A', 'ഷെയറുകൾ നൽകി മുപ്പത് ദിവസത്തിനകം എഫ്സി ജിപിആർ നൽകണം.'), ('V', 'wide', 'നിയമങ്ങൾ കൃത്യമായി പാലിച്ചില്ലെങ്കിൽ നടപടികൾ നേരിടേണ്ടി വരും.')],
+ 'വിദേശ നിക്ഷേപം\nസ്വീകരിക്കുമ്പോൾ നിയമങ്ങൾ\nഅറിയുക', topics.CTAS['nri'][0], theme='new',
+ cap_ml='വിദേശത്തിരിക്കുന്നവർ നാട്ടിലെ കമ്പനിയിൽ പണം മുടക്കുമ്പോൾ ഫെമ നിയമങ്ങൾ കർശനമായി പാലിക്കണം. ഓഹരി നൽകി മുപ്പത് ദിവസത്തിനുള്ളിൽ ഫോറം സമർപ്പിക്കേണ്ടതുണ്ട്. PRAVASI എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='FEMA regulations must be followed strictly when foreign residents invest in local companies. Form FC-GPR must be filed within thirty days. Comment PRAVASI.',
+ cap_mg='Videshathirikkunnavar nattile companynil panam mudakkumbol FEMA niyamangal strict aayi palikkanam. Comment PRAVASI.')
 
-duo('pvd152', 'nri_investing', 'B', 'office', 'ഗൾഫിലുള്ള സുഹൃത്ത്\nകമ്പനിയിൽ പണം മുടക്കിയാൽ', [('A', 'wide', 'രാഹുലേ, ഗൾഫിലുള്ള സുഹൃത്ത് എന്റെ കമ്പനിയിൽ പണം നിക്ഷേപിക്കുന്നുണ്ട്. എന്തെങ്കിലും ഫോം ഉണ്ടോ?'), ('V', 'V', 'നേഹ, വിദേശ നിക്ഷേപം സ്വീകരിച്ചാൽ മുപ്പത് ദിവസത്തിനുള്ളിൽ FC-GPR ഫയൽ ചെയ്യണം.'), ('A', 'A', 'ഇത് RBI പോർട്ടലിൽ ആണ് ചെയ്യേണ്ടത്. ലേറ്റ് ആയാൽ പിഴ വരാൻ സാധ്യതയുണ്ട്.'), ('V', 'wide', 'ഷെയർ ഇഷ്യൂ ചെയ്താലുടൻ ഈ ഫോം ഫയൽ ചെയ്യാൻ ശ്രദ്ധിക്കുമല്ലോ.')],
- 'വിദേശ നിക്ഷേപത്തിന്\nകൃത്യസമയത്ത് റിപ്പോർട്ടിംഗ്', topics.CTAS['nri'][0], theme='new',
- cap_ml='നിങ്ങളുടെ കമ്പനിയിൽ വിദേശത്തുള്ള വ്യക്തി പണം നിക്ഷേപിക്കുമ്പോൾ പാലിക്കേണ്ട നിയമങ്ങൾ ശ്രദ്ധിക്കുക. ഷെയർ നൽകി മുപ്പത് ദിവസത്തിനുള്ളിൽ FC-GPR ഫയൽ ചെയ്തിരിക്കണം. ഇത് വൈകുന്നത് ഒഴിവാക്കാൻ ശ്രദ്ധിക്കുമല്ലോ?',
- cap_en='When a non-resident invests in your company, remember the reporting rules. You must file FC-GPR within 30 days of issuing shares. Avoiding delays is key to staying compliant. Do you need more details on FEMA filings?',
- cap_mg='Videshathulla vyakthi ningalude companyil panam nikshepichal 30 divasathinullil FC-GPR file cheyyanam. Ithu RBI portal vazhiyaanu cheyyendathu. Ningalkku ithine kurichu arivundo?')
+duo('pvt155', 'mudra_repeat', 'A', 'metro', '3 കാര്യം: മുദ്ര ലോൺ എടുത്തവർ അറിയാൻ', [('A', 'wide', 'കിരണേ, ചെറുകിട ബിസിനസ് നടത്തുന്നവർക്കായി മുദ്ര ലോൺ ഉണ്ട്.'), ('V', 'V', 'അഞ്ജലീ, തരുൺ ലോൺ എടുത്തവർ തിരിച്ചടവ് പൂർത്തിയാക്കേണ്ടതുണ്ട്.'), ('A', 'A', 'തരുൺ ലോൺ പൂർണ്ണമായി അടച്ചാൽ മാത്രമേ അടുത്ത ഘട്ടം കിട്ടൂ.'), ('V', 'wide', 'തരുൺ പ്ലസ് വഴി കൂടുതൽ തുക വായ്പയായി ലഭിക്കാൻ സാധ്യതയുണ്ട്.')],
+ 'മുദ്ര ലോൺ തിരിച്ചടവ്\nകൃത്യമായി പാലിക്കുക', topics.CTAS['nri'][1], theme='tip',
+ cap_ml='മുദ്ര തരുൺ ലോൺ പൂർണ്ണമായി അടച്ചുതീർത്തവർക്ക് മാത്രമേ തരുൺ പ്ലസ് വായ്പയ്ക്ക് പരിഗണിക്കൂ. ബാങ്ക് നിയമങ്ങൾ അറിഞ്ഞ് മുന്നോട്ട് പോവുക. NORKA എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Mudra Tarun Plus loans are considered only after fully repaying the existing Tarun loan. Comment NORKA for guidance.',
+ cap_mg='Mudra Tarun loan poornamayi adachutheernnavarkke Tarun Plus loan-nu pariganikku. Comment NORKA.')
 
-duo('pvd154', 'family_business_nri', 'B', 'metro', 'നാട്ടിലെ കമ്പനിയിലെ\nഷെയർ കൈമാറുമ്പോൾ', [('A', 'wide', 'കിരണേ, നാട്ടിലെ കമ്പനിയിലെ ഷെയർ വിദേശത്തുള്ള ഒരാൾക്ക് വിൽക്കാൻ പറ്റുമോ?'), ('V', 'V', 'അഞ്ജലീ, പറ്റും, പക്ഷെ അറുപത് ദിവസത്തിനുള്ളിൽ FC-TRS എന്ന ഫോം ഫയൽ ചെയ്യണം.'), ('A', 'A', 'പഴയ ഷെയർ കൈമാറ്റം ചെയ്യുമ്പോൾ ഉള്ള നിയമമാണിത്. RBI റിപ്പോർട്ടിംഗ് നിർബന്ധമാണ്.'), ('V', 'wide', 'ഇല്ലെങ്കിൽ വിദേശ നിക്ഷേപ നിയമങ്ങളുടെ ലംഘനമായി ഇത് കണക്കാക്കും.')],
- 'ഷെയർ കൈമാറ്റത്തിന്\nഅറുപത് ദിവസത്തെ സമയം', topics.CTAS['nri'][0], theme='crm',
- cap_ml='കമ്പനിയുടെ ഷെയറുകൾ വിദേശത്തുള്ള വ്യക്തിക്ക് കൈമാറുമ്പോൾ FC-TRS ഫയൽ ചെയ്യാൻ മറക്കരുത്. കൈമാറ്റം നടന്ന് അറുപത് ദിവസത്തിനുള്ളിലാണ് ഇത് ചെയ്യേണ്ടത്. വിദേശത്തുള്ള നിങ്ങളുടെ ബിസിനസ് പാർട്ണർക്ക് ഇത് അയച്ചു കൊടുക്കൂ.',
- cap_en="Don't forget to file FC-TRS when transferring company shares to a non-resident. This must be done within 60 days of the transfer. Send this to your business partner abroad.",
- cap_mg='Company share videshathulla vyakthikku kaimaru mbol FC-TRS file cheyyan marakkallu. 60 divasathinullil ithu cheyyanam. Videshathulla ningalude business partnerkku ithu ayachu kodukkoo.')
+duo('pvd156', 'gulf_returnee', 'B', 'metro', 'ഗൾഫ് ജോലി നിർത്തി നാട്ടിലെത്തിയ\nസുഹൃത്തിന്', [('A', 'wide', 'കിരണേ, വിദേശത്ത് വർഷങ്ങളോളം ജോലി ചെയ്ത് നാട്ടിൽ തിരിച്ചെത്തിയോ?'), ('V', 'V', 'അഞ്ജലീ, സ്വന്തമായി ഒരു ബിസിനസ് തുടങ്ങാൻ ആലോചിക്കുന്നുണ്ടോ?'), ('A', 'A', 'പ്രവാസികൾക്കായി ബാങ്ക് വായ്പ നൽകുന്ന പദ്ധതിയുണ്ട്.'), ('V', 'wide', 'ഈ വിവരം നാട്ടിൽ തിരിച്ചെത്തിയ ആ സുഹൃത്തിന് അയച്ചുകൊടുക്കൂ.')],
+ 'നാട്ടിൽ സംരംഭം തുടങ്ങാൻ\nഈ വിവരം പങ്കുവെക്കൂ', topics.CTAS['nri'][1], theme='crm',
+ cap_ml='ഗൾഫ് ജോലി അവസാനിപ്പിച്ച് നാട്ടിൽ തിരിച്ചെത്തിയ പ്രവാസി സുഹൃത്തുക്കൾക്ക് ഈ വിവരം പങ്കുവെക്കൂ. NORKA എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Share this with your friend who returned from the Gulf and wants to start a business. Comment NORKA.',
+ cap_mg='Gulf joli avasanippichu nattil thirichethiya pravasi suhruthukalkku ee vivaram പങ്കുവെക്കൂ. Comment NORKA.')
 
-duo('pvd155', 'mudra_repeat', 'A', 'rooftop', 'മുദ്ര തരുൺ ലോൺ\nഅടച്ചുതീർത്തവർക്ക്', [('A', 'wide', 'ശ്യാമേ, മുദ്ര തരുൺ ലോൺ ഞാൻ അടച്ചുതീർത്തു. ഇനി വലിയൊരു ലോൺ കിട്ടുമോ?'), ('V', 'V', 'ആര്യേ, തരുൺ ലോൺ അടച്ചുതീർത്തവർക്ക് തരുൺ പ്ലസ് എന്ന പേരിൽ ഇരുപത് ലക്ഷം വരെ കിട്ടാം.'), ('A', 'A', 'ഇതും ബാങ്ക് വഴിയാണ് ലഭിക്കുന്നത്. നിങ്ങളുടെ ബിസിനസ് വ്യാപ്തി ബാങ്കിനെ ബോധ്യപ്പെടുത്തണം.'), ('V', 'wide', 'പഴയ ലോണിലെ കൃത്യമായ തിരിച്ചടവാണ് ഇതിന് ഏറ്റവും വലിയ യോഗ്യത.')],
- 'അടുത്ത ഘട്ടത്തിലേക്ക്\nതരുൺ പ്ലസ് ലോൺ', topics.CTAS['nri'][0], theme='faq',
- cap_ml='നിങ്ങൾ മുദ്ര തരുൺ ലോൺ വിജയകരമായി അടച്ചുതീർത്ത വ്യക്തിയാണോ? എങ്കിൽ ബിസിനസ് വലുതാക്കാൻ തരുൺ പ്ലസ് വഴി ഇരുപത് ലക്ഷം വരെ ബാങ്ക് ലോണിന് അപേക്ഷിക്കാം. നിങ്ങളുടെ ബിസിനസ് വളർത്താൻ ഇത് സഹായിക്കും. ഈ വിവരം മറ്റുള്ളവർക്കും ഉപകാരപ്പെടുമോ?',
- cap_en='Have you successfully repaid your Mudra Tarun loan? You might be eligible for a Tarun Plus loan up to 20 lakhs to expand your business. This depends on bank approval and your business growth. Would this info help others?',
- cap_mg='Ningal Mudra Tarun loan adachutheertho? Engil business valuthaakkan Tarun Plus vazhi 20 lakh vare loanu apekshikkam. Ithu bank approval anusarichirikkum. Ningalkku ithu upakarapedumo?')
-
-duo('pvt156', 'gulf_returnee', 'A', 'classroom', '3 കാര്യം:\nNORKA ലോണിന് മുമ്പ്', [('A', 'wide', 'ആദർശേ, NORKA NDPREM ലോണിന് അപേക്ഷിക്കുന്നതിന് മുമ്പ് ശ്രദ്ധിക്കേണ്ടത് എന്തൊക്കെയാണ്?'), ('V', 'V', 'നിമ്മീ, ആദ്യത്തേത് രണ്ട് വർഷത്തെ പ്രവാസം. രണ്ടാമത്തേത് തിരിച്ചുവന്ന് തുടങ്ങുന്ന പുതിയ യൂണിറ്റ്.'), ('A', 'A', 'മൂന്നാമത്തേത് ഒരു വ്യക്തിക്ക് ഒരു സ്കീമിൽ മാത്രമേ സബ്സിഡി ലഭിക്കുകയുള്ളൂ.'), ('V', 'wide', 'ഇക്കാര്യങ്ങൾ ഉറപ്പുവരുത്തിയ ശേഷം ബാങ്കുമായി സംസാരിച്ചു തുടങ്ങാം.')],
- 'യോഗ്യതകൾ നോക്കി\nലോണിന് അപേക്ഷിക്കൂ', topics.CTAS['nri'][1], theme='tip',
- cap_ml='NORKA NDPREM ലോണിന് അപേക്ഷിക്കുന്നതിന് മുമ്പ് ഈ മൂന്ന് കാര്യങ്ങൾ ശ്രദ്ധിക്കുക. രണ്ട് വർഷത്തെ പ്രവാസം, പുതിയ ബിസിനസ് യൂണിറ്റ്, ഒരു സബ്സിഡി നിയമം എന്നിവയാണവ. നിങ്ങളുടെ ബിസിനസ് പ്ലാൻ തയ്യാറാണോ? കമന്റ് ചെയ്യൂ.',
- cap_en='Check these 3 things before applying for a NORKA NDPREM loan: 2 years of residency abroad, starting a new unit, and the one-subsidy rule. Is your business plan ready? Comment below.',
- cap_mg='NORKA NDPREM loanu apekshikkum munpu ee 3 karyangal shradhikkuka. 2 varshathe pravasam, puthiya business unit, pinne oru subsidy niyamam. Ningalude business plan thayyaraano?')
-
-desk('pvk002', 'gulf_returnee', 'A', 'ഗൾഫിൽ നിന്ന് തിരിച്ചെത്തി.\nNORKA വായ്പ ലഭിക്കുമോ?', [('W', 'wide', 'സത്യം പറ, ഗൾഫിൽ നിന്ന് തിരിച്ചെത്തിയ എനിക്ക് NORKA വായ്പ കിട്ടില്ലേ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ കുറഞ്ഞത് രണ്ട് വർഷം വിദേശത്ത് ജോലി ചെയ്ത് മടങ്ങണം.'), ('W', 'close', 'രണ്ട് വർഷം ഗൾഫിലായിരുന്നു. ഇനി എന്താണ് ചെയ്യേണ്ടത്?'), ('K', 'panel:office', 'മെൽവിൻ നാട്ടിൽ തിരിച്ചെത്തി പുതിയ ബിസിനസ്സ് തുടങ്ങാൻ NORKA വഴി ബാങ്കിൽ അപേക്ഷിച്ചു.'), ('K', 'panel:approved', 'ബാങ്ക് വഴി വായ്പ ലഭിച്ചപ്പോൾ കൃത്യമായി അടച്ച് പലിശ സഹായവും നേടി.'), ('W', 'think:bank', 'എങ്കിൽ എല്ലാ വായ്പയും NORKA നേരിട്ട് തരുമായിരിക്കും അല്ലേ?'), ('K', 'panel:bank', 'NORKA വായ്പ തരുന്നില്ല, പങ്കാളിത്ത ബാങ്കുകളാണ് തുക തീരുമാനിക്കുന്നത്.'), ('K', 'panel:docs', 'കൃത്യമായി തിരിച്ചടച്ചാൽ ആദ്യ നാല് വർഷം പലിശ സബ്സിഡിയും ലഭിക്കും.'), ('W', 'gag:papers', 'ഞാൻ ഇപ്പോൾ തന്നെ രേഖകൾ തയാറാക്കി വെക്കാം!'), ('K', 'react:laugh', 'നിങ്ങൾക്ക് NORKA സ്കീമിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, മറുപടി പറയാം.')],
- 'മടങ്ങിയെത്തിയ പ്രവാസികൾക്ക്\nNORKA പദ്ധതി', topics.CTAS['nri'][1], example='മെൽവിൻ', theme='faq', opener='gulf',
- cap_ml='കുറഞ്ഞത് രണ്ട് വർഷം വിദേശത്ത് ജോലി ചെയ്ത് സ്ഥിരമായി മടങ്ങിയെത്തിയ പ്രവാസികൾക്ക് NORKA NDPREM വഴി ബിസിനസ്സ് വായ്പക്ക് അപേക്ഷിക്കാം. പങ്കാളിത്ത ബാങ്കുകൾ വഴിയാണ് വായ്പ നൽകുന്നത്. കൃത്യമായ തിരിച്ചടവിന് ആദ്യ നാല് വർഷം പലിശ സബ്സിഡി ലഭിക്കും. നിങ്ങള്\u200dക്ക് എന്താണ് സംശയം?',
- cap_en='Keralites returning after at least 2 years abroad can apply for NORKA NDPREM business loans through partner banks. On-time repayment gets interest subsidy for the first 4 years. What is your query?',
- cap_mg='Kuranjathu 2 varsham videshathu joli cheythu madangiyavarude business loan kaaryangalkku NORKA NDPREM sahayikkum. On-time repayment cheythal interest subsidy kittum. Ningalkku enthaanu samsayam?')
-
-desk('pvk003', 'nri_investing', 'A', 'ഗൾഫിലെ സുഹൃത്ത് പണം ഇട്ടു.\nകമ്പനിക്ക് പ്രശ്നമാകുമോ?', [('W', 'wide', 'സത്യം പറ, വിദേശത്തുള്ള ബന്ധു പണം തന്നാൽ കമ്പനിയുടെ ROC അടയ്ക്കേണ്ടി വരുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ പുതിയ ഷെയർ നൽകിയാൽ സമയം തെറ്റാതെ ഫോം നൽകണം.'), ('W', 'close', 'ഷെയർ നൽകിയാൽ എന്താണ് ചെയ്യേണ്ടത്?'), ('K', 'panel:docs', 'മാളവിക വിദേശത്തുള്ള സുഹൃത്തിന് ഷെയർ നൽകിയപ്പോൾ മുപ്പത് ദിവസത്തിനകം ഫോം നൽകി.'), ('K', 'panel:approved', 'നിയമം കൃത്യമായി പാലിച്ചതിനാൽ കമ്പനിക്ക് പിഴകളൊന്നും വന്നില്ല.'), ('W', 'think:calendar', 'എപ്പോൾ വേണമെങ്കിലും ഇത് ചെയ്താൽ മതിയോ?'), ('K', 'panel:clock', 'വിദേശ നിക്ഷേപകന് പുതിയ ഷെയർ നൽകിയാൽ മുപ്പത് ദിവസത്തിനകം FC-GPR ഫോം നൽകണം.'), ('K', 'panel:notice', 'പഴയ ഷെയർ കൈമാറ്റമാണെങ്കിൽ അറുപത് ദിവസത്തിനകം FC-TRS ഫോം നൽകണം.'), ('W', 'gag:shake', 'തീയതികൾ തെറ്റിയാൽ വലിയ പണിയാകുമല്ലോ!'), ('K', 'wide', 'തീയതികൾ ഓർത്തു വെച്ചാൽ പേടിക്കേണ്ടതില്ല.')],
- 'വിദേശ നിക്ഷേപത്തിന്\nFEMA ഫോമുകൾ', topics.CTAS['nri'][0], example='മാളവിക', theme='new', opener='gulf',
- cap_ml='കമ്പനിയിൽ വിദേശത്തുള്ള വ്യക്തിക്ക് പുതിയ ഷെയറുകൾ നൽകുമ്പോൾ 30 ദിവസത്തിനകം FC-GPR ഫയൽ ചെയ്യണം. നിലവിലുള്ള ഷെയറുകൾ കൈമാറ്റം ചെയ്യുമ്പോൾ 60 ദിവസത്തിനകം FC-TRS നൽകണം. തീയതികൾ കൃത്യമായി പാലിക്കുക. പ്രവാസി നിക്ഷേപം ഉണ്ടോ?',
- cap_en='When issuing new shares to a non-resident, file FC-GPR within 30 days. For share transfers, file FC-TRS within 60 days under FEMA rules. Keep track of timeline strictly. Do you have foreign investments?',
- cap_mg='Videshathulla vyakthikku puthiya share nalkumbol 30 divasathinakam FC-GPR file cheyyanam. Share transfer aaneghil 60 divasathinakam FC-TRS nalkanam. Timelines shraddhikkuka.')
-
+duo('pvd157', 'nri_investing', 'B', 'office', 'വിദേശ നിക്ഷേപത്തിന്റെ വാർഷിക കണക്ക്', [('A', 'wide', 'രാഹുലേ, കമ്പനിയിൽ വിദേശ നിക്ഷേപം ഉണ്ടെങ്കിൽ വാർഷിക റിട്ടേൺ വേണം.'), ('V', 'V', 'നേഹ, എഫ്എൽഎ റിട്ടേൺ കൃത്യസമയത്ത് സമർപ്പിക്കേണ്ടത് പ്രധാനമാണ്.'), ('A', 'A', 'എല്ലാ വർഷവും ജൂലൈ പതിനഞ്ചിനകം ഇത് നൽകിയിരിക്കണം.'), ('V', 'wide', 'സമയപരിധി പാലിച്ചില്ലെങ്കിൽ നിയമപരമായ പ്രശ്നങ്ങൾ വരാം.')],
+ 'വാർഷിക റിട്ടേൺ സമർപ്പിക്കാൻ\nതീയതി ഓർത്തുവെക്കൂ', topics.CTAS['nri'][0], theme='new',
+ cap_ml='വിദേശ നിക്ഷേപമുള്ള കമ്പനികൾ എല്ലാ വർഷവും ജൂലൈ പതിനഞ്ചിനകം FLA റിട്ടേൺ സമർപ്പിക്കണം. PRAVASI എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Companies with foreign investment must submit the FLA return by July 15 every year. Comment PRAVASI.',
+ cap_mg='Videshakshepamulla companykal ella varshavum July pathinanjinakam FLA return samarpikkanam. Comment PRAVASI.')

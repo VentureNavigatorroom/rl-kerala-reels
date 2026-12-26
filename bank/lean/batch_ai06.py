@@ -4,20 +4,17 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('lnd043', 'mvp_builder', 'A', 'office', 'ആപ്പ് ഉണ്ടാക്കും മുൻപ് പ്രധാന റിസ്ക്\nഎന്താണ്?', [('A', 'wide', 'രാഹുലേ, ആദ്യം ആപ്പ് ഉണ്ടാക്കുന്നത് വലിയ ചെലവാണ്.'), ('V', 'V', 'നേഹ, എന്നാൽ ആളുകൾ ഇത് ഉപയോഗിക്കുമോ എന്ന് അറിയേണ്ടേ?'), ('A', 'A', 'ഏറ്റവും റിസ്ക് ഉള്ള കാര്യം ആദ്യം ടെസ്റ്റ് ചെയ്യുക.'), ('V', 'wide', 'ചെറിയ രീതിയിൽ പരീക്ഷിച്ചു നോക്കൂ.')],
- 'ആപ്പ് പിന്നീട്;\nആദ്യം ടെസ്റ്റ്.', topics.CTAS['lean'][0], theme='crm',
- cap_ml='ബിസിനസ് തുടങ്ങും മുൻപ് പ്രധാന റിസ്ക് കണ്ടെത്തുക. ചെറിയ രീതിയിൽ പരീക്ഷിച്ചു നോക്കൂ.\n\nനിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.',
- cap_en='Find the main risk before building your app. Test it on a small scale first.\n\nWhat is your doubt on this? Comment below, and we will make a reel for good questions.',
- cap_mg='App undakkum munpu risk kandethuka. Cheriya reethiyil test cheyyu.\n\nNingalkku ithil enthu samshayamanu? Comment cheyyu, nalla chodyangalkku njangal reel cheyyum.')
+duo('lnd043', 'mvp_builder', 'A', 'office', 'ആപ്പ് ഉണ്ടാക്കും മുൻപ്\nഏറ്റവും വലിയ റിസ്ക് എന്താണ്?', [('A', 'wide', 'രാഹുലേ, ആളുകൾ ഇത് വാങ്ങുമോ എന്നതാണ് ആദ്യത്തെ ചോദ്യം.'), ('V', 'V', 'നേഹ, അത് അറിയാൻ എന്ത് ചെയ്യണം?'), ('A', 'A', 'പണം തരാൻ ആളുകൾ തയ്യാറാണോ എന്ന് നോക്കണം.'), ('V', 'wide', 'ഏറ്റവും ചെറിയ ടെസ്റ്റ് ആദ്യം ചെയ്തു നോക്കൂ.')],
+ 'ചെലവ് കുറച്ച്\nതുടങ്ങി നോക്കൂ', topics.CTAS['lean'][0], theme='crm',
+ cap_ml='ബിസിനസ് തുടങ്ങും മുൻപ് പ്രധാന റിസ്ക് എന്താണെന്ന് നോക്കൂ. പണം തരാൻ ആളുകൾ തയ്യാറാണോ എന്ന് പരിശോധിക്കൂ. ഈ കാര്യം നിങ്ങളുടെ സുഹൃത്തുക്കൾക്ക് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Check the biggest risk before starting your business. Test if people are ready to pay. Send this to your friends.',
+ cap_mg='ബിസിനസ് തുടങ്ങും മുൻപ് പ്രധാന റിസ്ക് എന്താണെന്ന് നോക്കൂ. പണം തരാൻ ആളുകൾ തയ്യാറാണോ എന്ന് പരിശോധിക്കൂ. Send this to your friends.')
 
-duo('lnd044', 'preorder_test', 'A', 'library', 'പ്രീ-ഓർഡർ എടുത്തു. അടുത്ത പടി\nഎന്താണ്?', [('A', 'wide', 'അനൂപേ, പണം തന്നവരുടെ എണ്ണം നോക്കുക.'), ('V', 'V', 'ഗ്രീഷ്മേ, ഇത് ശക്തമായ ഒരു തെളിവാണ്.'), ('A', 'A', 'എന്നാൽ ഡെലിവറി തീയതി കൃത്യമായി പാലിക്കുക.'), ('V', 'wide', 'റിഫണ്ട് വ്യവസ്ഥകൾ വ്യക്തമായി പറയുക.')],
- 'യഥാർത്ഥ പണം;\nശക്തമായ തെളിവ്.', topics.CTAS['lean'][0], theme='faq',
- cap_ml='പ്രീ-ഓർഡർ എടുത്തു കഴിഞ്ഞാൽ അടുത്ത പടി എന്താണ്? കൃത്യമായ ഡെലിവറി തീയതി നൽകുക.\n\nനിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.',
- cap_en='What is the next step after taking pre-orders? Give clear delivery dates.\n\nWhat is your doubt on this? Comment below, and we will make a reel for good questions.',
- cap_mg='Pre-order eduthu kazhinjal adutha padi enthanu? Delivery theeyathi nalkuka.\n\nNingalkku ithil enthu samshayamanu? Comment cheyyu, nalla chodyangalkku njangal reel cheyyum.')
+toon('lnx17', 'pivot_point', 'B', {'A': 'മീര', 'B': 'അമ്മൂമ്മ'}, 'ടെസ്റ്റ് പരാജയപ്പെട്ടോ?\nഎല്ലാം മാറ്റേണ്ടതില്ല\nഒരു കാര്യം മാറ്റൂ', [('A', 'അമ്മൂമ്മേ, ഞാൻ നടത്തിയ ടെസ്റ്റ് പരാജയപ്പെട്ടു. ഇനി ബിസിനസ് മുഴുവൻ മാറ്റണോ?'), ('B', 'മീരേ, ടെസ്റ്റ് പാളിയാൽ എല്ലാം മാറ്റേണ്ടതില്ല. ഒരു സമയം ഒരു കാര്യം മാത്രം മാറ്റുക.'), ('A', 'അപ്പോൾ ഉപഭോക്താവിനെയാണോ മാറ്റേണ്ടത്?'), ('B', 'കസ്റ്റമറെയോ പ്രശ്നത്തെയോ ചാനലിെയോ മാറ്റാം, പഠിച്ച കാര്യങ്ങൾ നിലനിർത്തണം.')],
+ {'title': 'പിവറ്റ് ഘട്ടങ്ങൾ', 'rows': [('മാറ്റം', 'ഒരു സമയം ഒന്ന്'), ('തുടർച്ച', 'പഠിച്ചവ നിലനിർത്തുക'), ('തീരുമാനം', 'ഉചിതമായ മാറ്റം')], 'total': ('വിജയം', 'ശരിയായ ദിശ')},
+ ['ഒരു ടെസ്റ്റിൽ ഒരു കാര്യം മാത്രം മാറ്റുക.', 'പഠിച്ച കാര്യങ്ങൾ കൈവിടാതെ മാറ്റങ്ങൾ വരുത്തുക.'],
+ 'മാറ്റങ്ങൾ വരുത്തി പുതിയ രീതി\nപരീക്ഷിക്കൂ. അടുത്ത എപ്പിസോഡിൽ\nകാണാം.', topics.CTAS['lean'][1], mentor='B', series='മീരയുടെ ചെറിയ ടെസ്റ്റുകൾ', ep=17, next='അടുത്ത പരിശോധനയിലേക്ക് കടക്കാം', scene='home', theme='faq',
+ cap_ml='മീരയുടെ ചെറിയ ടെസ്റ്റുകൾ, എപ്പിസോഡ് 17: ടെസ്റ്റ് പരാജയപ്പെട്ടാൽ എന്ത് ചെയ്യണം എന്ന് നോക്കാം. ഇത് അറിയാൻ പോസ്റ്റ് പൂർണ്ണമായും കാണൂ. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും. അടുത്ത എപ്പിസോഡ് നഷ്ടപ്പെടാതിരിക്കാൻ ഫോളോ ചെയ്യൂ.',
+ cap_en="Meera's Small Tests, episode 17: Let's see what to do when a test fails. Watch the full post to know more. What is your doubt on this? Comment below, and we will make a reel for good questions. Follow so you don't miss the next episode.",
+ cap_mg="Meera's Small Tests, episode 17: Test parajayappettal entu cheyyanam ennu nokkam. Innu ithu padikkam. Ningalkkithil entu samshayamanu? Comment cheyyu, nalla chodyangalkku njangal reel cheyyum. Adutha episode nashtappedadirikkan follow cheyyu.")
 
-duo('lnd046', 'interview_mistake', 'B', 'home', 'കസ്റ്റമറോട് ചോദിക്കുമ്പോൾ ചെയ്യുന്ന\nതെറ്റ്.', [('A', 'wide', 'അരുണേ, നിങ്ങൾ ഇത് വാങ്ങുമോ എന്ന് ചോദിക്കാറുണ്ടോ?'), ('V', 'V', 'സ്നേഹേ, അത് തെറ്റായ ചോദ്യമാണ്.'), ('A', 'A', 'അവർ മുൻപ് എന്ത് ചെയ്തു എന്ന് ചോദിക്കുക.'), ('V', 'wide', 'അഭിനന്ദനങ്ങളെ തെളിവായി എടുക്കരുത്.')],
- 'വാക്കുകൾ അല്ല;\nകഴിഞ്ഞകാല പ്രവർത്തി.', topics.CTAS['lean'][0], theme='crm',
- cap_ml='കസ്റ്റമറോട് സംസാരിക്കുമ്പോൾ മുൻപ് ചെയ്ത കാര്യങ്ങൾ ചോദിക്കുക. അഭിനന്ദനങ്ങൾ തെളിവല്ല.\n\nനിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.',
- cap_en='Ask customers what they did in the past when talking to them. Compliments are not proof.\n\nWhat is your doubt on this? Comment below, and we will make a reel for good questions.',
- cap_mg='Customerodu samsarikkumbol munpu cheytha karyangal chodykkuka. Abhinandanangal thelivalla.\n\nNingalkku ithil enthu samshayamanu? Comment cheyyu, nalla chodyangalkku njangal reel cheyyum.')
