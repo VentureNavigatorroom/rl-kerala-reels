@@ -25,5 +25,10 @@ for (const k of m.KEYWORDS) {
 for (const [w, v] of Object.entries(map)) { const r = await resolve(w, v.item); if (T[r] !== T[v.base]) fails.push(`own keyword ${w} on its post ${v.item} -> ${r}, expected ${v.base}`); }
 const phrases = { "co-founder": "cfa", "co founder agreement": "cfa", "trade mark": "tm", "pitch deck": "deck", "term sheet": "inv", "cap table": "cap", "project report": "dpr", "data room": "dr", "working capital": "fundfit", "pre seed": "raise", "offer letter": "staff", "red flag": "clause", "go to market": "gtm", "first sale": "gtm", "payment gateway": "pg", "sweat equity": "sweat", "pricing": "price", "how to price": "price", "profit margin": "price", "b2b deal": "b2b", "business deal": "b2b", "memorandum of understanding": "b2b", "mou": "b2b", "hiring": "hire", "interview": "hire", "internship": "intern", "apprentice": "intern", "posh": "team", "full and final settlement": "team", "offer letter check": "jobsafe", "pf check": "jobsafe" };
 for (const [p, t] of Object.entries(phrases)) for (const item of posts.slice(0, 60)) { const r = await resolve(p, item); if (T[r] !== t) { fails.push(`"${p}" on ${item} -> ${r}, expected ${t}`); break; } }
+// 26 Dec: everyday Manglish / English words and questions must never be read as a keyword ("Ith engane apply cheyyam" -> ITR)
+const notKw = ["Ith engane apply cheyyam", "Ithu enganeya apply cheyyuka", "ith", "ithu", "ath", "athu", "engane", "how to apply", "Ath evide kittum",
+  "details venam", "enth", "entha", "evide", "eppo", "ethra", "paisa", "kittum", "venam", "venda", "undo", "ille", "nice", "super", "thanks", "ok", "sir",
+  "bro", "how", "what", "when", "where", "need", "price", "cost", "fee", "form", "link", "help", "ithinte details", "ith kittumo", "engane cheyyum"];
+for (const t of notKw) { const r = m.matchKeyword(t); if (r) fails.push(`"${t}" must not be a keyword, got ${r}`); }
 console.log(fails.length ? `KEYWORD TEST FAILED (${fails.length}):\n` + fails.slice(0, 80).join("\n") : `keyword test OK: ${m.KEYWORDS.length} keywords, ${Object.keys(map).length} own keywords, ${posts.length} posts`);
 process.exit(fails.length ? 1 : 0);

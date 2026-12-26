@@ -1222,8 +1222,11 @@ function matchKeyword(text, exactOnly = false) {
   for (const t of toks) for (const kw of KEYWORDS) if (t === kw.toLowerCase() && !(long && KW_UPPER_IN_LONG.has(kw) && !new RegExp(`\\b${kw}\\b`).test(text.replace(/TERM\s+SHEET/g, "TERMSHEET")))) return kw;   // exact first
   if (exactOnly) return null;
   for (const t of toks) {
-    if (t.length < 3 || KW_STOP.has(t)) continue;
-    for (const kw of long ? ["CHECKLIST"] : KEYWORDS.filter(k => !KW_NOFUZZ.has(k))) if (editDist(t, kw.toLowerCase()) <= (kw.length >= 8 ? 2 : 1)) return kw;
+    // 26 Dec: "Ith engane apply cheyyam" under a NORKA reel fuzzy-matched "ith" to ITR and sent the GST/ITR flow.
+    // Typos are only guessed for words of 4+ letters, against keywords of 4+ letters, in comments of at most 3 words;
+    // a real question goes to the reply that answers it for that post.
+    if (t.length < 4 || KW_STOP.has(t) || w.length > 3) continue;
+    for (const kw of long ? ["CHECKLIST"] : KEYWORDS.filter(k => !KW_NOFUZZ.has(k) && k.length >= 4)) if (editDist(t, kw.toLowerCase()) <= (kw.length >= 8 ? 2 : 1)) return kw;
   }
   return null;
 }
