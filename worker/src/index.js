@@ -31,6 +31,14 @@ const LOW_REACH = { carousel: 2, story: 3 };
 // Each entry fills TOPICS, keywords, DM bot, fallback questions, buttons, keyword replies and lead fields below.
 const Q_END = ["Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).", "What time suits you best for the call? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
 const NEWT = {
+  // 26 Dec (owner): FOUNDER STORIES. Any founder can send their story; the best are invited to a free podcast on our channel.
+  pod: { label: "FOUNDER STORY / PODCAST", noun: "being featured: their founder story on our page and podcast", shift: 123,
+    about: "invites founders to share their story: the best stories are contacted and featured in a free podcast episode on our channel",
+    facts: "It is FREE: no payment of any kind, ever, for being featured. We read every story; the most interesting ones are contacted by our team for a podcast episode on our channel. Sending a story does not guarantee a feature; never promise a date. Details we need: their name, company name (or the name they plan to use), phone number, WhatsApp number (or 'same'), email, why their story should be featured, and their story in a few lines (what they are building, the hardest moment, what they learned).",
+    qs: ["Your name, and your company name (or the name you plan to use)?", "Your phone number and WhatsApp number (or 'same')?", "Your email address?", "Why should your story be on our page?", "Tell us your story in a few lines: what you're building, the hardest moment, what you learned."],
+    goal: "Collect, one at a time: 1) name and company name (or planned name), 2) phone number and WhatsApp number (or 'same'), 3) email, 4) why their story should be featured, 5) their story in a few lines. Then thank them and say our team reads every story and contacts the ones picked for the podcast. It is free.",
+    next: ["Share my story", "Is it free?", "What happens next?"],
+    kws: { MYSTORY: ["Want your founder story featured on our page and podcast (free)?", "Here you go! 🎙️ Your founder story on our page\n\nEvery founder has a story worth hearing: the idea, the hardest moment, what you learned.\n\nSend us yours. Our team reads every story, and the most interesting founders are invited to a free podcast episode on our channel. No payment, ever.\n\nTo start: what's your name, and your company's name (or the name you plan to use)?"] } },
   // 25 Dec (owner): "starting a company in this niche? everything you need, from name reservation and co-founder agreement on"
   kit: { label: "STARTER CHECKLISTS BY NICHE", noun: "a complete start-up checklist for their kind of business", shift: 122,
     about: "gives people starting a business a complete checklist for their kind of business (food, shop, online selling, tech startup, export, clinic, manufacturing, agency): name and structure, partner agreements, the registrations and licences that niche needs, and then checks their case and helps get them done",
@@ -384,7 +392,7 @@ const live_ = i => !i.expires || i.expires >= todayIST();   // a news item is ne
 // owner, 19 Nov evening: 13 topics, same goal each; company registration keeps a little more as the original topic
 // 26 Nov review (GROWTH_PLAN rule 4): inv and fp cut to 5% (0 leads, 0 keyword comments, lowest reach per reel);
 // their 3.6 points go to val (the only real lead with a phone, qv032) and iec (best keyword comments per 1,000 reach + high reach).
-const REEL_SHARE = { co: 0.0459, gst: 0.026, inv: 0.0186, sui: 0.0152, sk: 0.0222, ud: 0.0186, tm: 0.02, roc: 0.0208, fssai: 0.028, iec: 0.0208, nda: 0.0186, cfa: 0.02, fp: 0.0126, val: 0.0214, pg: 0.0186, web: 0.0186, acc: 0.0237, kl: 0.0143, nri: 0.0186, pay: 0.0149, dr: 0.0172, idea: 0.0194, dpr: 0.023, deck: 0.023, cap: 0.023, esop: 0.023, contract: 0.023, inc: 0.0204, clause: 0.025, sweat: 0.025, staff: 0.025, raise: 0.0214, fundfit: 0.0214, gtm: 0.0229, lean: 0.0229, price: 0.0243, b2b: 0.0243, hire: 0.0247, intern: 0.0247, team: 0.0295, jobsafe: 0.0228, hacks: 0.0376, room: 0.0145, dev: 0.0145, kit: 0.03 };   // 29 Nov weekly review: tm -0.3 pt, sui -0.2 pt; val +0.3 pt, sk +0.2 pt. 27 Nov weekly review: gst, tm -0.3 pt; val, cfa +0.3 pt. 20 topics (27 Nov: acc, kl, nri, pay added); topics without stock pass their slots on
+const REEL_SHARE = { co: 0.045, gst: 0.0255, inv: 0.0182, sui: 0.0149, sk: 0.0218, ud: 0.0182, tm: 0.0196, roc: 0.0204, fssai: 0.0274, iec: 0.0204, nda: 0.0182, cfa: 0.0196, fp: 0.0123, val: 0.021, pg: 0.0182, web: 0.0182, acc: 0.0232, kl: 0.014, nri: 0.0182, pay: 0.0146, dr: 0.0169, idea: 0.019, dpr: 0.0225, deck: 0.0225, cap: 0.0225, esop: 0.0225, contract: 0.0225, inc: 0.02, clause: 0.0245, sweat: 0.0245, staff: 0.0245, raise: 0.021, fundfit: 0.021, gtm: 0.0224, lean: 0.0224, price: 0.0238, b2b: 0.0238, hire: 0.0242, intern: 0.0242, team: 0.0289, jobsafe: 0.0223, hacks: 0.0368, room: 0.0142, dev: 0.0142, kit: 0.0294, pod: 0.02 };   // 29 Nov weekly review: tm -0.3 pt, sui -0.2 pt; val +0.3 pt, sk +0.2 pt. 27 Nov weekly review: gst, tm -0.3 pt; val, cfa +0.3 pt. 20 topics (27 Nov: acc, kl, nri, pay added); topics without stock pass their slots on
 // 26 Nov review: tip reels (list format) reached ~98 people each vs ~330 for story reels, 0 breakouts in 84, 3.5 s watch.
 // Tips now post every TIP_EVERY days per topic (topics alternate, so ~7 a day); the freed slots go to normal reels.
 // 29 Nov review: API limit is 50 posts / 24 h, so tips (list, ~108 reach, 3.7 s, 0 breakouts in 87) took ~25% of the slots; every 3rd day per topic now.
@@ -438,7 +446,8 @@ async function planDay(env, day) {
   return { cap, stages, plan, total: total() };
 }
 function slotsFor(P) {   // P = planDay result (or one stage, old style). Feed posts spread 06:30-23:15 IST, topics and types interleaved
-  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [12, 20, "news", "co"]];   // the news slot only takes thanks / corrections on test days
+  // 26 Dec (owner): the founder-story (podcast) waitlist reel goes out EVERY day, test days included, as an extra at 08:10
+  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [8, 10, "reel", "pod"], [12, 20, "news", "co"]];   // the news slot only takes thanks / corrections on test days
   if (!P.plan) P = { plan: { co: P } };
   const out = [];
   // 25 Dec (owner: "number of stories and times, you decide"): every topic posted up to 3 stories a day (over 100 stories a day
@@ -934,6 +943,22 @@ const FALLBACK_UD = [
 
 // 25 Dec (owner): Navigator Room waitlist. Rs 199/month basic plan, launch at 50. Each member gets a code; a friend who joins
 // with it gives the referrer the first 2 months free. Stored in KV "waitlist" (uid -> entry).
+
+// 26 Dec (owner): founder-story / podcast waitlist. Saved to KV "podcast" (uid -> entry); every entry goes to Discord in full
+// so the owner can verify it, and /ops/podcast lists them (owner asked that Claude can read the list to answer questions).
+async function podStep(env, uid, meta, thread) {
+  const us = thread.filter(m => m.role === "user").map(m => m.content); const all = us.join("\n");
+  const em = all.match(/[\w.+-]+@[\w-]+\.[\w.]+/);
+  const phones = [...all.replace(/[\s-]/g, "").matchAll(/(?:\+?91|\+?9[67]\d)?[6-9]\d{9}/g)].map(x => x[0]);
+  const words = all.split(/\s+/).length;
+  if (!em || !phones.length || words < 45 || meta.pod_done) return null;
+  const L = await kv(env, "podcast", {});
+  const ent = { u: meta.username || uid, phone: phones[0], whatsapp: phones[1] || (/\bsame\b/i.test(all) ? phones[0] : null), email: em[0], said: all.slice(0, 2500), t: IST().toISOString().slice(0, 16), status: "new" };
+  L[uid] = ent; await kvPut(env, "podcast", L); meta.pod_done = true;
+  const n = Object.keys(L).length;
+  await discord(env, `🎙️ **Founder story #${n}** from @${ent.u}\n📞 ${ent.phone}${ent.whatsapp ? `  WhatsApp ${ent.whatsapp}` : ""}\n✉️ ${ent.email}\n\n${ent.said.slice(0, 1400)}`, true).catch(() => {});
+  return "Thank you for sharing your story! 🙏 Our team reads every story, and we'll contact you if yours is picked for the podcast. It's completely free. Meanwhile, feel free to send anything else you'd like us to know.";
+}
 const WL_TARGET = 50;
 async function waitlistStep(env, uid, meta, thread) {
   const all = thread.filter(m => m.role === "user").map(m => m.content).join("\n");
@@ -2057,6 +2082,7 @@ async function handleWebhook(env, body) {
         }
         await kvPut(env, `m:${uid}`, meta);
       } else { await kvPut(env, `m:${uid}`, meta); const pl = (await kv(env, "leads", {}))[uid];
+        if (meta.topic === "pod") { try { const pr = await podStep(env, uid, meta, thread); if (pr) meta.wl_msg = pr; } catch (e) { await log(env, `ERROR podcast: ${e.message}`); } }
         if (meta.topic === "room") { try { const wr = await waitlistStep(env, uid, meta, thread); if (wr) { meta.wl_done = true; meta.wl_msg = wr[0]; meta.wl_fwd = wr[1]; } } catch (e) { await log(env, `ERROR waitlist: ${e.message}`); } }
         if (meta.chat_only) { const lu = [...thread].reverse().find(m => m.role === "user"); if (lu && !/prefer to keep chatting/.test(lu.content)) lu.content += "\n[They prefer to keep chatting here or to contact us themselves: answer in chat, do NOT ask for a phone number or a call time again.]"; }
         if (answerTo) { const lu = [...thread].reverse().find(m => m.role === "user"); if (lu) lu.content += `\n[This is their answer to your earlier question: "${answerTo.slice(-200)}". Carry on from there; don't greet them again.]`; }
@@ -2068,7 +2094,7 @@ async function handleWebhook(env, body) {
       if (meta.wl_fwd) { await sendDM(env, uid, meta.wl_fwd, []); thread.push({ role: "assistant", content: meta.wl_fwd }); delete meta.wl_fwd; await kvPut(env, key, thread); await kvPut(env, `m:${uid}`, meta); }   // 25 Dec: a ready-to-forward invite with their code
       let flowDone = false;
       const uMsgs = thread.filter(m => m.role === "user"); const pIdx = uMsgs.findIndex(m => /\d{10}/.test(m.content.replace(/\D/g, "")));
-      if ((pIdx >= 0 || thread.length >= 12) && topic !== "room") {   // 25 Dec: waitlist sign-ups are not call leads (no "did our team call you?")
+      if ((pIdx >= 0 || thread.length >= 12) && topic !== "room" && topic !== "pod") {   // 25 Dec: waitlist sign-ups are not call leads (no "did our team call you?")
         const lead = await extractLead(env, thread, meta.legal ? "legal" : topic);
         if (lead) {
           const leads = await kv(env, "leads", {}); const prev = leads[uid];
@@ -2714,6 +2740,8 @@ export default {
         const r = await graph(env, `${media}/comments`, { message: String(text) }); await log(env, `correction comment on ${media}`); return json({ ok: true, comment: r.id });
       }
       if (u.pathname === "/ops/extra" && req.method === "POST") { const { carousels } = await req.json(); await kvPut(env, "extra_carousels", carousels || []); return json({ ok: true, n: (carousels || []).length }); }
+      if (u.pathname === "/ops/podcast") return json({ podcast: await kv(env, "podcast", {}) });    // 26 Dec: owner asked that Claude can read and summarise the founder-story list
+      if (u.pathname === "/ops/waitlist") return json({ waitlist: await kv(env, "waitlist", {}) });
       if (u.pathname === "/ops/status") return json({ now_ist: IST().toISOString(), posted: await kv(env, "posted", {}), log: (await kv(env, "log", [])).slice(0, 80), trial: { off_since: await kv(env, "trial_unavailable", false), last_error: await kv(env, "trial_last_error", null) } });
     }
     if (u.pathname === "/talk" && req.method === "GET") return new Response(talkPage(u.searchParams.get("k"), u.searchParams.get("i"), u.searchParams.get("done")), { headers: { "content-type": "text/html; charset=utf-8" } });

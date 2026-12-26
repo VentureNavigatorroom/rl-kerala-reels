@@ -58,6 +58,8 @@ def numbers(text):
 
 # English words people write in Latin letters, as a Malayali says them. Keys are matched case-insensitively.
 SAY = {
+    "mystory": "മൈ സ്റ്റോറി", "podcast": "പോഡ്‌കാസ്റ്റ്",   # 26 Dec
+
     "build": "ബിൽഡ്", "room": "റൂം", "navigator": "നാവിഗേറ്റർ", "waitlist": "വെയിറ്റ്‌ലിസ്റ്റ്", "foodkit": "ഫുഡ് കിറ്റ്", "shopkit": "ഷോപ്പ് കിറ്റ്", "onlinekit": "ഓൺലൈൻ കിറ്റ്", "techkit": "ടെക് കിറ്റ്", "exportkit": "എക്സ്പോർട്ട് കിറ്റ്", "clinickit": "ക്ലിനിക് കിറ്റ്", "makekit": "മേക്ക് കിറ്റ്", "agencykit": "ഏജൻസി കിറ്റ്",   # 25 Dec: new keywords
 
     "project": "പ്രോജക്ട്", "report": "റിപ്പോർട്ട്", "mudra": "മുദ്ര", "scheme": "സ്കീം", "comment": "കമന്റ്",   # 24 Dec thx09
