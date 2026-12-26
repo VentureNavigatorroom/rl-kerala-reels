@@ -1393,7 +1393,7 @@ async function opsOk(env, key) {
 // hold or release a volume stage, and make GET-only Graph calls. It cannot change tokens, post, or see lead phone numbers.
 async function monitorAllowed(req, u) {
   const p = u.pathname;
-  if (req.method === "GET") return ["/ops/status", "/ops/insights", "/ops/nudge", "/ops/leads", "/ops/dmdigest"].includes(p);   // dmdigest is anonymised (5 Dec)
+  if (req.method === "GET") return ["/ops/status", "/ops/insights", "/ops/nudge", "/ops/leads", "/ops/dmdigest", "/ops/podcast", "/ops/waitlist"].includes(p);   // dmdigest is anonymised (5 Dec)   // 26 Dec: owner approved Claude reading the founder-story and ROOM lists
   if (req.method !== "POST") return false;
   const b = await req.clone().json().catch(() => ({}));
   if (p === "/ops/run") return ["slots", "snapshot", "optimise", "poll", "nudge", "lead_links"].includes(b.what) && !b.id;
