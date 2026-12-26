@@ -2096,10 +2096,8 @@ async function handleWebhook(env, body) {
         reply = await botReply(env, thread, meta.legal ? "legal" : topic, lang, pl?.phone && pl.topic !== topic ? pl.phone : null); }
       {   // 27 Dec (DM check): two chats got the same guide twice for one "Follow ചെയ്തു" tap. Whatever the copy route, never send a
           // reply identical to one this chat got in the last 3 minutes.
-        const fresh = await kv(env, key, []); const la = [...fresh].reverse().find(m => m.role === "assistant");
-        const rk = `last_reply:${uid}`; const prev = await kv(env, rk, null);
-        if ((la && la.content === reply && prev && prev.h === reply.length + ":" + reply.slice(0, 60) && Date.now() - prev.t < 180e3)) { await log(env, `same reply to ${uid} again within 3 min: not sent twice`); continue; }
-        await kvPut(env, rk, { h: reply.length + ":" + reply.slice(0, 60), t: Date.now() });
+        let hh = 0; for (const ch of reply) hh = (hh * 31 + ch.codePointAt(0)) >>> 0;
+        if (!(await claimOnce(env, `rep:${uid}:${hh}`, 180))) { await log(env, `same reply to ${uid} again within 3 min: not sent twice`); continue; }
       }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later
