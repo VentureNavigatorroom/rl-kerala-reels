@@ -18,6 +18,7 @@ jobs:
           git fetch -q origin library --depth 1 && git show FETCH_HEAD:manifest.json > /tmp/manifest.json || echo '{"kwmap":{}}' > /tmp/manifest.json
           node worker/test/keywords.mjs /tmp/manifest.json
           node worker/test/crm.mjs
+          node worker/test/dm.mjs   # 26 Dec: real chat mistakes replayed (burst, text-only, I will contact, topic, answers vs keywords)
       - name: Create or find the KV store
         working-directory: worker
         run: |
