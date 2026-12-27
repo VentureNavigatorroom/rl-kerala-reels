@@ -1,0 +1,35 @@
+# gst: written by a free AI (gemini / gemini-3.5-flash) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+import importlib.util, os
+_s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
+duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
+desk = _h.desk
+
+duo('gd299', 'online_seller', 'A', 'office', 'കോട്ടയത്ത് നിന്ന് വെബ്\u200cസൈറ്റ് വഴി\nഡ്രസ്സ് വിൽപന. GST വേണോ?', [('A', 'wide', 'രാഹുലേ, കേരളത്തിനുള്ളിൽ മാത്രം ഡ്രസ്സ് വിൽക്കുന്ന വെബ്\u200cസൈറ്റിന് GST നിർബന്ധമാണോ?'), ('V', 'V', 'നേഹ, ഓൺലൈൻ ആകുമ്പോൾ ആദ്യ കച്ചവടത്തിന് തന്നെ നമ്പർ വേണ്ടേ?'), ('A', 'A', 'കേരളത്തിൽ മാത്രം വിൽക്കുമ്പോൾ വാർഷിക വിറ്റുവരവ് 40 ലക്ഷം വരെ നമ്പർ വേണ്ട.'), ('V', 'wide', 'സംസ്ഥാനത്തിന് പുറത്തേക്ക് വിൽക്കുമ്പോൾ മാത്രമാണ് ആദ്യമേ GST നിർബന്ധം.')],
+ 'ബിസിനസ് ലിമിറ്റ് അറിയുക \nശരിയായ നിയമം പാലിക്കുക', topics.CTAS['gst'][1], theme='faq',
+ cap_ml='കേരളത്തിനുള്ളിൽ മാത്രം ഓൺലൈൻ വിൽപന നടത്തുന്നവർക്ക് വാർഷിക വിറ്റുവരവ് 40 ലക്ഷം രൂപ വരെ GST രജിസ്ട്രേഷൻ നിർബന്ധമില്ല. എന്നാൽ മറ്റ് സംസ്ഥാനങ്ങളിലേക്ക് സാധനങ്ങൾ വിൽക്കുമ്പോൾ ആദ്യ കച്ചവടം മുതൽ GST എടുക്കണം. നിങ്ങളുടെ ഓൺലൈൻ ബിസിനസ്സ് മറ്റ് സംസ്ഥാനങ്ങളിലേക്ക് വ്യാപിപ്പിക്കാൻ പദ്ധതിയുണ്ടോ?',
+ cap_en='Online sellers selling strictly within Kerala do not need GST registration until their aggregate turnover crosses 40 lakh rupees for goods. However, selling to other states mandates GST from the very first sale. Are you planning to sell outside Kerala?',
+ cap_mg='Keralathinnullil mathram online vilpana nadathunnavarkk varshika vittuvarav 40 lakh roopa vare GST registration nirbandhamilla. Ennal mattu samsthanangalilekk sadhanangal vilkkumpol adhya kachavadam mudhal GST edukanam. Ningalude business outer statilekk vyapippikkan padhatiyundo?')
+
+duo('gd300', 'trader', 'B', 'home', 'വാടകക്കടയുടെ GST രജിസ്ട്രേഷന്\nഉടമയുടെ NOC വേണമെന്നുണ്ടോ?', [('A', 'wide', 'അരുണേ, വാടകക്കടയുടെ GST രജിസ്ട്രേഷന് കെട്ടിട ഉടമയുടെ NOC വേണോ?'), ('V', 'V', 'സ്നേഹേ, ഓണർ NOC തരാൻ മടിക്കുന്നു, ഇനി അപേക്ഷ തള്ളുമോ?'), ('A', 'A', 'രജിസ്റ്റർ ചെയ്ത വാടകക്കരാർ മാത്രം മതി, ഉടമയുടെ NOC ആവശ്യമില്ല.'), ('V', 'wide', 'വ്യവസ്ഥയിലുള്ള രേഖകൾ മാത്രം നൽകിയാൽ ഓഫീസർമാർ അധിക രേഖകൾ ചോദിക്കില്ല.')],
+ 'രജിസ്റ്റർ ചെയ്ത കരാർ മാത്രം\nമതി വേറെ രേഖകൾ ആവശ്യമില്ല', topics.CTAS['gst'][0], theme='crm',
+ cap_ml='വാടകക്കെട്ടിടത്തിൽ പുതിയ ബിസിനസ് തുടങ്ങുമ്പോൾ രജിസ്റ്റർ ചെയ്ത വാടകക്കരാർ ഉണ്ടെങ്കിൽ GST രജിസ്ട്രേഷന് കെട്ടിട ഉടമയുടെ NOC ആവശ്യമില്ല. 2026 ഒക്ടോബറിലെ സിബിഐസി സർക്കുലർ പ്രകാരം നിശ്ചിത രേഖകൾക്ക് പുറത്തുള്ളവ ഉദ്യോഗസ്ഥർ ചോദിക്കാൻ പാടില്ല. ഈ വിവരം അറിയാത്ത ഏതെങ്കിലും സുഹൃത്ത് വാടകക്കട തുടങ്ങുന്നുണ്ടോ? അവർക്ക് ഇത് അയച്ചുകൊടുക്കൂ.',
+ cap_en='A registered rent agreement is fully sufficient for GST registration of a rented business place, and no owner NOC is required as per CBIC circulars. Officers cannot ask for unprescribed documents. Send this to a friend who is starting a rented shop.',
+ cap_mg='Vadakkekettidathil puthiya business thudangumpol registered rent agreement undengil GST registrationu ownerde NOC avashyamilla. CBIC circular prakaram idhupole ullavakkayi extra documents chodhikkan padilla. Ee vivaram ariyatha ethyenkilum suhruthinu idhu ayachu kodukkoo.')
+
+duo('gd302', 'new_company', 'B', 'rooftop', 'വിൽപ്പന ഇല്ലാത്ത മാസങ്ങളിൽ GST\nറിട്ടേൺ കൊടുക്കേണ്ടതുണ്ടോ?', [('A', 'wide', 'ശ്യാമേ, ബിസിനസിൽ കച്ചവടം ഒന്നുമില്ലാത്ത മാസങ്ങളിൽ GST റിട്ടേൺ ചെയ്യേണ്ടതുണ്ടോ?'), ('V', 'V', 'ആര്യേ, വിൽപ്പനയില്ലാത്തപ്പോൾ റിട്ടേൺ വൈകിയാൽ പിഴ വരാൻ സാധ്യതയുണ്ടോ?'), ('A', 'A', 'സെയിൽസ് ഇല്ലെങ്കിലും എല്ലാ മാസവും നിൽ റിട്ടേൺ നിർബന്ധമായും ഫയൽ ചെയ്യണം.'), ('V', 'wide', 'റിട്ടേൺ വൈകിയാൽ ദിവസേന പിഴ വരും, പിന്നീട് തുക കൂടും.')],
+ 'നിൽ റിട്ടേണും കൃത്യമായി\nചെയ്യുക പിഴ ഒഴിവാക്കുക', topics.CTAS['gst'][0], theme='faq',
+ cap_ml='GST രജിസ്ട്രേഷൻ എടുത്തു കഴിഞ്ഞാൽ കച്ചവടം നടക്കാത്ത മാസങ്ങളിലും നിൽ റിട്ടേൺ സമർപ്പിക്കണം. നിൽ റിട്ടേൺ വൈകിയാലും ദിവസേന വൈകിയുള്ള പിഴ ഈടാക്കുന്നതാണ്. നിങ്ങൾക്ക് ഇതേക്കുറിച്ച് എന്താണ് സംശയം? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ വീഡിയോ ചെയ്യാം.',
+ cap_en='Once registered under GST, filing nil returns is mandatory even during months with zero sales. Late fees apply for nil returns as well. Comment your questions below and we will cover the best ones in our next reels.',
+ cap_mg='GST registration eduthu kazhinjal kachavadam nadakkatha masangalilum nil return samarpikkanam. Nil return vaikiyalum divasena late fee eedakkunnathanu. Ngalikku idhil endhanu samshayam? Comment cheyyu, nalla chodhyangalkk njangal reel cheyyam.')
+
+duo('gd303', 'nri_business', 'A', 'metro', 'കച്ചവടം തുടങ്ങും മുമ്പ് GST വേണമെന്ന\nക്ലയന്റ് ആവശ്യം', [('A', 'wide', 'കിരണേ, കച്ചവടം തുടങ്ങുന്നതിന് മുൻപ് തന്നെ GST എടുക്കാൻ പറ്റുുമോ?'), ('V', 'V', 'അഞ്ജലീ, ലിമിറ്റ് ആകുന്നതിന് മുൻപ് രജിസ്റ്റർ ചെയ്താൽ ക്രെഡിറ്റ് കിട്ടുമോ?'), ('A', 'A', 'വോളന്ററി രജിസ്ട്രേഷൻ വഴി ആർക്കും മുൻകൂട്ടി ജി.എസ്.ടി. നമ്പർ എടുക്കാം.'), ('V', 'wide', 'വ്യാപാരികൾക്ക് ഇൻപുട്ട് ടാക്സ് ക്രെഡിറ്റ് ലഭിക്കാൻ ഇത് സഹായിക്കും.')],
+ 'സ്വമേധയാ GST എടുക്കാം \nഇൻപുട്ട് ക്രെഡിറ്റ് നേടാം', topics.CTAS['gst'][0], theme='crm',
+ cap_ml='ബിസിനസ് ലിമിറ്റ് തികയുന്നതിന് മുൻപും ആർക്കും വോളന്ററി ആയി GST രജിസ്ട്രേഷൻ എടുക്കാവുന്നതാണ്. ബി2ബി ക്ലയന്റുകളുമായി കച്ചവടം ചെയ്യാനും ഇൻപുട്ട് ടാക്സ് ക്രെഡിറ്റ് ലഭിക്കാനും ഇത് സഹായിക്കുന്നു. നിങ്ങൾ വോളന്ററി രജിസ്ട്രേഷനെക്കുറിച്ച് ആലോചിക്കുന്നുണ്ടോ?',
+ cap_en='Anyone can apply for voluntary GST registration even before crossing the statutory turnover threshold. This helps in doing business with B2B clients and claiming Input Tax Credit. Are you considering voluntary GST registration?',
+ cap_mg='Business limit thikayunnathin munpum arkkum voluntary aayi GST registration edukkavunnathanu. B2B clientsumaayi kachavadam cheyyanum Input Tax Credit labhikkhanum idhu sahayikkum. Ningal voluntary registratione kurich aalochikkunnundo?')
+
+duo('gd304', 'trader', 'A', 'library', 'GST അപേക്ഷയിൽ നോട്ടീസ് വന്നാൽ 7\nദിവസം', [('A', 'wide', 'അനൂപേ, GST അപേക്ഷ സമർപ്പിച്ച ശേഷം ഓഫീസറുടെ നോട്ടീസ് വന്നാൽ എന്ത് ചെയ്യണം?'), ('V', 'V', 'ഗ്രീഷ്മേ, നോട്ടീസിന് മറുപടി നൽകാൻ എത്ര ദിവസം സമയം ലഭിക്കും?'), ('A', 'A', 'ക്വറി വന്നാൽ 7 പ്രവൃത്തി ദിവസത്തിനകം ഫോം REG-04 വഴി മറുപടി നൽകണം.'), ('V', 'wide', 'കൃത്യമായ രേഖകൾ സമർപ്പിച്ചാൽ 7 ദിവസത്തിനുള്ളിൽ തീരുമാനമാകും.')],
+ 'സമയബന്ധിതമായി മറുപടി നൽകുക \nഅപേക്ഷ നിരസിക്കൽ ഒഴിവാക്കുക', topics.CTAS['gst'][0], theme='new',
+ cap_ml='GST അപേക്ഷയിൽ എന്തെങ്കിലും സംശയങ്ങൾ ഉന്നയിച്ച് REG-03 ഫോമിൽ ക്വറി വന്നാൽ 7 പ്രവൃത്തി ദിവസത്തിനുള്ളിൽ REG-04 വഴി വ്യക്തമായ മറുപടി നൽകണം. തൃപ്തികരമായ മറുപടി ലഭിച്ചില്ലെങ്കിൽ അപേക്ഷ തള്ളാൻ സാധ്യതയുണ്ട്. അപേക്ഷയിൽ ക്വറി വന്നിട്ടുണ്ടോ?',
+ cap_en='If a query is raised on your GST application via Form REG-03, a reply must be submitted in Form REG-04 within 7 working days. Failure to reply satisfactorily may lead to rejection under REG-05. Has your GST application received a query?',
+ cap_mg='GST apekshayil endhenkilum samshayangal unnayich REG-03 formil query vannal 7 pravruthi divasathinnullil REG-04 vazhi vyakthamaya marupadi nalkanam. Thrupthikaramaya marupadi labhichillengil apeksha thallan sadhyathayundu. Apekshayil query vannittundo?')
