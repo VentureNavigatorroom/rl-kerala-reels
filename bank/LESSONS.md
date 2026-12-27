@@ -1,14 +1,14 @@
-# Lessons 2026-12-26 (weekly_review, gemini)
+# Lessons 2026-12-27 (weekly_review, openrouter)
 DO:
-- Use direct dialogue or a relatable conflict as the hook
-- Focus on immediate workplace and partnership pain points
-- Keep hook wording under 8 words for instant comprehension
-- Feature real-world scenarios like salaries, exits, and disputes
-- Set scenes in recognizable physical locations like shops or offices
-- Frame the script around a specific character's direct question
+- Open with a named person or role doing one concrete thing: “സ്റ്റാഫ് രാജി വെച്ചു”, “കസിൻ 15% ഷെയർ എടുത്തു”.
+- Use a two-beat hook: specific event first, then the immediate business question or consequence.
+- Put the conflict in quoted speech when possible: “ശമ്പളം അടുത്ത മാസം?”, “എന്റെ ESI പോകുമോ?”.
+- Anchor the hook in one recognizable Kerala/Gulf business scene: office, shop, teashop, tailor, rooftop, airport.
+- Use one concrete number or object to make the stake visible: 12 തയ്യൽ മെഷീൻ, 20 വർഷം പങ്കാളി, 300 കപ്പ്.
+- Write the script around a role-specific segment: employer, co-founder, exporter, employee, freelancer, partner.
 AVOID:
-- Using vague checklist or comparison formats
-- Starting with broad abstract questions or generic trivia
-- Using bureaucratic jargon or compliance acronyms in the hook
-- Setting scenes in abstract or unspecified locations
-- Focusing on long-term corporate restructuring instead of daily friction
+- Do not start with acronyms or legal terms: DPIIT, PAS-3, LLP, ESOP, FSSAI, NDA.
+- Do not write generic checklist/reminder hooks like “ഇത് എഴുതിയിട്ടുണ്ടോ?” or “3 ചോദ്യം”.
+- Do not use abstract “നിയമം എന്താണ്?” framing without a person, action, or scene.
+- Do not open with a vague “before starting business” setup when no character or conflict is shown.
+- Do not rely on chat/list formats or generic classroom/rooftop scenes when the hook has no human stake.
