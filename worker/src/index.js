@@ -368,8 +368,8 @@ const EXPERIMENTS = [
   { id: "alt-days-data", from: "2027-01-11", to: "2027-01-17", on: d => EXP3_DAYS.includes(new Date(d + "T12:00:00Z").getUTCDay()) },
   { id: "one-a-day-data", from: "2027-01-18", to: "2027-01-24", on: d => true },
 ];
-const EXP3_DAYS = [3, 5, 6, 0];   // 0 = Sunday ... 6 = Saturday; replaced from data on 10 Jan
-const EXP_TOPICS = ["pay", "team", "staff", "jobsafe", "intern", "price", "acc", "hire"], EXP_TIME = [21, 10];
+const EXP3_DAYS = [4, 5, 6, 0];   // 0 = Sunday ... 6 = Saturday; replaced from data on 10 Jan
+const EXP_TOPICS = ["pay", "team", "staff", "jobsafe", "intern", "price", "acc", "hire"], EXP_TIME = [22, 10];
 const expFor = d => { const e = EXPERIMENTS.find(x => d >= x.from && d <= x.to); return e ? { id: e.id, post: e.on(d) } : null; };
 // 12 Dec (owner): JUDGMENT DAY. One Sunday a month the page rests: nothing is posted (reels, carousels, posters,
 // stories, welcome posts). The free AIs don't write; they sit as a council (factory/council.py), debate the week's
