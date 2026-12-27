@@ -2097,7 +2097,14 @@ async function handleWebhook(env, body) {
       {   // 27 Dec (DM check): two chats got the same guide twice for one "Follow ചെയ്തു" tap. Whatever the copy route, never send a
           // reply identical to one this chat got in the last 3 minutes.
         let hh = 0; for (const ch of reply) hh = (hh * 31 + ch.codePointAt(0)) >>> 0;
-        if (!(await claimOnce(env, `rep:${uid}:${hh}`, 180))) { await log(env, `same reply to ${uid} again within 3 min: not sent twice`); continue; }
+        // 27 Dec (thetravelerabode got the voice note but no SHOPKIT guide): two copies can BOTH lose the claim, so a lost claim only
+        // skips when the other copy's identical reply is really in the thread a few seconds later; otherwise this copy sends it.
+        if (!(await claimOnce(env, `rep:${uid}:${hh}`, 180))) {
+          await new Promise(r => setTimeout(r, 2500 + Math.floor(Math.random() * 6000)));   // copies wake at different times: the later one sees the earlier one's reply
+          const fr = await kv(env, key, []); const la = [...fr].reverse().find(m => m.role === "assistant");
+          if (la && la.content === reply) { await log(env, `same reply to ${uid} again within 3 min: not sent twice`); continue; }
+          await log(env, `reply claim lost for ${uid} but no copy was sent: sending`);
+        }
       }
       thread.push({ role: "assistant", content: reply });
       if (vNow) { try { await voiceSend(env); await new Promise(r => setTimeout(r, 4000)); } catch (e) {} }   // voice first, then the guide a few seconds later

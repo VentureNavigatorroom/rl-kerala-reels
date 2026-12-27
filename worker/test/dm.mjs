@@ -101,5 +101,15 @@ for (const [u, gap] of [["fo1", 6500], ["fo2", 300], ["fo3", 0]]) {
   ok(guides === 1, `one follow tap (copy ${gap} ms later) sent the guide ${guides} times`);
 }
 
+// 8. both copies LOSE the claim (Cloudflare KV can show each copy the other's token): the guide must still go, once (27 Dec, thetravelerabode)
+{ const realGet = KV.get; KV.get = async (k, ty) => (String(k).startsWith("rep:") ? "someone-else" : realGet(k, ty));
+  store.set("m:tr1", JSON.stringify({ username: "tr1", topic: "kit", lang: "en", pending_kw: "SHOPKIT", follow_asks: 1, sources: [{ via: "comment", keyword: "SHOPKIT", t: Date.now() - 600e3 }], last_in: Date.now() - 300e3, first: Date.now() - 900e3 }));
+  store.set("t:tr1", JSON.stringify([{ role: "assistant", content: "English or Malayalam?" }]));
+  before = sent.length;
+  await Promise.all([dm("tr1", "English", { quick_reply: { payload: "E" } }), dm("tr1", "English")]);
+  const g = sent.slice(before).filter(s => /Here you go|checklist/i.test(s)).length;
+  ok(g >= 1, `guide never sent when both copies lost the claim (sent ${g})`);
+  KV.get = realGet; }
+
 if (fails.length) { console.error("DM test FAILED:\n - " + fails.join("\n - ")); process.exit(1); }
 console.log("DM test OK: burst = 1 reply, text preference, 'I will contact', topic kept on questions about us, answers not keywords, one tap = one guide");
