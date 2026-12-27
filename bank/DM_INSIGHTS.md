@@ -1,46 +1,47 @@
-# DM insights 2026-12-13 (37 conversations, gemini)
+# DM insights 2026-12-27 (19 conversations, gemini)
 
 REAL QUESTIONS (answer these in reels, in these words):
-- What documents are needed to register a company?
-- Which business registration type suits my business (Pvt Ltd, LLP, or OPC)?
-- How does KSUM (Kerala Startup Mission) Unique ID benefit my startup?
-- When is GST registration mandatory for a new business?
-- What is the notice period and full & final settlement timeline when an employee exits?
-- Do I need an Import Export Code (IEC) for exporting products abroad?
-- Is an appointment letter mandatory for all staff members?
-- Are these consultation calls paid or free?
+- Do I pay interns?
+- Basic da is mandatory?
+- In wage ragister is mandatory?
+- Is Basic salary 50 percent, HRA 25 percent, convenience allowance 25 percent the right way for salary classification?
+- How do I add financial projections to my pitch deck?
+- Can you message/send the format through a photo?
+- How do I choose between OPC, Private Limited, and LLP?
+- What documents are needed for company registration?
 
 DOUBTS:
-- Worried about automated bot loops and persistent follow-up messages.
-- Hesitant to share phone numbers via Instagram DM.
-- Uncertain whether international/Gulf phone numbers can be called or contacted on WhatsApp.
-- Concerned about paid charges for introductory guidance calls.
-- Skeptical if simple business advice provided by the bot is just common knowledge.
+- Fear of sharing phone numbers too early in the conversation
+- Uncertainty about mandatory components in wage registers and salary structures like Basic DA
+- Confusion over whether interns require paid stipends
+- Worries about probation period terminations and short notice without feedback
+- Confusion regarding the correct company structure (OPC vs P.Ltd vs LLP) for fundraising
+- Concerns about compliance deadlines like GST returns and blocking of portals
 
-WHERE PEOPLE GO QUIET: Users drop off primarily when asked to share their phone number or when overloaded with automated check-in follow-ups after receiving the requested guide/checklist.
-WHAT NUMBER-GIVERS HAVE IN COMMON: Conversations ending with a phone number involved users with immediate, active business needs (like exporting goods or registering a specific startup) who were reassured that contact could happen over WhatsApp or at a convenient time.
+WHERE PEOPLE GO QUIET: Users usually drop off when the bot abruptly asks for a phone number for a human follow-up instead of answering their specific document or format request directly.
+WHAT NUMBER-GIVERS HAVE IN COMMON: Conversations that ended with a phone number (or progressed toward it) involved users seeking specific, complex compliance templates or handling active workforce disputes where tailored legal guidance was necessary.
 
 STORY SEEDS (real situations, details changed):
-- A boutique clothing store owner in Kozhikode wants to expand online sales across India but isn't sure if GST is required from day one.
-- A Gulf-based Malayali in Dubai plans to register a partnership business back home in Kannur and asks if an international number works for legal consultations.
-- A food processing startup founder in Kottayam has already registered an LLP and IEC to export local spices to Europe but needs guidance on grant schemes.
-- An IT service agency owner in Kochi with 12 staff members realizes none of their employees have written appointment letters.
-- A sole entrepreneur in Palakkad wants to launch an e-commerce brand but is confused between choosing an OPC or a Private Limited company.
-- A manufacturing unit owner in Kollam faces a sudden employee resignation and asks about legal timelines for final salary settlements.
+- a boutique owner in Kozhikode wants to hire interns but is unsure if paying a monthly stipend is legally required
+- a restaurant manager in Kochi faces sudden staff termination during probation and wonders about notice period rules
+- a tech founder in Palakkad registers an LLP but realizes later they cannot easily accept venture capital funds
+- a retail store owner in Thrissur struggles to figure out if Basic DA is mandatory in their monthly wage register
+- a consultant in Kannur tries to build a pitch deck for a prototype stage startup and struggles with financial projections
+- an e-commerce seller in Malappuram misses GST filings and worries about portal blocking rules
 
 CONTENT IDEAS:
-- Pvt Ltd vs LLP vs OPC: Which one should Kerala founders choose?
-- Complete checklist of documents needed for company registration in Kerala
-- How to get KSUM Unique ID and apply for startup grants in Kerala
-- Is your staff appointment letter legal? 5 mandatory clauses under Indian Labour Codes
-- Exporting from Kerala to Gulf: Step-by-step guide to IEC registration
-- When do you actually need GST for an online business?
-- Employee Exits: The 2-day full and final settlement rule explained
-- POSH compliance in Kerala: Do small businesses with 10+ employees really need it?
+- How to structure employee salaries correctly with Basic, DA, and allowances
+- Are stipends mandatory for interns? Rules every startup founder should know
+- What to do when an employee is terminated during the probation period
+- OPC vs Private Limited vs LLP: Which one should you choose if you plan to raise funds?
+- Step-by-step checklist of documents needed for company registration in India
+- How to avoid common mistakes when filing GST returns and maintaining monthly accounts
+- Understanding the mandatory fields and formats for employee wage registers
+- How to prepare a bank-approved project report (DPR) without common projection errors
 
 BOT SUGGESTIONS (for the Thursday Claude check; never applied automatically):
-- Stop repeating automated check-in messages immediately after a user says 'Stop', 'Not now', or asks to communicate only via chat.
-- Support direct WhatsApp chat links or handle international/Gulf phone numbers seamlessly without triggering rigid call-time prompts.
-- Reduce the friction of forcing an Instagram follow before providing basic checklists or requested information.
-- Clearly clarify early in the conversation that the initial review call/chat consultation is completely free of cost.
-- Improve voice message processing to smoothly acknowledge or transcribe user audio inputs instead of throwing immediate error messages.
+- Provide requested templates, formats, or checklists directly in the chat instead of gating them behind a phone number
+- Acknowledge specific technical questions (like salary components) directly before prompting for a call
+- Reduce the frequency of repeated follow-up and reminder messages when a user stops replying
+- Keep the language consistent once the user chooses English or Malayalam, instead of switching back mid-conversation
+- Avoid asking multiple qualifying questions in a row before delivering the value promised in the initial comment

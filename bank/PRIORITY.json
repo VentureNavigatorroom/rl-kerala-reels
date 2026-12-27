@@ -3,8 +3,6 @@
  "pace": 10,
  "behind": [
   "gst",
-  "iec",
-  "co",
   "inv",
   "sui",
   "tm",
@@ -31,6 +29,7 @@
   "hire",
   "jobsafe",
   "hacks",
+  "co",
   "sk",
   "ud",
   "cfa",
@@ -43,7 +42,8 @@
   "intern",
   "team",
   "pay",
-  "gtm"
+  "gtm",
+  "iec"
  ],
  "leads": {
   "co": 1,
@@ -88,10 +88,5 @@
   "team": 1,
   "jobsafe": 0,
   "hacks": 0
- },
- "focus_today": [
-  "gst",
-  "iec",
-  "co"
- ]
+ }
 }

@@ -454,3 +454,19 @@ DM insights from 37 conversations. Top questions: What documents are needed to r
 Where people go quiet: Users drop off primarily when asked to share their phone number or when overloaded with automated check-in follow-ups after receiving the requested guide/checklist.
 Bot suggestions: Stop repeating automated check-in messages immediately after a user says 'Stop', 'Not now', or asks to communicate only via chat. | Support direct WhatsApp chat links or handle international/Gulf phone numbers seamlessly without triggering rigid call-time prompts. | Reduce the friction of forcing an Instagram follow before providing basic checklists or requested information.
 Meeting learnings: 0 report(s) so far (need 2+)
+
+## Weekly review 2026-12-27 (free-AI, factory/weekly_review.py)
+Week reach 142,329 vs 53,564 before; reels 356 vs 137; leads 2 vs 0; keyword comments 15 vs 7
+Top topics: co (553/reel, 0 leads)
+Weakest: co
+Best reels: wxd031 1668, sax05 1356, wxx10 1355, swd027 1328, kt013 1318
+Share changes: none (not enough data)
+Day by day (date: leads / keyword comments / median reach / watch / followers): 12-21: 0/0/883/4.8/1099  12-22: 0/0/1060/4.55/1123  12-23: 1/0/1060/4.3/1159  12-24: 0/2/259/5.46/1177  12-25: 0/3/213/5.03/1206  12-26: 0/5/208/4.87/1233  12-27: 1/4/237/4.57/1250
+Target 10 leads/topic in 30 days. Met: none yet. Behind (42): gst 0, inv 0, sui 0, tm 0, roc 0, fssai 0, nda 0, fp 0, pg 0, web 0, acc 0, kl 0
+Why best beat worst: Best hooks trigger immediate emotional recognition of everyday business conflicts, while worst hooks lead with abstract legal or tax terminology.
+New writing rules: Start with direct dialogues or quotes from real workplace situations; Focus on immediate relatable problems like salaries, resignations, or partnerships; Keep hooks under 8 words to grab instant attention
+Stories: none posted this week
+DM insights from 19 conversations. Top questions: Do I pay interns? | Basic da is mandatory? | In wage ragister is mandatory?
+Where people go quiet: Users usually drop off when the bot abruptly asks for a phone number for a human follow-up instead of answering their specific document or format request directly.
+Bot suggestions: Provide requested templates, formats, or checklists directly in the chat instead of gating them behind a phone number | Acknowledge specific technical questions (like salary components) directly before prompting for a call | Reduce the frequency of repeated follow-up and reminder messages when a user stops replying
+Meeting learnings: 0 report(s) so far (need 2+)
