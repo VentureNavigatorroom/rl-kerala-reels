@@ -4,20 +4,39 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('vt217', 'founder_raising', 'A', 'hospital', '3 കാര്യം: നിക്ഷേപം എടുക്കുമ്പോൾ ഈ\nരേഖകൾ വേണം', [('A', 'wide', 'ജോസഫേ, ആദ്യം ടേം ഷീറ്റിൽ ഒപ്പിടണം.'), ('V', 'V', 'ലക്ഷ്മീ, പിന്നീട് ഷെയർ സബ്സ്\u200cക്രിപ്ഷൻ കരാർ ഒപ്പിടണം.'), ('A', 'A', 'അവസാനം ഷെയർഹോൾഡേഴ്സ് കരാർ തയ്യാറാക്കണം.'), ('V', 'wide', 'ഈ മൂന്ന് രേഖകളും ബിസിനസിന് നിർബന്ധമാണ്.')],
- 'നിക്ഷേപത്തിന് മൂന്ന്\nപ്രധാന രേഖകൾ', topics.CTAS['inv'][0], theme='tip',
- cap_ml='ബിസിനസിലേക്ക് നിക്ഷേപം സ്വീകരിക്കുമ്പോൾ ടേം ഷീറ്റ്, ഷെയർ സബ്സ്\u200cക്രിപ്ഷൻ അഗ്രിമെന്റ്, ഷെയർഹോൾഡേഴ്സ് അഗ്രിമെന്റ് എന്നിവ ഘട്ടം ഘട്ടമായി തയ്യാറാക്കണം. ഈ രേഖകൾ സുഹൃത്തുക്കൾക്കും ബന്ധുക്കൾക്കും അയച്ചു കൊടുക്കൂ.',
- cap_en="When raising investment, you need a term sheet, share subscription agreement, and shareholders' agreement in proper sequence. Send this reel to a friend starting a business.",
- cap_mg='Investment edukkuvonam enkil term sheet, SSA, SHA enniva venam. ee reel business thudangunna frindinu send cheyyu.')
+duo('vd214', 'angel', 'A', 'rooftop', 'ടേം ഷീറ്റിൽ ഒപ്പിട്ടാൽ ബാധകമാകുന്നത്\nഎന്തൊക്കെ?', [('A', 'wide', 'ശ്യാമേ, ടേം ഷീറ്റിലെ എല്ലാ കാര്യങ്ങളും ഒപ്പുവെച്ച ഉടൻ നിയമപരമായി ബാധകമാണോ?'), ('V', 'V', 'ആര്യേ, അല്ല, ഇതിലെ മിക്ക വ്യവസ്ഥകളും നിയമപരമായി ബാധകമല്ല.'), ('A', 'A', 'പിന്നെ ഏവയാണ് ഒപ്പിട്ട ഉടൻ പാലിക്കേണ്ടത്?'), ('V', 'wide', 'രഹസ്യസ്വഭാവം, പ്രത്യേക അനുമതി എന്നിവ മാത്രമാണ് ഒപ്പിട്ട ഉടൻ ബാധകമാകുന്നത്.')],
+ 'ടേം ഷീറ്റ്\nമുഴുവൻ ബാധകമല്ല', topics.CTAS['inv'][1], theme='faq',
+ cap_ml='ടേം ഷീറ്റിലെ എല്ലാ നിബന്ധനകളും ഒപ്പുവെച്ച ഉടൻ ബാധകമാകില്ല. രഹസ്യസ്വഭാവം പോലെയുള്ള ചില കാര്യങ്ങൾ മാത്രമാണ് ഉടൻ ബാധകമാകുന്നത്. ഈ വിവരം മറ്റുള്ളവരിലേക്ക് എത്തിക്കൂ.',
+ cap_en='Not all terms in a term sheet are legally binding upon signing. Only specific clauses like confidentiality apply immediately. Share this with your friends.',
+ cap_mg='Term sheet-ile ellam terms ottum binding alla. Confidentiality matramaanu binding. Friend-in send cheyyu.')
 
-duo('vd218', 'family_money', 'B', 'beach', 'ഷെയർഹോൾഡേഴ്സ് കരാറിലെ അവകാശങ്ങൾ\nകമ്പനിയെ ബാധിക്കുമോ?', [('A', 'wide', 'നിഖിലേ, കരാറിൽ ഒപ്പിട്ടതുകൊണ്ട് മാത്രം എല്ലാ കാര്യങ്ങളും നടക്കുമോ?'), ('V', 'V', 'ദിവ്യേ, ഇല്ല, ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ മാറ്റം വരുത്തിയാൽ മാത്രമേ കമ്പനിയെ ബാധിക്കൂ.'), ('A', 'A', 'അതുകൊണ്ട് നിയമങ്ങൾ മാറ്റിയെഴുതണം.'), ('V', 'wide', 'അില്ലെങ്കിൽ കരാറിന് വിലയുണ്ടാകില്ല.')],
- 'ആർട്ടിക്കിൾസ് മാറ്റിയാൽ\nമാത്രമേ ബാധിക്കൂ', topics.CTAS['inv'][1], theme='faq',
- cap_ml='ഷെയർഹോൾഡേഴ്സ് കരാറിലെ പ്രധാന അവകാശങ്ങൾ കമ്പനിയെ നിയമപരമായി ബാധിക്കണമെങ്കിൽ അത് ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ ഭേദഗതി ചെയ്യണം. നിങ്ങളുടെ കമ്പനി രേഖകളിൽ ഈ മാറ്റങ്ങൾ വരുത്തിയിട്ടുണ്ടോ?',
- cap_en="Rights in the shareholders' agreement bind the company only if they are written into the Articles of Association by amending it. Have you updated your company documents?",
- cap_mg='SHA-le rights company-ye badhikkane enkil AoA-il amend cheyyanam. Ningalude company documents-il ithu cheythittundo?')
+duo('vd215', 'cofounder_split', 'A', 'library', 'ഷെയർഹോൾഡേഴ്സ് കരാറിലെ അവകാശങ്ങൾ\nകമ്പനിയെ ബാധിക്കുമോ?', [('A', 'wide', 'അനൂപേ, ഷെയർഹോൾഡേഴ്സ് കരാറിലെ പ്രത്യേക അവകാശങ്ങൾ കമ്പനിയെ ബാധിക്കുമോ?'), ('V', 'V', 'ഗ്രീഷ്മേ, കരാറിൽ എഴുതിയതുകൊണ്ട് മാത്രം കമ്പനിക്ക് അത് ബാധകമാകില്ല.'), ('A', 'A', 'പിന്നെ എന്ത് ചെയ്യുമ്പോഴാണ് ഇത് കമ്പനിക്ക് ബാധകമാകുന്നത്?'), ('V', 'wide', 'ഇവ ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ ഉൾപ്പെടുത്തിയാൽ മാത്രമേ കമ്പനിക്ക് ബാധകമാകൂ.')],
+ 'കരാർ മാത്രം\nപോരാ വ്യവസ്ഥ വേണം', topics.CTAS['inv'][1], theme='new',
+ cap_ml='ഷെയർഹോൾഡേഴ്സ് കരാറിലെ കാര്യങ്ങൾ കമ്പനിയെ ബാധിക്കണമെങ്കിൽ അവ ആർട്ടിക്കിൾസിൽ എഴുതി ചേർക്കണം. ബിസിനസ്സ് ചെയ്യുന്ന സുഹൃത്തുക്കൾക്ക് ഇത് അയച്ചുകൊടുക്കൂ.',
+ cap_en="Shareholders' agreement rights bind the company only if included in the Articles of Association. Send this video to someone building a business.",
+ cap_mg='SHA rights company-kku baadhakam aaganam-engil AoA-il ezhuthanam. Business cheyyunna friend-in send cheyyu.')
 
-desk('vk012', 'angel', 'A', 'ഇക്വിറ്റി ഫണ്ട് എടുക്കാൻ\nഎൽ.എൽ.പി മതിയോ?', [('W', 'wide', 'ഇക്വിറ്റി നിക്ഷേപം എടുക്കാൻ എൽ.എൽ.പി മതിയോ, സന്ധ്യ ഫണ്ട് നഷ്ടപ്പെടുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനി തന്നെ വേണം.'), ('W', 'close', 'എൽ.എൽ.പി-ക്ക് ഷെയർ കൊടുക്കാൻ പറ്റില്ലേ?'), ('K', 'panel:rejected', 'പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനിക്ക് മാത്രമേ ഇക്വിറ്റി നിക്ഷേപം എടുക്കാൻ പറ്റൂ.'), ('K', 'panel:approved', 'അവൻ ഷെയർ ഇഷ്യു ചെയ്ത് ഫണ്ട് സുരക്ഷിതമായി സ്വീകരിച്ചു.'), ('W', 'think:idea', 'ഇൻവെസ്റ്റർ വരുമ്പോൾ എൽ.എൽ.പി മതിയെന്ന് ഞാൻ കരുതി.'), ('K', 'panel:office', 'മറ്റ് ബിസിനസ്സ് ഘടനകൾക്ക് ഇക്വിറ്റി ഓഹരികൾ നൽകാൻ കഴിയില്ല.'), ('K', 'panel:scale', 'ഫണ്ട് വാങ്ങും മുൻപ് പ്രൈവറ്റ് ലിമിറ്റഡ് ആയി മാറ്റുക.'), ('W', 'gag:papers', 'നിയമങ്ങൾ നോക്കി എനിക്ക് തലവേദനയായി!'), ('K', 'react:laugh', 'ആദ്യം ബിസിനസ്സ് ഘടന മാറ്റൂ, എന്നിട്ട് ഫണ്ട് എടുക്കൂ.'), ('W', 'close', 'ശരി, ഞാൻ ഉടൻ മാറ്റങ്ങൾ വരുത്താം.')],
- 'ഇക്വിറ്റി ഫണ്ടിനായി\nകമ്പനി വേണം.', topics.CTAS['inv'][1], example='സന്ധ്യ', theme='new', opener='docs',
- cap_ml='ഇക്വിറ്റി നിക്ഷേപം സ്വീകരിക്കാൻ പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനി തന്നെ വേണം. എൽ.എൽ.പി-ക്ക് ഷെയർ ഇഷ്യു ചെയ്യാൻ കഴിയില്ല.',
- cap_en='Only a private limited company can take equity investment. LLPs and partnerships cannot issue shares.',
- cap_mg='നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.')
+duo('vd216', 'family_money', 'B', 'home', 'കുടുംബത്തിൽ നിന്ന് പണം വാങ്ങിയാൽ\nമതിയാകുമോ?', [('A', 'wide', 'അരുണേ, ബന്ധുക്കളിൽ നിന്ന് പണം വാങ്ങുമ്പോൾ ഏതെങ്കിലും പേപ്പറുകൾ വേണോ?'), ('V', 'V', 'സ്നേഹേ, കുടുംബത്തിൽ നിന്ന് പണം വാങ്ങുന്നതും ഒരു നിക്ഷേപം തന്നെയാണ്.'), ('A', 'A', 'അപ്പോൾ ഇതിനും രേഖകൾ ആവശ്യമുണ്ടോ?'), ('V', 'wide', 'തീർച്ചയായും, ഷെയറുകളും കൃത്യമായ കരാറുകളും ഫയലിംഗുകളും ഇതിനും വേണം.')],
+ 'ബന്ധുക്കളുടെ പണവും\nനിക്ഷേപമാണ് നിയമം വേണം', topics.CTAS['inv'][0], theme='crm',
+ cap_ml='കുടുംബത്തിൽ നിന്നും സുഹൃത്തുക്കളിൽ നിന്നും പണം വാങ്ങുമ്പോൾ ഔദ്യോഗികമായ രേഖകളും കരാറുകളും ആവശ്യമാണ്. ഈ വിവരം നിങ്ങളുടെ കൂട്ടുകാർക്ക് അയച്ചുകൊടുക്കൂ.',
+ cap_en='Money from family and friends is also an investment requiring proper agreements and filings. Share this important tip with your business friends.',
+ cap_mg='Family-il ninnu panam vangumpozhum agreementsum filingsum venam. Friend-in send cheyyu.')
+
+duo('vd217', 'nri_investor', 'A', 'metro', 'വിദേശ നിക്ഷേപത്തിന് എഫ്സി ജിപിആർ\nറിപ്പോർട്ട് ചെയ്യണോ?', [('A', 'wide', 'കിരണേ, വിദേശ നിക്ഷേപകൻ പണം തന്നാൽ റിസർവ് ബാങ്കിൽ അറിയിക്കണോ?'), ('V', 'V', 'അഞ്ജലീ, റിപ്പോർട്ട് ചെയ്യേണ്ടത് ഷെയർ അലോട്ട് ചെയ്ത് മുപ്പത് ദിവസത്തിനകമാണ്.'), ('A', 'A', 'ഏത് നിക്ഷേപത്തിനാണ് ഈ റിപ്പോർട്ട് നൽകേണ്ടത്?'), ('V', 'wide', 'റീപാട്രിയേഷൻ അടിസ്ഥാനത്തിലുള്ള വിദേശ നിക്ഷേപത്തിന് ഇത് നിർബന്ധമാണ്.')],
+ 'വിദേശ നിക്ഷേപത്തിന്\nറിപ്പോർട്ട് നിർബന്ധം', topics.CTAS['inv'][1], theme='faq',
+ cap_ml='വിദേശത്തുനിന്നുള്ള നിക്ഷേപങ്ങൾക്ക് മുപ്പത് ദിവസത്തിനകം ആർബിഐയിൽ റിപ്പോർട്ട് നൽകേണ്ടതുണ്ട്. ഈ വിവരം പ്രവാസികളായ സുഹൃത്തുക്കൾക്ക് അയച്ചുകൊടുക്കൂ.',
+ cap_en='Foreign investments on a repatriation basis require reporting to the RBI within thirty days. Send this helpful video to your NRI friends.',
+ cap_mg='Foreign investment-nu RBI-yil report cheyyuka vendathu 30 days-il aanu. NRI friend-in send cheyyu.')
+
+duo('vd218', 'founder_raising', 'A', 'classroom', 'നിക്ഷേപകന്റെ പണം ഉടൻ ചെലവാക്കാൻ\nപറ്റുമോ?', [('A', 'wide', 'ആദർശേ, നിക്ഷേപകനിൽ നിന്ന് അക്കൗണ്ടിൽ പണം വന്നാൽ ഉടൻ അത് ചെലവാക്കാമോ?'), ('V', 'V', 'നിമ്മീ, ഇല്ല, പാസ് ത്രീ ഫയൽ ചെയ്യുന്നത് വരെ പണം ഉപയോഗിക്കാൻ പാടില്ല.'), ('A', 'A', 'എപ്പോഴാണ് ഈ പാസ് ത്രീ ഫയൽ ചെയ്യേണ്ടത്?'), ('V', 'wide', 'പണം ലഭിച്ച് നിശ്ചിത ദിവസത്തിനകം അലോട്ട്മെന്റ് നടത്തി ഇത് ഫയൽ ചെയ്യണം.')],
+ 'പാസ് ത്രീക്ക് ശേഷം\nമാത്രമേ പണം എടുക്കൂ', topics.CTAS['inv'][0], theme='new',
+ cap_ml='നിക്ഷേപകരിൽ നിന്ന് പണം ലഭിച്ചാൽ പാസ് ത്രീ ഫയൽ ചെയ്തതിന് ശേഷം മാത്രമേ അത് ഉപയോഗിക്കാൻ പാടൂ. ഈ വിവരം സംരംഭകരായ കൂട്ടുകാർക്ക് പങ്കുവെക്കൂ.',
+ cap_en='Money received from investors cannot be used until the PAS-3 form is successfully filed. Share this essential compliance rule with your peers.',
+ cap_mg='Investor-il ninnu kittiya panam PAS-3 file cheyyunnathu vare use cheyyaruthu. Startup friend-in send cheyyu.')
+
+desk('vk013', 'founder_raising', 'A', 'നിക്ഷേപ പണം\nഉടൻ ചെലവാക്കാമോ?', [('W', 'wide', 'സത്യം പറ, നിക്ഷേപ തുക കിട്ടിയ ഉടൻ ചെലവാക്കിയാൽ കമ്പനി പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:mouth', 'ഇല്ല. പക്ഷേ PAS-3 ഫയൽ ചെയ്യും മുൻപ് നീ ആ പണം തൊടാൻ പാടില്ല.'), ('W', 'close', 'അക്കൗണ്ടിൽ പണം വന്നില്ലേ പിന്നെ എന്താണ് തടസ്സം?'), ('K', 'panel:docs', 'നേഹ തുക കിട്ടിയ ഉടൻ തന്നെ ചിലവുകൾക്കായി എടുത്തു തുടങ്ങി.'), ('K', 'panel:warning', 'എന്നാൽ നിയമപ്രകാരം രേഖകൾ സമർപ്പിക്കാൻ വൈകി.'), ('W', 'think:calendar', 'രേഖകൾ സമർപ്പിക്കുന്നത് വരെ പണം അനക്കാൻ പാടില്ലെന്നാണോ നിയമം?'), ('K', 'panel:clock', 'അതെ, അലോട്ട്മെന്റ് നടത്തി PAS-3 ഫയൽ ചെയ്ത ശേഷമേ പണം ഉപയോഗിക്കാവൂ.'), ('K', 'panel:shield', 'അത് വരെ ആ നിക്ഷേപ തുക ബിസിനസ്സിനായി ഉപയോഗിക്കാൻ നിയമമില്ല.'), ('W', 'gag:shake', 'ഇതറിയാതെ പണം എടുത്താൽ വലിയ കുഴപ്പത്തിൽ ചാടുമല്ലോ!'), ('K', 'react:laugh', 'നിയമവശങ്ങൾ അറിഞ്ഞു മാത്രം അടുത്ത ഘട്ടത്തിലേക്ക് കടക്കുക.'), ('W', 'close', 'തീർച്ചയായും, ഇനി മുതൽ എല്ലാ നിയമങ്ങളും പാലിക്കാം.')],
+ 'പണം ഉപയോഗിക്കും മുൻപ്\nPAS-3 ഫയൽ ചെയ്യുക.', topics.CTAS['inv'][1], example='നേഹ', theme='faq', opener='bank',
+ cap_ml='നിക്ഷേപ തുക കിട്ടിയാൽ PAS-3 ഫയൽ ചെയ്യുന്നത് വരെ ആ പണം ചെലവാക്കാൻ പാടില്ല.\nനിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.',
+ cap_en='Do not use investment funds until PAS-3 form is filed.',
+ cap_mg='Do not use investment funds until PAS-3 form is filed.')
+
