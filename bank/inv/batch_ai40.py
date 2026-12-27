@@ -4,26 +4,20 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('vd221', 'nri_investor', 'B', 'rooftop', 'വിദേശത്തു നിന്ന് പണം അയക്കുമ്പോൾ\nFC-GPR റിപ്പോർട്ട് ചെയ്യണം.', [('A', 'wide', 'ശ്യാമേ, ഗൾഫിൽ നിന്നുള്ള കസിൻ സ്റ്റാർട്ടപ്പിലേക്ക് പണം അയച്ചു.'), ('V', 'V', 'ആര്യേ, ഇനി റിസർവ് ബാങ്കിലേക്ക് എന്തെങ്കിലും ചെയ്യേണ്ടതുണ്ടോ?'), ('A', 'A', 'ഓഹരികൾ നൽകി മുപ്പത് ദിവസത്തിനകം FC-GPR റിപ്പോർട്ട് ചെയ്യണം.'), ('V', 'wide', 'മതിയായ മൂല്യനിർണ്ണയ റിപ്പോർട്ടും ഇതിനായി ആവശ്യമാണ്.')],
- 'വിദേശ നിക്ഷേപങ്ങൾക്ക്\nകൃത്യമായ രേഖകൾ വേണം', topics.CTAS['inv'][1], theme='new',
- cap_ml='വിദേശത്തു നിന്നുള്ള നിക്ഷേപങ്ങൾക്ക് ആർബിഐ നിയമങ്ങൾ പാലിക്കണം. FC-GPR റിപ്പോർട്ട് കൃത്യസമയത്ത് സമർപ്പിക്കുക.',
- cap_en='Foreign investments require RBI compliance. Submit the FC-GPR report on time.',
- cap_mg='Videshathu ninnulla nkshepangalkku RBI niyamangal paalikanam. FC-GPR report kruthyasamyathu samarpikkuka.')
+duo('vd219', 'founder_raising', 'A', 'office', 'പാർട്ണർഷിപ്പ് സ്ഥാപനത്തിൽ\nഇക്വിറ്റി നിക്ഷേപം എടുക്കാമോ?', [('A', 'wide', 'രാഹുലേ, നമ്മുടെ കടയിലേക്ക് പുതിയ ആൾക്ക് ഷെയർ കൊടുക്കാം.'), ('V', 'V', 'നേഹ, പാർട്ണർഷിപ്പ് അല്ലേ, കൊടുക്കാമല്ലോ?'), ('A', 'A', 'ഇല്ല, പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനിക്ക് മാത്രമേ ഇക്വിറ്റി നിക്ഷേപം എടുക്കാൻ പറ്റൂ.'), ('V', 'wide', 'അപ്പോൾ ആദ്യം കമ്പനി രജിസ്റ്റർ ചെയ്യണം.')],
+ 'ഇക്വിറ്റി നിക്ഷേപത്തിന്\nപ്രൈവറ്റ് ലിമിറ്റഡ് വേണം', topics.CTAS['inv'][0], theme='crm',
+ cap_ml='പാർട്ണർഷിപ്പ് സ്ഥാപനങ്ങളിൽ ഇക്വിറ്റി നിക്ഷേപം സ്വീകരിക്കാൻ പറ്റില്ലെന്ന് അറിയാമോ? പ്രൈവറ്റ് ലിമിറ്റഡ് കമ്പനി തന്നെ വേണം. നിങ്ങളുടെ സംശയങ്ങൾ താഴെ കമന്റ് ചെയ്യൂ.',
+ cap_en='Did you know partnership firms cannot accept equity investment? You need a private limited company for that. Comment your questions below.',
+ cap_mg='Partnership firm-il equity nishedham swikarikkan pattummo? Private limited company venam. Ningalude sanchayangal comment cheyyoo.')
 
-duo('vt223', 'cofounder_split', 'B', 'classroom', '3 കാര്യം: ഷെയർഹോൾഡേഴ്സ് കരാറും\nആർട്ടിക്കിൾസും തമ്മിൽ.', [('A', 'wide', 'ആദർശേ, കരാറിൽ എഴുതിയ കാര്യങ്ങൾ കമ്പനിയെ ബാധിക്കുമോ?'), ('V', 'V', 'നിമ്മീ, ഷെയർഹോൾഡേഴ്സ് കരാറിലെ കാര്യങ്ങൾ ആർട്ടിക്കിൾസിൽ എഴുതണം.'), ('A', 'A', 'എങ്കിൽ മാത്രമേ നിയമപരമായി കമ്പനിയെ പൂർണ്ണമായി ബാധിക്കൂ.'), ('V', 'wide', 'രേഖകളിലെ വ്യക്തത ഭാവിയിലെ പ്രശ്നങ്ങൾ ഒഴിവാക്കും.')],
- 'കരാറിലെ നിബന്ധനകൾ\nആർട്ടിക്കിൾസിൽ ഉൾപ്പെടുത്തുക', topics.CTAS['inv'][0], theme='tip',
- cap_ml='കരാറിലെ പ്രധാനപ്പെട്ട അവകാശങ്ങൾ ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ ഉൾപ്പെടുത്താൻ ശ്രദ്ധിക്കുക.',
- cap_en='Ensure important rights from the agreement are included in the Articles of Association.',
- cap_mg='Karaarile pradhanappetta avakaashangal Articles of Association-il ulppaduthtാൻ shraddikkuka.')
+duo('vt223', 'cofounder_split', 'B', 'metro', '3 കാര്യം:\nഷെയർ ട്രാൻസ്ഫർ നിയന്ത്രിക്കാം.', [('A', 'wide', 'കിരണേ, ആർക്കും ഷെയർ കൊടുക്കാമോ?'), ('V', 'V', 'അഞ്ജലീ, പാർട്ണർമാർ തമ്മിൽ പ്രശ്നമായാലോ?'), ('A', 'A', 'ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ വ്യവസ്ഥകൾ എഴുതണം.'), ('V', 'wide', 'കൃത്യമായ കരാറുകൾ ഉണ്ടാവുക.')],
+ 'കരാറുകൾ വഴി\nനിയന്ത്രണം ഉറപ്പാക്കാം', topics.CTAS['inv'][0], theme='tip',
+ cap_ml='ഷെയർ കൈമാറ്റങ്ങളും മറ്റ് നിബന്ധനകളും കമ്പനിയുടെ രേഖകളിൽ വ്യക്തമായി ഉൾപ്പെടുത്തണം. ഈ ടിപ്സ് ഉപകാരപ്രദമാകും.',
+ cap_en='Share transfers and other conditions must be clearly included in company documents. These tips will be useful.',
+ cap_mg='Share kaimattangalum matta nibandhanakalum company-ude rekhakalil vyakthamayi ulppaduthanam. Ee tips upakarapradamakum.')
 
-duo('vd224', 'founder_raising', 'B', 'metro', 'ടേം ഷീറ്റിലെ വ്യവസ്ഥകൾ പൂർണ്ണമായി\nബാധകമാണോ?', [('A', 'wide', 'കിരണേ, ഇൻവെസ്റ്ററുമായി ടേം ഷീറ്റിൽ ഒപ്പിട്ടു കഴിഞ്ഞു.'), ('V', 'V', 'അഞ്ജലീ, ഇതിലെ എല്ലാ കാര്യങ്ങളും തുടക്കം മുതൽ കർശനമാണോ?'), ('A', 'A', 'ഇത് മിക്കവാറും ബാധകമല്ലാത്ത കരാറാണ്, എങ്കിലും ചിലത് ബാധകമാകും.'), ('V', 'wide', 'രഹസ്യസ്വഭാവവും എക്സ്ക്ലൂസീവിറ്റിയും ഒപ്പിട്ട ഉടൻ ബാധകമാണ്.')],
+duo('vd224', 'founder_raising', 'A', 'hospital', 'ടേം ഷീറ്റിലെ വ്യവസ്ഥകൾ\nഎല്ലാം ബാധകമാണോ?', [('A', 'wide', 'ജോസഫേ, ഒപ്പിട്ട ടേം ഷീറ്റിലെ എല്ലാ കാര്യങ്ങളും കമ്പനിക്ക് ബാധകമാണോ?'), ('V', 'V', 'ലക്ഷ്മീ, ഒപ്പിട്ടതല്ലേ, എല്ലാം ബാധകമല്ലേ?'), ('A', 'A', 'രഹസ്യസ്വഭാവവും എക്സ്ക്ലൂസിവിറ്റിയും മാത്രമാണ് സാധാരണയായി ബാധകമാകുന്നത്.'), ('V', 'wide', 'ബാക്കി കാര്യങ്ങൾക്ക് കരാർ വേണം.')],
  'ടേം ഷീറ്റ് വ്യവസ്ഥകൾ\nശ്രദ്ധിച്ച് വായിക്കുക', topics.CTAS['inv'][1], theme='faq',
- cap_ml='ടേം ഷീറ്റ് ഒപ്പിടുമ്പോൾ രഹസ്യസ്വഭാവവും മറ്റ് നിബന്ധനകളും ശ്രദ്ധിക്കുക. പൂർണ്ണ വിവരങ്ങൾക്ക് താഴെ കമന്റ് ചെയ്യൂ.',
- cap_en='Pay attention to confidentiality terms when signing a term sheet. Comment below for details.',
- cap_mg='Term sheet oppidumbol rahasyaswabhavavum matra nibandhanakalum shraddikkuka. Poorna vivarangalkku thazhe comment cheyyoo.')
-
-duo('vd225', 'family_money', 'B', 'hospital', 'സ്റ്റാർട്ടപ്പ് തുടങ്ങാൻ നാട്ടിൽ\nനിന്ന് പണം വാങ്ങുമ്പോൾ.', [('A', 'wide', 'ജോസഫേ, ബിസിനസ്സ് വളർത്താൻ നാട്ടിലുള്ള ബന്ധുവിന്റെ സഹായം തേടി.'), ('V', 'V', 'ലക്ഷ്മീ, ഇത് സുഹൃത്തുക്കൾക്കും കുടുംബത്തിനും അയച്ചു കൊടുക്കാമോ?'), ('A', 'A', 'ബിസിനസ്സ് തുടങ്ങാൻ തയ്യാറെടുക്കുന്ന ആ സുഹൃത്തിന് ഇത് അയച്ചു കൊടുക്കൂ.'), ('V', 'wide', 'ശരിയായ രീതിയിൽ രേഖകൾ ഉണ്ടാക്കാൻ ഇത് സഹായിക്കും.')],
- 'ബിസിനസ്സ് തുടങ്ങുന്ന\nചങ്ങാതിക്ക് അയച്ചു കൊടുക്കൂ', topics.CTAS['inv'][0], theme='crm',
- cap_ml='ബിസിനസ്സ് തുടങ്ങാൻ തയ്യാറെടുക്കുന്ന നിങ്ങളുടെ കൂട്ടുകാർക്ക് ഈ വിവരം ഷെയർ ചെയ്തു നൽകൂ.',
- cap_en='Share this information with your friends who are preparing to start a business.',
- cap_mg='Business thudangാൻ thayyaaredunna ningalude kootukaarkku ee vivaram share cheythu nalkoo.')
+ cap_ml='ടേം ഷീറ്റിലെ എല്ലാ നിബന്ധനകളും തുടക്കത്തിൽ തന്നെ ബാധകമാകണമെന്നില്ല. വിശദമായ നിയമവശങ്ങൾ മനസിലാക്കുക.',
+ cap_en='Not all terms in a term sheet are binding initially. Understand the detailed legal aspects.',
+ cap_mg='Term sheet-ile ella nibandhanakalum thudakkathil thanne badhakamakenamennilla. Vistaharamaaya niyamavashangal manassilakkuka.')

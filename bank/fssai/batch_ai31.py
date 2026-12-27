@@ -4,39 +4,27 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('fsd177', 'cloud_kitchen', 'B', 'office', 'കിച്ചണിലെ വെള്ളം\nപരിശോധിച്ചില്ലെങ്കിൽ?', [('A', 'wide', 'രാഹുലേ, വെള്ളത്തിന്റെ പരിശോധന എപ്പോഴാ നടത്തിയത്?'), ('V', 'V', 'നേഹ, മുനിസിപ്പൽ വെള്ളമല്ലേ, പിന്നെ എന്ത് പരിശോധന?'), ('A', 'A', 'ബില്ല് വെച്ചില്ലെങ്കിൽ ഐ.എസ്. 10500 പ്രകാരം വർഷത്തിലൊരിക്കൽ വേണം.'), ('V', 'wide', 'ഭക്ഷ്യ സുരക്ഷാ നിയമത്തിൽ ഇത് നിർബന്ധമാണ്.')],
- 'വെള്ളത്തിന്റെ പരിശോധന\nവർഷത്തിലൊരിക്കൽ വേണം', topics.CTAS['fssai'][0], theme='crm',
- cap_ml='ഭക്ഷ്യ നിർമ്മാണ യൂണിറ്റുകളിൽ ഉപയോഗിക്കുന്ന വെള്ളത്തിന്റെ പരിശോധന എക്സ്പ്ലെയിൻ ചെയ്യുന്നു. മുനിസിപ്പൽ സപ്ലൈ അല്ലെങ്കിൽ ഐ.എസ്. 10500 പ്രകാരമുള്ള പരിശോധന നിർബന്ധമാണ്.\nനിങ്ങളുടെ കിച്ചണിൽ ഇത് ശ്രദ്ധിക്കാറുണ്ടോ?',
- cap_en='Explaining water testing requirements for food businesses. Municipal supply or yearly IS 10500 testing is mandatory.\nDo you check this in your kitchen?',
- cap_mg='Food businessil water testing eppozhum sradhikkuka. Municipal supply allel yearly IS 10500 testing vendathanu.\nNingal ithu sradhikkunundo?')
+duo('fsd177', 'cloud_kitchen', 'A', 'office', 'കമ്പ്യൂട്ടർ സിസ്റ്റം പരിശോധനയിൽ ഇളവ്\nകിട്ടുമോ?', [('A', 'wide', 'രാഹുലേ, കംപ്യൂട്ടർ സിസ്റ്റം പരിശോധന എങ്ങനെയാണ് നടക്കുന്നത്?'), ('V', 'V', 'നേഹ, അത് നിയമങ്ങൾ പാലിക്കുന്നതനുസരിച്ചാണോ?'), ('A', 'A', 'ചട്ടങ്ങൾ കൃത്യമായി പാലിക്കുന്ന സ്ഥാപനങ്ങൾക്ക് പരിശോധന കുറവായിരിക്കും.'), ('V', 'wide', 'കൃത്യമായ പാലിപ്പുകൾ പരിശോധനകളുടെ എണ്ണം കുറയ്ക്കും.')],
+ 'നിയമങ്ങൾ പാലിക്കുക\nപരിശോധന കുറയ്ക്കുക', topics.CTAS['fssai'][0], theme='faq',
+ cap_ml='സ്ഥാപനത്തിലെ നിയമപാലനം പരിശോധനകളെ എങ്ങനെ ബാധിക്കുന്നുവെന്ന് അറിയാമോ? വിവരങ്ങൾക്കായി FSSAI എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='How compliance history affects inspections. Comment FSSAI for details.',
+ cap_mg='നിയമപാലനം പരിശോധനകളെ ബാധിക്കുന്നത് എങ്ങനെയെന്ന് അറിയാമോ? FSSAI എന്ന് കമന്റ് ചെയ്യൂ.')
 
-duo('fsd178', 'packaged_food', 'B', 'library', 'പാക്കറ്റിൽ വെജ് സിംബൽ\nവെച്ചില്ലെങ്കിൽ?', [('A', 'wide', 'അനൂപേ, പച്ചക്കറി ചിഹ്നം പാക്കറ്റിൽ കണ്ടില്ലല്ലോ?'), ('V', 'V', 'ഗ്രീഷ്മേ, അത് വേണമെന്നുണ്ടോ, പിന്നെ പുറത്തെ ലേബൽ മതിയാവില്ലേ?'), ('A', 'A', 'മുൻപാനലിൽ പച്ചയോ തവിട്ടോ ആയ വെജ് അല്ലെങ്കിൽ നോൺ-വെജ് ചിഹ്നം വേണം.'), ('V', 'wide', 'ഇത് പാക്കേജ്ഡ് ഭക്ഷണങ്ങൾക്ക് നിയമമാണ്.')],
- 'പാക്കേജ്ഡ് ഫുഡിൽ\nചിഹ്നം നിർബന്ധം', topics.CTAS['fssai'][1], theme='faq',
- cap_ml='പാക്കേജ്ഡ് ഭക്ഷണങ്ങളിൽ വെജ് അല്ലെങ്കിൽ നോൺ-വെജ് ചിഹ്നം നൽകേണ്ടതിന്റെ ആവശ്യകത വ്യക്തമാക്കുന്നു. ഇത് ഫ്രണ്ട് പാനലിൽ തന്നെ ഉണ്ടായിരിക്കണം.\nഈ ചിഹ്നം കൃത്യമായി നൽകിയിട്ടുണ്ടോ?',
- cap_en='Explaining the necessity of veg or non-veg symbols on packaged foods. This must be clearly visible on the front panel.\nDid you check your product labels?',
- cap_mg='Packaged foodil veg or non-veg symbol nalkendathinte avasayakata vyakthamakkunnu. Ithu front panelil thanne undayirikanam.\nInth kootty chinthikkuka?')
+duo('fsd179', 'spice_exporter', 'B', 'rooftop', 'വെള്ളം പരിശോധിച്ചില്ലെങ്കിൽ\nകയറ്റുമതി മുടങ്ങുമോ?', [('A', 'wide', 'ശ്യാമേ, ഉൽപ്പന്നത്തിൽ ഉപയോഗിക്കുന്ന വെള്ളം പരിശോധിക്കാറുണ്ടോ?'), ('V', 'V', 'ആര്യേ, മുനിസിപ്പൽ വെള്ളമാണെങ്കിൽ പരിശോധന വേണോ?'), ('A', 'A', 'മുനിസിപ്പൽ ബില്ലുകൾ ഉണ്ടെങ്കിൽ പ്രത്യേക പരിശോധന ആവശ്യമില്ല.'), ('V', 'wide', 'വെള്ളത്തിന്റെ ഗുണനിലവാരം എപ്പോഴും ഉറപ്പാക്കുക.')],
+ 'വെള്ളത്തിന്റെ ഗുണനിലവാരം\nഉറപ്പാക്കുക', topics.CTAS['fssai'][1], theme='crm',
+ cap_ml='ഭക്ഷ്യ നിർമ്മാണത്തിൽ വെള്ളത്തിന്റെ പരിശോധന എത്രത്തോളം പ്രധാനമാണ്? അറിയാൻ FOOD എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Water testing requirements for food businesses. Comment FOOD for details.',
+ cap_mg='ഭക്ഷ്യ നിർമ്മാണത്തിൽ വെള്ളത്തിന്റെ പരിശോധന. FOOD എന്ന് കമന്റ് ചെയ്യൂ.')
 
-duo('fst180', 'home_baker', 'A', 'home', '3 കാര്യം: ലേബലിൽ ചേേർക്കേണ്ട\nവിവരങ്ങൾ', [('A', 'wide', 'അരുണേ, ഹോം മെയ്ഡ് കേക്ക് ബോക്സിൽ എന്തൊക്കെ എഴുതണം?'), ('V', 'V', 'സ്നേഹേ, വിലയും ഫോൺ നമ്പറും മാത്രം പോരെ?'), ('A', 'A', 'ഇഗ്രീഡിയൻസ്, അലർജൻ വിവരം, തീയതി എന്നിവയും വേണം.'), ('V', 'wide', 'നിയമപ്രകാരമുള്ള ലേബലിംഗ് വളരെ പ്രധാനമാണ്.')],
- 'കൃത്യമായ ലേബൽ\nഉപഭോക്താവിന് സുരക്ഷിതം', topics.CTAS['fssai'][1], theme='tip',
- cap_ml='ഹോം മെയ്ഡ് ഫുഡ് ലേബലുകളിൽ ഉൾപ്പെടുത്തേണ്ട പ്രധാന വിവരങ്ങൾ എന്തൊക്കെയാണെന്ന് പരിശോധിക്കുന്നു. ചേരുവകളും തീയതികളും കൃത്യമായി നൽകുക.\nനിങ്ങൾ ഈ വിവരങ്ങൾ നൽകുന്നുണ്ടോ?',
- cap_en='Checking the essential details needed on homemade food labels. Ingredients, allergens, and dates are mandatory.\nDo you include all these?',
- cap_mg='Homemade food labelil ulppadendathu enthellanu. Ingredientsum datesum kootty sradhikkuka.\nNingal ithu cheyyunundo?')
+duo('fsd180', 'cloud_kitchen', 'A', 'metro', 'മാനുഫാക്ചറിംഗ് യൂണിറ്റിലെ സ്റ്റോക്ക്\nമാറ്റം', [('A', 'wide', 'കിരണേ, സ്റ്റോക്ക് സൂക്ഷിക്കുന്നതിൽ FIFO രീതി പാലിക്കേണ്ടത് ആർക്കാണ്?'), ('V', 'V', 'അഞ്ജലീ, എല്ലാ കടകൾക്കും ഇത് നിർബന്ധമാണോ?'), ('A', 'A', 'ഇത് നിർമ്മാണ യൂണിറ്റുകൾക്ക് മാത്രമാണ് ബാധകം.'), ('V', 'wide', 'റീട്ടെയിൽ വ്യാപാരികൾക്ക് ഇതിൽ ഇളവുണ്ട്.')],
+ 'നിയമങ്ങൾ അറിയുക\nനടപ്പിലാക്കുക', topics.CTAS['fssai'][1], theme='new',
+ cap_ml='സ്റ്റോക്ക് റൊട്ടേഷൻ നിയമങ്ങൾ ആർക്കൊക്കെ ബാധകമാണ്? അറിയാൻ FOOD എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='Stock rotation rules for manufacturers. Comment FOOD for details.',
+ cap_mg='സ്റ്റോക്ക് റൊട്ടേഷൻ നിയമങ്ങൾ ആർക്കൊക്കെ ബാധകം. FOOD എന്ന് കമന്റ് ചെയ്യൂ.')
 
-duo('fsd181', 'cafe_owner', 'B', 'classroom', 'കഫേയിൽ ശുചിത്വ റേറ്റിംഗ് വെച്ചോ?', [('A', 'wide', 'ആദർശേ, സ്മൈലി റേറ്റിംഗ് ബോർഡ് എങ്ങനയാ വെക്കുക?'), ('V', 'V', 'നിമ്മീ, അതൊക്കെ തനിയെ വരുന്നതല്ലേ?'), ('A', 'A', 'അംഗീകൃത ഓഡിറ്റ് ഏജൻസി വഴി ഓഡിറ്റ് ചെയ്താണ് റേറ്റിംഗ് എടുക്കേണ്ടത്.'), ('V', 'wide', 'ഇത് രണ്ട് വർഷത്തേക്ക് സാധുവാണ്.')],
- 'ഹൈജീൻ റേറ്റിംഗ്\nരണ്ട് വർഷം സാധു', topics.CTAS['fssai'][0], theme='crm',
- cap_ml='ഹൈജീൻ റേറ്റിംഗ് എടുക്കുന്ന വിധവും അതിന്റെ കാലാവധിയും വ്യക്തമാക്കുന്നു. അംഗീകൃത ഓഡിറ്റ് ഏജൻസി വഴി ഇത് നേടാം.\nനിങ്ങളുടെ കഫേയിൽ ഈ റേറ്റിംഗ് ഉണ്ടോ?',
- cap_en='Explaining hygiene rating process and validity for eateries. Recognised audit agencies conduct this audit.\nDoes your cafe have this rating?',
- cap_mg='Hygiene rating edukkaanaulla vazhiyum kalavadhiyum vyakthamakkunnu. Audit agency vazhi ithu nedam.\nNingalude cafe-il ithu undo?')
-
-duo('fsd182', 'home_baker', 'A', 'metro', 'ഫുഡ് ട്രക്കിന് പുതിയ ലൈസൻസ് വേണോ?', [('A', 'wide', 'കിരണേ, തെരുവ് കച്ചവടത്തിന് ലൈസൻസ് എടുക്കണോ?'), ('V', 'V', 'അഞ്ജലീ, സ്ട്രീറ്റ് വെൻഡേഴ്സ് ആക്ട് പ്രകാരം രജിസ്റ്റർ ചെയ്തിട്ടുണ്ടോ?'), ('A', 'A', 'അങ്ങനെയാണെങ്കിൽ പ്രത്യേകം രജിസ്ട്രേഷൻ ആവശ്യമില്ല.'), ('V', 'wide', 'എങ്കിലും ശുചിത്വ നിയമങ്ങൾ നിർബന്ധമായും പാലിക്കണം.')],
- 'സ്ട്രീറ്റ് വെൻഡേഴ്സ്\nനിയമങ്ങൾ പാലിക്കുക', topics.CTAS['fssai'][1], theme='faq',
- cap_ml='സ്ട്രീറ്റ് വെൻഡേഴ്സ് ആക്ട് പ്രകാരമുള്ള കടകൾക്ക് വരുന്ന ഇളവുകളെക്കുറിച്ച് വ്യക്തമാക്കുന്നു. ശുചിത്വ നിയമങ്ങൾ എല്ലാവർക്കും ബാധകമാണ്.\nനിങ്ങളുടെ വാഹനം രജിസ്റ്റർ ചെയ്തതാണോ?',
- cap_en='Explaining exemptions for street vendors registered under the Street Vendors Act. Hygiene rules still apply.\nIs your food cart registered?',
- cap_mg='Street vendors actil register cheytha kadaikkulla ilavukal vyakthamakkunnu. Hygiene rules ellarkum badhakam.\nNingal ithu sradhikkunundo?')
-
-duo('fsd183', 'packaged_food', 'B', 'hospital', 'മാനുഫാക്ചറർ അല്ലാത്തവർക്ക് ആനുവൽ\nറിട്ടേണോ?', [('A', 'wide', 'ജോസഫേ, ചെറുകിട റീട്ടെയ്\u200cലേഴ്സ് റിട്ടേൺ ഫയൽ ചെയ്യണോ?'), ('V', 'V', 'ലക്ഷ്മീ, എല്ലാ ലൈസൻസ് ഉള്ളവരും ചെയ്യേണ്ടതല്ലേ?'), ('A', 'A', 'ഇല്ല, ലൈസൻസുള്ള നിർമ്മാതാക്കളും ഇറക്കുമതിക്കാരും മാത്രമാണ് ചെയ്യേണ്ടത്.'), ('V', 'wide', 'റീട്ടെയ്\u200cലേഴ്സിന് ഇപ്പോൾ ഇത് ബാധകമല്ല.')],
- 'ഫോം ഡി വൺ\nനിർമ്മാതാക്കൾക്ക് മാത്രം', topics.CTAS['fssai'][0], theme='new',
- cap_ml='ഫോം ഡി വൺ വാർഷിക റിട്ടേൺ ആരെല്ലാം ഫയൽ ചെയ്യണമെന്ന് വ്യക്തമാക്കുന്നു. ലൈസൻസുള്ള നിർമ്മാതാക്കൾക്കും ഇറക്കുമതിക്കാർക്കുമാണ് ഇത് ബാധകം.\nനിങ്ങളുടെ ബിസിനസ്സ് ഈ വിഭാഗത്തിൽ വരുമോ?',
- cap_en='Explaining who needs to file the Form D-1 annual return. Licensed manufacturers and importers must file this.\nDoes your business fall under this category?',
- cap_mg='Form D-1 annual return aarellam file cheyyanamennu vyakthamakkunnu. Licensed manufacturersum importersum aanu ithu cheyyendathu.\nNingalude business ithil varumo?')
+duo('fsd181', 'home_baker', 'A', 'hospital', 'പുതിയ ഉൽപ്പന്നം ഉണ്ടാക്കാൻ അനുമതി\nവേണോ?', [('A', 'wide', 'ജോസഫേ, നിലവിലെ ലൈസൻസിൽ പുതിയ ഉൽപ്പന്നം ചേർക്കാമോ?'), ('V', 'V', 'ലക്ഷ്മീ, നേരത്തെ ചേർത്തതിന് ശേഷം മാത്രമേ ഉണ്ടാക്കാവൂ.'), ('A', 'A', 'ഇതിനായി ഓൺലൈനായി അപേക്ഷ നൽകി മാറ്റങ്ങൾ വരുത്തണം.'), ('V', 'wide', 'അനുമതി ലഭിച്ച ശേഷം മാത്രം ഉൽപ്പന്നം വിപണിയിൽ ഇറക്കുക.')],
+ 'ഉൽപ്പന്നം ചേർക്കുക\nഅനുമതി നേടുക', topics.CTAS['fssai'][0], theme='crm',
+ cap_ml='ലൈസൻസിൽ പുതിയ ഉൽപ്പന്നങ്ങൾ എങ്ങനെ ചേർക്കാം? അറിയാൻ FSSAI എന്ന് കമന്റ് ചെയ്യൂ.',
+ cap_en='How to add new products to your license. Comment FSSAI.',
+ cap_mg='ലൈസൻസിൽ പുതിയ ഉൽപ്പന്നങ്ങൾ എങ്ങനെ ചേർക്കാം. FSSAI എന്ന് കമന്റ് ചെയ്യൂ.')
 
