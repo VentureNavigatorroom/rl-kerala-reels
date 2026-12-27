@@ -97,3 +97,7 @@
 - CHANGE [gst] The GST Amendment Bills 2026 propose a minimum tax threshold of Rs 10,000 for issuing demand notices and reduce penalties for non-fraud cases. (Central Goods and Services Tax (Amendment) Bill, 2026 introduced on 21 December 2026) https://taxguru.in/goods-and-service-tax/gst-amendment-bills-2026-arrest-powers-itc-refunds-penalty-reforms.html
 - CHANGE [co] The Corporate Laws (Amendment) Bill 2026 proposes a new Section 398A allowing companies and LLPs to rectify clerical, calculation, or typographical errors in filed documents within one year, though as of 24 December 2026, the Bill is still pending and not yet law. (Corporate Laws (Amendment) Bill 2026, Section 398A (as of 24 December 2026)) https://taxguru.in/company-law/mca-form-mistake-amendment-bill-2026-rectification-route-section-398a.html
 - CHANGE [co] The Corporate Laws (Amendment) Bill, 2026 proposes reducing the continuous non-filing period triggering director disqualification from three financial years to two and requiring vacation of office in the defaulting company as well. (Corporate Laws (Amendment) Bill, 2026) https://taxguru.in/company-law/director-disqualification-corporate-laws-amendment-bill-2026-vacation-office-defaulting-company.html
+
+## 2026-12-27
+- read 5 new pages; confirmed changes: 0; scripts retired: 0
+
