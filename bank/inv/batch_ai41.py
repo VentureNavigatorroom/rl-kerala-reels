@@ -4,27 +4,20 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('vd226', 'family_money', 'A', 'home', 'സുഹൃത്തിന്റെ പണം വാങ്ങി\nപേപ്പറുകൾ ഒന്നും വെച്ചില്ലേ?', [('A', 'wide', 'അരുണേ, വീട്ടിൽ നിന്നും സുഹൃത്തുക്കളിൽ നിന്നും പണം വാങ്ങി ബിസിനസ് തുടങ്ങി.'), ('V', 'V', 'സ്നേഹേ, ഇത് സാധാരണ നിക്ഷേപമല്ലേ, പിന്നെ എന്തിനാണ് പേപ്പറുകൾ?'), ('A', 'A', 'കുടുംബത്തിന്റെ പണമായാലും ഷെയറും കരാറും ഫയലിംഗും കൃത്യമായി വേണം.'), ('V', 'wide', 'ഇല്ലെങ്കിൽ പിന്നീട് വലിയ നിയമപ്രശ്നങ്ങൾ ഉണ്ടാകാൻ സാധ്യതയുണ്ട്.')],
- 'കുടുംബത്തിന്റെ പണമായാലും\nകരാർ നിർബന്ധമാണ്', topics.CTAS['inv'][0], theme='crm',
- cap_ml='സുഹൃത്തുക്കളിൽ നിന്നും കുടുംബത്തിൽ നിന്നും വാങ്ങുന്ന പണവും നിക്ഷേപമാണ്. ഷെയറും കരാറും കൃത്യമായി സൂക്ഷിക്കണം.',
- cap_en='Money from friends and family is still an investment. You need shares, agreements and filings.',
- cap_mg='Friends and family ninnu vangunna panavum nishedamanu. Shareum kararum krithyamayi sookshikkanam.')
+duo('vd226', 'family_money', 'A', 'home', 'ബന്ധുക്കളിൽ നിന്ന് പണം\nവാങ്ങുമ്പോൾ എന്ത് വേണം?', [('A', 'wide', 'അരുണേ, വീട്ടുകാരുടെയും സുഹൃത്തുക്കളുടെയും കയ്യിൽ നിന്ന് പണം വാങ്ങി ബിസിനസ് തുടങ്ങി.'), ('V', 'V', 'സ്നേഹേ, ഇതിന് ഏതെങ്കിലും പേപ്പറുകൾ ഒപ്പിടേണ്ടതുണ്ടോ?'), ('A', 'A', 'തീർച്ചയായും, ഫ്രണ്ട്സ് ആൻഡ് ഫാമിലി പണമായാലും ഷെയറും കരാറും വേണം.'), ('V', 'wide', 'എല്ലാ നിക്ഷേപങ്ങൾക്കും നിയമപരമായ രേഖകൾ ഉണ്ടാകണം.')],
+ 'ബന്ധുക്കളുടെ പണവും\nകരാറിലൂടെ നൽകുക', topics.CTAS['inv'][1], theme='faq',
+ cap_ml='സുഹൃത്തുക്കളിൽ നിന്നും ബന്ധുക്കളിൽ നിന്നും പണം വാങ്ങുമ്പോൾ സാധാരണ നിക്ഷേപങ്ങൾ പോലെ തന്നെ കരാറും ഷെയറുകളും നൽകണം.\n\nഇത് സംബന്ധിച്ച് എന്താണ് നിങ്ങളുടെ അഭിപ്രായം?',
+ cap_en='Money from friends and family is still an investment that requires proper shares, agreements, and filings.\n\nWhat are your thoughts on this?',
+ cap_mg='friends and family-yil ninnu panam vangumbolum sharum agreementum venam.\n\nIthu sambandhichu entanu ningalude abhiprayam?')
 
-duo('vd229', 'cofounder_split', 'A', 'metro', 'ഷെയർഹോൾഡേഴ്സ് കരാർ\nആർട്ടിക്കിൾസിൽ എഴുതിയോ?', [('A', 'wide', 'കിരണേ, കരാറിൽ ഒപ്പിട്ടു, ഇനി കമ്പനി പൂർണ്ണമായും സുരക്ഷിതമാണോ?'), ('V', 'V', 'അഞ്ജലീ, അതെയല്ലോ, പ്രൊട്ടക്ഷൻ ക്ലോസുകൾ എല്ലാം അതിൽ ഉണ്ടല്ലോ.'), ('A', 'A', 'എന്നാൽ ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ ഇത് ചേർത്തില്ലെങ്കിൽ പ്രശ്നമാണ്.'), ('V', 'wide', 'കമ്പനിയെ ബാധിക്കണമെങ്കിൽ ആർട്ടിക്കിൾസ് ഭേദഗതി ചെയ്യണം.')],
- 'ആർട്ടിക്കിൾസ് മാറ്റിയാൽ\nമാത്രമേ കരാർ ബാധകമാകൂ', topics.CTAS['inv'][1], theme='crm',
- cap_ml='ഷെയർഹോൾഡേഴ്സ് കരാറിലെ അവകാശങ്ങൾ കമ്പനിയെ ബാധിക്കണമെങ്കിൽ അത് ആർട്ടിക്കിൾസ് ഓഫ് അസോസിയേഷനിൽ എഴുതി ചേർക്കണം.',
- cap_en='SHA rights bind the company only if they are written into the Articles of Association.',
- cap_mg='Shareholders kararile avakasangal companyaye badhikkanamenkil athu articles of association il ezhuthi cherakkanam.')
+duo('vd228', 'cofounder_split', 'B', 'metro', 'ഷെയർ കൈമാറ്റ നിയമങ്ങൾ\nശ്രദ്ധിച്ചില്ലെങ്കിൽ എന്ത്?', [('A', 'wide', 'കിരണേ, കമ്പനിയുടെ ഷെയർ ആർക്ക് വേണമെങ്കിലും എപ്പോൾ വേണമെങ്കിലും വിൽക്കാമല്ലോ?'), ('V', 'V', 'അഞ്ജലീ, അങ്ങനെ എളുപ്പത്തിൽ വിൽക്കാൻ പറ്റുമോ?'), ('A', 'A', 'ഷെയർ കൈമാറ്റ പരിധികളും മറ്റ് നിബന്ധനകളും ആർട്ടിക്കിൾസിൽ എഴുതി ചേർക്കണം.'), ('V', 'wide', 'നിയമങ്ങൾ കൃത്യമായി പാലിക്കുക.')],
+ 'നിയമങ്ങൾ അറിയുക\nനഷ്ടങ്ങൾ ഒഴിവാക്കുക', topics.CTAS['inv'][0], theme='faq',
+ cap_ml='ഷെയർ കൈമാറ്റവുമായി ബന്ധപ്പെട്ട നിയമങ്ങൾ കമ്പനിയുടെ ആർട്ടിക്കിൾസിൽ ഉൾപ്പെടുത്തിയിരിക്കണം.\n\nനിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും',
+ cap_en='Share transfer rights and limits must be properly written into the company documents to be legally binding.\n\nWhat is your question on this? Comment below.',
+ cap_mg='Share transfer rules company-ude articles-il ulppaduthirikanam.\n\nNingalkku ithil enthu sanshayamanu? Comment cheyoo.')
 
-duo('vt230', 'founder_raising', 'B', 'classroom', '3 കാര്യം: നിക്ഷേപ കരാറും\nപ്രധാന രേഖകളും', [('A', 'wide', 'ആദർശേ, ബിസിനസ്സിലേക്ക് ഫണ്ട് സ്വീകരിക്കുമ്പോൾ രേഖകൾ എങ്ങനെയൊക്കെയാണ്?'), ('V', 'V', 'നിമ്മീ, ആദ്യം ടേം ഷീറ്റ്, പിന്നെ ഷെയർ സബ്സ്ക്രിപ്ഷൻ കരാർ.'), ('A', 'A', 'അതിനുശേഷമാണ് ഷെയർഹോൾഡേഴ്സ് കരാർ ഒപ്പിടുന്നത്.'), ('V', 'wide', 'ഇവയെല്ലാം കൃത്യമായ ക്രമത്തിൽ പാലിക്കേണ്ടതുണ്ട്.')],
- 'നിക്ഷേപത്തിന്റെ ഓരോ ഘട്ടവും\nവളരെ ശ്രദ്ധയോടെ ചെയ്യുക', topics.CTAS['inv'][1], theme='tip',
- cap_ml='നിക്ഷേപ നടപടികൾ ടേം ഷീറ്റിൽ തുടങ്ങി കരാറുകളിലൂടെയാണ് മുന്നോട്ട് പോകുന്നത്. ഓരോ ഘട്ടവും കൃത്യമായി പാലിക്കുക.',
- cap_en='The investment process goes from term sheet to share subscription agreement and shareholders agreement.',
- cap_mg='Nisheda nadapatikal term sheet il thudangi kararukaliludeyanu munnott pokuvathu. Oro ghatavum krithyamayi palikkuka.')
-
-duo('vd231', 'family_money', 'B', 'hospital', 'സുഹൃത്തുക്കളിൽ നിന്ന് നിക്ഷേപം\nവാങ്ങുമ്പോൾ ശ്രദ്ധിക്കുക', [('A', 'wide', 'ജോസഫേ, ബന്ധുക്കളിൽ നിന്നും സുഹൃത്തുക്കളിൽ നിന്നും പണം വാങ്ങാൻ നോക്കുന്നു.'), ('V', 'V', 'ലക്ഷ്മീ, ഇതിന് പ്രത്യേക നിയമങ്ങളോ കമ്പനി നടപടികളോ ആവശ്യമുണ്ടോ?'), ('A', 'A', 'തീർച്ചയായും, കൃത്യമായ പേപ്പറുകളും ഷെയർ അലോട്ട്മെന്റും വേണം.'), ('V', 'wide', 'അല്ലാത്തപക്ഷം ഇത് വലിയ നിയമക്കുരുക്കായി മാറിയേക്കാം.')],
- 'ഈ വിവരം സ്റ്റാർട്ടപ്പ്\nതുടങ്ങുന്ന നിങ്ങളുടെ\nസുഹൃത്തിന് അയച്ചുകൊടുക്കൂ', topics.CTAS['inv'][0], theme='faq',
- cap_ml='ബന്ധുക്കളിൽ നിന്നും സുഹൃത്തുക്കളിൽ നിന്നും പണം സ്വീകരിക്കുമ്പോൾ നിയമപരമായ നടപടികൾ പാലിക്കണം. ഈ വിവരം കൂട്ടുകാരന് അയച്ചുകൊടുക്കൂ.',
- cap_en='Taking money from friends and family requires proper legal steps. Send this to your friend starting a business.',
- cap_mg='Bandhukkalil ninnu suhruthukkalil ninnu panam sweekarikkumbol niyamapara nadapatikal palikkanam. Itha vivaram koottukaran ayachukoduhoo.')
-
+duo('vd229', 'founder_raising', 'B', 'hospital', 'പ്രൈവറ്റ് പ്ലേസ്\u200cമെന്റിൽ\nപണം കൈപ്പറ്റുന്ന വഴി', [('A', 'wide', 'ജോസഫേ, നിക്ഷേപകരുടെ പണം കമ്പനിയുടെ ഏത് അക്കൗണ്ടിലേക്കാണ് വാങ്ങേണ്ടത്?'), ('V', 'V', 'ലക്ഷ്മീ, സാധാരണ അക്കൗണ്ടിലേക്ക് വാങ്ങിയാൽ പോരെ?'), ('A', 'A', 'ഇല്ല, നിക്ഷേപകന്റെ അക്കൗണ്ടിൽ നിന്ന് പ്രത്യേക ബാങ്ക് അക്കൗണ്ടിലേക്ക് തന്നെ അയക്കണം.'), ('V', 'wide', 'നിയമപരമായ മാനദണ്ഡങ്ങൾ പാലിക്കുക.')],
+ 'പ്രത്യേക അക്കൗണ്ട്\nനിർബന്ധമായും വേണം', topics.CTAS['inv'][1], theme='new',
+ cap_ml='പ്രൈവറ്റ് പ്ലേസ്\u200cമെന്റ് വഴി പണം സ്വീകരിക്കുമ്പോൾ നിക്ഷേപകന്റെ ബാങ്ക് അക്കൗണ്ടിൽ നിന്നും പ്രത്യേക അക്കൗണ്ടിലേക്ക് മാത്രമാണ് തുക മാറ്റേണ്ടത്.\n\nഈ വിവരം കൂട്ടുകാരിലേക്ക് എത്തിക്കൂ.',
+ cap_en="Money in private placement must come directly from the investor's bank account into a separate company account.\n\nShare this video with someone who needs to know.",
+ cap_mg='Private placement vazhi panam സ്വീകരിക്കുമ്പോൾ investor-ude bank account-il ninnu separate account-ilekku mathrame panam mattanavoo.\n\nEe vivaram koottukarilekku ethikkoo.')
