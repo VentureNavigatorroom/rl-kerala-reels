@@ -868,5 +868,165 @@
    "groq"
   ],
   "day": "2026-12-25"
+ },
+ "gk009": {
+  "h": "4d5375b6fc7e",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "gk010": {
+  "h": "69e57f9fb103",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "vk011": {
+  "h": "15cd356d327f",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "vk013": {
+  "h": "3be0e2fbe8f5",
+  "ok": false,
+  "why": "openrouter: unsupported: ഇതറിയാതെ പണം എടുത്താൽ വലിയ കുഴപ്പത്തിൽ ചാടും.",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "uk009": {
+  "h": "3262be2c1818",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "uk010": {
+  "h": "28cd67e177dc",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "ndk007": {
+  "h": "f35477590b8a",
+  "ok": false,
+  "why": "openrouter: answer disagrees with FACTS K answers 'ഇല്ല' to whether the NDA will stand in court, but FACTS says it is en",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "ndk008": {
+  "h": "2cbb09c00f6d",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "ndk009": {
+  "h": "beb6f901d28a",
+  "ok": false,
+  "why": "openrouter: unsupported: ഇല്ലെങ്കിൽ കോടതിയിൽ ചോദ്യം ചെയ്യപ്പെടും. | openrouter: answer disagrees with FACTS K says a plain-paper NDA 'will stand' but FACTS requires proper drafting and sta",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "ndk010": {
+  "h": "77f30fd78567",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "ndk011": {
+  "h": "ad039ccec8c3",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "ndk012": {
+  "h": "74b0f844bd99",
+  "ok": false,
+  "why": "openrouter: unsupported: NDA ഒപ്പിടാത്ത ഇൻവെസ്റ്റർക്ക് ഐഡിയ കൊടുത്താൽ പൂട്ടേണ്ടി വരില",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-28"
+ },
+ "pgk003": {
+  "h": "511b02d64e0b",
+  "ok": false,
+  "why": "groq: unsupported: She must sign the documents.",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-28"
+ },
+ "wbk001": {
+  "h": "352ffc8c4e09",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-28"
+ },
+ "ibk001": {
+  "h": "45ca72a5347c",
+  "ok": false,
+  "why": "groq: unsupported: Incubator contracts require giving equity",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-28"
+ },
+ "ibk002": {
+  "h": "4aaadbf1e4dd",
+  "ok": false,
+  "why": "groq: unsupported: You can do anything with grant money",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-28"
  }
 }
