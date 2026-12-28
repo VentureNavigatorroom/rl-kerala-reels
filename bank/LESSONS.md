@@ -1,14 +1,14 @@
-# Lessons 2026-12-27 (weekly_review, gemini)
+# Lessons 2026-12-28 (weekly_review, gemini)
 DO:
-- Start with direct dialogues or quotes from real workplace situations
-- Focus on immediate relatable problems like salaries, resignations, or partnerships
-- Keep hooks under 8 words to grab instant attention
-- Use familiar local scenarios like tailoring shops, tatthukadas, and offices
-- Address one single specific conflict or question per video
-- Keep the setup grounded in everyday business friction
+- Focus hooks on immediate, high-friction workplace pain points like salaries, PF, and resignations
+- Use direct dialogue or single-question formats that trigger instant curiosity
+- Keep hook wording conversational, local, and relatable to everyday business and employee struggles
+- Anchor scenes in realistic, recognizable locations like offices, shops, and metro stations
+- Target specific professional dilemmas rather than abstract legal concepts
+- Highlight common misunderstandings or deductions that directly impact a worker's pocket
 AVOID:
-- Using abstract legal jargon or procedural questions in the hook
-- Starting with generic holiday greetings or unrelated family prompts
-- Asking overly broad regulatory questions about limits or turnovers
-- Creating vague checklist formats that lack emotional tension
-- Using distant hypothetical scenarios that don't sound like real conversations
+- Using overly academic, bureaucratic, or complex legal jargon in the hook
+- Asking vague, rhetorical, or generic questions that lack emotional urgency
+- Relies on abstract scenarios disconnected from day-to-day business operations
+- Framing hooks around distant theoretical outcomes instead of immediate problems
+- Using generic chat formats without a strong, relatable anchor

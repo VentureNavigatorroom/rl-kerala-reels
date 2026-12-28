@@ -1,4 +1,4 @@
-# Posting-frequency tests (updated 2026-12-27)
+# Posting-frequency tests (updated 2026-12-28)
 
 Owner's question: does posting 1 reel on alternate days, or 1 reel a day, change reach, engagement and follower growth compared with our normal volume? Reach and engagement are measured when each post is 2+ days old, so a period's last days fill in later. Decide after 12 Jan.
 
@@ -6,8 +6,8 @@ Owner's question: does posting 1 reel on alternate days, or 1 reel a day, change
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | Baseline (normal) | 2026-12-07 → 2026-12-13 | 489 (487) | 228,709 | 257 | 4.9 | 1432 | 95 | 1233 | 32 | 76 | 5 | 786 → 1100 | 44.9 |
 | TEST 1: 1 reel, alternate days | 2026-12-14 → 2026-12-20 | 4 (4) | 4,160 | 1,064 | 5.4 | 17 | 0 | 10 | 0 | 0 | 0 | 1100 → 1100 | 0.0 |
-| Normal week | 2026-12-21 → 2026-12-27 | 564 (378) | 153,995 | 272 | 4.1 | 1052 | 40 | 671 | 16 | 18 | 2 | 1100 → 1250 | 21.4 |
-| TEST 2: 1 reel every day | 2026-12-28 → 2027-01-03 | not started | | | | | | | | | | | |
+| Normal week | 2026-12-21 → 2026-12-27 | 644 (465) | 196,187 | 296 | 4.1 | 1330 | 42 | 852 | 17 | 25 | 3 | 1100 → 1250 | 21.4 |
+| TEST 2: 1 reel every day | 2026-12-28 → 2027-01-03 | 1 (0) | 0 | 0 | - | 0 | 0 | 0 | 0 | 0 | 0 | 1250 → 1258 | 8.0 |
 | Normal after | 2027-01-04 → 2027-01-10 | not started | | | | | | | | | | | |
 | TEST 3: 1 reel on the 4 best days (data) | 2027-01-11 → 2027-01-17 | not started | | | | | | | | | | | |
 | TEST 4: 1 reel every day at the best hour (data) | 2027-01-18 → 2027-01-24 | not started | | | | | | | | | | | |
