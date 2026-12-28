@@ -46,3 +46,11 @@
 - ADDED: Focus on customer retention strategies, as keeping existing buyers can significantly boost overall profitability. — Bain & Company / Harvard Business Review https://hbr.org/2014/10/the-value-of-keeping-the-right-customers
 - REJECTED: Register your enterprise on Udyam to leverage statutory payment timelines and protections against delayed dues. (no trusted page or paper was found for it) https://www.indiacode.nic.in/handle/123456789/1548
 - REJECTED: Maintain a dedicated business bank account to keep operational records transparent for audits and credit. (the page does not clearly state it) https://www.rbi.org.in/
+
+## 2026-12-28 (gemini)
+- REJECTED: Focus heavily on retaining existing customers to drive substantial profit growth. (the page does not clearly state it) https://doi.org/10.1016/j.intmar.2020.04.002
+- REJECTED: Ensure formal written agreements for all transactions to secure enforceable payment timelines and clear dispute evidence (no trusted page or paper was found for it) https://msme.gov.in/acts-rules
+- REJECTED: Maintain a strict cash buffer and monitor cash flow weekly to prevent sudden insolvency. (the page does not clearly state it) https://www.jpmorganchase.com/institute/research/small-business/small-business-dashboard
+- REJECTED: Validate product demand through direct customer interviews before committing capital to inventory or development. (the page does not clearly state it) https://www.cbinsights.com/research/startup-failure-reasons-top/
+- REJECTED: Establish a dedicated business bank account to simplify tax compliance, loan processing, and personal liability separati (the page does not clearly state it) https://www.rbi.org.in/
+- REJECTED: Register as an MSME to enforce statutory payment limits and recover dues from delayed buyers efficiently. (the page does not clearly state it) https://udyamregistration.gov.in/
