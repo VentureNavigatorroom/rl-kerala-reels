@@ -3,8 +3,8 @@
  "pace": 10,
  "behind": [
   "gst",
-  "tm",
   "fssai",
+  "tm",
   "inv",
   "sui",
   "roc",
@@ -33,6 +33,7 @@
   "room",
   "dev",
   "kit",
+  "pod",
   "co",
   "sk",
   "ud",
@@ -44,8 +45,8 @@
   "staff",
   "intern",
   "team",
-  "gtm",
   "iec",
+  "gtm",
   "pay"
  ],
  "leads": {
@@ -58,7 +59,7 @@
   "tm": 0,
   "roc": 0,
   "fssai": 0,
-  "iec": 3,
+  "iec": 2,
   "nda": 0,
   "cfa": 1,
   "fp": 0,
@@ -93,11 +94,12 @@
   "hacks": 0,
   "room": 0,
   "dev": 0,
-  "kit": 0
+  "kit": 0,
+  "pod": 0
  },
  "focus_today": [
   "gst",
-  "tm",
-  "fssai"
+  "fssai",
+  "tm"
  ]
 }

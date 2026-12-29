@@ -1,14 +1,14 @@
-# Lessons 2026-12-28 (weekly_review, gemini)
+# Lessons 2026-12-29 (weekly_review, gemini)
 DO:
-- Focus hooks on immediate, high-friction workplace pain points like salaries, PF, and resignations
-- Use direct dialogue or single-question formats that trigger instant curiosity
-- Keep hook wording conversational, local, and relatable to everyday business and employee struggles
-- Anchor scenes in realistic, recognizable locations like offices, shops, and metro stations
-- Target specific professional dilemmas rather than abstract legal concepts
-- Highlight common misunderstandings or deductions that directly impact a worker's pocket
+- Use direct conversational pain points that target everyday workplace or business frustrations
+- Keep hooks under 8 words using punchy dialogue or an immediate question
+- Focus on relatable characters like colleagues, staff, or co-founders dealing with actual rules
+- Use dynamic settings like offices, shops, and metro stations instead of abstract backdrops
+- Provoke curiosity around hidden salary deductions, contracts, or compliance traps
+- Frame the script around high-shareability topics like resignations, PF, and partnership issues
 AVOID:
-- Using overly academic, bureaucratic, or complex legal jargon in the hook
-- Asking vague, rhetorical, or generic questions that lack emotional urgency
-- Relies on abstract scenarios disconnected from day-to-day business operations
-- Framing hooks around distant theoretical outcomes instead of immediate problems
-- Using generic chat formats without a strong, relatable anchor
+- Using abstract or generic setup lines that lack immediate urgency
+- Asking overly broad rhetorical questions about legal jargon or tax limits
+- Making the hook about abstract financial terms rather than human conflict
+- Using static list formats or vague conversational intros that kill watch time
+- Targeting overly niche startup funding scenarios that do not interest the broader public
