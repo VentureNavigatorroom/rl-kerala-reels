@@ -109,3 +109,8 @@
 ## 2026-12-29
 - read 2 new pages; confirmed changes: 0; scripts retired: 0
 
+
+## 2026-12-30
+- read 3 new pages; confirmed changes: 1; scripts retired: 0
+
+- CHANGE [roc] TEMPORARY: The MCA has extended the due date for filing Form AOC-4 for the financial year 2025-26 to 31 January 2027 without additional fees. (General Circular No. 07/2026 dated 30 December 2026) https://taxguru.in/company-law/mca-extends-aoc-4-filing-deadline-fy-2025-26-31-january-2027.html
