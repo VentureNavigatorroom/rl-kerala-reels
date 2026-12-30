@@ -4,21 +4,20 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('act209', 'small_trader_acc', 'B', 'library', '3 കാര്യം: ബിസിനസ് അക്കൗണ്ടിൽ\nബില്ലുകൾ സൂക്ഷിക്കുമ്പോൾ', [('A', 'wide', 'അനൂപേ, കടയിലെ ചെറിയ ബില്ലുകൾ പോലും പിന്നീട് ചോദിച്ചാൽ കിട്ടാറില്ലേ?'), ('V', 'V', 'ഗ്രീഷ്മേ, എല്ലാ വരവും ചെലവും കൃത്യമായി കണക്കിൽ പെടുത്തണം.'), ('A', 'A', 'ഓരോ രസീതും കൃത്യമായി അക്കൗണ്ട് ബുക്കിൽ രേഖപ്പെടുത്തുക.'), ('V', 'wide', 'കൃത്യമായ സൂക്ഷ്മതയാണ് അക്കൗണ്ടിംഗിന്റെ അടിത്തറ.')],
- 'എല്ലാ ബില്ലുകളും\nകണക്കിൽ വേണം', topics.CTAS['acc'][0], theme='tip',
- cap_ml='ബിസിനസ് അക്കൗണ്ടുകൾ സൂക്ഷിക്കുമ്പോൾ ശ്രദ്ധിക്കേണ്ട പ്രധാനപ്പെട്ട കാര്യങ്ങൾ എന്തൊക്കെയാണെന്ന് നോക്കാം.',
- cap_en="Let's check the important things to keep in mind while maintaining business accounts.",
- cap_mg='Business accounts suthikkumbol sradhikkenda karyangal enthenkilum anennu nokkam.')
+duo('acd208', 'nil_filer', 'B', 'office', 'വിൽപന ഇല്ലെങ്കിലും GST റിട്ടേൺ\nകൊടുക്കണോ?\nഅത് മുടങ്ങിയാൽ പണി കിട്ടും!', [('A', 'wide', 'രാഹുലേ, വിൽപന ഇല്ലാത്ത മാസങ്ങളിലും ജി.എസ്.ടി റിട്ടേൺ ഫയൽ ചെയ്യണം.'), ('V', 'V', 'നേഹ, നിൽ റിട്ടേൺ ആണെങ്കിലും വൈകിയാൽ പിഴ വരും.'), ('A', 'A', 'മൂന്ന് വർഷം കഴിഞ്ഞാൽ പോർട്ടൽ ആ റിട്ടേൺ ബ്ലോക്ക് ചെയ്യും.'), ('V', 'wide', 'റിട്ടേണുകൾ കൃത്യമായി നൽകി അക്കൗണ്ടുകൾ ക്ലീൻ ആയി സൂക്ഷിക്കുക.')],
+ 'മറവികൾക്ക് വലിയ വില\nനൽകേണ്ടി വരും', topics.CTAS['acc'][1], theme='crm',
+ cap_ml='വിൽപന ഇല്ലെങ്കിലും ജി.എസ്.ടി റിട്ടേൺ നൽകാൻ മറക്കരുത്. പോർട്ടൽ ബ്ലോക്ക് ചെയ്യാതിരിക്കാൻ സമയത്ത് ഫയൽ ചെയ്യൂ.\nഈ വിവരം നിങ്ങളുടെ ബിസിനസ് ചെയ്യുന്ന സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Nil GST returns are mandatory even with no sales. File on time to avoid portal blocks.\nShare this with a friend who runs a business.',
+ cap_mg='Vilpana illenkilum GST return nalkuka. Portal block avathirikkan samayathu file cheyyoo.\nEe vivaram business cheyyuna suhruthinu ayachu kodukkoo.')
 
-duo('acd210', 'freelancer_itr', 'A', 'rooftop', 'ITR വൈകിയാൽ ചുമത്തുന്ന\nപിഴ എത്രയാണ്?', [('A', 'wide', 'ശ്യാമേ, വരുമാന കണക്കുകൾ വൈകി സമർപ്പിച്ചാൽ എന്ത് സംഭവിക്കും?'), ('V', 'V', 'ആര്യേ, വൈകിയാൽ പിന്നെ പിഴ അടക്കേണ്ടി വരുമോ?'), ('A', 'A', 'വരുമാന പരിധിക്ക് അനുസരിച്ച് ആയിരം മുതൽ പിഴ വരാം.'), ('V', 'wide', 'കൃത്യസമയത്ത് റിട്ടേൺ നൽകി പിഴ ഒഴിവാക്കുക.')],
- 'വൈകിയാൽ പിഴ\nനൽകേണ്ടി വരും', topics.CTAS['acc'][0], theme='faq',
- cap_ml='ഐടിആർ ഫയലിംഗ് വൈകിയാൽ എന്ത് സംഭവിക്കുമെന്ന് അറിയാമോ? ഈ വിവരങ്ങൾ ശ്രദ്ധിക്കൂ.',
- cap_en='Do you know what happens if ITR filing is delayed? Check out these details.',
- cap_mg='ITR filing vaikiyal enthu sambavikkumennu ariyamo? Ee vivarangal sradhicchu nokku.')
+duo('acd212', 'freelancer_itr', 'A', 'metro', 'ഫ്രീലാൻസ് ജോലിക്ക്\nവരുമാനം കിട്ടി.\nITR നൽകേണ്ടേ?', [('A', 'wide', 'കിരണേ, വ്യക്തിഗത വരുമാനമുള്ളവർ നികുതി റിട്ടേൺ നൽകേണ്ടതുണ്ട്.'), ('V', 'V', 'അഞ്ജലീ, കൃത്യസമയത്ത് ഐ.ടി.ആർ നൽകിയില്ലെങ്കിൽ പിഴ വരുമോ?'), ('A', 'A', 'വരുമാനത്തിന്റെ അടിസ്ഥാനത്തിൽ ലേറ്റ് ഫീ നൽകേണ്ടി വരും.'), ('V', 'wide', 'കണക്കുകൾ കൃത്യമായി സൂക്ഷിച്ചാൽ ഈ പ്രശ്നങ്ങൾ ഒഴിവാക്കാം.')],
+ 'സമയത്തിന് ചെയ്യുന്നതാണ്\nഏറ്റവും നല്ല വഴി', topics.CTAS['acc'][0], theme='faq',
+ cap_ml='ഫ്രീലാൻസ് വരുമാനത്തിന് ഇൻകം ടാക്സ് റിട്ടേൺ ഫയൽ ചെയ്യുന്നത് എങ്ങനെയെന്ന് അറിയുക.\nഈ വിവരം ഫ്രീലാൻസ് ചെയ്യുന്ന സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Income tax return filing is essential for freelance earnings.\nShare this with a freelancer friend.',
+ cap_mg='Freelance varumanathinu ITR file cheyyunnathu enganeyennu ariyanam.\nEe vivaram freelance cheyyuna suhruthinu ayachu kodukkoo.')
 
-duo('acd214', 'nil_filer', 'B', 'beach', 'GST റിട്ടേൺ വൈകിയാൽ\nഅക്കൗണ്ട് പൂട്ടുമോ?', [('A', 'wide', 'നിഖിലേ, റിട്ടേൺ മാസങ്ങളോളം വൈകിയാൽ എന്ത് സംഭവിക്കും?'), ('V', 'V', 'ദിവ്യേ, പോർട്ടൽ ബ്ലോക്ക് ആകാൻ സാധ്യതയുണ്ടോ?'), ('A', 'A', 'വർഷങ്ങളോളം റിട്ടേൺ വൈകിയാൽ പോർട്ടൽ നടപടികൾ തടയും.'), ('V', 'wide', 'കൃത്യസമയത്ത് റിട്ടേൺ നൽകി അത്തരം ബുദ്ധിമുട്ടുകൾ ഒഴിവാക്കൂ.')],
- 'റിട്ടേൺ വൈകിയാൽ\nപോർട്ടൽ ബ്ലോക്ക് ആകും', topics.CTAS['acc'][1], theme='crm',
- cap_ml='ഈ വീഡിയോ കൂട്ടുകാരന് അയച്ചു കൊടുക്കൂ, പുതിയ ബിസിനസ് തുടങ്ങുന്ന സുഹൃത്തുക്കൾക്ക് ഇത് ഉപകാരപ്പെടും.',
- cap_en='Send this video to your friend who is starting a new business, it will be helpful for them.',
- cap_mg='Ee video koottukaranu ayachu kodukku, puthiya business thudangunna suhruthukalkku ithu upakarappadum.')
-
+duo('acd213', 'small_trader_acc', 'A', 'library', 'പഴയ GST നിരക്കിൽ\nബില്ലിംഗ് നടത്തിയാൽ\nഎന്ത് സംഭവിക്കും?', [('A', 'wide', 'അനൂപേ, വ്യാപാര സ്ഥാപനങ്ങളിൽ പഴയ നിരക്കിൽ ബില്ലുകൾ നൽകുന്നു.'), ('V', 'V', 'ഗ്രീഷ്മേ, നിരക്ക് മാറിയത് അറിയാതെ ബിൽ അടിച്ചാൽ പണി കിട്ടുമോ?'), ('A', 'A', 'ജി.എസ്.ടി നിരക്കുകൾ മാറിയതനുസരിച്ച് സോഫ്റ്റ്\u200cവെയർ അപ്ഡേറ്റ് ചെയ്യണം.'), ('V', 'wide', 'തെറ്റായ നിരക്കുകൾ നൽകുന്നത് വലിയ പിഴയ്ക്ക് കാരണമാകും.')],
+ 'മാറ്റങ്ങൾ അറിഞ്ഞില്ലെങ്കിൽ\nനഷ്ടം നിങ്ങള്\u200dക്ക്', topics.CTAS['acc'][1], theme='new',
+ cap_ml='ജി.എസ്.ടി നിരക്ക് മാറ്റങ്ങൾ അനുസരിച്ച് ബിസിനസ് ബില്ലിംഗ് മാറ്റുക.\nഈ വിവരം കട നടത്തുന്ന സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Update your billing software with the latest GST rates.\nShare this with a friend who runs a shop.',
+ cap_mg='GST rate mattangal anusarichu billing maattuka.\nEe vivaram kada nadathunna suhruthinu ayachu kodukkoo.')
