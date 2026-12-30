@@ -2,12 +2,14 @@
  "month": "last 30 days",
  "pace": 10,
  "behind": [
+  "co",
   "gst",
-  "fssai",
-  "tm",
+  "pay",
   "inv",
   "sui",
+  "tm",
   "roc",
+  "fssai",
   "nda",
   "fp",
   "val",
@@ -34,7 +36,6 @@
   "dev",
   "kit",
   "pod",
-  "co",
   "sk",
   "ud",
   "cfa",
@@ -46,11 +47,10 @@
   "intern",
   "team",
   "iec",
-  "gtm",
-  "pay"
+  "gtm"
  ],
  "leads": {
-  "co": 1,
+  "co": 0,
   "gst": 0,
   "inv": 0,
   "sui": 0,
@@ -98,8 +98,8 @@
   "pod": 0
  },
  "focus_today": [
+  "co",
   "gst",
-  "fssai",
-  "tm"
+  "pay"
  ]
 }
