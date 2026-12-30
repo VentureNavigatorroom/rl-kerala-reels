@@ -2,6 +2,8 @@
  "_why": "Scripts whose facts became wrong. Never built or posted again; unposted built copies are dropped. 9 Dec 2026: CBIC Circular 257/03/2026-GST (26.10.2026) - a registered rent agreement is enough for GST, no owner NOC; officers cannot ask beyond the list (pointed out by @joppnh_2255). 10 Dec: 18 AI scripts that skipped the gate (ai-writer run timed out and committed un-gated files) and fail check_bank. | 2026-12-12: rules watch retired 0 | 2026-12-16: rules watch retired 0 | 2026-12-17: rules watch retired 0 | 2026-12-18: rules watch retired 0 24 Dec: PMEGP portal not taking fresh applications until the scheme's continuation is approved (pointed out by @as_h_if); PMEGP how-to reels held until it reopens: pvd008, pvd011, pvd019, pvd116, pvt119, pvd132, pvd134, pvd141, dpd218, dpd223, dpx10, ffd018, ffd030. | 2026-12-25: rules watch retired 0 | 2026-12-26: rules watch retired 4",
  "ids": [
   "ack007",
+  "ack009",
+  "ack011",
   "cfk003",
   "cfk004",
   "clk006",
@@ -18,6 +20,7 @@
   "fsd091",
   "fsd093",
   "fsk002",
+  "fsk004",
   "fsy20",
   "gd019",
   "gd042",
@@ -44,6 +47,7 @@
   "ibk001",
   "ibk002",
   "iek009",
+  "lck001",
   "lcx17",
   "lcx18",
   "ndk007",
@@ -53,6 +57,8 @@
   "pgd064",
   "pgk001",
   "pgk003",
+  "pgk004",
+  "pgk005",
   "pvd008",
   "pvd011",
   "pvd019",
@@ -63,6 +69,8 @@
   "pvt119",
   "pzk002",
   "pzk003",
+  "qvk001",
+  "qvk002",
   "rck001",
   "rck002",
   "rzk001",
@@ -76,6 +84,8 @@
   "uk006",
   "vk008",
   "vk013",
+  "wbk002",
+  "wbk003",
   "yk007"
  ]
 }

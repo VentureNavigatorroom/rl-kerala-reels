@@ -1028,5 +1028,225 @@
    "groq"
   ],
   "day": "2026-12-28"
+ },
+ "vk014": {
+  "h": "b6bf03a5349a",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "vk015": {
+  "h": "e154c74e8959",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "fsk003": {
+  "h": "459cf48e17bd",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-30"
+ },
+ "fsk004": {
+  "h": "5d6904d91e31",
+  "ok": false,
+  "why": "groq: unsupported: Central FSSAI licence is required for importers and exporter | groq: answer disagrees with FACTS K incorrectly states that a central licence is required for exporters regardless",
+  "by": [
+   "gemini",
+   "groq"
+  ],
+  "day": "2026-12-30"
+ },
+ "qvk001": {
+  "h": "cc3fc3145226",
+  "ok": false,
+  "why": "openrouter: unsupported: അല്ലാതെ തുക നിശ്ചയിച്ചാൽ പിന്നീട് തർക്കമുണ്ടാകും.",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "qvk002": {
+  "h": "c2801d1e2131",
+  "ok": false,
+  "why": "openrouter: unsupported: കൃത്യമായ വാല്യുവേഷൻ ഇൻവെസ്റ്റർമാർക്ക് വിശ്വാസം നൽകും.",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "qvk003": {
+  "h": "45ab7b81dcc1",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "pgk004": {
+  "h": "516f605014f8",
+  "ok": false,
+  "why": "openrouter: unsupported: പേരുകൾ ഒരേപോലെ വേഗത്തിൽ അപ്പ്രൂവൽ. | openrouter: selling or promise",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "pgk005": {
+  "h": "385280c61843",
+  "ok": false,
+  "why": "openrouter: unsupported: തുടക്കത്തിൽ കൃത്യമായി കൊടുത്താൽ പിന്നീട് തടസ്സങ്ങൾ ഒഴിവാക്കാ; രേഖകൾ കൃത്യം, ഗേറ്റ്‌വേ റെഡി. | openrouter: selling or promise",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "wbk002": {
+  "h": "eb7cbf2a43fd",
+  "ok": false,
+  "why": "openrouter: unsupported: അത് പോയാൽ ഓർഡർ പോകും; പേജ് പോയാലും ഓർഡർ അവന് കിട്ടും | gemini: unsupported: fast loading; mobile-friendly",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "wbk003": {
+  "h": "82299c9ba4a9",
+  "ok": false,
+  "why": "openrouter: unsupported: സോഷ്യൽ മീഡിയയിൽ ആളുകൾ വാങ്ങുന്നുണ്ട്; അക്കൗണ്ട് പോയാലും ബിസിനസ് നിൽക്കില്ല; സ്വന്തം വെബ്സൈറ്റ് ബിസിനസിന് സുരക്ഷ",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "ack009": {
+  "h": "5b9150098bfc",
+  "ok": false,
+  "why": "groq: selling or promise | nvidia: unsupported: Late GST returns will not force you to shut down your busine",
+  "by": [
+   "groq",
+   "nvidia"
+  ],
+  "day": "2026-12-30"
+ },
+ "ack010": {
+  "h": "b87d9de935f7",
+  "ok": true,
+  "why": "",
+  "by": [
+   "groq",
+   "nvidia"
+  ],
+  "day": "2026-12-30"
+ },
+ "ack011": {
+  "h": "eaa0a697376a",
+  "ok": false,
+  "why": "groq: selling or promise | nvidia: unsupported: If you ignore all this, big trouble will come",
+  "by": [
+   "groq",
+   "nvidia"
+  ],
+  "day": "2026-12-30"
+ },
+ "lck001": {
+  "h": "dbf1c97dbfc0",
+  "ok": false,
+  "why": "openrouter: unsupported: The local body licence must be taken first.; Get the local body licence first before applying for other r",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "lck003": {
+  "h": "108def1b543c",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "ivk001": {
+  "h": "6e4290d77f03",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "ivk002": {
+  "h": "02099f6b78a1",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "ctk005": {
+  "h": "9c453b5bc3f3",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-30"
+ },
+ "ctk006": {
+  "h": "b9be92a22995",
+  "ok": true,
+  "why": "",
+  "by": [
+   "gemini",
+   "nvidia"
+  ],
+  "day": "2026-12-30"
+ },
+ "clk008": {
+  "h": "abaa3bfc8c50",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
+ },
+ "clk009": {
+  "h": "76f6a760513a",
+  "ok": true,
+  "why": "",
+  "by": [
+   "openrouter",
+   "gemini"
+  ],
+  "day": "2026-12-30"
  }
 }
