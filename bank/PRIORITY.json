@@ -4,9 +4,9 @@
  "behind": [
   "co",
   "gst",
-  "pay",
   "inv",
   "sui",
+  "ud",
   "tm",
   "roc",
   "fssai",
@@ -37,7 +37,6 @@
   "kit",
   "pod",
   "sk",
-  "ud",
   "cfa",
   "nri",
   "deck",
@@ -47,7 +46,8 @@
   "intern",
   "team",
   "iec",
-  "gtm"
+  "gtm",
+  "pay"
  ],
  "leads": {
   "co": 0,
@@ -55,7 +55,7 @@
   "inv": 0,
   "sui": 0,
   "sk": 1,
-  "ud": 1,
+  "ud": 0,
   "tm": 0,
   "roc": 0,
   "fssai": 0,
@@ -100,6 +100,6 @@
  "focus_today": [
   "co",
   "gst",
-  "pay"
+  "inv"
  ]
 }

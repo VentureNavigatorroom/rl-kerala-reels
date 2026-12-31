@@ -1,13 +1,14 @@
-# Lessons 2026-12-30 (weekly_review, gemini)
+# Lessons 2026-12-31 (weekly_review, gemini)
 DO:
-- Use direct conversational questions targeting immediate pain points like salary, PF, or contract clauses
-- Hook viewers within the first 3 seconds using common workplace or business dilemmas
-- Reference specific characters or real-world friction like resignation, deductions, or delayed payments
-- Keep hook wording under 10 words for high readability and instant comprehension
-- Focus hooks on universally relatable situations rather than abstract legal jargon
+- Use direct conversational pain points or common workplace questions as hooks.
+- Reference specific named characters or realistic scenarios (e.g., Divya, cousin).
+- Keep hooks under 10 words for high readability and fast comprehension.
+- Focus on immediate relatable disputes like salary delays, PF, or resignations.
+- Frame the hook as a direct quote or a sudden problem faced by employees/employers.
+- Ensure the script angle addresses day-to-day operational frictions directly.
 AVOID:
-- Using vague, philosophical, or overly generic opening questions
-- Focusing hooks on distant concepts like grants, equity restructuring, or complex tax limits
-- Asking rhetorical questions that lack an immediate, practical consequence
-- Starting with insider terminology or acronyms without context
-- Using overly polite or formal framing instead of direct, punchy dialogue
+- Using overly abstract, bureaucratic, or complex legal jargon in the hook.
+- Asking vague rhetorical questions that lack immediate high-stakes context.
+- Framing hooks around distant theoretical scenarios instead of urgent problems.
+- Writing long, convoluted sentences that reduce initial viewer retention.
+- Using generalized statements instead of specific, relatable workplace events.
