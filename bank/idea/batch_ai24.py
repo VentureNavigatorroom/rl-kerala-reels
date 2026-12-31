@@ -1,35 +1,35 @@
-# idea: written by a free AI (groq / openai/gpt-oss-120b) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+# idea: written by a free AI (gemini / gemini-3.5-flash-lite) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
 import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('ivd324', 'side_project', 'A', 'rooftop', 'സൈഡ് പ്രോജക്റ്റ്: ജോലി വിടാതെ\nടെസ്റ്റ്', [('A', 'wide', 'ശ്യാമേ, സൈഡ് പ്രോജക്റ്റ് ചെയ്യാൻ ഭയം.'), ('V', 'V', 'ആര്യേ, ഇതേ സമയം സൈഡ് പ്രോജക്റ്റ് ചെയ്യാമോ?'), ('A', 'A', 'വാസ്തവ ഉപഭോക്താക്കൾക്ക് ആദ്യ ഓർഡർ കൈകൊണ്ട് നൽകുക.'), ('V', 'wide', 'പറയാം, ആദ്യം ചെറിയ പരീക്ഷണം, പിന്നെ തീരുമാനമെടുക്കൂ.')],
- 'ചെറിയതിൽ തുടങ്ങൂ, വലിയതിലേക്ക്\nഓർഡർ നോക്കൂ, തീരുമാനമെടുക്കൂ', topics.CTAS['idea'][1], theme='faq',
- cap_ml='സൈഡ് പ്രോജക്റ്റ് വഴി ജോലി വിടാതെ ഐഡിയ ടെസ്റ്റ് ചെയ്യാം. യഥാർത്ഥ ഉപഭോക്താക്കൾക്ക് ആദ്യ ഓർഡർ കൈകൊണ്ട് നൽകുക. നിങ്ങൾക്ക് ഇത് സഹായകരമോ? കമന്റ് ചെയ്യൂ.',
- cap_en='You can test an idea with a side project without quitting your job. Provide the first order by hand to real customers. Is this helpful for you? Comment.',
- cap_mg='Side project vazhi job vidayathe idea test cheyyam. Real customersinu first order handil kodukkuka. Ithu ningalku help aakumo? Comment.')
+duo('ivd324', 'career_switch', 'A', 'office', 'ജോലി വിട്ട് ബിസിനസ് തുടങ്ങാൻ വരട്ടെ', [('A', 'wide', 'രാഹുലേ, ഐഡിയ വന്നു ഉടൻ ജോലി ഉപേക്ഷിക്കേണ്ട.'), ('V', 'V', 'നേഹ, പിന്നെ എങ്ങനെയാണ് ടെസ്റ്റ് ചെയ്യേണ്ടത്?'), ('A', 'A', 'ആദ്യം സൈഡ് പ്രൊജക്റ്റ് ആയി ചെയ്തു നോക്കൂ.'), ('V', 'wide', 'യഥാർത്ഥ ഓർഡറുകൾ വന്നാൽ മാത്രം മാറുക.')],
+ 'ജോലി കളയരുത്\nസൈഡ് പ്രൊജക്റ്റ് നോക്കൂ', topics.CTAS['idea'][0], theme='crm',
+ cap_ml='ജോലി വിട്ട് പെട്ടെന്ന് ബിസിനസ് തുടങ്ങാൻ ഇറങ്ങരുത്. ആദ്യം സൈഡ് പ്രൊജക്റ്റ് ആയി ടെസ്റ്റ് ചെയ്യൂ. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും',
+ cap_en='Do not quit your job immediately to start a business. Test it as a side project first. What are your thoughts on this?',
+ cap_mg='Joli vittu pettannu business thudangan irangaruthu. Aadhyam side project aayi test cheyyoo. Ningalkku ithil enthu samshayamanu?')
 
-duo('ivd325', 'build_first', 'A', 'home', 'ഉദ്യം രജിസ്ട്രേഷൻ: ബിസിനസ് ടെസ്റ്റ്\nചെയ്യാൻ മതിയേ?', [('A', 'wide', 'അരുണേ, ഉദ്യം രജിസ്ട്രേഷൻ മാത്രം, ബിസിനസ് തുടങ്ങാൻ മതിയോ?'), ('V', 'V', 'സ്നേഹേ, പക്ഷേ വ്യക്തിഗത ബാധ്യതയും കൂടുമോ?'), ('A', 'A', 'ഇത് ഏകമുതൽ ഒരു സോൾ പ്രോപ്രൈറ്റർഷിപ്പ്, നിയമം ലംഘനമില്ല.'), ('V', 'wide', 'പോസ്റ്റ്\u200cവെർ, ലിമിറ്റഡ് കമ്പനി പിന്നെ.')],
- 'ഉദ്യം കൊണ്ട് ടെസ്റ്റ്, പിന്നെ\nവളർച്ച പടി പടി, ലിമിറ്റഡ്\nകമ്പനി', topics.CTAS['idea'][0], theme='new',
- cap_ml='ഉദ്യം രജിസ്ട്രേഷൻ ഉപയോഗിച്ച് ബിസിനസ് ടെസ്റ്റ് ചെയ്യാം, നിയമ ബാധ്യത കുറവാണ്. വ്യക്തിഗത ബാധ്യതയും ലിങ്ക് ചെയ്യപ്പെടും. ഇത് നിങ്ങളുടെ അടുത്ത ചുവടാണോ? കമന്റ് ചെയ്യൂ.',
- cap_en='You can test a business with Udyam registration, with low legal liability. Personal liability is linked. Is this your next step? Comment.',
- cap_mg='Udyam registration use cheythu business test cheyyam, legal liability kuravanu. Personal liability linked aanu. Ithu ningalude next step ano? Comment.')
+duo('ivd326', 'side_project', 'B', 'rooftop', 'യഥാർത്ഥ ഓർഡറുകൾ ആണ് പ്രധാനം', [('A', 'wide', 'ശ്യാമേ, സോഷ്യൽ മീഡിയയിൽ ലൈക്കുകൾ മാത്രം പോരാ.'), ('V', 'V', 'ആര്യേ, പിന്നെ എന്താണ് നോക്കേണ്ടത്?'), ('A', 'A', 'യഥാർത്ഥ കസ്റ്റമർ ഓർഡറുകൾ ലഭിക്കുന്നുണ്ടോ എന്ന് നോക്കൂ.'), ('V', 'wide', 'ഓർഡറുകൾ ഉണ്ടെങ്കിൽ മാത്രം മുന്നോട്ട് പോവുക.')],
+ 'ലൈക്കുകൾ അല്ല\nയഥാർത്ഥ ഓർഡർ', topics.CTAS['idea'][0], theme='new',
+ cap_ml='സോഷ്യൽ മീഡിയയിലെ ലൈക്കുകൾ മാത്രം കണ്ട് ബിസിനസ് വിജയിക്കുമെന്ന് കരുതരുത്. യഥാർത്ഥ ഓർഡറുകൾ വരുന്നുണ്ടോ എന്ന് നോക്കൂ. VALIDATE എന്ന് കമന്റ് ചെയ്യൂ',
+ cap_en='Do not assume a business will succeed just based on social media likes. Check if real orders are coming. Comment VALIDATE',
+ cap_mg='Social media-യിലെ likes mathram kandu business vijayikkumennu karutharuthu. Yathartha order-ukal varunnundo ennu nokkoo. Comment VALIDATE')
 
-duo('ivd326', 'career_switch', 'B', 'metro', 'കാർയർ മാറ്റം: ഐഡിയ ആദ്യം വാലിഡേറ്റ്', [('A', 'wide', 'കിരണേ, കാർയർ മാറ്റം ആലോചിക്കുമ്പോൾ, ഐഡിയ വാലിഡേറ്റ്?'), ('V', 'V', 'അഞ്ജലീ, എന്തുകൊണ്ട് അതെ പ്രധാന?'), ('A', 'A', 'യഥാർത്ഥ ഓർഡർ വരുമ്പോൾ മാത്രം നിർണ്ണയം സാദ്ധ്യമാകൂ.'), ('V', 'wide', 'ഓർഡർ ഇല്ലാതെ ആപ്പ് നിർമ്മിക്കരുത്.')],
- 'ഓർഡർ വന്നാൽ, തീരുമാനമെടുക്കൂ\nആപ്പ് ഇല്ല, മുൻപേ വാലിഡേറ്റ്', topics.CTAS['idea'][0], theme='faq',
- cap_ml='കാർയർ മാറ്റം ആലോചിക്കുമ്പോൾ, ആദ്യം ഐഡിയ വാലിഡേറ്റ് ചെയ്യുക. യഥാർത്ഥ ഓർഡർ വരുമ്പോൾ മാത്രം തീരുമാനം എടുക്കാം. നിങ്ങളുടെ ചോദ്യമെന്താണ്? കമന്റ് ചെയ്യൂ.',
- cap_en='When considering a career change, first validate the idea. Make decisions only when real orders arrive. What is your question? Comment.',
- cap_mg='Career change consider cheyyumbo, aadyam idea validate cheyyuka. Real order varumbol mathram decision edukuka. Ningalude question entha? Comment.')
+duo('ivd327', 'build_first', 'A', 'metro', 'ഒന്നിൽ മാത്രം ശ്രദ്ധിക്കൂ', [('A', 'wide', 'കിരണേ, പല നിഷുകൾ ഒന്നിച്ച് തുടങ്ങിയാൽ എന്താകും?'), ('V', 'V', 'അഞ്ജലീ, ശ്രദ്ധ മുഴുവൻ നഷ്ടപ്പെടില്ലേ?'), ('A', 'A', 'ആദ്യം ഒരു നിഷ് മാത്രം തിരഞ്ഞെടുത്ത് ടെസ്റ്റ് ചെയ്യൂ.'), ('V', 'wide', 'അത് വിജയിച്ചാൽ മാത്രം അടുത്തതിലേക്ക് പോവുക.')],
+ 'ഒരു നിഷ്\nആദ്യം വിജയിപ്പിക്കൂ', topics.CTAS['idea'][0], theme='crm',
+ cap_ml='ഒന്നിലധികം നിഷുകൾ ഒരേസമയം ചെയ്യാൻ നോക്കിയാൽ ബുദ്ധിമുട്ടാകും. ആദ്യം ഒരു നിഷ് മാത്രം തിരഞ്ഞെടുത്ത് ടെസ്റ്റ് ചെയ്യൂ. VALIDATE എന്ന് കമന്റ് ചെയ്യൂ',
+ cap_en='Trying to do multiple niches at once will be difficult. Choose one niche first and test it. Comment VALIDATE',
+ cap_mg='Oonniladhika nish-ukal oresamayam cheyyan nokkiyal buddimuttakum. Aadhyam oru nish mathram theranjeduthu test cheyyoo. Comment VALIDATE')
 
-duo('ivd327', 'marketplace_idea', 'B', 'library', 'മാർക്കറ്റ്\u200cപ്ലേസ് ഐഡിയ: കൈകൊണ്ട്\nഓർഡർ', [('A', 'wide', 'അനൂപേ, മാർക്കറ്റ്\u200cപ്ലേസ് ഐഡിയക്ക് ആദ്യം കൈകൊണ്ട് ഓർഡർ നേടുക.'), ('V', 'V', 'ഗ്രീഷ്മേ, എന്താണ് വേണ്ടത്?'), ('A', 'A', 'സോഷ്യൽ മീഡിയയിൽ ഉപഭോക്താവുമായി ബന്ധം സ്ഥാപിച്ച് പരീക്ഷിക്കുക.'), ('V', 'wide', 'ഓർഡർ കിട്ടിയാൽ, പ്ലാറ്റ്ഫോം നിർമ്മിക്കുക.')],
- 'ഓർഡർ ലഭിച്ചു, പ്ലാറ്റ്ഫോം\nനിർമ്മിക്കുക ആദ്യം കൈകൊണ്ട്,\nപിന്നെ സ്കെയിൽ', topics.CTAS['idea'][1], theme='crm',
- cap_ml='മാർക്കറ്റ്\u200cപ്ലേസ് ഐഡിയക്ക് ആദ്യം കൈകൊണ്ട് ഓർഡർ നേടുക. സോഷ്യൽ മീഡിയയിൽ ഉപഭോക്താവുമായി ബന്ധം സ്ഥാപിച്ച് പരീക്ഷിക്കുക. നിങ്ങൾക്ക് ഇതിൽ എന്താണ് സംശയം? കമന്റ് ചെയ്യൂ.',
- cap_en='For a marketplace idea, first get orders by hand. Connect with customers on social media to test. What doubt do you have? Comment.',
- cap_mg='Marketplace idea kku aadyam hand order nedukuka. Social media il customerode connect aayi test cheyyuka. Ningalude doubt entha? Comment.')
+duo('ivd328', 'occasion_products', 'A', 'home', 'ഗിഫ്റ്റ് ബിസിനസിൽ ഇത് നോക്കണം', [('A', 'wide', 'അരുണേ, ഗിഫ്റ്റ് അല്ലെങ്കിൽ കസ്റ്റം വർക്ക് തുടങ്ങുന്നുവോ?'), ('V', 'V', 'സ്നേഹേ, എന്താണ് ആദ്യം പരിശോധിക്കേണ്ടത്?'), ('A', 'A', 'റിപ്പീറ്റ് ഓർഡർ തരുന്ന കസ്റ്റമർമാർ ഉണ്ടോ എന്ന് നോക്കൂ.'), ('V', 'wide', 'റിപ്പീറ്റ് കസ്റ്റമർ ഇല്ലെങ്കിൽ നിലനിൽപ്പ് പ്രയാസമാണ്.')],
+ 'റിപ്പീറ്റ് ഓർഡർ\nവളരെ പ്രധാനം', topics.CTAS['idea'][1], theme='faq',
+ cap_ml='ഗിഫ്റ്റ് ബിസിനസോ കസ്റ്റം വർക്കോ തുടങ്ങുമ്പോൾ റിപ്പീറ്റ് ഓർഡർ തരുന്ന കസ്റ്റമർമാർ ഉണ്ടോ എന്ന് പരിശോധിക്കണം. IDEA എന്ന് കമന്റ് ചെയ്യൂ',
+ cap_en='When starting a gift business or custom work, check if there are customers giving repeat orders. Comment IDEA',
+ cap_mg='Gift business-o custom work-o thudangumbol repeat order tharunna customer-kal undundo ennu parisodhikkanam. Comment IDEA')
 
-duo('ivt328', 'side_project', 'A', 'gym', '3 കാര്യം: ഐഡിയ വാലിഡേറ്റ് ചെയ്യാൻ', [('A', 'wide', 'ജസ്റ്റിനേ, ഐഡിയ വാലിഡേറ്റ് ചെയ്യാതെ ബിസിനസ് തുടങ്ങാൻ ആഗ്രഹം.'), ('V', 'V', 'റിയാ, അത് പലതവണ പരാജയപ്പെടും.'), ('A', 'A', 'ഒന്ന് നിഷ്, യഥാർത്ഥ ഓർഡർ, ചെലവ്-ലാഭം ട്രാക്ക്.'), ('V', 'wide', 'ഇവ നടപ്പിലാക്കി, വിജയ സാധ്യത ഉയരും.')],
- 'വാലിഡേഷൻ വിജയത്തിന്റെ ചാവി\nമൂന്ന് കാര്യങ്ങൾ പാലിക്കുക', topics.CTAS['idea'][0], theme='tip',
- cap_ml='ഐഡിയ വാലിഡേറ്റ് ചെയ്യാൻ 3 കാര്യങ്ങൾ: നിഷ് തിരഞ്ഞെടുക്കുക, യഥാർത്ഥ ഓർഡർ, ചെലവ്-ലാഭം ട്രാക്ക്. ഈ ചുവടുകൾ പിന്തുടർന്നാൽ വിജയ സാധ്യത ഉയരും. നിങ്ങൾക്ക് കൂടുതൽ ചോദ്യങ്ങളുണ്ടോ? കമന്റ് ചെയ്യൂ.',
- cap_en='Three steps to validate an idea: pick a niche, get real orders, track cost vs profit. Following these raises success chances. Any more questions? Comment.',
- cap_mg='Idea validate cheyyan 3 steps: niche select cheyyuka, real order nedukuka, cost-profit track cheyyuka. Itha follow cheythal success chances koodum. Vere questions undo? Comment.')
+duo('ivt329', 'career_switch', 'A', 'gym', '3 കാര്യം: ബിസിനസ് ഐഡിയ വാലിഡേഷൻ', [('A', 'wide', 'ജസ്റ്റിനേ, ഐഡിയ വാലിഡേഷൻ ചെയ്യുമ്പോൾ മൂന്ന് കാര്യം ഓർക്കുക.'), ('V', 'V', 'റിയാ, എന്തൊക്കെയാണ് ആ പ്രധാന കാര്യങ്ങൾ?'), ('A', 'A', 'ഒന്ന് നിഷ് തിരഞ്ഞെടുക്കുക, രണ്ട് സോഷ്യൽ മീഡിയയിൽ ഡിമാൻഡ് ടെസ്റ്റ് ചെയ്യുക.'), ('V', 'wide', 'മൂന്ന് കൈകൊണ്ട് ആദ്യ ഓർഡറുകൾ നടത്തി നോക്കുക.')],
+ 'മൂന്ന് കാര്യം\nതീർച്ചയായും ചെയ്യുക', topics.CTAS['idea'][0], theme='tip',
+ cap_ml='ബിസിനസ് ഐഡിയ വാലിഡേഷൻ ചെയ്യുമ്പോൾ ഈ മൂന്ന് കാര്യങ്ങൾ ഓർക്കുക. ഐഡിയ വിജയിക്കാൻ ഇത് സഹായിക്കും. VALIDATE എന്ന് കമന്റ് ചെയ്യൂ',
+ cap_en='Remember these three things when doing business idea validation. Comment VALIDATE',
+ cap_mg='Business idea validation cheyumbol ee moonu karyangal orkkuka. Idea vijayikkan ithu sahayikkum. Comment VALIDATE')

@@ -1,36 +1,48 @@
-# ud: written by a free AI (gemini / gemini-3.5-flash-lite) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
+# ud: written by a free AI (gemini / gemini-3.5-flash) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.
 import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('yd105', 'manufacturer', 'B', 'office', 'ഉദ്യമിൽ റിജിസ്റ്റർ ചെയ്തുകഴിഞ്ഞാൽ\nപുതുക്കൽ വേണോ?', [('A', 'wide', 'രാഹുലേ, ഉദ്യമിൽ രജിസ്റ്റർ ചെയ്താൽ പിന്നെ പുതുക്കേണ്ടതില്ല.'), ('V', 'V', 'നേഹ, പുതുക്കൽ വേണ്ടെന്നോ? അപ്പോൾ വിവരങ്ങൾ മാറ്റിയാലോ?'), ('A', 'A', 'വിവരങ്ങൾ മാറിയാൽ പോർട്ടലിൽ അപ്പോൾ തന്നെ അപ്ഡേറ്റ് ചെയ്യണം.'), ('V', 'wide', 'കൃത്യമായ അപ്ഡേറ്റുകൾ ഭാവിയിൽ വലിയ തടസ്സങ്ങൾ ഒഴിവാക്കും.')],
- 'വിവരങ്ങൾ പുതുക്കുക,\nപ്രശ്നങ്ങൾ ഒഴിവാക്കുക.', topics.CTAS['ud'][0], theme='crm',
- cap_ml='ഉദ്യം രജിസ്ട്രേഷന് പുതുക്കൽ ആവശ്യമില്ലെങ്കിലും വിവരങ്ങൾ മാറ്റങ്ങൾ വരുമ്പോൾ അപ്ഡേറ്റ് ചെയ്യേണ്ടത് പ്രധാനമാണ്.\nനിങ്ങളുടെ സംശയങ്ങൾ താഴെ കമന്റ് ചെയ്യൂ.',
- cap_en='Udyam registration does not require renewal, but keeping details updated on the portal is essential.\nDrop your questions below.',
- cap_mg='ഉദ്യം രജിസ്ട്രേഷന് റിന്യൂവൽ ഇല്ലെങ്കിലും ഡീറ്റെയിൽസ് അപ്ഡേറ്റ് ചെയ്യണം.\nനിങ്ങളുടെ ഡൗട്ട്സ് കമന്റ് ചെയ്യൂ.')
+duo('yd105', 'supplier_unpaid', 'B', 'rooftop', 'ഉദ്യമുള്ള സാധനങ്ങൾ\nവാങ്ങിയ ബയർ പണം തന്നില്ലേ?', [('A', 'wide', 'ശ്യാമേ, സാധനം നൽകിയ ബയർ പണം തരാതെ വൈകിക്കുന്നു.'), ('V', 'V', 'ആര്യേ, നിങ്ങൾക്ക് ഉദ്യം എംഎസ്എംഇ രജിസ്ട്രേഷൻ ഉണ്ടോ?'), ('A', 'A', 'ഉണ്ടെങ്കിൽ 45 ദിവസത്തിനകം ബയർ പണം തരണം.'), ('V', 'wide', 'വൈകിയാൽ പലിശ സഹിതം എംഎസ്എംഇ സംവിധാന വഴി ഈടാക്കാം.')],
+ 'വൈകുന്ന പണത്തിന്\nഉദ്യം സംരക്ഷണം', topics.CTAS['ud'][1], theme='crm',
+ cap_ml='ഉദ്യം രജിസ്ട്രേഷനുള്ള ഉൽപ്പാദകർക്ക് ബയർമാർ 45 ദിവസത്തിനകം പണം നൽകണം. വൈകിയാൽ സംവിധാൻ പോർട്ടൽ വഴി പരാതി നൽകാം. ഈ വിവരത്തെക്കുറിച്ച് കൂടുതൽ അറിയണോ?',
+ cap_en='Buyers must pay micro and small units within 45 days. You can file complaints on MSME Samadhaan. Do you know about this rule?',
+ cap_mg='Buyers 45 divasathinakam panam nalkanam. Samadhaan portal vazhi parathi nalkam. Ee vivaram ariyamo?')
 
-duo('yt109', 'supplier_unpaid', 'B', 'beach', '3 കാര്യം: ബയർ പണം തരാൻ\nവൈകിയാൽ എന്ത് ചെയ്യും?', [('A', 'wide', 'നിഖിലേ, പണം തരാൻ വൈകുന്ന ബയർക്കെതിരെ എവിടെയാണ് പരാതിപ്പെടേണ്ടത്?'), ('V', 'V', 'ദിവ്യേ, കാലതാമസം ഉണ്ടായാൽ എംഎസ്എംഇ സമാധാന് പോർട്ടലിനെ സമീപിക്കാം.'), ('A', 'A', 'അവിടെ ഉദ്യോഗസ്ഥർക്ക് നേരിട്ട് പരാതി നൽകാൻ സാധിക്കും.'), ('V', 'wide', 'കൃത്യമായ രേഖകൾ സഹിതം വേണം പരാതി നൽകാൻ.')],
- 'പരാതിപ്പെടാൻ മടിക്കേണ്ട,\nനിയമം കൂടെയുണ്ട്.', topics.CTAS['ud'][0], theme='tip',
- cap_ml='പണം തരാൻ വൈകുന്ന ബയർമാർക്കെതിരെ എംഎസ്എംഇ സമാധാന് പോർട്ടലിൽ പരാതി നൽകാം.\nഈ ടിപ്സ് ഉപയോഗപ്രദമായോ?',
- cap_en='Suppliers facing delayed payments can raise complaints on the MSME Samadhaan portal.\nWas this tip helpful?',
- cap_mg='പേയ്മെന്റ് വൈകിയാൽ എംഎസ്എംഇ സമാധാന് പോർട്ടലിൽ കംപ്ലൈന്റ് കൊടുക്കാം.\nഈ ടിപ്സ് എങ്ങനെയുണ്ട്?')
+duo('yd106', 'trader_ud', 'B', 'home', 'കച്ചവടക്കാർക്ക് ഉദ്യം\n45 ദിവസത്തെ പരിരക്ഷ തരുമോ?', [('A', 'wide', 'അരുണേ, റീട്ടെയിൽ കച്ചവടക്കാരുടെ ഉദ്യം രജിസ്ട്രേഷൻ എല്ലാത്തിനും സഹായിക്കുമോ?'), ('V', 'V', 'സ്നേഹേ, ഇല്ല, മുൻഗണനാ വായ്പകൾക്ക് മാത്രമാണ് ഇത് ലഭിക്കുക.'), ('A', 'A', '45 ദിവസത്തെ പണം തിരികെ കിട്ടുന്ന നിയമം ഇവർക്ക് കിട്ടില്ല.'), ('V', 'wide', 'ഓരോ വിഭാഗത്തിന്റെ നിയമങ്ങൾ കൃത്യമായി മനസിലാക്കുക.')],
+ 'വ്യാപാരികൾക്ക് ലഭിക്കുക\nവായ്പാ മുൻഗണന മാത്രം', topics.CTAS['ud'][0], theme='new',
+ cap_ml='വ്യാപാരികൾക്ക് ഉദ്യം രജിസ്ട്രേഷൻ ലഭിക്കുമെങ്കിലും മുൻഗണനാ വായ്പകൾക്ക് മാത്രമാണ് അർഹത. 45 ദിവസത്തെ പേയ്മെന്റ് നിയമം ഇവർക്ക് ബാധകമല്ല. നിങ്ങളുടെ സംശയങ്ങൾ പങ്കുവെക്കൂ.',
+ cap_en='Retail and wholesale traders get Udyam benefits only for priority sector lending. They do not get the 45-day payment protection. What are your thoughts?',
+ cap_mg='Traders-nu Udyam priority sector lending-nu mathrame kittoo. 45-day protection kitilla. Ningalude abhiprayam enthanu?')
 
-duo('yd110', 'manufacturer', 'A', 'classroom', 'ഉദ്യമിൽ തരംമാറ്റം എപ്പോൾ\nസംഭവിക്കും?', [('A', 'wide', 'ആദർശേ, സ്ഥാപനത്തിന്റെ ടേൺഓവർ കൂടിയാൽ എന്ത് സംഭവിക്കും?'), ('V', 'V', 'നിമ്മീ, നിക്ഷേപമോ ടേൺഓവറോ കൂടിയാൽ ഉയർന്ന വിഭാഗത്തിലേക്ക് മാറും.'), ('A', 'A', 'മൈക്രോയിൽ നിന്ന് സ്മോൾ വിഭാഗത്തിലേക്ക് അങ്ങനെ മാറാം.'), ('V', 'wide', 'പരിധികൾ എപ്പോഴും ശ്രദ്ധയോടെ നിരീക്ഷിക്കുക.')],
- 'പരിധികൾ മനസ്സിലാക്കുക,\nമാറ്റങ്ങൾ അറിയുക.', topics.CTAS['ud'][1], theme='faq',
- cap_ml='സ്ഥാപനത്തിന്റെ വളർച്ചയ്ക്ക് അനുസരിച്ച് ഉദ്യം വിഭാഗത്തിലും മാറ്റങ്ങൾ വരാം.\nനിങ്ങളുടെ സംശയങ്ങൾ കമന്റ് ചെയ്യൂ.',
- cap_en='Crossing investment or turnover limits automatically upgrades your enterprise category.\nComment your doubts.',
- cap_mg='ലിമിറ്റ്സ് ക്രോസ്സ് ചെയ്താൽ ഉദ്യം കാറ്റഗറി മാറും.\nഡൗട്ട്സ് കമന്റ് ചെയ്യൂ.')
+duo('yd107', 'service_unit', 'B', 'library', 'ഉദ്യം രജിസ്ട്രേഷൻ\nഎല്ലാ വർഷവും പുതുക്കണമോ?', [('A', 'wide', 'അനൂപേ, സർവീസ് സ്ഥാപനത്തിന്റെ ഉദ്യം രജിസ്ട്രേഷൻ പുതുക്കേണ്ടതുണ്ടോ?'), ('V', 'V', 'ഗ്രീഷ്മേ, ഇല്ല, ഉദ്യം രജിസ്ട്രേഷന് പുതുക്കൽ ആവശ്യമില്ല.'), ('A', 'A', 'പക്ഷേ വിവരങ്ങളിൽ മാറ്റമുണ്ടെങ്കിൽ പോർട്ടലിൽ അപ്ഡേറ്റ് ചെയ്യണം.'), ('V', 'wide', 'ഒരിക്കൽ എടുത്താൽ ആധാർ വഴി അത് എന്നും നിലനിൽക്കും.')],
+ 'ഉദ്യം രജിസ്ട്രേഷന്\nപുതുക്കൽ ആവശ്യമില്ല', topics.CTAS['ud'][0], theme='faq',
+ cap_ml='ഉദ്യം രജിസ്ട്രേഷൻ ഒരു തവണ എടുത്താൽ മതിയെന്നും അത് പുതുക്കേണ്ടതില്ലെന്നും ഓർക്കുക. എന്നാൽ വിവരങ്ങളിൽ മാറ്റം വന്നാൽ ഓൺലൈനായി മാറ്റിനൽകാം. നിങ്ങളുടെ രജിസ്ട്രേഷൻ കൃത്യമാണോ?',
+ cap_en='Udyam registration requires no renewal. Keep your business details updated on the portal. Have you updated your Udyam details?',
+ cap_mg='Udyam registration renewal avashyamilla. Details portal-il update cheyyaam. Ningalude details accurate aano?')
 
-duo('yd111', 'service_unit', 'B', 'home', 'പണം വൈകിയാൽ എന്ത്\nസംഭവിക്കും?', [('A', 'wide', 'അരുണേ, സേവന സ്ഥാപനങ്ങൾക്ക് ബയർ പണം നൽകാൻ വൈകിയാലോ?'), ('V', 'V', 'സ്നേഹേ, പരമാവധി നാളുകൾക്കുള്ളിൽ പണം നൽകിയിരിക്കണം വ്യവസ്ഥയുണ്ട്.'), ('A', 'A', 'വൈകിയാൽ വലിയ നിരക്കിൽ പലിശ നൽകേണ്ടി വരും.'), ('V', 'wide', 'ഈ നിയമം സേവന യൂണിറ്റുകൾക്കും ബാധകമാണ്.')],
- 'നിയമങ്ങൾ അറിഞ്ഞിരിക്കുക,\nസുരക്ഷിതരായിരിക്കുക.', topics.CTAS['ud'][0], theme='crm',
- cap_ml='സേവന സ്ഥാപനങ്ങൾക്കും കൃത്യസമയത്ത് പണം ലഭിക്കാൻ നിയമപരമായ പരിരക്ഷയുണ്ട്.\nഇത് നിങ്ങളുടെ കൂട്ടുകാരന് അയച്ചു കൊടുക്കൂ.',
- cap_en='Service units also have legal protection for timely payments from buyers.\nSend this to a friend who needs it.',
- cap_mg='സെർവീസ് യൂണിറ്റുകൾക്കും ടൈമിൽ പേയ്മെന്റ് കിട്ടാൻ നിയമമുണ്ട്.\nഇത് കൂട്ടുകാരന് അയച്ചു കൊടുക്കൂ.')
+duo('yd108', 'manufacturer', 'B', 'gym', 'പിഎംഇജിപി ലോൺ അപേക്ഷ\nഇപ്പോൾ സാധിക്കുമോ?', [('A', 'wide', 'ജസ്റ്റിനേ, ഉദ്യം വച്ച് പിഎംഇജിപി സ്കീമിൽ ഇപ്പോൾ അപേക്ഷിക്കാമോ?'), ('V', 'V', 'റിയാ, ഇപ്പോൾ പുതിയ അപേക്ഷകൾ പോർട്ടലിൽ താൽക്കാലികമായി നിർത്തിയിരിക്കുന്നു.'), ('A', 'A', 'പകരം പ്രൊജക്ട് റിപ്പോർട്ട് തയ്യാറാക്കി മുദ്ര വായ്പകൾ നോക്കാം.'), ('V', 'wide', 'പുതിയ മാർഗ്ഗനിർദ്ദേശങ്ങൾ വരുന്നത് വരെ കാത്തിരിക്കാം.')],
+ 'പിഎംഇജിപി നിർത്തിവച്ചു\nമുദ്ര വായ്പ നോക്കാം', topics.CTAS['ud'][1], theme='new',
+ cap_ml='PMEGP അപേക്ഷകൾ ഇപ്പോൾ പോർട്ടലിൽ താൽക്കാലികമായി ലഭ്യമല്ല. തൽക്കാലം ബാങ്കുകളുമായി സംസാരിച്ച് മുദ്ര വായ്പകൾ ശ്രമിക്കാവുന്നതാണ്. നിങ്ങൾ വായ്പയ്ക്ക് തയ്യാറെടുക്കുകയാണോ?',
+ cap_en='Fresh PMEGP applications are temporarily unavailable. Prepare your project report and explore Mudra loans meanwhile. Are you planning for a business loan?',
+ cap_mg='PMEGP fresh applications ippol nirthivechirikkukayanu. Project report undakki Mudra loans nokkoo. Ningal loan-nu nokkunnundo?')
 
-desk('yk007', 'service_unit', 'A', 'ഉദ്യം രജിസ്ട്രേഷൻ\nകാലാവധി തീർന്നോ?', [('W', 'wide', 'ഉദ്യം രജിസ്ട്രേഷന് കാലാവധി തീർന്നോ? ഇനി പുതുക്കണമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ ആയിഷ പുതിയ തരംതിരിവ് അറിയണം.'), ('W', 'close', 'പുതിയ പരിധി എങ്ങനെയാണ് വരുന്നത്?'), ('K', 'panel:scale', 'ആയിഷ നിക്ഷേപവും വിറ്റുവരവും രണ്ട് പരിധിയും നോക്കണം.'), ('K', 'panel:docs', 'രണ്ടും പാലിച്ചാൽ മാത്രമേ ആ വിഭാഗത്തിൽ വരൂ.'), ('W', 'think:scale', 'ഒന്ന് കൂടിയാൽ എന്ത് സംഭവിക്കും?'), ('K', 'panel:warning', 'ഏതെങ്കിലും ഒന്ന് കൂടിയാൽ അടുത്ത വിഭാഗത്തിലേക്ക് മാറും.'), ('K', 'panel:tick', 'ഉദ്യം രജിസ്ട്രേഷന് പുതുക്കൽ ആവശ്യമില്ല.'), ('W', 'gag:papers', 'ഇത്രയും കാര്യങ്ങൾ ശ്രദ്ധിക്കണമായിരുന്നോ.'), ('K', 'react:laugh', 'ശരിയായ രീതിയിൽ വിവരങ്ങൾ നൽകിയാൽ മതി.'), ('W', 'close', 'ഇനി കൃത്യമായി നോക്കാം.')],
- 'ഉദ്യം വിവരങ്ങൾ\nകൃത്യമായി സൂക്ഷിക്കുക', topics.CTAS['ud'][1], example='ആയിഷ', theme='faq', opener='calendar',
- cap_ml='ഉദ്യം രജിസ്ട്രേഷനിൽ പുതിയ തരംതിരിവ് എങ്ങനെയാണ് ബാധിക്കുന്നത് എന്ന് നോക്കാം. നിക്ഷേപവും വിറ്റുവരവും പരിശോധിക്കുക.\n\nനിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും',
- cap_en='Understand the latest classification limits for Udyam registration based on investment and turnover.',
- cap_mg='Udyam registration classification limits explained simply.')
+duo('yd109', 'trader_ud', 'A', 'beach', 'നിങ്ങളുടെ കടയ്ക്ക്\nഉദ്യം രജിസ്ട്രേഷൻ എടുത്തോ?', [('A', 'wide', 'നിഖിലേ, പുതിയതായി കട തുടങ്ങിയ സുഹൃത്തിന് ഉദ്യം വേണോ?'), ('V', 'V', 'ദിവ്യേ, അതെ, വ്യാപാരികൾക്കും ഇപ്പോൾ ഉദ്യം രജിസ്ട്രേഷൻ എടുക്കാം.'), ('A', 'A', 'ബാങ്ക് വായ്പകളിൽ മുൻഗണന ലഭിക്കാൻ ഇത് സഹായിക്കും.'), ('V', 'wide', 'ബിസിനസ്സ് തുടങ്ങുന്നവർക്ക് ഇത് വളരെ ഉപകാരപ്പെടും.')],
+ 'കട തുടങ്ങുന്ന സുഹൃത്തിന്\nഈ വീഡിയോ അയക്കൂ', topics.CTAS['ud'][0], theme='crm',
+ cap_ml='വ്യാപാരികൾക്ക് ഉദ്യം രജിസ്ട്രേഷൻ എടുക്കുന്നതിലൂടെ ബാങ്ക് വായ്പകളിൽ മുൻഗണന ലഭിക്കും. ബിസിനസ്സ് തുടങ്ങാൻ ആഗ്രഹിക്കുന്ന നിങ്ങളുടെ സുഹൃത്തിന് ഈ വീഡിയോ അയച്ചു നൽകൂ.',
+ cap_en='Traders can register on Udyam for priority sector lending benefits. Send this video to a friend who is starting a new shop.',
+ cap_mg='Traders-nu Udyam vazhi priority sector lending benifit kittum. Kada thudangunna friend-nu ee video ayachu nalkoo!')
+
+duo('yt110', 'loan_seeker', 'A', 'metro', '3 കാര്യം:\nഉദ്യം തരംതിരിക്കൽ മാനദണ്ഡങ്ങൾ', [('A', 'wide', 'കിരണേ, ഉദ്യമിൽ ബിസിനസ്സ് തരംതിരിക്കുന്നത് എങ്ങനെയെന്ന് അറിയാമോ?'), ('V', 'V', 'അഞ്ജലീ, നിക്ഷേപവും വിറ്റുവരവും ഒരുമിച്ച് കണക്കാക്കിയാണ് ഇത് നിർണ്ണയിക്കുന്നത്.'), ('A', 'A', 'മൈക്രോ യൂണിറ്റിന് നിക്ഷേപം 2.5 കോടിയും വിറ്റുവരവ് 10 കോടിയുമാണ് പരിധി.'), ('V', 'wide', 'ഏതെങ്കിലും ഒരു പരിധി കടന്നാൽ അടുത്ത വിഭാഗത്തിലേക്ക് മാറും.')],
+ 'തരംതിരിക്കൽ അറിയാം\nകൃത്യമായി രജിസ്റ്റർ ചെയ്യാം', topics.CTAS['ud'][1], theme='tip',
+ cap_ml='ഉദ്യം രജിസ്ട്രേഷനിലെ തരംതിരിക്കൽ മാനദണ്ഡങ്ങൾ അറിയുക. നിക്ഷേപവും വിറ്റുവരവും ഇതിൽ പ്രധാനമാണ്. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക് ഞങ്ങൾ reel ചെയ്യും.',
+ cap_en='Learn the revised investment and turnover limits for MSME classification under Udyam. What questions do you have about this? Comment below and we will make a reel on good questions.',
+ cap_mg='Udyam classification limits ariyuu. Investment, turnover enniva pradhanamanu. Ningalkku ithil enthu samshayamuullath? Comment cheyyu!')
+
+desk('yk007', 'service_unit', 'A', 'പണം തരാത്ത ബയർമാർക്ക്\nഎന്ത് ചെയ്യണം?', [('W', 'wide', 'ബിൽ തുക തരാതെ ബയർ ഫോൺ എടുക്കുന്നില്ല, ഇനി പൂട്ടേണ്ടി വരുമോ?'), ('K', 'react:shock', 'ഇല്ല. പക്ഷേ ഉദ്യം രജിസ്ട്രേഷൻ ഉണ്ടെങ്കിൽ പരിഹാരം നിനക്കുണ്ട്.'), ('W', 'close', 'മാസങ്ങൾ കഴിഞ്ഞിട്ടും പണം തരാത്തവർക്ക് എതിരെ എവിടെ പരാതിപ്പെടും?'), ('K', 'panel:office', 'മാളവിക എംഎസ്എംഇ സമാധാൻ പോർട്ടലിൽ കൃത്യമായി പരാതി നൽകി.'), ('K', 'panel:shield', 'ഉദ്യം ഉള്ളവർക്ക് നിയമപരമായ സംരക്ഷണം എളുപ്പത്തിൽ ലഭിക്കും.'), ('W', 'think:bank', 'പണം വൈകി തരുമ്പോൾ അധിക തുക ഈടാക്കാൻ പറ്റുമോ?'), ('K', 'panel:clock', 'പരമാവധി നാപ്പത്തിയഞ്ച് ദിവസത്തിനകം പണം നൽകണമെന്നാണ് നിയമം.'), ('K', 'panel:warning', 'അതിന് ശേഷം ആർബിഐ ബാങ്ക് നിരക്കിന്റെ മൂന്നിരട്ടി പലിശ നൽകണം.'), ('W', 'gag:papers', 'ഈ നിയമം കമ്പനികൾ വലിയ ഗൗരവമായി എടുക്കുമെന്ന് ഉറപ്പാണ്.'), ('K', 'react:laugh', 'കൃത്യമായ രേഖകൾ ഉണ്ടെങ്കിൽ കുടിശ്ശികകൾ എളുപ്പത്തിൽ തീർക്കാം.'), ('W', 'close', 'ഉദ്യം എടുത്തത് നന്നായി എന്ന് ഇപ്പോൾ എനിക്ക് മനസ്സിലായി.')],
+ 'ഉദ്യം രജിസ്ട്രേഷൻ\nനിയമപരമായ പരിരക്ഷ', topics.CTAS['ud'][1], example='മാളവിക', theme='faq', opener='notice',
+ cap_ml='സേവന യൂണിറ്റുകൾക്ക് പണം വൈകിയാൽ ഉദ്യം രജിസ്ട്രേഷൻ വഴി നടപടി എടുക്കാം. നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്?',
+ cap_en='Service units can take action for delayed payments using Udyam registration benefits.',
+ cap_mg='വൈകിയുള്ള പേയ്മെന്റുകൾക്ക് പരിഹാരമെന്ത്? കമന്റ് ചെയ്യൂ.')
 
