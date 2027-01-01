@@ -118,3 +118,11 @@
 ## 2026-12-31
 - read 3 new pages; confirmed changes: 0; scripts retired: 0
 
+
+## 2027-01-01
+- read 9 new pages; confirmed changes: 4; scripts retired: 0
+
+- CHANGE [gst] The Integrated Goods and Services Tax (Amendment) Act, 2026 removes the words 'and arrest' from Section 20(xv) with effect from 1 April 2027 and amends provisions relating to export of services, ECO tax liability, place of supply, and SEZ deliveries. (Integrated Goods and Services Tax (Amendment) Act, 2026 (Act No. 27 of 2026) dated 31 December 2026) https://taxguru.in/goods-and-service-tax/integrated-goods-services-tax-amendment-act-2026-act-no-27-2026.html
+- CHANGE [gst] CBIC Circular No. 260/06/2026-GST dated 26 October 2026 clarifies seven compliance issues concerning the Input Service Distributor mechanism under GST, including ISD registrations, cross-charges, and credit distribution. (CBIC Circular No. 260/06/2026-GST dated 26 October 2026) https://taxguru.in/goods-and-service-tax/input-service-distributor-gst-practical-issues-circular-260-06-2026.html
+- CHANGE [iec] TEMPORARY: The exemption from Basic Customs Duty and Agriculture Infrastructure and Development Cess on cotton imports under tariff heading 5201 has been extended until 30 June 2027. (Notification No. 48/2026-Customs dated 31st December 2026) https://taxguru.in/custom-duty/customs-duty-exemption-cotton-imports-extended-30-june-2027.html
+- CHANGE [iec] TEMPORARY: Imports of raw sugar falling under tariff sub-heading 1701 14 are exempt from the whole of the customs duty under the First Schedule to the Customs Tariff Act, 1975, up to 31st July 2027, subject to furnishing a valid DGFT Registration Certificate. (Notification No. 47/2026-Customs dated 30th December, 2026) https://taxguru.in/custom-duty/notification-47-2026-customs-customs-duty-exemption-raw-sugar-imports-31st-july-2027.html

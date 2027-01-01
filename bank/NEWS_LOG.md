@@ -110,3 +110,5 @@ One line per watcher run: date, what was checked, tier, what was written or why 
 - 2026-12-30 (free-AI news watch): 40 official items checked; nothing relevant
 
 - 2026-12-31 (free-AI news watch): 20 official items checked; nothing relevant
+
+- 2027-01-01 (free-AI news watch): 20 official items checked; iec: wrote ied318 from PIB 2027-01-01 (https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2358184)
