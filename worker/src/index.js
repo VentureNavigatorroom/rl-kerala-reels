@@ -447,7 +447,7 @@ async function planDay(env, day) {
 }
 function slotsFor(P) {   // P = planDay result (or one stage, old style). Feed posts spread 06:30-23:15 IST, topics and types interleaved
   // 26 Dec (owner): the founder-story (podcast) waitlist reel goes out EVERY day, test days included, as an extra at 08:10
-  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [8, 10, "reel", "pod"], [12, 20, "news", "co"]];   // the news slot only takes thanks / corrections on test days
+  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [8, 10, "reel", "pod"], [12, 20, "news", "co"], [18, 40, "reel", "room"]];   // 1 Jan (owner: ROOM and podcast bring revenue, keep them going on test days)   // the news slot only takes thanks / corrections on test days
   if (!P.plan) P = { plan: { co: P } };
   const out = [];
   // 25 Dec (owner: "number of stories and times, you decide"): every topic posted up to 3 stories a day (over 100 stories a day
