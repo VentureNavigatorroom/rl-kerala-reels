@@ -59,6 +59,17 @@ for s in banks["reels"]:
         if s.get("mentor", "B") not in s["cast"]: err(f"{sid}: mentor not in cast")
         if not (1 <= len(s["rules"]) <= 3): err(f"{sid}: toon needs 1-3 rules")
         if len(s["card"]["rows"]) > 4: err(f"{sid}: toon card over 4 rows")
+    elif s["kind"] == "screen":   # 2 Jan 2027: realistic problem-first screen reels (factory/screen.py)
+        import screen as _sc
+        L = s["lines"]
+        if not (4 <= len(L) <= 7): err(f"{sid}: screen needs 4-7 scenes, has {len(L)}")
+        for ln in L:
+            if not (isinstance(ln, (list, tuple)) and len(ln) == 2 and isinstance(ln[0], dict)): err(f"{sid}: screen line must be (ui, text)"); continue
+            ui, txt = ln
+            if ui.get("t") not in _sc.SCREENS: err(f"{sid}: screen ui '{ui.get('t')}' unknown ({', '.join(_sc.SCREENS)})")
+            if len(txt) > 95: err(f"{sid}: screen line over 95 chars (one caption line)")
+        if re.search(r"ഡേറ്റ(ാ)? ?റൂം|data ?room", " ".join(t for _, t in L) + s["hook"], re.I) and sid.startswith("rm"):
+            err(f"{sid}: ROOM reels never say 'data room' (mentor, 2 Jan: competitors pick it up); describe the problem only")
     elif s["kind"] == "desk":   # 10 Dec: 2D desk reels (factory/desk.py)
         import desk as _desk
         L = s["lines"]

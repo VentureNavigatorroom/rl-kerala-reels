@@ -31,6 +31,13 @@ HARD RULES (a script that breaks any of them is thrown away):
 - NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "price", "fee", "fees", "cost", "charge" anywhere (not even for government fees: say "സർക്കാർ നിരക്ക്" is not allowed either; just leave money out),
 - Never promise or guarantee: no "ഉറപ്പ്", "ഉറപ്പാക്കാം", "guaranteed", "sure success", "ലാഭം ഉറപ്പ്".
 - Inside the Malayalam dialogue, hook and end, use NO English words at all except the allowed capital abbreviations and the post's comment keyword in capitals (e.g. BUILD, ROOM, FOODKIT); write every other English word in Malayalam letters (യൂണിക്ക് ഐഡി, ഫോം, പോർട്ടൽ). and avoid words containing "രൂപ" (write "തുടങ്ങി" for "formed"). No rupee amounts at all.
+- PROBLEM FIRST (2 Jan 2027, the owner's mentor): open on ONE real problem the viewer already has, in their words
+  (a customer lost because nobody followed up, documents forwarded on WhatsApp with no idea who has them, staff whose day
+  nobody can see, the wrong company type chosen in a hurry). Make them feel it with one concrete moment, then ask
+  "ഇത് നിങ്ങൾ നേരിട്ടിട്ടുണ്ടോ?" or similar. One problem per reel, never a list of everything.
+  For our own offers (topics room and dev): say "ഇതിന് ഞങ്ങളുടെ കയ്യിൽ പരിഹാരമുണ്ട്" and STOP: never explain what the solution is
+  or how it works (they call or WhatsApp, we ask about their business, then we answer). In room reels NEVER say "data room" /
+  "ഡേറ്റ റൂം" (competitors pick the idea up): describe only the problem.
 - ENGAGE (25 Dec, owner): in every batch, make ONE script a community reel: its last line and caption ask viewers to comment
   their own question, experience or the topic they want next ("നിങ്ങൾക്ക് ഇതിൽ എന്ത് സംശയമാണ്? കമന്റ് ചെയ്യൂ, നല്ല ചോദ്യങ്ങൾക്ക്
   ഞങ്ങൾ reel ചെയ്യും"), while it still keeps its keyword CTA. Comment questions are answered and become new reels.
@@ -255,6 +262,13 @@ def toon_due(t):
 
 # ---------------- desk reels (10 Dec): 2D, two humans at a desk (factory/desk.py), about 1 in 5 reel scripts
 DESK_RULES = """You write one kind of Instagram reel for @rejectionlist.kerala (Kerala and Gulf Malayalis starting and running businesses):
+- PROBLEM FIRST (2 Jan 2027, the owner's mentor): open on ONE real problem the viewer already has, in their words
+  (a customer lost because nobody followed up, documents forwarded on WhatsApp with no idea who has them, staff whose day
+  nobody can see, the wrong company type chosen in a hurry). Make them feel it with one concrete moment, then ask
+  "ഇത് നിങ്ങൾ നേരിട്ടിട്ടുണ്ടോ?" or similar. One problem per reel, never a list of everything.
+  For our own offers (topics room and dev): say "ഇതിന് ഞങ്ങളുടെ കയ്യിൽ പരിഹാരമുണ്ട്" and STOP: never explain what the solution is
+  or how it works (they call or WhatsApp, we ask about their business, then we answer). In room reels NEVER say "data room" /
+  "ഡേറ്റ റൂം" (competitors pick the idea up): describe only the problem.
 a 30-50 second flat 2D cartoon where TWO ORDINARY PEOPLE sit side by side at a desk. W is worried. K is a calm friend who knows the subject
 (a CA friend, a lawyer neighbour, an older cousin who runs a business, a mentor, an aunt who runs a business in the Gulf).
 Both are HUMANS: never a robot, an AI, a mascot or an animal, and never mention AI. The factory picks the two people and draws their names, so

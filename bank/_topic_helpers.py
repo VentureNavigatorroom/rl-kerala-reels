@@ -13,6 +13,9 @@ def desk(id, segment, bucket, hook, lines, end, cta, example=None, **kw):
     """2D desk reel (factory/desk.py): two humans at a desk; lines [(who "W"/"K", shot, text)]; example = the named person in the story.
     Optional pair=[worried, knower] (desk.CAST keys) and room (desk.ROOMS); left out, the factory rotates them."""
     S.append(dict(id=id, kind="desk", segment=segment, bucket=bucket, hook=hook, lines=lines, end=end, cta=cta, example=example, **kw))
+def screen(id, segment, bucket, hook, lines, end, cta, **kw):
+    """Realistic screen reel (factory/screen.py, 2 Jan 2027): a phone / laptop on a desk showing one business problem; lines [(ui, text)]; one narrator."""
+    S.append(dict(id=id, kind="screen", segment=segment, bucket=bucket, hook=hook, lines=lines, end=end, cta=cta, **kw))
 def chat(id, segment, bucket, hook, names, lines, end, cta, **kw): S.append(dict(id=id, kind="chat", segment=segment, bucket=bucket, hook=hook, names=names, lines=lines, end=end, cta=cta, **kw))
 def lst(id, segment, bucket, hook, items, end, cta, **kw): S.append(dict(id=id, kind="list", segment=segment, bucket=bucket, hook=hook, items=items, end=end, cta=cta, **kw))
 def car(id, segment, tag, hook, slides, end, cta, **kw): C.append(dict(id=id, kind="carousel", segment=segment, tag=tag, hook=hook, slides=slides, end=end, cta=cta, **kw))

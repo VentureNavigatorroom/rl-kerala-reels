@@ -447,7 +447,7 @@ async function planDay(env, day) {
 }
 function slotsFor(P) {   // P = planDay result (or one stage, old style). Feed posts spread 06:30-23:15 IST, topics and types interleaved
   // 26 Dec (owner): the founder-story (podcast) waitlist reel goes out EVERY day, test days included, as an extra at 08:10
-  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [8, 10, "reel", "pod"], [12, 20, "news", "co"], [18, 40, "reel", "room"]];   // 1 Jan (owner: ROOM and podcast bring revenue, keep them going on test days)   // the news slot only takes thanks / corrections on test days
+  if (P.mode === "experiment") return [...(P.exp_post ? [[EXP_TIME[0], EXP_TIME[1], "reel", P.exp_topic]] : []), [8, 10, "reel", "pod"], [12, 20, "news", "co"], [18, 40, "reel", "room"], [20, 25, "reel", "dev"]];   // 1 Jan (owner: ROOM and podcast bring revenue, keep them going on test days)   // the news slot only takes thanks / corrections on test days
   if (!P.plan) P = { plan: { co: P } };
   const out = [];
   // 25 Dec (owner: "number of stories and times, you decide"): every topic posted up to 3 stories a day (over 100 stories a day
@@ -629,7 +629,9 @@ async function postReel(env, topic = "co", want = "reel") {
   const firstToon = !Object.values(posted).some(p => p.kind === "toon" && topicOf(p) === topic) && avail.find(i => i.kind === "toon");
   // 10 Dec: same for the new 2D desk reels (two people at a desk): a topic's first one goes out at its next reel slot, then the normal mix
   const firstDesk = !firstToon && !Object.values(posted).some(p => p.kind === "desk" && topicOf(p) === topic) && avail.find(i => i.kind === "desk");
-  const it = firstToon || firstDesk || avail.sort((a, b) => score(b) - score(a))[0];
+  // 2 Jan 2027 (owner + mentor call): ROOM and BUILD go out in the realistic problem-first "screen" format while any is in stock
+  const firstScreen = ["room", "dev"].includes(topic) && avail.find(i => i.kind === "screen");
+  const it = firstScreen || firstToon || firstDesk || avail.sort((a, b) => score(b) - score(a))[0];
   return publishReel(env, it, topic, m, posted);
 }
 async function publishReel(env, it, topic, m, posted) {

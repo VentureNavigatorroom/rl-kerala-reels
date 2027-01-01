@@ -139,7 +139,7 @@ def pick(bank, man, n):
     fails = man.get("failed", {})
     todo = [s for s in bank if s["id"] not in built and fails.get(s["id"], 0) < 2]   # skip scripts that failed twice
     w = json.load(open(f"{LIB}/weights.json")) if os.path.exists(f"{LIB}/weights.json") else {}
-    kw = {"toon": 0.4, "desk": 0.45, **w.get("kind", {"duo3d": 0.45, "chat": 0.35, "list": 0.2})};   # toon: 2D story series, A/B test from 23 Nov; desk: 2D desk reels from 10 Dec
+    kw = {"toon": 0.4, "desk": 0.45, "screen": 0.6, **w.get("kind", {"duo3d": 0.45, "chat": 0.35, "list": 0.2})};   # toon: 2D story series, A/B test from 23 Nov; desk: 2D desk reels from 10 Dec
     sw = w.get("segment", {})
     out, last_kind, last_seg = [], None, None
     for _ in range(n):
@@ -349,7 +349,7 @@ def main():
     if only: todo = [s for s in urgent + forced + tips + bank if s["id"] in only]
     else:   # each topic tops up its own stock; the lists are interleaved so the time budget is shared fairly
         lists = [pick([s for s in bank if topic_of(s) == t], man, max(0, n - stock[t])) for t, n in per_topic(target).items()]
-        desk_new = [s for s in bank if s.get("kind") == "desk" and fresh(s)][:6]   # 10 Dec (owner): the new desk format gets built early, up to 6 per run
+        desk_new = [s for s in bank if s.get("kind") == "desk" and fresh(s)][:6] + [s for s in bank if s.get("kind") == "screen" and fresh(s)][:10]   # 2 Jan: realistic screen reels built first   # 10 Dec (owner): the new desk format gets built early, up to 6 per run
         todo = urgent + forced + desk_new + tip_first + [x for row in __import__("itertools").zip_longest(*lists, tip_rest) for x in row if x]   # second tips interleaved so new topics still get normal reels
     seen = set(); todo = [s for s in todo if not (s["id"] in seen or seen.add(s["id"]))]   # a REDO tip may also be its topic's next tip
     print(f"stock {stock}, building {len(todo)}", flush=True)
@@ -377,7 +377,7 @@ def main():
     except Exception as e: print("listening check of queue skipped:", repr(e)[:120], flush=True)
     for s in todo:
         if time.time() - t0 > budget: print("time budget reached"); break
-        mod = {"duo3d": "duo3d", "chat": "chat", "list": "listreel", "toon": "toon", "desk": "desk"}[s["kind"]]
+        mod = {"duo3d": "duo3d", "chat": "chat", "list": "listreel", "toon": "toon", "desk": "desk", "screen": "screen"}[s["kind"]]
         build = importlib.import_module(mod).build
         if s["kind"] == "duo3d": s = place(s, man)
         if s["kind"] == "desk": s = desk_place(s, man)
