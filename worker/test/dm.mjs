@@ -9,7 +9,7 @@ import fs from "fs";
 const dir = new URL("../src/", import.meta.url);
 let src = fs.readFileSync(new URL("index.js", dir), "utf8")
   .replace(/^import RECORDER from .*$/m, "const RECORDER = \"\";")
-  .replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = {};").replace(/^import GUIDES_V2 from .*$/m, "const GUIDES_V2 = {};")
+  .replace(/^import GUIDES_ML from .*$/m, "const GUIDES_ML = " + fs.readFileSync(new URL("../src/guides_ml.json", import.meta.url), "utf8") + ";").replace(/^import GUIDES_V2 from .*$/m, "const GUIDES_V2 = {};")
   .replace(/^import COLLAB_TARGETS from .*$/m, "const COLLAB_TARGETS = [];")
   .replace(/^import \{ DASH_HTML.*$/m, `import { DASH_HTML, DASH_SW, DASH_MANIFEST, DASH_ICON } from "${new URL("dash.js", dir).href}";`)
   .replace(/^export default/m, "const __d =") + "\nexport { __d };\n";
@@ -110,6 +110,16 @@ for (const [u, gap] of [["fo1", 6500], ["fo2", 300], ["fo3", 0]]) {
   const g = sent.slice(before).filter(s => /Here you go|checklist/i.test(s)).length;
   ok(g >= 1, `guide never sent when both copies lost the claim (sent ${g})`);
   KV.get = realGet; }
+
+// 9. typed "മലയാളം" (not the button) after the SHOPKIT language question gets the Malayalam guide; also when the keyword was lost (31 Dec, real chat got nothing)
+for (const [u, pk] of [["ml1", "SHOPKIT"], ["ml2", null]]) {
+  store.set(`m:${u}`, JSON.stringify({ username: u, topic: "kit", ...(pk ? { pending_kw: pk } : {}), follow_asks: 1, sources: [{ via: "comment", keyword: "SHOPKIT", t: Date.now() - 600e3 }], last_in: Date.now() - 300e3, first: Date.now() - 900e3 }));
+  store.set(`t:${u}`, JSON.stringify([{ role: "assistant", content: "Hi! 👋 Thanks for your comment. Want the complete start-up checklist for a retail shop or store? Tap the button below.\n\nEnglish or Malayalam? 👇\nഇംഗ്ലീഷ് വേണോ മലയാളം വേണോ?" }]));
+  before = sent.length;
+  await dm(u, "മലയാളം");
+  const out = sent.slice(before); ok(out.length >= 1, `typed മലയാളം (${pk || "keyword lost"}) got no reply`);
+  ok(!pk || out.some(s => /[\u0D00-\u0D7F]/.test(s) && /ലൈസൻസ്|licence|GST|Udyam/i.test(s)), `typed മലയാളം did not get the Malayalam SHOPKIT guide: ${JSON.stringify(out).slice(0, 200)}`);
+}
 
 if (fails.length) { console.error("DM test FAILED:\n - " + fails.join("\n - ")); process.exit(1); }
 console.log("DM test OK: burst = 1 reply, text preference, 'I will contact', topic kept on questions about us, answers not keywords, one tap = one guide");

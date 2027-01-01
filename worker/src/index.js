@@ -32,7 +32,7 @@ const LOW_REACH = { carousel: 2, story: 3 };
 const Q_END = ["Could you share a phone number? Someone from our team who knows this area will call to look at your exact case (no obligation).", "What time suits you best for the call? (If you live outside India, please mention the country.)", "Thank you! 🙏 Our team will call you shortly."];
 const NEWT = {
   // 26 Dec (owner): FOUNDER STORIES. Any founder can send their story; the best are invited to a free podcast on our channel.
-  pod: { label: "FOUNDER STORY / PODCAST", noun: "being featured: their founder story on our page and podcast", shift: 123,
+  pod: { label: "FOUNDER STORY / PODCAST", noun: "sharing your founder story for our podcast", shift: 123,
     about: "invites founders to share their story: the best stories are contacted and featured in a free podcast episode on our channel",
     facts: "It is FREE: no payment of any kind, ever, for being featured. We read every story; the most interesting ones are contacted by our team for a podcast episode on our channel. Sending a story does not guarantee a feature; never promise a date. Details we need: their name, company name (or the name they plan to use), phone number, WhatsApp number (or 'same'), email, why their story should be featured, and their story in a few lines (what they are building, the hardest moment, what they learned).",
     qs: ["Your name, and your company name (or the name you plan to use)?", "Your phone number and WhatsApp number (or 'same')?", "Your email address?", "Why should your story be on our page?", "Tell us your story in a few lines: what you're building, the hardest moment, what you learned."],
@@ -40,7 +40,7 @@ const NEWT = {
     next: ["Share my story", "Is it free?", "What happens next?"],
     kws: { MYSTORY: ["Want your founder story featured on our page and podcast (free)?", "Here you go! 🎙️ Your founder story on our page\n\nEvery founder has a story worth hearing: the idea, the hardest moment, what you learned.\n\nSend us yours. Our team reads every story, and the most interesting founders are invited to a free podcast episode on our channel. No payment, ever.\n\nTo start: what's your name, and your company's name (or the name you plan to use)?"] } },
   // 25 Dec (owner): "starting a company in this niche? everything you need, from name reservation and co-founder agreement on"
-  kit: { label: "STARTER CHECKLISTS BY NICHE", noun: "a complete start-up checklist for their kind of business", shift: 122,
+  kit: { label: "STARTER CHECKLISTS BY NICHE", noun: "the start-up checklist for your business", shift: 122,
     about: "gives people starting a business a complete checklist for their kind of business (food, shop, online selling, tech startup, export, clinic, manufacturing, agency): name and structure, partner agreements, the registrations and licences that niche needs, and then checks their case and helps get them done",
     facts: "Every business: name check, structure (proprietorship, LLP or Private Limited), partner / co-founder agreement if there are two or more founders, current account in the business name, GST when turnover crosses the limit (earlier for most online marketplace sellers and some other cases), Udyam registration (free, useful for loans and schemes), Kerala Shops & Establishments registration once there is staff, professional tax, EPF from 20 employees and ESIC from 10, trademark for the brand. Food: FSSAI registration or licence by size. Clinics: Kerala Clinical Establishments Act registration and biomedical waste authorisation. Export: IEC from DGFT, GST with LUT, AD code with the bank. Manufacturing: pollution control consent and factory / fire clearances depending on the industry and size; BIS for notified products. Tech startups: Private Limited, vesting, IP assignment, DPIIT recognition, KSUM unique ID. Exact needs depend on size and place, so say that and offer to check their case.",
     qs: ["What kind of business are you starting, and where in Kerala (or are you abroad)?", "Is it just you, or with partners?", "What do you already have: a registration, GST, licences, a brand name?", "When do you want to start operating?"],
@@ -1426,7 +1426,7 @@ async function bumpPost(env, item, field, n = 1) {        // live engagement cou
 // Someone who only commented cannot be DM'd a second time, so they get one public reply under their comment instead.
 const NUDGE_AT = [2, 9, 22].map(h => h * 3600e3), NUDGE_GAP = 3 * 3600e3, NUDGE_MAX_TOTAL = 6, NUDGE_COMMENT_AT = 1 * 3600e3;
 const NUDGE_OPEN = [
-  "Hi 👋 your {noun} chat is still open.",
+  "Hi 👋 our chat about {noun} is still open.",
   "Hi 🙂 no rush, one quick reply is enough.",
   "Last check 🙏 reply anytime to continue.",
 ];
@@ -1626,7 +1626,10 @@ let pollSeenSig = null, pollErr = { msg: null, t: 0 };
 async function pollInbox(env) {
   const since = Date.now() - 15 * 60e3;   // look-back window; dup: keys stop double handling
   let j;   // the publisher app's token can read the inbox
-  try { j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", limit: "10", fields: "updated_time,messages.limit(4){id,message,from,created_time}" }, "GET"); }
+  // 1 Jan: Instagram answers "An unknown error occurred" for the 10-chat page every few hours, and then missed DMs were never picked up
+  // (a typed "മലയാളം" after SHOPKIT got no guide). Retry smaller before giving up.
+  const pollQ = [["10", 4], ["5", 3], ["3", 2]];
+  try { let le; for (const [lim, m] of pollQ) { try { j = await graph(env, `${env.IG_USER_ID}/conversations`, { platform: "instagram", limit: lim, fields: `updated_time,messages.limit(${m}){id,message,from,created_time}` }, "GET"); le = null; break; } catch (e2) { le = e2; } } if (le) throw le; }
   catch (e) { if (e.message !== pollErr.msg || Date.now() - pollErr.t > 30 * 60e3) { await log(env, `ERROR inbox poll: ${e.message}`); pollErr = { msg: e.message, t: Date.now() }; } return; }   // same error again: at most once per 30 min
   pollErr = { msg: null, t: 0 };
   const evs = [];
