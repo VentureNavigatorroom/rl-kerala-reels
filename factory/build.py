@@ -355,6 +355,11 @@ def main():
     print(f"stock {stock}, building {len(todo)}", flush=True)
     t0 = time.time()
     try:   # 12 Dec: reels already in the queue from before the listening check are listened to first; failures are rebuilt
+        import phone   # 2 Jan: reels built before the phone number get it burnt in (sound untouched, so qa stays valid)
+        for i in [i for i in man["items"] if not i.get("posted") and not i.get("ph") and str(i.get("video", "")).endswith(".mp4") and os.path.exists(f"{LIB}/{i['video']}")][:int(os.environ.get("PHONE_BATCH", "80"))]:
+            try: phone.add(f"{LIB}/{i['video']}"); i["ph"] = 1
+            except Exception as e: print("phone overlay failed", i["id"], e, flush=True)
+        json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         import reel_qa
         unchecked = [i for i in man["items"] if not i.get("posted") and i.get("qa") != 2 and i["id"] in byid and os.path.exists(f"{LIB}/{i['video']}")]
         print(f"listening check: {len(unchecked)} queued reel(s) not yet checked", flush=True)
@@ -390,6 +395,7 @@ def main():
             if not ok:
                 if os.path.exists(out): os.remove(out)
                 raise RuntimeError(f"voice failed the listening check 3 times: {probs[:2]}")
+            import phone; phone.add(out)   # 2 Jan (owner): our number on every reel, first frame to last
         except Exception as e:   # one bad script must not lose the whole night's work
             fails = man.setdefault("failed", {}); fails[s["id"]] = fails.get(s["id"], 0) + 1
             print("FAILED", s["id"], repr(e), flush=True); run_fail.append(f"{s['id']}: {e!r}"); json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1); continue
@@ -399,7 +405,7 @@ def main():
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
         man["items"] = [i for i in man["items"] if i["id"] != s["id"]] + [dict(id=s["id"], topic=topic_of(s), theme=s.get("theme"), collab=s.get("collab"), expires=s.get("expires"), source=s.get("source"), kind=s["kind"], segment=s["segment"], bucket=s["bucket"], scene=s.get("scene"), look=s.get("look", 0), pair=s.get("pair"), sound=None, kw=s["kw"], base=s["base"], point=s["end"].replace("\n", " "),
-            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=2, clar=bool(s.get("clar")))]
+            video=f"media/{s['id']}.mp4", cover=f"media/{s['id']}.jpg", caption=cap, duration=info["duration"], built=int(time.time()), posted=None, v=VERSION, qa=2, ph=1, clar=bool(s.get("clar")))]
         json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1)
         print("built", s["id"], info["duration"], flush=True)
     left = len([s for s in bank if s["id"] not in {i["id"] for i in man["items"]}])
