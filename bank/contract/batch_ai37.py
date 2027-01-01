@@ -4,21 +4,27 @@ _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
 
-duo('kcd195', 'vendor_deal', 'A', 'home', 'സപ്ലയറുമായുള്ള കരാറിൽ\nഈ 3 കാര്യം നോക്കൂ', [('A', 'wide', 'അരുണേ, സപ്ലയർ സാധനങ്ങൾ തരാൻ വൈകിയാൽ നഷ്ടം ആര് വഹിക്കും?'), ('V', 'V', 'സ്നേഹേ, അത് നമ്മൾ എന്തിന് നോക്കണം, സാധനം കിട്ടിയാൽ പോരെ?'), ('A', 'A', 'കരാറിൽ ഡെെവറി ഡേജും പിഴയും കൃത്യമായി എഴുതി ചേർക്കണം.'), ('V', 'wide', 'വ്യക്തമായ വ്യവസ്ഥകൾ ഉണ്ടെങ്കിൽ മാത്രമേ നഷ്ടം ഒഴിവാക്കാൻ പറ്റൂ.')],
- 'വ്യക്തമായ കരാർ\nനഷ്ടങ്ങൾ ഒഴിവാക്കും', topics.CTAS['contract'][1], theme='faq',
- cap_ml='സപ്ലയറുമായി കരാർ ഉണ്ടാക്കുമ്പോൾ ഡെലിവറി തീയതിയും പിഴയും കൃത്യമായി എഴുതുക.\nഈ വിഷയം നിങ്ങളുടെ സുഹൃത്തുക്കൾക്ക് അയച്ചു കൊടുക്കൂ.',
- cap_en='Make sure to include delivery timelines and penalties in supplier agreements.\nShare this with business owners.',
- cap_mg='Supplier contractil delivery timelinesum penaltiesum ezhuthuka.\nEe reel kooduthal perilekku ethikkuka.')
+duo('kcd195', 'vendor_deal', 'B', 'rooftop', 'സപ്ലയർ സാധനം വൈകിച്ചാൽ നഷ്ടം ആര്\nവഹിക്കണം?', [('A', 'wide', 'ശ്യാമേ, കരാറിൽ ഡെലിവറി തീയതി കൃത്യമായി പറഞ്ഞിട്ടുണ്ടോ?'), ('V', 'V', 'ആര്യേ, വൈകിയാൽ ഉള്ള പിഴയെക്കുറിച്ച് അതിൽ ഉണ്ടാവണം.'), ('A', 'A', 'ഇത് സപ്ലയറുമായുള്ള തർക്കങ്ങൾ ഒഴിവാക്കാൻ സഹായിക്കും.'), ('V', 'wide', 'വ്യക്തമായ നിബന്ധനകൾ വെച്ച് ഡീൽ ഉറപ്പിക്കുക.')],
+ 'ഡെലിവറി തീയതി\nകരാറിൽ ഉറപ്പാക്കുക', topics.CTAS['contract'][1], theme='new',
+ cap_ml='സപ്ലയർ സാധനങ്ങൾ വൈകിപ്പിച്ചാൽ എന്തുചെയ്യും? കരാറിൽ ഈ വ്യവസ്ഥകൾ ചേർക്കുന്നത് എങ്ങനെയെന്ന് അറിയാം.',
+ cap_en='What happens when a vendor delays delivery? Check how to protect your business with clear vendor agreements.',
+ cap_mg='Supplier sadhanam vaikippichaal enthucheyyum? Kararil ithu muthalukalil ezhuthuka.')
 
-duo('kcd198', 'unpaid_dues', 'A', 'metro', 'പണം തരാതെ ക്ലയന്റ്\nമുങ്ങിയാൽ എന്ത് ചെയ്യും?', [('A', 'wide', 'കിരണേ, പണി കഴിഞ്ഞിട്ടും ക്ലയന്റ് പണം തരാതെ വൈകിപ്പിക്കുന്നുവോ?'), ('V', 'V', 'അഞ്ജലീ, ഫോൺ വിളിച്ചിട്ട് എടുക്കുന്നില്ലെങ്കിൽ എന്ത് ചെയ്യും?'), ('A', 'A', 'തുടക്കത്തിൽ ഉണ്ടാക്കിയ കരാറിലെ വ്യവസ്ഥകൾ ഇവിടെയാണ് തുണയ്ക്കുന്നത്.'), ('V', 'wide', 'തർക്കങ്ങൾ പരിഹരിക്കാൻ നിയമപരമായ വഴികൾ കരാറിലുണ്ടാകണം.')],
- 'ബലമുള്ള കരാർ\nപണം തടയില്ല', topics.CTAS['contract'][0], theme='crm',
- cap_ml='ക്ലയന്റുകൾ പണം തരാതെ വൈകിപ്പിക്കുമ്പോൾ കരാറിലെ വ്യവസ്ഥകൾ സഹായകരമാകും.\nഇത് ഒരു ഫ്രീലാൻസർ സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
- cap_en='Strong contract terms help when clients delay payments.\nSend this to a freelancer friend.',
- cap_mg='Client payment delay cheyyumbol contract terms sahayamakum.\nEe reel oru freelance koottukaranu ayachukodukkuka.')
+duo('kct196', 'freelance_service', 'B', 'home', '3 കാര്യം: ഫ്രീലാൻസ് കരാറിൽ എഴുതേണ്ടവ', [('A', 'wide', 'അരുണേ, ജോളിയുടെ വ്യാപ്തി വ്യക്തമായിരിക്കണം.'), ('V', 'V', 'സ്നേഹേ, പണം നൽകുന്ന രീതിയും സമയവും എഴുതുക.'), ('A', 'A', 'എക്സ്ട്രാ വർക്കിനുള്ള വ്യവസ്ഥകളും ഉൾപ്പെടുത്തുക.'), ('V', 'wide', 'ഇത് പിന്നീട് ഉണ്ടാകുന്ന തർക്കങ്ങൾ തടയും.')],
+ 'ഫ്രീലാൻസ് കരാർ\nകൃത്യമായി തയ്യാറാക്കുക', topics.CTAS['contract'][0], theme='tip',
+ cap_ml='ഫ്രീലാൻസ് സേവനങ്ങൾ നൽകുമ്പോൾ കരാറിൽ ഉൾപ്പെടുത്തേണ്ട പ്രധാനപ്പെട്ട മൂന്ന് കാര്യങ്ങൾ എന്തൊക്കെയാണെന്ന് നോക്കാം.',
+ cap_en='Three key things to include in every freelance service agreement to avoid payment delays and disputes.',
+ cap_mg='Freelance service agreement-il urappayum undayirikkenda moonu karyangal ivide parayunnu.')
 
-duo('kcd200', 'staff_contract', 'A', 'rooftop', 'ഇൻവെസ്റ്റർ വരുമ്പോൾ\nഈ രേഖകൾ നോക്കും', [('A', 'wide', 'ശ്യാമേ, ബിസിനസിലേക്ക് നിക്ഷേപകർ വരുമ്പോൾ എന്തൊക്കെയാണ് പരിശോധിക്കുന്നത്?'), ('V', 'V', 'ആര്യേ, അക്കൗണ്ട്സ് മാത്രം നോക്കിയാൽ പോരെ?'), ('A', 'A', 'പ്രധാനപ്പെട്ട ക്ലയന്റ്, സപ്ലയർ കരാറുകൾ അവർ വിശദമായി പരിശോധിക്കും.'), ('V', 'wide', 'കരാറുകൾ കൃത്യമായി സൂക്ഷിക്കുന്നത് നിക്ഷേപങ്ങൾ എളുപ്പമാക്കും.')],
- 'കൃത്യമായ കരാറുകൾ\nവളർച്ചയ്ക്ക് അടിത്തറ', topics.CTAS['contract'][0], theme='new',
- cap_ml='നിക്ഷേപകർ എത്തുമ്പോൾ നിങ്ങളുടെ ബിസിനസ് കരാറുകൾ കൃത്യമായി പരിശോധിക്കും.\nപുതിയ സംരംഭങ്ങൾ തുടങ്ങുന്ന സുഹൃത്തിന് ഇത് അയച്ചു കൊടുക്കൂ.',
- cap_en='Investors carefully review your business contracts during due diligence.\nSend this to a friend starting a business.',
- cap_mg='Investors business contracts check cheyyum.\nPuthiya samrambhangal thudangunna frindinu ithu ayachukodukkuka.')
+duo('kcd197', 'unpaid_dues', 'B', 'metro', 'പണം തരാതെ ക്ലയന്റ് മുങ്ങിയാൽ എന്ത്\nചെയ്യും?', [('A', 'wide', 'കിരണേ, ചാറ്റിൽ മാത്രം ഡീൽ ഉറപ്പിച്ചാൽ തെളിവ് കുറവാണ്.'), ('V', 'V', 'അഞ്ജലീ, ഒപ്പിട്ട കരാർ ഉണ്ടെങ്കിൽ നിയമപരമായ സഹായം എളുപ്പമാകും.'), ('A', 'A', 'മെസ്സേജുകൾ തെളിവായി ഉപയോഗിക്കാം എങ്കിലും.'), ('V', 'wide', 'ലിഖിത കരാറാണ് എപ്പോഴും കൂടുതൽ സുരക്ഷിതം.')],
+ 'ലിഖിത കരാർ\nഎപ്പോഴും സുരക്ഷിതം', topics.CTAS['contract'][0], theme='faq',
+ cap_ml='ക്ലയന്റ് പണം തരാതെ മുങ്ങുമ്പോൾ ഒപ്പിട്ട കരാർ എത്രത്തോളം സഹായിക്കുമെന്ന് അറിയാമോ? അഭിപ്രായങ്ങൾ പങ്കുവെക്കൂ.',
+ cap_en='What can you do when payment is delayed without a signed agreement? Why written contracts matter.',
+ cap_mg='Client panam tharathe mungumpol ezhithiya karar enthukondu mukhyamanuennu ariyu.')
+
+duo('kcd198', 'client_deal', 'B', 'office', 'ബിസിനസ് കരാറുകളിൽ സ്റ്റാമ്പ് പേപ്പർ\nനിർബന്ധമോ?', [('A', 'wide', 'രാഹുലേ, കേരള സ്റ്റാമ്പ് ആക്ട് പ്രകാരം ചില വ്യവസ്ഥകളുണ്ട്.'), ('V', 'V', 'നേഹ, സ്റ്റാമ്പ് ചെയ്യാത്ത കരാറുകൾ കോടതിയിൽ തടസ്സപ്പെടാം.'), ('A', 'A', 'ഇ-സ്റ്റാമ്പിംഗ് സംവിധാനം ഇപ്പോൾ ലഭ്യമാണ്.'), ('V', 'wide', 'ഇത് നിയമപരമായി സാധുത ഉറപ്പാക്കാൻ സഹായിക്കും.')],
+ 'സ്റ്റാമ്പ് പേപ്പർ\nനിയമപരമായി ഉപയോഗിക്കുക', topics.CTAS['contract'][0], theme='new',
+ cap_ml='ബിസിനസ് കരാറുകളിൽ സ്റ്റാമ്പ് പേപ്പറിന്റെ പ്രാധാന്യമെന്താണ്? ഈ റീൽ നിങ്ങളുടെ സുഹൃത്തിന് അയച്ചു കൊടുക്കൂ.',
+ cap_en='Why proper stamping matters for business contracts under the Kerala Stamp Act. Send this to a friend starting a business.',
+ cap_mg='Business kararil stamp paper-inte pradhanyam enthanu? Ithu oru friend-inu ayachukodukku.')
 
