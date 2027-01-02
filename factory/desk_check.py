@@ -11,6 +11,8 @@ For EACH script:
 1. List every factual claim in hook, lines, end and captions: numbers, limits, dates, deadlines, forms, sections, schemes, eligibility,
    rules, penalties, consequences ("will be cancelled", "is late"), named studies and their figures. Opinions and feelings are not claims.
    What the example person did in the story ("Rahul filed first") is not a claim, but any rule, number or consequence inside it is.
+   The story's situation and feelings ("an enquiry sat in a sheet and nobody followed up", "the customer bought elsewhere",
+   "staff leave after a few days", "it feels costly") are sample situations, not claims. Sample data on screens (names, amounts) is not a claim.
 2. For each claim copy, word for word, the sentence or phrase from FACTS that supports it (in English, as written in FACTS). If FACTS does
    not clearly say it, write "NONE". Do not paraphrase the quote.
 3. wrong_answer: true if K's answer to W's question disagrees with FACTS (e.g. says "no, it is not late" when FACTS says it is).
