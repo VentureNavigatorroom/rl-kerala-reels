@@ -233,5 +233,6 @@ def build(s, out, seed=0):
     for t0, w in aud: mx.add(t0, w)
     for sg in segs: mx.blip(sg["t0"], 660, 0.05)
     wav = out + ".wav"; mx.save(wav)
-    encode(frame, DUR, wav, out); os.remove(wav)
-    return dict(duration=DUR)
+    encode(frame, DUR, wav, out, crf=25); os.remove(wav)
+    cov = frame(min(segs[0]["t1"] - 0.05, segs[0]["t0"] + 2.0))[0]
+    return dict(duration=round(DUR, 1), cover_frame=cov)   # 2 Jan: build.py needs the cover frame (3 factory runs failed without it)

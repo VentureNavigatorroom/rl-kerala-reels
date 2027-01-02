@@ -399,8 +399,12 @@ def main():
         except Exception as e:   # one bad script must not lose the whole night's work
             fails = man.setdefault("failed", {}); fails[s["id"]] = fails.get(s["id"], 0) + 1
             print("FAILED", s["id"], repr(e), flush=True); run_fail.append(f"{s['id']}: {e!r}"); json.dump(man, open(MAN, "w"), ensure_ascii=False, indent=1); continue
-        cover.make(s, info["cover_frame"], f"{LIB}/media/{s['id']}.jpg")
-        cover.story(s, info["cover_frame"], f"{LIB}/media/{s['id']}_story.jpg")
+        try:   # 2 Jan: a cover error (new 'screen' kind had no cover_frame) stopped 3 whole factory runs; now it only skips that reel
+            cover.make(s, info["cover_frame"], f"{LIB}/media/{s['id']}.jpg")
+            cover.story(s, info["cover_frame"], f"{LIB}/media/{s['id']}_story.jpg")
+        except Exception as e:
+            fails = man.setdefault("failed", {}); fails[s["id"]] = fails.get(s["id"], 0) + 1
+            print("FAILED cover", s["id"], repr(e), flush=True); run_fail.append(f"{s['id']} cover: {e!r}"); continue
         man.setdefault("stories", [])
         man["stories"] = [x for x in man["stories"] if x["id"] != "s_" + s["id"]] + [dict(id="s_" + s["id"], image=f"media/{s['id']}_story.jpg", reel=s["id"], topic=topic_of(s))]
         cap = captions.caption(s, s["hook"].replace("\n", " "))
