@@ -1,14 +1,14 @@
-# Lessons 2027-01-01 (weekly_review, gemini)
+# Lessons 2027-01-02 (weekly_review, gemini)
 DO:
-- Use direct questions about everyday workplace and compliance pain points as hooks
-- Focus hooks on immediate relational conflicts like resignation, salary delays, or deductions
-- Keep hook wording short, conversational, and instantly relatable to employees or employers
-- Frame the script around a single specific dilemma instead of broad legal definitions
-- Use real-world dialogue or quoted statements from bosses, accounts, or clients in the hook
-- Keep the context strictly grounded in common Kerala business and labor scenarios
+- Use direct conversational questions targeting common workplace or business friction
+- Focus hooks on immediate relatable pain points like salaries, PF, or resignations
+- Keep hook wording under 8 words for instant comprehension
+- Frame scenarios around specific everyday events rather than abstract legal concepts
+- Use single-line dialogue quotes or direct accusations in the opening hook
+- Address standard employee-employer relationship issues directly
 AVOID:
-- Using vague rhetorical questions or abstract policy acronyms in the hook
-- Attempting clever setups like festive references or family jokes that dilute business focus
-- Listing multiple points or complex steps in a single hook
-- Using dry bureaucratic jargon or overly formal phrasing as the primary opener
-- Creating overly broad hypothetical scenarios instead of immediate everyday friction
+- Asking overly broad or rhetorical questions that require deep thinking
+- Using vague industry jargon or complex compliance acronyms in the hook
+- Creating multi-part or overly academic scenarios
+- Directly asking if relatives or family members know about the law
+- Starting with abstract policy statements instead of human friction
