@@ -609,7 +609,7 @@ async function postReel(env, topic = "co", want = "reel") {
     : (topicOf(i) === topic && (want === "tip" ? i.theme === "tip" : !SPECIAL.includes(i.theme)))));
   if (want === "news") avail.sort((a, b) => ["correction", "thanks", "news", "opportunity"].indexOf(a.theme) - ["correction", "thanks", "news", "opportunity"].indexOf(b.theme) || (b.built || 0) - (a.built || 0));
   if (want !== "reel") { if (!avail.length) { await log(env, `no ${want} item for ${topic}: slot left empty`); return; } return publishReel(env, avail[0], topicOf(avail[0]), m, posted); }
-  if (exNow && want === "reel" && avail.some(i => i.kind === "duo3d")) avail = avail.filter(i => i.kind === "duo3d");
+  if (exNow && want === "reel" && !["room", "dev", "pod"].includes(topic) && avail.some(i => i.kind === "duo3d")) avail = avail.filter(i => i.kind === "duo3d");   // 2 Jan: the extra ROOM / BUILD / founder slots on test days are not the test reel, so they may use the screen format
   if (!exNow && want === "reel" && avail.some(i => i.kind === "desk")) {   // 10 Dec (owner): new desk format: about 1 reel in 4 until the format is judged
     const td = Object.values(posted).filter(p => p.t && IST(new Date(p.t)).toISOString().slice(0, 10) === todayIST() && !["story", "shoutout"].includes(p.kind)), dn = td.filter(p => p.kind === "desk").length;
     if (dn * 4 <= td.length) avail = avail.filter(i => i.kind === "desk");
