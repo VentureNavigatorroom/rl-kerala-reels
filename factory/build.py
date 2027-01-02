@@ -137,6 +137,9 @@ def manifest():
 def pick(bank, man, n):
     built = {i["id"] for i in man["items"]}
     fails = man.get("failed", {})
+    if not man.get("screen_reset"):   # 2 Jan: 10 screen reels hit the 2-fail limit only because of my cover bug; give them one fresh start
+        for k in [k for k in fails if k[:3] in ("rms", "dvs", "hxs", "cos")]: fails.pop(k)
+        man["screen_reset"] = 1
     todo = [s for s in bank if s["id"] not in built and fails.get(s["id"], 0) < 2]   # skip scripts that failed twice
     w = json.load(open(f"{LIB}/weights.json")) if os.path.exists(f"{LIB}/weights.json") else {}
     kw = {"toon": 0.4, "desk": 0.45, "screen": 0.6, **w.get("kind", {"duo3d": 0.45, "chat": 0.35, "list": 0.2})};   # toon: 2D story series, A/B test from 23 Nov; desk: 2D desk reels from 10 Dec
