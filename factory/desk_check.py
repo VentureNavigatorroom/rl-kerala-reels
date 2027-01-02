@@ -14,7 +14,7 @@ For EACH script:
 2. For each claim copy, word for word, the sentence or phrase from FACTS that supports it (in English, as written in FACTS). If FACTS does
    not clearly say it, write "NONE". Do not paraphrase the quote.
 3. wrong_answer: true if K's answer to W's question disagrees with FACTS (e.g. says "no, it is not late" when FACTS says it is).
-4. selling: true if it mentions our team / our service / asking us / contacting us, an offer, a price or fee, or promises / guarantees a result.
+4. selling: true ONLY if it states a price, fee, discount or package, or promises / guarantees a result. (Saying 'we can help, call or WhatsApp us' is allowed: it is the account's pattern since 2 Jan 2027.)
 Return JSON only: {"results": [{"i": <index from 0>, "claims": [{"claim": "...", "quote": "..."}], "wrong_answer": false, "selling": false, "note": "..."}]}"""
 
 def _norm(t): return re.sub(r"[^a-z0-9 ]+", " ", t.lower()).split()

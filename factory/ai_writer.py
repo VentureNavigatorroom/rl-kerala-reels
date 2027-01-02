@@ -18,6 +18,7 @@ HDR = '''import importlib.util, os
 _s = importlib.util.spec_from_file_location("h", os.path.join(os.path.dirname(__file__), "..", "_topic_helpers.py")); _h = importlib.util.module_from_spec(_s); _s.loader.exec_module(_h)
 duo, toon, chat, lst, car, tip, quiz, contact, S, C, T, topics = _h.duo, _h.toon, _h.chat, _h.lst, _h.car, _h.tip, _h.quiz, _h.contact, _h.S, _h.C, _h.T, _h.topics
 desk = _h.desk
+screen = _h.screen
 '''
 
 RULES = """You write short Instagram reel scripts in natural, casual spoken Malayalam (as people in Kerala really talk) for @rejectionlist.kerala,
@@ -25,7 +26,10 @@ an account that helps Kerala and Gulf Malayalis start and run businesses. Each s
 HARD RULES (a script that breaks any of them is thrown away):
 - Facts ONLY from the FACTS block. If unsure, leave it out. Never invent numbers, dates, limits, sections or scheme names.
 - Never state a price, fee, cost or instalment amount for our services (ONLY exception: topics room and dev, our own offers, where you must say the price given in FACTS). Never promise a loan, subsidy, grant, funding, investor, selection, valuation, sales, users, rankings or a timeline.
-- Value first, no selling: never say "our team will do it for you", quote, package, offer, discount, hire us, our services, book now.
+- THE PATTERN (2 Jan 2027, owner: every reel on every topic follows it): 1) a real problem the viewer has, in their words, with one concrete
+  moment that makes them feel it; 2) the insight or mistake behind it (a fact from FACTS); 3) "ഇത് നിങ്ങൾ നേരിട്ടിട്ടുണ്ടോ?" or similar;
+  4) "ഇതിന് ഞങ്ങൾ സഹായിക്കാം" / "ഞങ്ങളുടെ കയ്യിൽ പരിഹാരമുണ്ട്", and the end asks them to call or WhatsApp the number on screen.
+  Never explain the full solution step by step (they call, we ask about their business, then we answer). Never a price, discount, package or guarantee.
 - Plain words: the first time an abbreviation or scheme name appears, explain it in a few plain words (GLOSSARY block).
 - Malayalam script for the dialogue and hook. English words must be written in Malayalam letters (ബിസിനസ്, ഗിറ്റ്ഹബ്), except short abbreviations like GST, ROC, MCA, IEC, DPIIT, KSUM, ESOP, MVP, IP which stay in capitals.
 - NEVER use the words "വില", "ഫീസ്", "ചാർജ്", "price", "fee", "fees", "cost", "charge" anywhere (not even for government fees: say "സർക്കാർ നിരക്ക്" is not allowed either; just leave money out),
@@ -46,7 +50,7 @@ HARD RULES (a script that breaks any of them is thrown away):
   "ജീവനക്കാരുടെ PF"), so someone who hears only line 1 knows what the reel is about. Never open with a reply ("ഇല്ല", "അത് ശരിയാ")
   or a vague word ("ഫയലിംഗ്", "അത്", "ഇത്", "പേപ്പർ") without saying which one. The hook on screen must also name the subject.
 - SHORT: hook at most 7 words, max 3 short lines (use \\n between lines), naming the viewer's pain or a common myth, with a number if it comes from FACTS.
-  Exactly 4 dialogue lines, each under 90 characters. Line 1: person A states the problem. Line 2: person B asks or reacts. Line 3: A or B gives the key fact or fix. Line 4: a short memorable takeaway.
+  Exactly 4 dialogue lines, each under 90 characters. Line 1: person A lives the problem (one concrete moment). Line 2: B asks or reacts. Line 3: the mistake behind it, from FACTS. Line 4 (THE PATTERN): to the viewer, "ഇത് നിങ്ങളും നേരിട്ടിട്ടുണ്ടോ? ഇതിന് ഞങ്ങൾ സഹായിക്കാം".
   Do NOT put any names or greetings in the lines (names are added automatically).
 - "end": a 2-line quotable takeaway (max 6 words, use \\n). Never repeat a hook or situation from the AVOID list.
 - WATCH TIME (6 Dec growth sprint; people now leave after ~6 seconds): the hook opens a loop that only line 3 or 4 closes: a surprising fact from FACTS, a costly mistake, or a "most people get this wrong" claim. Never give the answer in the hook. No greetings, no setup: line 1 is already the problem. Line 4 lands the payoff.
@@ -282,7 +286,7 @@ STORY PATTERN (follow it):
  7-8. The lesson in 2-3 short lines by K, each with a "panel:<pic>" shot, facts ONLY from FACTS.
  9. W's funny reaction: shot "gag:papers" (paper storm) or "gag:shake".
  10. K's warm, calm ending (shot "react:laugh" or "wide"), optionally 11. W's short happy reply ("close").
-NEVER: "our team", "ask us", "contact us", any offer or service; no ഉറപ്പ് / guarantee words. When W asks "is it too late / will I be fined", K's answer must agree exactly with FACTS (never say "no" if FACTS says yes).
+THE PATTERN (2 Jan 2027): W's problem is real and felt; K explains the mistake behind it from FACTS; near the end K asks "ഇത് നിങ്ങളും നേരിട്ടിട്ടുണ്ടോ?" to the viewer and says "ഇതിന് ഞങ്ങൾ സഹായിക്കാം, വിളിക്കൂ അല്ലെങ്കിൽ വാട്സാപ്പ് ചെയ്യൂ" (no price, no offer, no step-by-step solution); no ഉറപ്പ് / guarantee words. When W asks "is it too late / will I be fined", K's answer must agree exactly with FACTS (never say "no" if FACTS says yes).
 Every factual line (dates, limits, sections, consequences) must be stated in FACTS; do not add consequences that FACTS doesn't give.
 Shots: "wide", "close", "react:<shock|hands|mouth|eyeroll|laugh|think|smile>", "panel:<pic>", "think:<pic>", "gag:papers", "gag:shake".
 Pictures <pic> (choose ones that illustrate the line): """ + ", ".join(desk.PICS) + """.
@@ -342,8 +346,8 @@ def desk_problems(sc):
         if re.search(r"(^|[\s,.!?])" + re.escape(w) + r"($|[\s,.!?])", txt): pr.append(f"remove the address word {w}")
     if any(len(w) > 15 for w in str(sc.get("hook", "")).split()): pr.append("the hook has a word over 15 characters; use shorter words")
     if any(len(l) > 36 for l in str(sc.get("hook", "")).split("\n")) or any(len(l) > 30 for l in str(sc.get("end", "")).split("\n")): pr.append("hook lines max 36 characters, end lines max 30 characters")
-    m = re.search(r"ടീമിനോട്|ഞങ്ങളുടെ|ഞങ്ങളോട്|നമ്മുടെ ടീം|ഉറപ്പ്|ഉറപ്പാക്ക|ഗ്യാരന്റി|ബന്ധപ്പെടൂ|ഡിഎം ചെയ്യൂ", txt + str(sc.get("hook")) + str(sc.get("end")))
-    if m: pr.append(f"remove '{m.group(0)}': no selling (never 'our team' / 'ask us') and no guarantee words")
+    m = re.search(r"ഉറപ്പ്|ഉറപ്പാക്ക|ഗ്യാരന്റി|ബന്ധപ്പെടൂ|ഡിഎം ചെയ്യൂ", txt + str(sc.get("hook")) + str(sc.get("end")))
+    if m: pr.append(f"remove '{m.group(0)}': no guarantee words")
     return pr
 
 def fix_desk(t, scs, prov):
@@ -385,13 +389,71 @@ def desk_num(t):
     nums = [int(m) for m in re.findall(r"['\"]" + re.escape(p) + r"k(\d+)['\"]", "".join(open(f).read() for f in glob.glob(ROOT + "/" + topics.DIRS[t] + "/*.py")))]
     return p, (max(nums) if nums else 0)
 
+SCREEN_RULES = """You write one kind of Instagram reel for @rejectionlist.kerala (Kerala and Gulf Malayalis starting and running businesses):
+a REALISTIC SCREEN reel. A real phone or laptop lies on a desk; on its screen one business problem plays out, scene by scene
+(a spreadsheet, a WhatsApp chat, a list of documents shared, phone notifications). One calm narrator speaks one caption line per scene.
+THE PATTERN (owner's mentor, 2 Jan 2027; every reel follows it):
+ 1. The problem the viewer already has, in their words, as one concrete moment on a screen (hook names the subject and the pain).
+ 2. Make them feel it: what it costs them (a customer lost, a fine, days wasted, money stuck, a partner dispute).
+ 3. The mistake behind it, from FACTS only.
+ 4. Ask the viewer: "ഇത് നിങ്ങൾ നേരിട്ടിട്ടുണ്ടോ?" (or similar).
+ 5. Last scene MUST be {"t": "title", "text": "ഇതിന് ഞങ്ങളുടെ\\nകയ്യിൽ പരിഹാരമുണ്ട്"} (or "ഞങ്ങൾ സഹായിക്കാം") with the same words spoken.
+ Never explain the full solution step by step (when they call, we ask about their business, then answer). Never a price, discount,
+ package or guarantee (no ഉറപ്പ്). For topic room never say "data room" / "ഡേറ്റ റൂം".
+FORMAT: 5 or 6 scenes. Each scene = [ui, text]. text: one spoken Malayalam sentence, 35-90 characters, English words in Malayalam letters
+except GST/ROC/ITR/PF/LLP-style abbreviations and brand names. ui is ONE of:
+ {"t": "sheet", "title": "<file name like 'Enquiries FINAL v2'>", "cols": [3 short column names], "rows": [[3 short cells], ... 3 to 6 rows], "mark": <row index to highlight>, "empty": [[row, col], ...]}
+ {"t": "chat", "name": "<who>", "msgs": [[1 = us / 0 = them, "short message"], ... 2 to 4]}
+ {"t": "docs", "title": "<heading>", "items": ["file.pdf", ... 2 to 4], "who": ["who has it", ...], "q": "<short question>"}
+ {"t": "notify", "title": "<heading>", "items": [["<title>", "<detail>", "<amount or count>"], ... 2 to 3]}
+ {"t": "title", "text": "<2 short lines>"}
+Sample data only: invented names like Harbour Café, Maya, Rahul T.; never real businesses. Screen texts short (cells under 16 characters).
+"hook": max 2 lines of max 30 characters (\\n between). "end": exactly "വിളിക്കൂ, അല്ലെങ്കിൽ\\nവാട്സാപ്പ് ചെയ്യൂ".
+Captions cap_ml / cap_en / cap_mg: 2 sentences: the problem as a question, then "We have a solution for this. Call or WhatsApp us." in that language.
+Return JSON only: {"scripts": [{"segment": <one of SEGMENTS>, "hook": "...", "lines": [[ui, "text"], ...], "end": "...", "cta": 0 or 1, "cap_ml": "...", "cap_en": "...", "cap_mg": "..."}]}"""
+
+def ask_screen(t, n):
+    _, avoid, _ = existing(t)
+    user = (f"TOPIC: {t}\nWrite {n} screen scripts, each on a DIFFERENT real problem of this topic's viewers.\nSEGMENTS: {topics.SEGMENTS.get(t)}\n"
+            f"FACTS:\n{facts(t)}\n\nGLOSSARY:\n{glossary()}\n\nAVOID (hooks already used):\n" + "\n".join(avoid[-30:]) + lessons())
+    def ok(o):
+        x = o.get("scripts")
+        if not isinstance(x, list) or not x: raise ValueError("no scripts")
+        for y in x:
+            for k in ("hook", "lines", "cap_ml", "cap_en", "cap_mg"):
+                if k not in y: raise ValueError("missing " + k)
+    out, prov, model = ai_router.chat([{"role": "system", "content": SCREEN_RULES}, {"role": "user", "content": user}], validate=ok)
+    return out["scripts"][:n], prov, model
+
+def render_screen(t, sc, sid):
+    import screen as _scr
+    L = []
+    for x in sc["lines"]:
+        if not isinstance(x, (list, tuple)) or len(x) != 2 or not isinstance(x[0], dict): raise ValueError("screen line is not [ui, text]")
+        ui, txt = x[0], str(x[1]).strip()
+        if ui.get("t") not in _scr.SCREENS: raise ValueError("bad ui " + str(ui.get("t")))
+        if not 20 <= len(txt) <= 95: raise ValueError(f"screen line length {len(txt)}")
+        L.append((ui, txt))
+    if not 4 <= len(L) <= 7: raise ValueError(f"screen needs 4-7 scenes, got {len(L)}")
+    if L[-1][0]["t"] != "title": raise ValueError("last scene must be the 'we have a solution' title")
+    segs = topics.SEGMENTS.get(t, ["general"]); seg = sc.get("segment") if sc.get("segment") in segs else segs[0]
+    cta = f"topics.CTAS[{t!r}][{1 if sc.get('cta') == 1 and len(topics.CTAS.get(t, [])) > 1 else 0}]"
+    end = "വിളിക്കൂ, അല്ലെങ്കിൽ\nവാട്സാപ്പ് ചെയ്യൂ"
+    return (f"screen({sid!r}, {seg!r}, 'A', {sc['hook'].strip()!r}, {L!r},\n {end!r}, {cta}, theme='crm',\n"
+            f" cap_ml={sc['cap_ml'].strip()!r},\n cap_en={sc['cap_en'].strip()!r},\n cap_mg={sc['cap_mg'].strip()!r})\n\n")
+
+def screen_num(t):
+    p = PREFIX.get(t, t[:2])
+    nums = [int(m) for m in re.findall(r"['\"]" + re.escape(p) + r"s(\d+)['\"]", "".join(open(f).read() for f in glob.glob(ROOT + "/" + topics.DIRS[t] + "/*.py")))]
+    return p, (max(nums) if nums else 0)
+
 def check():
     r = subprocess.run([sys.executable, CB], capture_output=True, text=True, cwd=ROOT)
     return r.returncode == 0, r.stdout + r.stderr
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--target", type=int, default=60); ap.add_argument("--per-call", type=int, default=7)
-    ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--topics", default=""); ap.add_argument("--desk", type=int, default=2); ap.add_argument("--screen", type=int, default=2); ap.add_argument("--dry", action="store_true")
     ap.add_argument("--budget", type=float, default=float(os.environ.get("WRITER_BUDGET_MIN") or 65)); a = ap.parse_args()
     ist = datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)
     import council
@@ -453,6 +515,17 @@ def main():
                     try: sid = f"{dp}k{dn + 1:03d}"; body.append(render_desk(t, d, sid)); ids.append(sid); dn += 1
                     except Exception as e: print(f"[writer] {t}: desk script dropped ({e})")
             except Exception as e: print(f"[writer] {t}: desk failed ({str(e)[:120]})")
+        if a.screen:   # 2 Jan 2027: realistic screen reels in the mentor's pattern, every topic
+            try:
+                ssc, sprov, _ = ask_screen(t, a.screen)
+                import desk_check
+                res = desk_check.check(avoid=sprov, own_offer=True, facts=facts(t), scripts=[{"hook": d["hook"], "lines": [str(x[1]) for x in d["lines"] if isinstance(x, (list, tuple)) and len(x) == 2], "end": "", "cap_ml": d.get("cap_ml", "")} for d in ssc])
+                sp, sn = screen_num(t)
+                for d, r in zip(ssc, res):
+                    if not r[0]: print(f"[writer] {t}: screen script rejected by the strict check: {str(r[1])[:200]}"); continue
+                    try: sid = f"{sp}s{sn + 1:03d}"; body.append(render_screen(t, d, sid)); ids.append(sid); sn += 1
+                    except Exception as e: print(f"[writer] {t}: screen script dropped ({e})")
+            except Exception as e: print(f"[writer] {t}: screen failed ({str(e)[:120]})")
         path = f"{ROOT}/{topics.DIRS[t]}/batch_ai{fno + 1:02d}.py"
         head = f"# {t}: written by a free AI ({prov} / {model}) via factory/ai_writer.py. Same rules as ops/scheduled_tasks/refill.md.\n" + HDR + "\n"
         os.makedirs(os.path.dirname(path), exist_ok=True)   # 25 Dec: new topic folders (room, dev, kit) were empty, so git never created them
@@ -463,7 +536,7 @@ def main():
         """(id, first line, last line) of each duo() block in a file"""
         out, cur = [], None
         for n, l in enumerate(open(path).read().split("\n"), 1):
-            m = re.match(r"(?:duo|toon|desk)\('([a-z]+\d{2,3})'", l)
+            m = re.match(r"(?:duo|toon|desk|screen)\('([a-z]+\d{2,3})'", l)
             if m:
                 if cur: out.append((cur[0], cur[1], n - 1))
                 cur = (m.group(1), n)

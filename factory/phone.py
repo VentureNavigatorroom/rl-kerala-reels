@@ -36,15 +36,21 @@ def _dur(p):
                                 capture_output=True, text=True).stdout.strip() or 0)
 
 
-def add(path, end_secs=3.0):
-    """Burn the number into the finished reel at `path` (in place). Returns True when done."""
+# 2 Jan 2027 (owner: make the older cartoon and 3D reels more realistic): a light film look on every reel that is not already
+# a realistic 'screen' reel: slightly lower saturation, a soft S-curve, gentle vignette and moving grain (from the owner's prompt file:
+# colour grade, vignette, grain). Kept light so text and faces stay clear.
+GRADE = "eq=contrast=1.04:saturation=0.9:gamma=0.98,curves=preset=medium_contrast,vignette=angle=PI/6,noise=alls=7:allf=t+u"
+
+def add(path, end_secs=3.0, pill=True, grade=True):
+    """Burn the number into the finished reel at `path` (in place) and/or add the film look. Returns True when done."""
     d = _dur(path)
     if d <= 1: return False
     tmp = tempfile.mkdtemp(); pill, end = f"{tmp}/p.png", f"{tmp}/e.png"
     _pill().save(pill); _end().save(end)
     t0 = max(0.0, d - end_secs); out = path[:-4] + ".ph.mp4"
-    fc = (f"[0:v][1:v]overlay=0:0[a];"
-          f"[a][2:v]overlay=0:0:enable='gte(t,{t0:.2f})'[v]")
+    g = (GRADE + ",") if grade else ""
+    if pill: fc = f"[0:v]{g}null[g];[g][1:v]overlay=0:0[a];[a][2:v]overlay=0:0:enable='gte(t,{t0:.2f})'[v]"
+    else: fc = f"[0:v]{g}null[v]"
     r = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-i", pill, "-i", end, "-filter_complex", fc,
                         "-map", "[v]", "-map", "0:a?", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                         "-pix_fmt", "yuv420p", "-c:a", "copy", "-movflags", "+faststart", out], capture_output=True, text=True)
